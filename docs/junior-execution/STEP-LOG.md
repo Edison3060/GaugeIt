@@ -197,3 +197,14 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Blocker / next:** No blocking external dependency for synthetic reference build. Final real producer compatibility, role/privacy and backend/HTTP security are **integration review requirements**, not falsely marked passed. Next JR-003.
 - **GitHub:** `work/gaugeit-phase-01`, previous head `50b0deab962045b610ae28a81b7dede863eec35e`; this JR-002 follow-up commit on branch.
 - **Research:** JSON Schema Draft 2020-12 https://json-schema.org/draft/2020-12/ (checked 2026-11-06), OWASP API risks https://api-security.owasp.org/editions/2023/en/0x11-t10/. Tradeoff: standards-based schema proposal vs unversioned ad hoc JSON; producer compatibility not guaranteed.
+
+### 2026-11-06T11:37:49.888Z | Session 01 resumed | JR-003 | IN REVIEW
+- **What / changed:** Created `session-01-reference/consumer.mjs`, synthetic fixtures and executable demo. Java backend stays untouched (Phase 02).
+- **Why / method:** Implement isolated, no-network, mock integration per owner; model immutable snapshots, tenant/role checks in-process and explicit denial of live PatchIt queries, rescoring and ticket updates.
+- **Previous → new status:** BLOCKED → IN REVIEW. No upstream producer is required for this synthetic model; real Spring backend/API/browser/security acceptance remains a separate integration review, not BLOCKED.
+- **Exact requirement:** Approved product boundary component with server-owned calculations, immutable snapshots and narrow compilation/validation.
+- **Observed evidence:** Source authored from locally checked code; Node.js v22.16.0 `node --check session-01-reference/consumer.mjs` exit=0; `node --test session-01-reference/test.mjs` with exact same local consumer+fixtures before GitHub upload: expected 18/18, observed 18/18 PASS exit=0, including report numerator=3 denominator=10 affectedPercent=30, zero denominator null, source cutoff age=86400, and forbidden operations throwing. Tests will be committed at JR-004 for reproducible GitHub test command. Not a deployed HTTP/browser test.
+- **Security/reporting:** Mock actor arguments are NOT trusted server auth; never bind to HTTP. No real tenant data/DB/connection/credentials, and no certification claims. Source-age threshold only supplied by test.
+- **Decision/reviewer:** DEC-2026-03 delegated synthetic assumptions; Builder Lead self-review, real producer/owner signed policies pending release.
+- **GitHub:** `work/gaugeit-phase-01`, previous head `b7183bdcefc1d6059f01bf7e1e2a24e1826db58f`; JR-003 source checkpoint.
+- **Next:** JR-004 commit reproducible tests and normal-path demo evidence.
