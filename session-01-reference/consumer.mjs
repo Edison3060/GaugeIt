@@ -102,14 +102,14 @@ export class ProvisionalConsumer {
     const item = this.#snapshots.get(newest.key);
     const {snapshot, cutoff} = item;
     const {eligibleAssets, affectedAssets, excludedAssets, methodId} = snapshot.population;
-    const ageSeconds = Math.max(0, Math.floor((now - cutoff) / 1000));
-    const freshness = freshnessThresholdSeconds === null ? 'UNCLASSIFIED' : ageSeconds > freshnessThresholdSeconds ? 'STALE' : 'WITHIN_PROVISIONAL_THRESHOLD';
+    const ageSeconds = now < cutoff ? null : Math.floor((now - cutoff) / 1000);
+    const freshness = ageSeconds === null ? 'FUTURE_CUTOFF' : freshnessThresholdSeconds === null ? 'UNCLASSIFIED' : ageSeconds > freshnessThresholdSeconds ? 'STALE' : 'WITHIN_PROVISIONAL_THRESHOLD';
     return {
       status: 'PREVIEW_ONLY',
       compatibility: 'PROVISIONAL_SYNTHETIC_ONLY',
       sourceCutoffUtc: snapshot.sourceCutoffUtc,
       reportingWindow: {startUtc: snapshot.periodStartUtc, endUtc: snapshot.periodEndUtc},
-      population: {eligibleAssets, affectedAssets, excludedAssets, methodId, affectedPercent: eligibleAssets === 0 ? null : Math.round((10000 * affectedAssets) / eligibleAssets) / 100, units: 'distinct assets', rounding: 'provisional 2 decimal places'},
+      population: {eligibleAssets, affectedAssets, excludedAssets, methodId, affectedPercent: eligibleAssets === 0 ? null : (affectedAssets / eligibleAssets) * 100, units: 'distinct assets', rounding: 'unrounded floating-point percent; display precision unapproved'},
       sourceAgeSeconds: ageSeconds,
       freshness,
       complianceAssertion: null,

@@ -145,3 +145,19 @@ test('schema draft and required fields match the accepted synthetic fixture', ()
   assert.deepEqual(new Set(schema.required), new Set(Object.keys(JSON.parse(valid))));
   assert.deepEqual(new Set(schema.properties.population.required), new Set(Object.keys(JSON.parse(valid).population)));
 });
+
+test('future source cutoff is not misrepresented as fresh', () => {
+  const service = new ProvisionalConsumer(); service.ingest(valid, actor);
+  const report = service.report('tenant-a', actor, '2026-04-01T00:00:00Z', 172800);
+  assert.equal(report.sourceAgeSeconds, null);
+  assert.equal(report.freshness, 'FUTURE_CUTOFF');
+});
+
+test('very small nonzero numerator is not rounded to a false zero', () => {
+  const service = new ProvisionalConsumer();
+  const tiny = change(x => {x.snapshotId='tiny'; x.population.eligibleAssets=Number.MAX_SAFE_INTEGER; x.population.affectedAssets=1;});
+  service.ingest(tiny, actor);
+  const report = service.report('tenant-a', actor, '2026-04-03T00:00:00Z');
+  assert.ok(report.population.affectedPercent > 0);
+  assert.ok(report.population.affectedPercent < 0.01);
+});

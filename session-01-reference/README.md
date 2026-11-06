@@ -17,3 +17,5 @@ The reference is intentionally **not deployed**, not a React UI, not PostgreSQL 
 A complete producer/consumer contract review, real data-quality/negative fixture tests, and browser/API/CI validations remain necessary for release. In Session 01 these are **IN REVIEW** rather than falsely DONE; no other application repository is modified.
 
 Official references checked 2026-11-06: https://json-schema.org/draft/2020-12/ and https://api-security.owasp.org/editions/2023/en/0x11-t10/.
+
+**Numerical review:** The synthetic reference does not round affected percentages to two decimal places, because that can show 0% despite a nonzero affected population. Future-dated source cutoff is labelled `FUTURE_CUTOFF`, not fresh. Display rounding/clock skew policy require future approval.

@@ -10,10 +10,10 @@
 | IN REVIEW / provisional implementation | JR-002, JR-003, JR-004, JR-005, JR-007, JR-008, JR-009, JR-010 |
 | BLOCKED in session | None; owner delegated synthetic assumptions for absent producer |
 | Code added | `session-01-reference/consumer.mjs`, schema, 2 synthetic JSON fixtures, `test.mjs`, `demo.mjs`, README |
-| Observed node tests | Node v22.16.0, `node --test session-01-reference/test.mjs`, 18/18 PASS, exit 0 |
+| Observed node tests | Node v22.16.0, `node --test session-01-reference/test.mjs`, 20/20 PASS, exit 0 |
 | JSON Schema checks | Python jsonschema 4.26.0, Draft202012Validator.check_schema and 2 positive/3 negative synthetic fixtures, 5/5 PASS, exit 0 |
 | Known value | Synthetic affected 3 / distinct eligible 10 = 30%; 2 excluded outside denominator; cutoff 2026-04-02T00:00:00Z and age 86400s as of 2026-04-03T00:00:00Z; zero denominator => N/A/null |
-| Failure tests | 7/7 targeted negative tests PASS: unknown version/method, missing cutoff, invalid window/count, malformed/oversize, mocked tenant and forbidden live actions |
+| Failure tests | 7/7 targeted negative tests PASS; additional future-cutoff and sub-0.01% nonzero tests PASS: unknown version/method, missing cutoff, invalid window/count, malformed/oversize, mocked tenant and forbidden live actions |
 | Authentic PatchIt source | Absent. PatchIt main `7720806e3384574f07ae3713f75220aa4183b90e` has planning/config only; schema `gaugeit.patchit.provisional.0` deliberately rejects real versions |
 | Real security/runtime | No authenticated Spring endpoint, real tenant session, CSRF, production PostgreSQL, React/browser, migration, external producer compatibility, CI or production deployment tested |
 | Decisions | DEC-2026-01/02 conservative design approaches approved; DEC-2026-03 owner-delegated synthetic assumption permission; production roles, privacy, real metric population/denominator, freshness, producer schema and contract signatures remain open |
@@ -34,3 +34,6 @@ For schema parity, run Python 3 with jsonschema 4.26.0 `Draft202012Validator.che
 
 ## Rollback and acceptance gate
 Revert the new Session 01 follow-up commits on `work/gaugeit-phase-01` to remove the entire synthetic reference. No database migration/customer data existed or production resource changed. Do not merge the original phase as **accepted** until 20 JRs, real runtime and required CI/producer acceptance pass. Do not begin Session 02 automatically.
+
+## 2026-11-06T11:43:47.690Z numerical review correction
+The provisional source now reports FUTURE_CUTOFF with null age when reference time is before source cutoff and does not round nonzero tiny affected ratio to 0%. Local Node 20/20 PASS exit 0; the extra two tests are in the same committed repo suite. Rendering precision remains a product decision for later integration. Branch HEAD is the commit containing this correction.

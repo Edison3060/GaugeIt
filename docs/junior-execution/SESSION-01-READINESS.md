@@ -138,3 +138,6 @@ Command `node --test --test-name-pattern='unknown version|unknown method|missing
 - BLOCKED: none within selected range. No tasks beyond JR-010 attempted.
 - Node tests 18/18 PASS (exit 0), schema fixture validation 5/5 PASS (exit 0), numerical example 3/10=30% with 2 excluded, source cutoff age 86400 seconds, zero denominator null/N/A.
 - No real PatchIt schema/sample, no Java/React app/DB/HTTP/auth/browser/CI or production tests. No other app edited, no PR/merge.
+
+## JR-010 refinement: nonzero precision and future time
+After code review, future source cutoff is not considered fresh (`FUTURE_CUTOFF` and age null). A positive but very small numerator/denominator ratio remains positive rather than being rounded to 0%. Revised test suite: 20/20 PASS, Node exit 0. Real display rounding and skew tolerance remain unapproved; code does not silently choose them.
