@@ -4,7 +4,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 
 | JR | Exact original title | Session | Status | Evidence / SHA / PR | Last updated UTC |
 |---|---|---:|---|---|---|
-| JR-001 | Survey Leadership-only product boundary | 01 | NOT STARTED | — | — |
+| JR-001 | Survey Leadership-only product boundary | 01 | DONE | Dated inventory and 7/7 GitHub tree assertions; SESSION-01-READINESS.md; no runtime or producer fixture | 2026-11-06T11:00:00Z |
 | JR-002 | Specify Leadership-only product boundary behavior | 01 | NOT STARTED | — | — |
 | JR-003 | Build Leadership-only product boundary component | 01 | NOT STARTED | — | — |
 | JR-004 | Demonstrate Leadership-only product boundary expected output | 01 | NOT STARTED | — | — |
