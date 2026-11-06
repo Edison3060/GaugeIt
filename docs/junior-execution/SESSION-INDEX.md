@@ -1,6 +1,6 @@
-# GaugeIt: 24 restartable Work sessions, 10 Junior Steps each
+# GaugeIt: 24 restartable development sessions, 10 Junior Steps each
 
-These sessions **partition but do not rewrite** the existing 12 original 20-step phases. Each original source file is the authoritative definition for the JR tasks, prerequisites, pass evidence and mistakes to avoid. Run one numbered session per new Work chat and never silently start the next numbered one.
+These sessions **partition but do not rewrite** the existing 12 original 20-step phases. Each original source file is the authoritative definition for the JR tasks, prerequisites, pass evidence and mistakes to avoid. Run one numbered session per new coding session and never silently start the next numbered one.
 
 | Session | Phase/half | Exact JR range | Original phase topic | Branch/PR boundary |
 |---:|---|---|---|---|
@@ -369,4 +369,4 @@ Original phase 12B: [Producer/consumer validation and private launch](../../plan
 
 ## Resume and dependency rules
 
-If Work is interrupted, repeat the **same** SESSION_NUMBER and resume its first unfinished eligible task using GitHub evidence, not old chat memory. A blocked mandatory prerequisite is not waived by moving to a larger number. Preserve true statuses and continue independent work only after explicitly documenting why it is independent. Synthetic test fixtures are not proof of genuine producer compatibility.
+If A session is interrupted, repeat the **same** SESSION_NUMBER and resume its first unfinished eligible task using GitHub evidence, not old chat memory. A blocked mandatory prerequisite is not waived by moving to a larger number. Preserve true statuses and continue independent work only after explicitly documenting why it is independent. Synthetic test fixtures are not proof of genuine producer compatibility.

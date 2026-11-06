@@ -1,6 +1,8 @@
-# GaugeIt: reusable GitHub Work Builder Lead session prompt
+# GaugeIt: reusable GitHub-connected Builder Lead session prompt
 
-Copy the prompt into a **fresh Work chat**; adjust the three lines below. SESSION_NUMBER selects 10 JRs; 01 is only the default placeholder.
+**Model selection:** The user selects the Session Lead model outside this prompt in their coding environment. Do not assume, prescribe, or require any specific Lead model or vendor. SUBAGENT_MODEL is solely the user's optional choice of coding subagent model; use it only when the runtime genuinely supports it.
+
+Copy the prompt into a **fresh coding session**; adjust the three lines below. SESSION_NUMBER selects 10 JRs; 01 is only the default placeholder.
 
 ```text
 SESSION_NUMBER: 01

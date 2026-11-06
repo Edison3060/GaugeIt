@@ -1,14 +1,16 @@
 # GaugeIt: session constitution and GitHub execution standard
 
-Follow the original [Master Prompt](../../planning/RES-application-plan/GaugeIt%20Workspace/Rules%20to%20Follow/Master%20Prompt.md) and Rules to Follow, adapting its increment to the **one user-selected 10-JR Work session**. The original 12 phases of 20 tasks remain authoritative.
+Follow the original [Master Prompt](../../planning/RES-application-plan/GaugeIt%20Workspace/Rules%20to%20Follow/Master%20Prompt.md) and Rules to Follow, adapting its increment to the **one user-selected 10-JR development session**. The original 12 phases of 20 tasks remain authoritative.
 
 ## Before doing any work
 
 Read AGENTS.md, planning/README.md, this protocol, SESSION-INDEX.md, STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, DECISIONS.md, suite and GaugeIt specifications, Master Prompt, the exact original phase file, actual source and current GitHub branch/CI. Disregard previous chat memory. SESSION_NUMBER=01–24 maps exactly to ten JR identifiers in SESSION-INDEX. If interrupted, re-enter the SAME session and finish or honestly block its remaining tasks.
 
-Start with **Intake and Strategy**: state the real starting status, scoped 10-step plan, risks and test gate. The user's explicit session choice authorizes routine engineering inside that boundary. Work autonomously within the 10 steps, then give the Master Prompt's sign-off checklist and **stop**. Do not request routine new approval after each JR; do not start the next numbered session automatically. Continue the five-stage Intake/Strategy/Build/Refine/Handoff method and leave complete handoff evidence.
+Start with **Intake and Strategy**: state the real starting status, scoped 10-step plan, risks and test gate. The user's explicit session choice authorizes routine engineering inside that boundary. development autonomously within the 10 steps, then give the Master Prompt's sign-off checklist and **stop**. Do not request routine new approval after each JR; do not start the next numbered session automatically. Continue the five-stage Intake/Strategy/Build/Refine/Handoff method and leave complete handoff evidence.
 
 ## Subagents and fallback
+
+The user selects the Session Lead model outside this prompt. Do not prescribe a Lead model or platform. The optional subagent model comes only from the user's SUBAGENT_MODEL value.
 
 USE_SUBAGENTS=YES: delegate implementation, debugging and tests to available genuine subagents, selecting SUBAGENT_MODEL only if the tool environment permits. If unavailable, Lead performs the work itself and discloses the fallback. USE_SUBAGENTS=NO: Lead directly implements; ignore SUBAGENT_MODEL. In either case review changes, verify tests, and coordinate exclusive files when parallel. Do not claim a model or delegation was used if it wasn't.
 
@@ -40,7 +42,7 @@ Use root AGENTS and this protocol as the **Constitution**, original planning fil
 Routine implementation choices are delegated to Lead judgment. For truly owner-controlled questions (report populations, denominator/period/methodology, privacy, control review, schema incompatibility, destructive data operations, production), record **recommended choice FIRST**, evidence, why, alternatives/trade-offs and affected JRs, then ask the owner for explicit approval. Block dependent work only; continue independent tasks.
 
 At every ten-JR session boundary report task-by-task status, actual executed tests, GitHub commits/PR, unresolved owner questions and exact continuation. Show:
-- [ ] Work and chosen method are understandable.
+- [ ] development and chosen method are understandable.
 - [ ] Inputs, errors and real server-side security controls verified.
 - [ ] No secrets, insecure shortcuts, invented metrics or unverified claims.
 - [ ] Sources, fixtures, commands, expected/actual values and test results recorded.
