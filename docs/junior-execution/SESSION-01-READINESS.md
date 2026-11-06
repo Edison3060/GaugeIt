@@ -76,3 +76,9 @@ This is review material, not a finalized API, formal schema, tenant policy or im
 **Two illustrative fixtures for later tests (not a real PatchIt export):** A planned normal-case example has 10 **distinct eligible assets**, 3 **distinct affected eligible assets**, hypothetical ratio 30%, 2 excluded assets counted **outside** the eligible ten, source cutoff in UTC and a declared counting method (method and exact source cutoff **not yet defined**). A planned sparse example has denominator 0 and yields N/A, not a risk conclusion. Missing cutoff or unknown version/metric means **no accepted snapshot**. No JSON object is provided as an authentic producer payload.
 
 **Review and test gate:** PatchIt producer and GaugeIt consumer must attach real bytes, signed JSON Schema/version support matrix, positive/negative fixture manifest, tenant/size/idempotency/overlap tests and privacy approval before JR-007 acceptance. DEC-2026-02 PENDING. The actual parser, persistence and full ingestion tests are later roadmap phases and must not be prebuilt here.
+
+## JR-008: BLOCKED implementation
+- **Requirement:** Implement only approved JSON consumer/parser, immutable snapshot handling and server-owned calculations; build narrow tests.
+- **Cause:** Producer-owned schema, genuine sample and signature absent; building an ingestion service would require owner-reserved tenant, version and denominator behavior.
+- **Expected versus actual:** Expected compile, valid/invalid JSON import and immutable persistence; observed zero app files and no runtime; commands not run/no exit codes. No unapproved parser built.
+- **Security and rollback:** No source code, DB migration, imported snapshot, export or report was created. Future implementation must be server-enforced; rollback by reverting this governance-only checkpoint.
