@@ -13,7 +13,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-007 | Specify Consumer snapshot agreement behavior | 01 | BLOCKED | Unsigned producer-owned version/fields/real sample; DEC-2026-02; SESSION-01-READINESS.md | 2026-11-06T11:04:00Z |
 | JR-008 | Build Consumer snapshot agreement component | 01 | BLOCKED | Missing producer-owned signed schema and runtime; DEC-2026-02; SESSION-01-READINESS.md | 2026-11-06T11:05:00Z |
 | JR-009 | Demonstrate Consumer snapshot agreement expected output | 01 | BLOCKED | Missing producer-owned signed schema and runtime; DEC-2026-02; SESSION-01-READINESS.md | 2026-11-06T11:05:00Z |
-| JR-010 | Exercise Consumer snapshot agreement failure/abuse | 01 | NOT STARTED | — | — |
+| JR-010 | Exercise Consumer snapshot agreement failure/abuse | 01 | BLOCKED | No signed contract/consumer runtime; DEC-2026-02; cannot assert rejection executed | 2026-11-06T11:06:00Z |
 | JR-011 | Survey Trust, completeness and privacy | 02 | NOT STARTED | — | — |
 | JR-012 | Specify Trust, completeness and privacy behavior | 02 | NOT STARTED | — | — |
 | JR-013 | Build Trust, completeness and privacy component | 02 | NOT STARTED | — | — |

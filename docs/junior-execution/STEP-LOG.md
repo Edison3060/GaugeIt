@@ -149,3 +149,18 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Blocker → resolution or outstanding prerequisite:** Authentic producer fixture plus signed contract and future runtime; then test known values and invalid/error/security scenarios.
 - **GitHub:** `work/gaugeit-phase-01`, previous pushed SHA `56233a675381b4f7d073ca8878c58b6e6bdd6be3`; own checkpoint SHA follows in next entry.
 - **Learning / next eligible JR:** JR-010; no task outside Session 01 started.
+
+### 2026-11-06T11:06:00Z | Session 01 | JR-009 checkpoint SHA follow-up
+- **GitHub verified:** `a139215986389d8602e6fd0f2cd3bb15c48d3da1` contains JR-009 checkpoint.
+
+### 2026-11-06T11:06:00Z | Session 01 | JR-010 | BLOCKED
+- **What / affected files:** Assessed unknown semantics, missing source cutoff and incompatible-schema rejection paths; documented test matrix in SESSION-01-READINESS.md; updated register, handoff and log. No application code changed.
+- **Why / method:** Deny-by-default acceptance requires an actual implemented importer and producer-owned schema; no generated mock can prove real behavior.
+- **Previous → new status:** NOT STARTED → BLOCKED.
+- **Exact requirement:** Execute negative/stale data cases for unknown metric semantics, omitted cutoff and incompatible versions. Verify safe error/warning and zero data mutation or positive risk/compliance claim.
+- **Observed evidence:** Expected explicit reject/no import for three invalid classes and no mutation; observed no real JSON/schema, API, DB or tests, so **not executed**; no process exit codes or accepted warnings. The initial GitHub tree absence assertions do NOT prove application rejects anything.
+- **Security / reporting semantics:** Any future parser must fail-closed with validated tenant identity, cutoffs, units, version and provenance, and avoid raw sensitive identifiers and unsupported certification. No risk or compliance claims generated.
+- **Decision / owner approval:** DEC-2026-02 PENDING; Builder Lead assessed evidence; neither owner nor independent reviewer signed.
+- **Blocker → resolution or outstanding prerequisite:** Signed producer+consumer contract, genuine fixture and source runtime, then execute invalid-version/missing-cutoff/unknown-method, cross-tenant/replay/conflict tests.
+- **GitHub:** `work/gaugeit-phase-01`, prior verified pushed SHA `a139215986389d8602e6fd0f2cd3bb15c48d3da1`. Own JR-010 checkpoint SHA will be added in following GitHub documentation follow-up.
+- **Learning / next eligible JR:** Session 01 boundary reached; STOP and request owner approval. Next possible action is resolve DEC-2026-01/02 and resume blocked steps in same session; Session 02 is NOT authorized.

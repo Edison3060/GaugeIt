@@ -88,3 +88,20 @@ This is review material, not a finalized API, formal schema, tenant policy or im
 - **Cause:** No PatchIt producer bytes or accepted version/metric semantics and no GaugeIt consumer API/DB/browser exist.
 - **Expected versus actual:** Expected hypothetical 3 distinct affected of 10 distinct eligible assets = 30% under signed method, zero denominator N/A and stale source flagged. Observed none executed, no real sample, endpoint, report or values; no exit codes.
 - **Security and rollback:** No source code, DB migration, imported snapshot, export or report was created. Future implementation must be server-enforced; rollback by reverting this governance-only checkpoint.
+
+## JR-010: negative/stale contract cases blocked, no runtime
+| Invalid/failure case | Expected after approval and implementation | Observed on 2026-11-06 |
+|---|---|---|
+| Unknown metric name, unit, denominator definition or method version | Validation rejection/quarantine and explicit safe message, no dashboard claim or mutation | No producer schema or importer exists; not executed |
+| Required `sourceCutoffUtc` missing, null or invalid timezone | Reject as unverifiable source age, not current; no persisted snapshot | Not executed (no real fixture or API) |
+| Incompatible/unknown `schemaVersion` | Reject without implicit compatibility; original imported history unchanged | Not executed (version compatibility unsigned) |
+| Cross-tenant snapshot import or same-ID changed content | Deny/flag conflict before persistence with auditable error | Not executed (no auth/tenant DB/importer) |
+| Sparse/zero population or out-of-date evidence | N/A or stale warning, no green all-clear or compliance assertion | Not executed (population/staleness policy unsigned) |
+
+No security test can pass by checking an absent code path; the application does not enforce these conditions yet. Once producer/consumer and owner approvals exist, use authentic producer data and synthetic negative mutations under a real tenant-scoped API and prove no persistence or cross-tenant disclosure. Revert governance-only checkpoint if wrong; no app state exists.
+
+## Session 01 closure criteria
+- JR-001 and JR-006 are **DONE surveys**, not signed contracts or product delivery.
+- JR-002–JR-005 and JR-007–JR-010 are **BLOCKED** because required approvals, producer payloads and backend/frontend are missing.
+- Two explicit recommended owner decisions in DECISIONS.md; no implicit approvals.
+- No phase PR/merge or production deployment until the whole Phase 01 20-JR gate and real tests are satisfied.
