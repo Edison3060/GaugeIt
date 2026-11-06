@@ -185,3 +185,15 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Decision:** Owner authorization exact quote: "Do what you recommend, then proceed until the step you are supposed to." Residual data/tenant/role approvals remain pending.
 - **GitHub:** `work/gaugeit-phase-01`, previous pushed SHA `1a86580bede1f98bb78f9ec8e9fb79274e2ef97b`; decision follow-up SHA is the branch commit containing this entry. No PR or phase merge.
 - **Next:** Remain within Session 01 until JR-002 and JR-007 can receive real signed inputs, then build/test dependent steps. JR-010 is the maximum selected range. STOP before JR-011.
+
+### 2026-11-06T11:36:52.916Z | Session 01 resumed | JR-002 | IN REVIEW
+- **What / affected files:** Owner explicitly directed autonomous assumptions for absent upstream applications; wrote `session-01-reference/provisional.schema.json`, contract README, updated step status and the decision register.
+- **Why / method:** Create an isolated, explicit synthetic adapter rather than guess or present a real PatchIt format. The marker `gaugeit.patchit.provisional.0` and `synthetic:true` separate mock from real producer bytes. Roles are mock test roles; no production auth decisions or reporting population assertions are silently signed.
+- **Previous → new status:** BLOCKED → IN REVIEW; no longer blocked on upstream to conduct synthetic work.
+- **Exact requirement:** JR-002 typed fields, timezone, tenant, denominator, expected output, negative cases, producer sample and approval.
+- **Observed evidence:** Provisional schema and README authored; no genuine PatchIt payload exists. Positive known-value synthetic expectation 3/10=30%; zero denominator N/A, unknown versions rejected. Full source/runtime tests follow in JR-003. Original full owner-signed/producer-backed acceptance remains unverified.
+- **Security / reporting semantics:** No live PatchIt API/DB; unknown versions fail closed; mock identity is not production security; stale status driven by source cutoff and an explicit test-supplied threshold.
+- **Decision / approval:** Owner 2026-11-06 directed, "For anything that is block due to other Applications, just do it assuming what you think..." Recorded as DEC-2026-03 PROVISIONAL only.
+- **Blocker / next:** No blocking external dependency for synthetic reference build. Final real producer compatibility, role/privacy and backend/HTTP security are **integration review requirements**, not falsely marked passed. Next JR-003.
+- **GitHub:** `work/gaugeit-phase-01`, previous head `50b0deab962045b610ae28a81b7dede863eec35e`; this JR-002 follow-up commit on branch.
+- **Research:** JSON Schema Draft 2020-12 https://json-schema.org/draft/2020-12/ (checked 2026-11-06), OWASP API risks https://api-security.owasp.org/editions/2023/en/0x11-t10/. Tradeoff: standards-based schema proposal vs unversioned ad hoc JSON; producer compatibility not guaranteed.

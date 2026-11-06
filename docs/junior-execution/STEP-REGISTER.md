@@ -5,7 +5,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR | Exact original title | Session | Status | Evidence / SHA / PR | Last updated UTC |
 |---|---|---:|---|---|---|
 | JR-001 | Survey Leadership-only product boundary | 01 | DONE | Dated inventory and 7/7 GitHub tree assertions; SESSION-01-READINESS.md; no runtime or producer fixture | 2026-11-06T11:00:00Z |
-| JR-002 | Specify Leadership-only product boundary behavior | 01 | BLOCKED | Unsigned contract / no runtime; SESSION-01-READINESS.md; DEC-2026-01 | 2026-11-06T11:00:00Z |
+| JR-002 | Specify Leadership-only product boundary behavior | 01 | IN REVIEW | Provisional synthetic schema+contract; runtime demo tests to follow; authentic roles/producer still unverified | 2026-11-06T11:36:52.916Z |
 | JR-003 | Build Leadership-only product boundary component | 01 | BLOCKED | Unsigned contract / no runtime; SESSION-01-READINESS.md; DEC-2026-01 | 2026-11-06T11:00:00Z |
 | JR-004 | Demonstrate Leadership-only product boundary expected output | 01 | BLOCKED | No signed runtime contract/testable API; DEC-2026-01; SESSION-01-READINESS.md | 2026-11-06T11:02:00Z |
 | JR-005 | Exercise Leadership-only product boundary failure/abuse | 01 | BLOCKED | No signed runtime contract/testable API; DEC-2026-01; SESSION-01-READINESS.md | 2026-11-06T11:02:00Z |

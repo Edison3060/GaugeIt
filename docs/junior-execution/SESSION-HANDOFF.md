@@ -37,3 +37,6 @@ Governance-only commits; revert a checkpoint commit if the draft/decision packet
 
 ## Owner instruction after Session 01 (2026-11-06)
 Owner approved the two recommendations as **operating approaches**. This does not supply unknown role, tenant, metric, denominator, privacy, cutoff, overlap or producer-schema fields, and does not prove implementation. JR-001 and JR-006 remain DONE surveys; JR-002–JR-005 and JR-007–JR-010 remain BLOCKED. PatchIt main remains planning-only. No new JR attempted, no app source committed, no PR, no deployment or phase merge. This follow-up is committed after the ten JR checkpoints. STOP at the JR-010 session boundary, no Session 02 until separately authorized and the first session's blockers are resolved.
+
+## Resumed Session 01 on owner's provisional integration delegation
+2026-11-06T11:36:52.916Z: JR-002 IN REVIEW with synthetic-only provisional schema and README. JR-003 through JR-010 will be re-assessed in the same session; existing JRs retain chronological audit logs. Current branch `work/gaugeit-phase-01`, prior SHA `50b0deab962045b610ae28a81b7dede863eec35e`; individual checkpoints follow. The provisional actor is not real authentication. No real PatchIt contract is implied, no production release, and no Session 02.
