@@ -10,7 +10,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-004 | Demonstrate Leadership-only product boundary expected output | 01 | BLOCKED | No signed runtime contract/testable API; DEC-2026-01; SESSION-01-READINESS.md | 2026-11-06T11:02:00Z |
 | JR-005 | Exercise Leadership-only product boundary failure/abuse | 01 | BLOCKED | No signed runtime contract/testable API; DEC-2026-01; SESSION-01-READINESS.md | 2026-11-06T11:02:00Z |
 | JR-006 | Survey Consumer snapshot agreement | 01 | DONE | Dated source/consumer and PatchIt inventory; genuine fixture absent; SESSION-01-READINESS.md | 2026-11-06T11:03:00Z |
-| JR-007 | Specify Consumer snapshot agreement behavior | 01 | NOT STARTED | — | — |
+| JR-007 | Specify Consumer snapshot agreement behavior | 01 | BLOCKED | Unsigned producer-owned version/fields/real sample; DEC-2026-02; SESSION-01-READINESS.md | 2026-11-06T11:04:00Z |
 | JR-008 | Build Consumer snapshot agreement component | 01 | NOT STARTED | — | — |
 | JR-009 | Demonstrate Consumer snapshot agreement expected output | 01 | NOT STARTED | — | — |
 | JR-010 | Exercise Consumer snapshot agreement failure/abuse | 01 | NOT STARTED | — | — |

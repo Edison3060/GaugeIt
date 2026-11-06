@@ -56,3 +56,23 @@ This is review material, not a finalized API, formal schema, tenant policy or im
 - **Outstanding dependencies:** Actual producer-exported sample, agreed version and compatibility rules, tenant identity, exact period inclusivity, source cutoff/freshness, metric units/cohort/exclusions/methods, import idempotency/conflict/overlap policy, provenance and privacy checks; producer, consumer and owner sign-off.
 - **Expected vs actual:** Expected discovery either of real producer byte fixture or explicit proof of its absence; observed via GitHub file-tree inspection **no genuine fixture** and no producer source, consistent with 2026 research. No synthetic fixture has been misrepresented as a producer sample. Survey complete; no contract conformance or runtime tests possible.
 - **Review:** Builder Lead, self-reviewed using GitHub data, no independent or owner signature. DEC-2026-02 awaits sign-off.
+
+## JR-007: proposed PatchIt → GaugeIt agreement, UNSIGNED
+**Non-normative field proposal.** This table is neither a schema nor a PatchIt export. The PatchIt team owns changes; GaugeIt cannot silently change their JSON format. No owner/producer/consumer field-by-field review exists.
+
+| Proposed producer field | Type/nullability target | Unknowns requiring explicit sign-off |
+|---|---|---|
+| `schemaVersion` | Required producer-owned string/version | Version syntax, supported range, additive compatibility, migrations |
+| `snapshotId` | Required stable opaque ID string | Source namespace, duplicate identity, conflict/revision semantics |
+| `tenant` / `sourceNamespace` | Required trusted tenant/source identity | Binding to authenticated importer's tenant and isolation rules |
+| `periodStartUtc`, `periodEndUtc` | Required UTC instants | Window start-inclusive/end-exclusive policy and overlap outcome |
+| `sourceCutoffUtc` | Required UTC instant | Age threshold, relation to window and display label |
+| `denominator` and `populationMethod` | Required for any rate, nonnegative integer with named unit/cohort/exclusions | Eligible population, count distinctness, exclusions, source method version |
+| `metrics` | Typed entries with units, numerator, method ID and explicit null/missing semantics | Metric names, MTTR population/start-stop timestamps and derived-vs-input aggregation rights |
+| `provenance` | Source evidence/manifest reference, format TBD | Hashes, producer signature/audit requirements and data sensitivity limits |
+
+**Candidate validation paths, not executed:** Accepted *only if signed*: an immutable, tenant-bound, version-supported non-overlapping snapshot with auditable source cutoff and explicit known-unit denominators/methods. Reject/quarantine missing cutoff, unknown schemaVersion, unknown metric name/method, invalid UTC window, conflicting same-ID payload, unsafe tenant binding and overlapping periods unless signed policy explicitly allows. Empty denominator must be N/A, not 0% or safe. Do not silently treat newly imported stale evidence as current. An unsupported compliance method cannot become a certification.
+
+**Two illustrative fixtures for later tests (not a real PatchIt export):** A planned normal-case example has 10 **distinct eligible assets**, 3 **distinct affected eligible assets**, hypothetical ratio 30%, 2 excluded assets counted **outside** the eligible ten, source cutoff in UTC and a declared counting method (method and exact source cutoff **not yet defined**). A planned sparse example has denominator 0 and yields N/A, not a risk conclusion. Missing cutoff or unknown version/metric means **no accepted snapshot**. No JSON object is provided as an authentic producer payload.
+
+**Review and test gate:** PatchIt producer and GaugeIt consumer must attach real bytes, signed JSON Schema/version support matrix, positive/negative fixture manifest, tenant/size/idempotency/overlap tests and privacy approval before JR-007 acceptance. DEC-2026-02 PENDING. The actual parser, persistence and full ingestion tests are later roadmap phases and must not be prebuilt here.

@@ -104,3 +104,18 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Blocker → resolution or outstanding prerequisite:** Survey complete; JR-007 contract cannot be signed without actual PatchIt fixture and owner and producer approvals.
 - **GitHub:** `work/gaugeit-phase-01`, parent `9bf301292a704ed3527732d47c65947b5183a52f`, JR-006 SHA in next follow-up.
 - **Learning / next eligible JR:** JR-007 draft versioned consumer agreement; keep acceptance blocked.
+
+### 2026-11-06T11:04:00Z | Session 01 | JR-006 checkpoint SHA follow-up
+- **GitHub verified:** `123a27ed489493331e932dafd6baa0fccc3d74cb` contains JR-006 survey checkpoint.
+
+### 2026-11-06T11:04:00Z | Session 01 | JR-007 | BLOCKED
+- **What / affected files:** Drafted explicit producer/consumer agreement fields, nullability and negative tests in SESSION-01-READINESS.md; opened DEC-2026-02. No JSON schema, fixture or parser was represented as approved.
+- **Why / method:** Producer must own versioned JSON. Write non-normative field and signature checklist first; do not construct an incompatible consumer-owned schema or invent producer payload.
+- **Previous → new status:** NOT STARTED → BLOCKED (unsigned field-by-field agreement).
+- **Exact requirement:** Agree schemaVersion, snapshotId, tenant, time window, cutoff, denominators, methods, real producer sample, UTC/nullability/invalid cases and sign-offs.
+- **Observed evidence:** Candidate field table reviewed against source planning; expected real signed producer schema and sample, actual absent in both repositories; no code/API tests or exit codes possible. Synthetic example of 3/10 assets and 0-denominator N/A is conditional, not approved evidence or producer output.
+- **Security / reporting semantics:** Mandatory provenance, tenant namespace and source cutoff; reject unsupported versions and unknown metric methods by policy, without fabricating totals; actual import enforcement blocked.
+- **Decision / owner approval:** DEC-2026-02 PENDING producer + owner + consumer signatures; Builder Lead self-review only.
+- **Blocker → resolution or outstanding prerequisite:** Real PatchIt export bytes, signed field definitions, approved compatibility and privacy/denominator method required before JR-008.
+- **GitHub:** `work/gaugeit-phase-01`, parent `123a27ed489493331e932dafd6baa0fccc3d74cb`; own SHA in next follow-up.
+- **Learning / next eligible JR:** JR-008 implementation readiness assessment; do not build an unsigned parser.
