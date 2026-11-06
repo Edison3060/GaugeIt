@@ -60,3 +60,16 @@ _No JR execution-session decisions have yet been recorded._
 - **Not decided by this authorization:** Actual producer schema, production authentication/roles, tenant namespace, privacy/retention, real reporting denominators or method versions, release freshness threshold or compliance interpretations. Provisional fixture is not proof of producer/consumer interoperability.
 - **Approach comparison:** Real-schema wait prevents synthetic progress but is unnecessary under owner's new delegation; a synthetic-only reference keeps work moving without masquerading as producer output. Live DB/API coupling violates the suite architecture.
 - **Review and release gate:** Original acceptance items needing a genuine producer payload, compiled Spring backend, persisted API/browser UI and real security/CI testing remain IN REVIEW; must be verified before release or accepted phase merge. Session ceiling JR-010, no Session 02.
+
+### DEC-2026-04 | PENDING OWNER POLICY | JR-012–JR-015 | Minimum cohort, roles and retention
+- **RECOMMENDED ANSWER:** Fail-closed operationally and keep all actual reports/exports disabled until the owner approves role/tenant mapping, minimum group and complementary-cell thresholds, retention/deletion and sensitive identifier classification. Permit `preview-privacy-v0` with synthetic group size 5 **only in test reference**.
+- **Why:** A test threshold is not a real privacy policy. Total and complementary-cell size checks reduce synthetic small cohort leakage; do not claim production anonymity or allow raw identifiers.
+- **Alternatives:** No preview delays tests; permissive aggregate export risks disclosure; broad live connector violates isolation. Recommended synthetic-only test adapter is reversible.
+- **Affected JRs:** JR-012–JR-015 IN REVIEW until signed policy and production auth; JR-002–JR-005 also keep full acceptance pending.
+- **Approval:** PENDING, owner delegation to use provisional assumptions is NOT approval of group size, role map or retention.
+
+### DEC-2026-05 | PENDING REVIEW APPROVAL | JR-017–JR-020 | Mapping and certification
+- **RECOMMENDED ANSWER:** Allow preview `candidate` and `reviewed` records only with explicit framework ID/version, reviewer and limitations, and `validated` only after real authorized control testing verified in production. No certification from mappings.
+- **Why:** Review of a candidate crosswalk cannot establish control implementation or compliance. Tests cannot substitute human audit evidence.
+- **Alternatives:** Treat reviewed as compliant (unsafe, reject) or omit review lifecycle (less useful, reject).
+- **Approval:** PENDING compliance owner and reviewer, scope restricted to synthetic harness.

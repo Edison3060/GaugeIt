@@ -292,3 +292,14 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Security and integration limits:** Upstream PatchIt still lacks producer source/schema, so `sourceApp:PatchIt-mock` and `synthetic:true` remain mandatory. In-process mock roles are NOT production authorization. No false producer compatibility, stale/future freshness or numeric all-clear claims.
 - **GitHub / approval:** `work/gaugeit-phase-01`, previous SHA `30a2d839f7fe7091e1266f2d4644a57c2dd733ba`; final audit follow-up docs-only commit will follow. No Phase 01 PR/merge, no production access.
 - **Next:** STOP. Real integration requirements remain for owner/producer review; do not begin Session 02 automatically.
+
+### 2026-11-06T13:30:00Z | Session 02 | JR-011 | DONE
+- **Requirement:** Survey trust, completeness, sensitive identifiers, who views aggregates, retention, minimum group sizes and owner dependencies.
+- **What/why:** Inspected original Phase 01, suite/data governance planning and phase branch tree. Captured sources and approval gaps in SESSION-02-READINESS, INT-001/INT-002 and DEC-2026-04/05.
+- **Expected vs observed:** Survey must identify actual app/privacy policy. Observed 68 tree entries and only synthetic local reference, no authenticated app, privacy register, real producer JSON or signed cohort/retention policy. Source inventory complete, implementation not.
+- **Tests:** Direct GitHub tree/source inventory reads succeeded (no runtime test command or exit code). Dated owner/dependency trace review; production privacy/security proof pending.
+- **Security:** Confidential data stays prohibited, never pretend mock roles are authentication.
+- **Status:** NOT STARTED → DONE survey only; DEC-2026-04/05 pending; no real producer claim.
+- **Review/rollback:** Builder Lead self-reviewed inventory; revert checkpoint to remove only phase documentation.
+- **GitHub:** phase branch `work/gaugeit-phase-01`; parent checkpoint `2a8b8d75c581014b3b6b659a9bb9b44e30a345c3`. Own SHA recover from JR-011 commit; next JR documents predecessor.
+- **Next:** JR-012.
