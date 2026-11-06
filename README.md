@@ -1,6 +1,6 @@
 # GaugeIt
 
-**Status (2026-11-02): planning and infrastructure scaffolding only.** No Java backend, React frontend, tests, CI workflow or deployed application has been verified in this repository.
+**Status (2026-11-06): planning and infrastructure scaffolding plus a Session 01 synthetic contract reference.** No Java backend, React frontend, app API, application CI workflow or deployed application has been verified. [Provisional reference](session-01-reference/README.md) contains an in-process consumer and 18 Node tests; it is **not** production or genuine PatchIt compatibility.
 
 This repository is the independent **GaugeIt application** in the RES suite. It is intentionally separate from the master planning repository and the other application codebases. Each app owns its own database, and the approved baseline exchanges JSON **offline and one-way**.
 

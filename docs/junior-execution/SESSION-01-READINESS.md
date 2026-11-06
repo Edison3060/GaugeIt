@@ -128,3 +128,13 @@ In-memory synthetic-only consumer already committed from JR-003. `node --check` 
 
 ## JR-009 resumed normal-path evidence
 Command `node --test --test-name-pattern='known numerator|source cutoff|zero denominator|unseen tenant' session-01-reference/test.mjs`, expected 4 PASS actual 4 PASS exit 0. Demo exit 0: synthetic distinct assets 3/10 = 30%, excludes 2 assets outside population, source cutoff 2026-04-02T00:00:00Z, reference date 2026-04-03T00:00:00Z, age=86400 seconds, method distinct-eligible-assets-v0; null riskConclusion/complianceAssertion. Zero denominator => null, stale source => STALE under specified test threshold. **Not a real PatchIt sample, browser screenshot or production API/persistence.** JR-009 IN REVIEW.
+
+## JR-010 resumed negative-path evidence and scope closure
+Command `node --test --test-name-pattern='unknown version|unknown method|missing, null|invalid window|oversized|reject bad tenant|live integration' session-01-reference/test.mjs`, expected 7 PASS, observed 7 PASS, exit 0. Full Node suite 18/18 PASS exit 0; local JSON Schema fixture outcomes 5/5 PASS. Fails closed on unknown version/method, missing/null/non-UTC cutoff, invalid dates/windows, oversized malformed JSON, inconsistent counts, mock cross-tenant and forbidden live DB/API, rescore/ticket operations. In-memory data unchanged on duplicate/conflicting/overlapping input where applicable. These are **synthetic in-process tests**, not HTTP BOLA/CSRF, real producer interoperability or application build. JR-010 IN REVIEW rather than fake full DONE.
+
+### Final Session 01 reassessment
+- DONE surveys: JR-001, JR-006.
+- IN REVIEW with working synthetic reference and pending integration gate: JR-002–JR-005, JR-007–JR-010.
+- BLOCKED: none within selected range. No tasks beyond JR-010 attempted.
+- Node tests 18/18 PASS (exit 0), schema fixture validation 5/5 PASS (exit 0), numerical example 3/10=30% with 2 excluded, source cutoff age 86400 seconds, zero denominator null/N/A.
+- No real PatchIt schema/sample, no Java/React app/DB/HTTP/auth/browser/CI or production tests. No other app edited, no PR/merge.

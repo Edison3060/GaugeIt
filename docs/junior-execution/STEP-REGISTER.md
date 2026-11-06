@@ -13,7 +13,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-007 | Specify Consumer snapshot agreement behavior | 01 | IN REVIEW | Synthetic schema 2020-12, 5/5 validator checks pass; real PatchIt schema/sample unverified | 2026-11-06T11:40:07.548Z |
 | JR-008 | Build Consumer snapshot agreement component | 01 | IN REVIEW | In-memory provisional importer, dedup, conflict, overlap and tenant mock checks; targeted 4/4 PASS | 2026-11-06T11:40:31.947Z |
 | JR-009 | Demonstrate Consumer snapshot agreement expected output | 01 | IN REVIEW | Synthetic 3/10=30%; stale cutoff; zero N/A; 4/4 normal-case tests PASS; genuine producer still unverified | 2026-11-06T11:41:00.203Z |
-| JR-010 | Exercise Consumer snapshot agreement failure/abuse | 01 | BLOCKED | No signed contract/consumer runtime; DEC-2026-02; cannot assert rejection executed | 2026-11-06T11:06:00Z |
+| JR-010 | Exercise Consumer snapshot agreement failure/abuse | 01 | IN REVIEW | 7/7 negative synthetic tests PASS, missing/null cutoff/unknown version/method denied; real HTTP/security pending | 2026-11-06T11:41:56.588Z |
 | JR-011 | Survey Trust, completeness and privacy | 02 | NOT STARTED | — | — |
 | JR-012 | Specify Trust, completeness and privacy behavior | 02 | NOT STARTED | — | — |
 | JR-013 | Build Trust, completeness and privacy component | 02 | NOT STARTED | — | — |
