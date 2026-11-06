@@ -16,14 +16,14 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-010 | Exercise Consumer snapshot agreement failure/abuse | 01 | IN REVIEW | 7/7 negative synthetic tests PASS, missing/null cutoff/unknown version/method denied; real HTTP/security pending | 2026-11-06T11:41:56.588Z |
 | JR-011 | Survey Trust, completeness and privacy | 02 | DONE | Dated source/tree privacy inventory, missing approvals and trust boundaries documented; inspection only, not real security test | 2026-11-06T13:30:00Z |
 | JR-012 | Specify Trust, completeness and privacy behavior | 02 | IN REVIEW | Typed privacy preview contract and synthetic min-5 complementary cell rule; unsigned cohort/roles/retention and authentic producer PENDING | 2026-11-06T13:30:00Z |
-| JR-013 | Build Trust, completeness and privacy component | 02 | IN REVIEW | Synthetic privacy adapter and 11 Node tests staged, V8 6/12=50% preflight PASS; no real policy/server auth | 2026-11-06T13:36:31.048Z |
-| JR-014 | Demonstrate Trust, completeness and privacy expected output | 02 | IN REVIEW | V8 8/8 deterministic 6/12=50% and cutoff assertions PASS; demo and GitHub CI workflow staged; no API/browser | 2026-11-06T13:37:41.232Z |
-| JR-015 | Exercise Trust, completeness and privacy failure/abuse | 02 | IN REVIEW | V8 exact committed source 19/19 negative/privacy checks PASS; Node CI run 0, no HTTP/security approval | 2026-11-06T13:38:55.210Z |
+| JR-013 | Build Trust, completeness and privacy component | 02 | IN REVIEW | Node24 CI 42228640514: 42/42 PASS includes privacy adapter tests; owner privacy/auth policy PENDING | 2026-11-06T13:51:51.547Z |
+| JR-014 | Demonstrate Trust, completeness and privacy expected output | 02 | IN REVIEW | Node24 demo 42228640514: 6/12=50%, cutoff age 86400s; no persisted API/browser | 2026-11-06T13:51:51.547Z |
+| JR-015 | Exercise Trust, completeness and privacy failure/abuse | 02 | IN REVIEW | Node24 CI 42228640514: privacy/negative tests PASS, sensitive exports denied; real HTTP/auth unverified | 2026-11-06T13:51:51.547Z |
 | JR-016 | Survey Compliance and interpretive guardrails | 02 | DONE | Dated survey of spec/control register and absence of framework editions, evidence or approved reviewers; no compliance attestations | 2026-11-06T13:40:11.451Z |
 | JR-017 | Specify Compliance and interpretive guardrails behavior | 02 | IN REVIEW | Versioned synthetic framework/control mapping protocol; mock reviewed and validated-denied states, unsigned review policy | 2026-11-06T13:40:11.451Z |
-| JR-018 | Build Compliance and interpretive guardrails component | 02 | IN REVIEW | Synthetic mock candidate/review mapping + 11 Node tests staged; V8 review/denial 5/5 PASS; no real control test | 2026-11-06T13:42:30.335Z |
-| JR-019 | Demonstrate Compliance and interpretive guardrails expected output | 02 | IN REVIEW | Exact committed compliance V8 9/9 mock candidate/review checks PASS; actual human review, DB/API/browser absent | 2026-11-06T13:44:45.364Z |
-| JR-020 | Exercise Compliance and interpretive guardrails failure/abuse | 02 | IN REVIEW | Node24 GitHub Actions run 42227990047: 42/42 tests PASS, 0 failed; mock control validation/certification denied; real controls unsigned | 2026-11-06T13:49:25.461Z |
+| JR-018 | Build Compliance and interpretive guardrails component | 02 | IN REVIEW | Node24 CI 42228640514: 42/42 PASS includes 11 compliance tests; actual control evidence pending | 2026-11-06T13:51:51.547Z |
+| JR-019 | Demonstrate Compliance and interpretive guardrails expected output | 02 | IN REVIEW | Node24 compliance demo 42228640514: candidate/reviewed, certification NOT_ASSESSED; no human signoff | 2026-11-06T13:51:51.547Z |
+| JR-020 | Exercise Compliance and interpretive guardrails failure/abuse | 02 | IN REVIEW | Node24 CI 42228640514: 42/42 PASS, control validation/certification negative tests PASS; real controls unsigned | 2026-11-06T13:51:51.547Z |
 | JR-021 | Survey Java backend and health | 03 | NOT STARTED | — | — |
 | JR-022 | Specify Java backend and health behavior | 03 | NOT STARTED | — | — |
 | JR-023 | Build Java backend and health component | 03 | NOT STARTED | — | — |

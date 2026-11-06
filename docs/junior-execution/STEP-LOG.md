@@ -414,3 +414,8 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - - **Evidence integrity:** No actual real client data, UI, authenticated server, PostgreSQL or real PatchIt source was accessed or altered. V8 isolated-body runs 42/42 were supplementary; the verified Node CI is the authoritative reference regression. The synthetic 5 minimum-group size and 172800-second threshold remain assumptions, not policy.
 - 
 - **Reviewer:** Builder Lead source and test output review, no human compliance reviewer or producer sign-off. No PR/merge. Follow-up docs-only audit commit on same branch.
+
+### 2026-11-06T13:51:51.547Z | Session 02 post-checkpoint register reconciliation (not an additional JR)
+- **Why:** Initial register entries for JR-013/014/015/018/019/020 predated GitHub Actions runner completion and described Node tests as staged. Updated these six evidence fields after verified Node 24 job logs, without changing any IN REVIEW statuses.
+- **Observed:** JR-020 run https://github.com/Edison3060/GaugeIt/actions/runs/42228640514, job 127928500868, 42 tests/42 pass/0 fail, both known-value privacy 6/12=50%/cutoff age 86400s and compliance candidate/mock-reviewed NOT_ASSESSED demos successful. Last audit checkpoint `ef7de2f0996a8a44e2063e56f0e1319304a88fe6`; phase branch compares 34 ahead / 4 behind main, no PR. No real PatchIt, production app or independent control verification.
+- **Result:** Register now describes actual tests, not pending workflow status. No production deployment/phase merge. Final correction commit follows; JR-021 not begun.
