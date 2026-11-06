@@ -323,3 +323,13 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Status:** NOT STARTED → IN REVIEW; genuine consumer, real auth/HTTP, privacy owner and Node/CI remain unverified.
 - **Decision/integration:** DEC-2026-04 and INT-001 PROVISIONAL. Source review by Builder Lead; rollback removes two new reference files.
 - **GitHub:** work/gaugeit-phase-01, parent 27574130b8cc2f8c3abd7f9d73ac72584e137cf7, own SHA in commit named JR-013. Next JR-014.
+
+### 2026-11-06T13:37:41.232Z | Session 02 | JR-014 | IN REVIEW
+- **Requirement:** Demonstrate accountable owner/source/report caveats with synthetic known denominator, compare with persisted/API/browser and source cutoff.
+- **What/why:** Added session-02-reference/demo.mjs and phase branch GitHub Actions reference workflow (tests only, no deployment). Demo consumes provisional mock fixture derived to 6/12, not an actual PatchIt payload.
+- **Executed:** V8 direct evaluation of exact committed GitHub consumer.mjs and governance.mjs, 8/8 assertions PASS (6 affected / 12 eligible = 50%; six unaffected; source age 86400 seconds; sourceCutoffUtc 2026-04-02T00:00:00Z; risk/compliance null). JS checker returned no exception. Node CLI demo and GitHub Actions workflow newly staged, **not yet confirmed run**. No persisted API/browser exists.
+- **Input/units:** synthetic Q1 UTC window, cutoff 2026-04-02, distinct asset method, 172800-second freshness threshold test-only, minimum group five demo-only. Excluded count withheld to avoid small-cell reveal. Expected and observed match for local logic.
+- **Owner/security:** Accountable privacy/tenant/retention owners and caveats in SESSION-02-READINESS, DEC-2026-04, INT-001. No real identities or export.
+- **Research:** 2026-11-06 official https://github.com/actions/setup-node (v7 Node 24) and https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax (least privilege contents:read). Supported non-deployment checks.
+- **Status:** NOT STARTED → IN REVIEW, not full persisted/API/browser or approved producer/consumer result; self-reviewed by Lead. Rollback remove synthetic demo and workflow.
+- **GitHub:** work/gaugeit-phase-01, previous SHA e2d2bc6b4998ec4a99cfbcbf7a2ea18d86b2be0a; own SHA in JR-014 commit. Next JR-015.

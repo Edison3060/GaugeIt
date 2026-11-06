@@ -1,0 +1,29 @@
+name: Synthetic reference regressions (not production acceptance)
+on:
+  push:
+    branches: [work/gaugeit-phase-01]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Syntax validation
+        run: |
+          node --check session-01-reference/consumer.mjs
+          node --check session-02-reference/governance.mjs
+          node --check session-02-reference/test.mjs
+      - name: Synthetic regression and security cases
+        run: |
+          node --test session-01-reference/test.mjs session-02-reference/test.mjs
+      - name: Known-value output demo
+        run: node session-02-reference/demo.mjs
