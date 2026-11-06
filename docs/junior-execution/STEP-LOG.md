@@ -208,3 +208,13 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Decision/reviewer:** DEC-2026-03 delegated synthetic assumptions; Builder Lead self-review, real producer/owner signed policies pending release.
 - **GitHub:** `work/gaugeit-phase-01`, previous head `b7183bdcefc1d6059f01bf7e1e2a24e1826db58f`; JR-003 source checkpoint.
 - **Next:** JR-004 commit reproducible tests and normal-path demo evidence.
+
+### 2026-11-06T11:38:38.245Z | Session 01 resumed | JR-004 | IN REVIEW
+- **What / files:** Added committed `session-01-reference/test.mjs` with 18 executable Node test cases and synthetic full normal-path fixture assertions; demo prints explicit PROVISIONAL_SYNTHETIC_ONLY report.
+- **Previous → new status:** BLOCKED → IN REVIEW (working synthetic reference only, not production API/browser/persisted report).
+- **Requirement:** Owner-signed periodic leadership report, known denominator and exact persisted/API/browser/chart output with source cutoff and units.
+- **Executed tests:** Local Node v22.16.0 command `node --test /mnt/data/gaugeit-session01/session-01-reference/test.mjs`, exit 0, expected 18/18 PASS, observed 18/18 PASS. `node /mnt/data/gaugeit-session01/session-01-reference/demo.mjs`, exit 0: affectedPercent=30, eligibleAssets=10, affectedAssets=3, excludedAssets=2, sourceAgeSeconds=86400, sourceCutoffUtc=2026-04-02T00:00:00Z, complianceAssertion=null, riskConclusion=null, status=PREVIEW_ONLY. Test and demo code is now committed for reproducibility. No UI/browser/API was executed.
+- **Security/reporting:** Synthetic mock actor is not a real auth boundary, all data is fictional and explicitly marked. No live tickets, risk claims or certification.
+- **Decision / limitation:** DEC-2026-03 delegated assumptions. Genuine producer/source signed schema, report role/method and Java HTTP/browser acceptance await integration review; not an upstream blocker to synthetic work.
+- **GitHub:** `work/gaugeit-phase-01`, previous SHA `10e07519b54c7444fb661f7ea624ec3a0c050661`; JR-004 committed test fixture and evidence.
+- **Next:** JR-005 verify failure/abuse tests explicitly.
