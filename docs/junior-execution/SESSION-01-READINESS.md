@@ -119,3 +119,6 @@ For **JR-002**, a strictly synthetic-only JSON Schema Draft 2020-12 and method p
 
 ## JR-005 resumed negative path
 Node v22.16.0, `node --test --test-name-pattern='live integration|cross-tenant|unauthenticated' session-01-reference/test.mjs`, expected 3 PASS, actual 3 PASS, exit 0. Live PatchIt queries, rescoring and ticket mutation throw explicit codes. In-process mocked roles deny cross-tenant requests. **No real Spring Security/HTTP/BOLA tests**, so JR-005 IN REVIEW.
+
+## JR-007 resumed schema evidence
+Draft 2020-12 provisional schema; `jsonschema` 4.26.0 `check_schema` passed; valid fixture A and zero fixture B accepted; altered unknown version/missing cutoff/unknown method rejected: 5/5 expected outcomes, exit 0. Node schema/unknown method/missing cutoff targeted cases 3/3 PASS exit 0. These are synthetic fixtures, not genuine producer approval. JR-007 IN REVIEW.

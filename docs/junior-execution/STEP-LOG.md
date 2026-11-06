@@ -229,3 +229,15 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Decision/approvals:** DEC-2026-03 synthetic scope owner delegated. Real role policy and HTTP security will need real server tests before release.
 - **GitHub:** `work/gaugeit-phase-01`, parent `b12f643ab0aadca089b8d0694878c1bd88e618e4`; docs-only verification checkpoint, not proof of production DONE.
 - **Next:** JR-006 survey already DONE in this session; resume JR-007 specification against provisional schema.
+
+### 2026-11-06T11:40:07.548Z | Session 01 resumed | JR-007 | IN REVIEW
+- **What / affected files:** Reviewed the provisional `session-01-reference/provisional.schema.json`, matching source field/type/nullability proposal and explicit synthetic fixture origin, and revised status/evidence. No genuine PatchIt schema inferred.
+- **Why / method:** Adopt a strict mock draft 2020-12 contract (not claimed as PatchIt's) so downstream consumer behavior can be tested immediately and replaced by reviewed producer schema later.
+- **Previous → new status:** BLOCKED → IN REVIEW; synthetic field agreement executable, authentic producer signature and compatibility unverified.
+- **Exact requirement:** Field-level producer/consumer agreement with schemaVersion, snapshotId, tenant, UTC window/cutoff, denominator and method, real producer sample, unknown version/method/nullability tests and approval.
+- **Executed tests:** Python `jsonschema.Draft202012Validator.check_schema` and 2 valid synthetic + 3 invalid fixture checks, expected 5/5 fixture validation results, observed 5/5 PASS, Python exit=0 (jsonschema 4.26.0), plus Node v22 `node --test --test-name-pattern='schema draft|unknown method|missing, null' session-01-reference/test.mjs` 3/3 PASS exit=0. The synthetic fixture's `sourceApp` explicitly equals `PatchIt-mock`; real producer sample not available.
+- **Security/reporting semantics:** No real producer fields, no unsupported format-assertion-only UTC trust. Runtime code separately parses UTC and count/window semantics, rejects unknown versions/fields. No raw ticket or risk conclusions.
+- **Decision:** DEC-2026-03 owner delegated provisional assumptions. Remaining producer signature and tenant/privacy/method policies are later integration review requirements, not blocked synthetic implementation.
+- **Research:** https://json-schema.org/draft/2020-12/ and https://json-schema.org/draft/2020-12/json-schema-validation (checked 2026-11-06): format may be annotation; semantic UTC checks also in code.
+- **GitHub:** `work/gaugeit-phase-01`, previous SHA `c5c5a2dc0852a45290d46fffc1ef6dd2bd7996ce`; docs-only schema evidence review checkpoint.
+- **Next:** JR-008 verify the concrete in-memory consumer.
