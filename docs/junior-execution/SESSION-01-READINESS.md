@@ -82,3 +82,9 @@ This is review material, not a finalized API, formal schema, tenant policy or im
 - **Cause:** Producer-owned schema, genuine sample and signature absent; building an ingestion service would require owner-reserved tenant, version and denominator behavior.
 - **Expected versus actual:** Expected compile, valid/invalid JSON import and immutable persistence; observed zero app files and no runtime; commands not run/no exit codes. No unapproved parser built.
 - **Security and rollback:** No source code, DB migration, imported snapshot, export or report was created. Future implementation must be server-enforced; rollback by reverting this governance-only checkpoint.
+
+## JR-009: BLOCKED normal-path demonstration
+- **Requirement:** Demonstrate producer- and consumer-approved genuine sample plus synthetic known-denominator normal, stale and sparse cases with exact source cutoff/window/units.
+- **Cause:** No PatchIt producer bytes or accepted version/metric semantics and no GaugeIt consumer API/DB/browser exist.
+- **Expected versus actual:** Expected hypothetical 3 distinct affected of 10 distinct eligible assets = 30% under signed method, zero denominator N/A and stale source flagged. Observed none executed, no real sample, endpoint, report or values; no exit codes.
+- **Security and rollback:** No source code, DB migration, imported snapshot, export or report was created. Future implementation must be server-enforced; rollback by reverting this governance-only checkpoint.

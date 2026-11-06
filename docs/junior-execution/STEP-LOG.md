@@ -134,3 +134,18 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Blocker → resolution or outstanding prerequisite:** Authentic producer fixture plus signed contract and future runtime; then test known values and invalid/error/security scenarios.
 - **GitHub:** `work/gaugeit-phase-01`, previous pushed SHA `b307e480b5c13f7f42015ece8ff07a8df568b436`; own checkpoint SHA follows in next entry.
 - **Learning / next eligible JR:** JR-009; no task outside Session 01 started.
+
+### 2026-11-06T11:05:00Z | Session 01 | JR-008 checkpoint SHA follow-up
+- **GitHub verified:** `56233a675381b4f7d073ca8878c58b6e6bdd6be3` contains previous JR checkpoint.
+
+### 2026-11-06T11:05:00Z | Session 01 | JR-009 | BLOCKED
+- **What / affected files:** Assessed expected-output test against actual source; updated register, readiness, log and handoff; deliberately did not invent producer data or make code changes.
+- **Why / method:** No PatchIt producer bytes or accepted version/metric semantics and no GaugeIt consumer API/DB/browser exist.
+- **Previous → new status:** NOT STARTED → BLOCKED.
+- **Exact requirement:** Demonstrate producer- and consumer-approved genuine sample plus synthetic known-denominator normal, stale and sparse cases with exact source cutoff/window/units.
+- **Observed evidence:** Expected hypothetical 3 distinct affected of 10 distinct eligible assets = 30% under signed method, zero denominator N/A and stale source flagged. Observed none executed, no real sample, endpoint, report or values; no exit codes.
+- **Security / reporting semantics:** Tenant-checked offline intake, source cutoff and version/denominator units remain a blocked signature gate; do not infer freshness, risk or compliance status.
+- **Decision / owner approval:** DEC-2026-02 PENDING; no producer/consumer/owner acceptance; reviewer Builder Lead assessment only.
+- **Blocker → resolution or outstanding prerequisite:** Authentic producer fixture plus signed contract and future runtime; then test known values and invalid/error/security scenarios.
+- **GitHub:** `work/gaugeit-phase-01`, previous pushed SHA `56233a675381b4f7d073ca8878c58b6e6bdd6be3`; own checkpoint SHA follows in next entry.
+- **Learning / next eligible JR:** JR-010; no task outside Session 01 started.
