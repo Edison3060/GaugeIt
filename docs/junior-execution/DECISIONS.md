@@ -35,3 +35,7 @@ _No JR execution-session decisions have yet been recorded._
 - **Blocked JR IDs:** JR-007 signing; JR-008 build; JR-009 authentic normal-path producer/consumer test; JR-010 real negative/fail-closed test. Later importer and metrics phases also depend on this but are OUTSIDE Session 01.
 - **Owner approval and timestamp:** PENDING, no version, denominator, methodology or real producer sample signed.
 - **GitHub issue, commit or PR:** `work/gaugeit-phase-01`, JR-007 checkpoint, SESSION-01-READINESS.md.
+
+### 2026-11-06 | DEC-2026-02 research addendum (not owner approval)
+- Official JSON Schema https://json-schema.org/specification confirms Draft 2020-12 as current published dialect when checked 2026-11-06; format annotations alone are not an exhaustive UTC validation control: https://json-schema.org/draft/2020-12/json-schema-validation . OWASP API1 broken object-level authorization and API4 resource-consumption risks motivate future tenant/size checks: https://api-security.owasp.org/editions/2023/en/0x11-t10/ .
+- Choice remains **PENDING**: neither standards publication nor an illustrative field table constitutes a PatchIt producer contract, signed method, privacy/tenant policy, authentic fixture or working validation tests.

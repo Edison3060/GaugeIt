@@ -105,3 +105,6 @@ No security test can pass by checking an absent code path; the application does 
 - JR-002–JR-005 and JR-007–JR-010 are **BLOCKED** because required approvals, producer payloads and backend/frontend are missing.
 - Two explicit recommended owner decisions in DECISIONS.md; no implicit approvals.
 - No phase PR/merge or production deployment until the whole Phase 01 20-JR gate and real tests are satisfied.
+
+## Closing audit and relevant verified external guidance
+GitHub connector read-only final audit on 2026-11-06: 8/8 documentation/history consistency assertions PASS; `main` base `f75a7fcf5f899a82104b5d6291e707ce2a1c09f0`, first 10 JR commits only changed `docs/junior-execution/*`. This is **not** a substitute for application test execution. Targeted official sources checked that day: [JSON Schema specification](https://json-schema.org/specification) and [Draft 2020-12 validation](https://json-schema.org/draft/2020-12/json-schema-validation) for schema dialect/format caveats; [OWASP API Security Top 10 2023](https://api-security.owasp.org/editions/2023/en/0x11-t10/) for future BOLA and unrestricted resource-consumption tests. Policy recommendation is a signed producer-owned versioned schema, strict UTC validation outside mere `format` annotations, object-level tenant authorization and bounded upload size, not code implemented in Session 01.

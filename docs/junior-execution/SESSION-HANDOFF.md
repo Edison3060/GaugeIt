@@ -5,7 +5,7 @@
 | Field | Verified state |
 |---|---|
 | GitHub branch | `work/gaugeit-phase-01` based on `main` baseline `f75a7fcf5f899a82104b5d6291e707ce2a1c09f0` |
-| Last verified previously pushed SHA | `a139215986389d8602e6fd0f2cd3bb15c48d3da1`; JR-010 SHA is the checkpoint containing this handoff and must be resolved from GitHub after write |
+| Last reviewed JR checkpoint SHA | `2e540b0cab1a28d8eec9943786ad6e465dc609b7` for JR-010; a separate closing documentation-audit commit follows this checkpoint, see current GitHub branch HEAD |
 | Last JR attempted | JR-010 BLOCKED (no importer exists for actual error-path test) |
 | DONE | JR-001, JR-006 surveys only |
 | BLOCKED | JR-002, JR-003, JR-004, JR-005, JR-007, JR-008, JR-009, JR-010 |
@@ -14,7 +14,7 @@
 | PR / merge | None; Session 01 is odd first half, no eligible PR or merge |
 | Real GaugeIt app code | NONE, no backend/frontend or automated tests/workflows |
 | Real PatchIt producer | Main `7720806e3384574f07ae3713f75220aa4183b90e`, 48 tracked planning/config files; no source or genuine posture JSON fixture |
-| Tests and numerical evidence | 7/7 read-only GaugeIt GitHub tree inventory assertions PASS, PatchIt tree survey also confirms absence; no numerical/API/DB/browser/security/regression/Maven/npm/CI test commands executed. Conditional 3/10=30% is NOT an application output |
+| Tests and numerical evidence | 7/7 read-only GaugeIt GitHub tree inventory assertions PASS and 8/8 final GitHub documentation/history consistency assertions PASS; PatchIt tree survey confirms no source fixture. No numerical/API/DB/browser/security/regression/Maven/npm/CI tests executed. Conditional 3/10=30% is NOT an application output |
 | Contract/schema/migration/source changes | No functional changes or approved contract. Unsigned candidate tables in SESSION-01-READINESS.md; no schema implemented |
 | Owner decisions | DEC-2026-01 for periodic leadership shell/roles and DEC-2026-02 for producer/consumer snapshot schema, denominators, cutoff/version/method/tenant approval; BOTH PENDING |
 | Master Prompt operating phase | Handoff, Session 01 10/10 assessed with blocked implementation work |
@@ -29,3 +29,8 @@
 
 ## Rollback and integrity
 Governance-only commits; revert a checkpoint commit if the draft/decision packet is wrong. No customer bytes, passwords, application migrations or production changes were introduced. Before accepting a new contract, require field and unit review, version compatibility strategy, source provenance and tenant isolation tests.
+
+## GitHub checkpoint and external research audit
+- JR-010 checkpoint: `2e540b0cab1a28d8eec9943786ad6e465dc609b7`. Ten sequential JR-labelled commits verified; separate closing documentation-audit commit is this file's current commit (see branch HEAD). No branch merge or PR.
+- Verified official sources on 2026-11-06: https://json-schema.org/specification, https://json-schema.org/draft/2020-12/json-schema-validation, https://api-security.owasp.org/editions/2023/en/0x11-t10/ . Relevant only to recommended future schema/tenant/size safeguards, not accepted application implementation.
+- Direct GitHub checks found **zero** workflow runs or commit status checks at intake. No CI workflow exists in tracked repository. No code/migrations/tenant data were modified.
