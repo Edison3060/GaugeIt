@@ -314,3 +314,12 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Review/rollback:** Builder Lead reviewed assumptions and rejection cases; documentation reversible.
 - **GitHub:** phase branch `work/gaugeit-phase-01`; parent checkpoint `eea40078fe1f1b24f6af88750d7273492ecf8d81`. Own SHA recover from JR-012 commit; next JR documents predecessor.
 - **Next:** JR-013.
+
+### 2026-11-06T13:36:31.048Z | Session 02 | JR-013 | IN REVIEW
+- **Requirement:** Implement trust, privacy, cohort completeness handling and typed output within the approved provisional boundary.
+- **What/why:** Added session-02-reference/governance.mjs and test.mjs. Test-only min 5 applied to cohort and both complementary cells. Any undefined policy/retention/export is rejected, never assume authenticated server roles.
+- **Actual preflight:** Evaluated exact GitHub-fetched Session 01 consumer with candidate privacy module in V8, using synthetic known value 6/12=50%, cutoff 2026-04-02 UTC and age 86400s as of April 3. Expected values observed, PASS. Test file has 11 Node tests **staged, not executed**. V8 shim only supplies Buffer.byteLength for ASCII fixture and clone.
+- **Negative/security:** Built small-cell, unauthorized role, stale, future, detailed export and injected identifier denial tests, but only preflight of normal branch executed. Actor mock is NOT security boundary. No approved tenant/privacy/retention policy.
+- **Status:** NOT STARTED → IN REVIEW; genuine consumer, real auth/HTTP, privacy owner and Node/CI remain unverified.
+- **Decision/integration:** DEC-2026-04 and INT-001 PROVISIONAL. Source review by Builder Lead; rollback removes two new reference files.
+- **GitHub:** work/gaugeit-phase-01, parent 27574130b8cc2f8c3abd7f9d73ac72584e137cf7, own SHA in commit named JR-013. Next JR-014.
