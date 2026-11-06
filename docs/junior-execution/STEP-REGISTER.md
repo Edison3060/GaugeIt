@@ -15,7 +15,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-009 | Demonstrate Consumer snapshot agreement expected output | 01 | IN REVIEW | Synthetic 3/10=30%; stale cutoff; zero N/A; 4/4 normal-case tests PASS; genuine producer still unverified | 2026-11-06T11:41:00.203Z |
 | JR-010 | Exercise Consumer snapshot agreement failure/abuse | 01 | IN REVIEW | 7/7 negative synthetic tests PASS, missing/null cutoff/unknown version/method denied; real HTTP/security pending | 2026-11-06T11:41:56.588Z |
 | JR-011 | Survey Trust, completeness and privacy | 02 | DONE | Dated source/tree privacy inventory, missing approvals and trust boundaries documented; inspection only, not real security test | 2026-11-06T13:30:00Z |
-| JR-012 | Specify Trust, completeness and privacy behavior | 02 | NOT STARTED | — | — |
+| JR-012 | Specify Trust, completeness and privacy behavior | 02 | IN REVIEW | Typed privacy preview contract and synthetic min-5 complementary cell rule; unsigned cohort/roles/retention and authentic producer PENDING | 2026-11-06T13:30:00Z |
 | JR-013 | Build Trust, completeness and privacy component | 02 | NOT STARTED | — | — |
 | JR-014 | Demonstrate Trust, completeness and privacy expected output | 02 | NOT STARTED | — | — |
 | JR-015 | Exercise Trust, completeness and privacy failure/abuse | 02 | NOT STARTED | — | — |

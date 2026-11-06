@@ -303,3 +303,14 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Review/rollback:** Builder Lead self-reviewed inventory; revert checkpoint to remove only phase documentation.
 - **GitHub:** phase branch `work/gaugeit-phase-01`; parent checkpoint `2a8b8d75c581014b3b6b659a9bb9b44e30a345c3`. Own SHA recover from JR-011 commit; next JR documents predecessor.
 - **Next:** JR-012.
+
+### 2026-11-06T13:30:00Z | Session 02 | JR-012 | IN REVIEW
+- **Requirement:** Specify who may view aggregate/identifiers, minimum grouping and retention with typed response, source time, units, nullability, invalids and owner approval.
+- **What/why:** Drafted privacy rules in SESSION-02-READINESS and INT-001 with explicit no-export policy, suppression, stale guard and mock-only identity. Chose conservative test-only min=5 for both affected/unaffected cells; **not owner approved**.
+- **Input/expected:** Existing synthetic 3/10 must be withheld by complementary-cell guard (3 < 5). Synthetic 6/12 should yield 50% with cutoff, if explicit test policy and freshness permit; zero and no policy withhold. Real producer not available.
+- **Tests:** Specification review and exact field inventory only, 0 executable module tests yet; JR-013–JR-015 will add and execute. No invented test exit code.
+- **Privacy/security:** Actor mock insufficient for real export, retention/tenant/approval unresolved; no asset identifiers in output.
+- **Status:** NOT STARTED → IN REVIEW, DEC-2026-04 owner approval pending, simulated assumptions authorized for experimentation.
+- **Review/rollback:** Builder Lead reviewed assumptions and rejection cases; documentation reversible.
+- **GitHub:** phase branch `work/gaugeit-phase-01`; parent checkpoint `eea40078fe1f1b24f6af88750d7273492ecf8d81`. Own SHA recover from JR-012 commit; next JR documents predecessor.
+- **Next:** JR-013.
