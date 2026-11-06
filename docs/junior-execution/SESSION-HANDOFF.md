@@ -4,18 +4,18 @@ Date 2026-11-06 UTC. Session 01, phase 01A, exact JR-001–JR-010.
 
 | Field | Current evidence |
 |---|---|
-| Active branch / last verified pushed SHA | `work/gaugeit-phase-01`, `cd20ecb344edfcd23a418ffb969bf0040aeb8f51`; this JR-005 checkpoint self SHA is recorded in next STEP-LOG entry |
-| Last JR attempted | JR-005 BLOCKED |
-| DONE | JR-001 survey |
+| Active branch / previous pushed SHA | `work/gaugeit-phase-01`, `9bf301292a704ed3527732d47c65947b5183a52f`; this JR-006 commit self SHA in next log |
+| Last JR attempted | JR-006 DONE (survey) |
+| DONE | JR-001 and JR-006 surveys |
 | BLOCKED | JR-002, JR-003, JR-004, JR-005 |
-| NOT STARTED within selected scope | JR-006–JR-010 |
-| Phase gate, PR, merge | Not eligible until all 20 phase steps; none |
-| Tests | 7/7 initial repo inventory assertions passed; NO real API/DB/browser tests and NO app CI or test suite exists |
-| Fixture/source cutoff | No authentic PatchIt `posture-metrics.json`; no approved cutoff/metric definitions |
-| Source and migration changes | None; governance docs only |
-| Required owner decisions | DEC-2026-01 PENDING (report boundary/roles/denominators) |
-| Master Prompt operating phase | Build, checkpoint 5/10, conditional blocked state |
-| Next task | JR-006 (survey independent of blocked implementation) |
-| Owner sign-off | Pending |
+| NOT STARTED in scope | JR-007–JR-010 |
+| Phase gate, PR or merge | Not eligible, Phase 01 requires JR-001–JR-020 and approvals; none |
+| Executed checks | 7/7 GaugeIt tree inventory PASS; PatchIt main inspected (48 files, no app/fixture); no app/API/browser/CI test executed |
+| Real fixture | ABSENT, PatchIt main `7720806e3384574f07ae3713f75220aa4183b90e` |
+| Schema/migrations/source changes | NONE |
+| Decisions | DEC-2026-01 PENDING; DEC-2026-02 to record at JR-007 |
+| Master Prompt phase | Build, checkpoint 6/10, governance approvals pending |
+| Exact next safe task | JR-007 contract proposal and decision gate |
+| Sign-off | Pending |
 
-Resume after examining AGENTS.md, SESSION-PROTOCOL, SESSION-INDEX, STEP-REGISTER, STEP-LOG, DECISIONS, SESSION-01-READINESS.md, original phase, product specs, GitHub SHA and CI. Do not start Session 02. No production access/mutation. Rollback by reverting docs checkpoint.
+Resume same session. Read AGENTS, protocol, index, register, log, decisions, readiness and actual Phase 01. Inspect branch SHA/CI. No production access or app mutation. Do not begin Session 02; documentation rollback via reverting checkpoint.

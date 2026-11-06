@@ -89,3 +89,18 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Blocker → resolution or outstanding prerequisite:** Approval of JR-002, implemented JR-003, authentic producer fixture and runtime tests.
 - **GitHub:** `work/gaugeit-phase-01`; parent SHA `cd20ecb344edfcd23a418ffb969bf0040aeb8f51`; own SHA follows in next entry.
 - **Learning / next eligible JR:** JR-006.
+
+### 2026-11-06T11:03:00Z | Session 01 | JR-005 checkpoint SHA follow-up
+- **GitHub verified:** `9bf301292a704ed3527732d47c65947b5183a52f` contains previous JR checkpoint.
+
+### 2026-11-06T11:03:00Z | Session 01 | JR-006 | DONE
+- **What / affected files:** Surveyed producer/consumer snapshot agreement, updated SESSION-01-READINESS.md and trackers; no schema or app code created.
+- **Why / method:** Cross-checked GaugeIt suite contract proposals against currently accessible PatchIt repository rather than treating old proposed fields as implemented.
+- **Previous → new status:** NOT STARTED → DONE (dated inventory only).
+- **Exact requirement:** Identify actual PatchIt producer payload, suite contract files, fields/versions and unresolved approvals, with reviewer, fixture and tests captured honestly.
+- **Observed evidence:** `Edison3060/PatchIt` main at `7720806e3384574f07ae3713f75220aa4183b90e`: recursive GitHub tree contains 48 tracked files, no `backend/`, `frontend/`, test suite or JSON output. Verified main exists and no posture JSON candidate: expected absent, observed absent. GaugeIt source also has no contract or app. No fixture, numerical/API/security/runtime test or exit code (nothing executable). 7/7 baseline GaugeIt file inventory assertions passed separately.
+- **Security / reporting semantics:** PatchIt is the authority for metrics, denominators and snapshot schema; preserve tenant identity, UTC period, cutoff, provenance, no live integrations and reject unsupported sources.
+- **Decision / owner approval:** DEC-2026-02 to be recorded; producer/consumer signatures absent. Lead reviewed the read-only repository evidence; no independent/owner sign-off.
+- **Blocker → resolution or outstanding prerequisite:** Survey complete; JR-007 contract cannot be signed without actual PatchIt fixture and owner and producer approvals.
+- **GitHub:** `work/gaugeit-phase-01`, parent `9bf301292a704ed3527732d47c65947b5183a52f`, JR-006 SHA in next follow-up.
+- **Learning / next eligible JR:** JR-007 draft versioned consumer agreement; keep acceptance blocked.
