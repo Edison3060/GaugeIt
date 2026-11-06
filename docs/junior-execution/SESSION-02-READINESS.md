@@ -23,3 +23,23 @@
 
 ## Phase 01 gate
 Full 20 JR acceptance requires genuine PatchIt contract/bytes, approved populations/denominators/tenant/privacy/freshness/retention, real app authentication and control review evidence, running API/browser/DB/CI tests, plus branch reconciliation. Synthetic V8/Node demonstrations are **not** substitute proof. No accepted merge.
+
+## JR-016 compliance survey (2026-11-06)
+- Grounded in `GaugeIt - Product Spec.md`, `Suite - Master Spec.md`, `Suite - Handoff Contracts and Evidence.md` and original Phase 01 JR-016–020, plus actual reference modules. SOC 2, ISO 27001 and PCI DSS are **proposed framework families** only; there is no approved framework edition, control ID catalog, reviewed crosswalk, signed evidence register, test attestation or validated result in this repository.
+- Product owner: reporting scope/wording; compliance owner: specific framework edition, reviewer authority, mapping confidence, test evidence and validation criteria; PatchIt: producer snapshot field contract. None has issued a signed acceptance.
+- Mistake to avoid: vulnerability severity or even a candidate control hint is NOT proof of a failed control, passed control, compliant organization or certification. Preserve explicit `not assessed` states and source cutoff in any preview.
+- Actual scope: no compliance service/backend exists; Session 01 in-process model always returns `complianceAssertion:null`. Inventory complete for JR-016 only.
+
+## JR-017 provisional typed review protocol (NOT APPROVED BY COMPLIANCE OWNER)
+| Field | Type / policy | Meaning |
+|---|---|---|
+| `tenantId`, `snapshotId` | limited synthetic slug strings | local mock namespace and synthetic snapshot reference; never actual tenant attestation |
+| `frameworkId`, `frameworkVersion`, `controlId` | bounded synthetic identifiers | display exactly the hypothetical framework/version and mapping target, with no claim of accuracy |
+| `evidenceRefs` | array 0–3 `SYN-*` IDs only | synthetic reference handles, not genuine control-test evidence, hashes or raw attachments |
+| `state` | candidate / reviewed / validated (conceptual) | candidate unreviewed hint; reviewed means mock reviewer acknowledged crosswalk and its limitations; validated requires actual tested control proof, **unsupported in reference** |
+| `reviewerId`, `reviewedAtUtc`, `limitations` | explicit mock reviewer, canonical UTC, nonempty bounded caveat | necessary for mock reviewed state, not cryptographic signature |
+| `complianceAssertion`, `certification` | null / NOT_ASSESSED only | no PASS/FAIL, compliant or certified from mapping alone |
+
+- **Transitions:** candidate → reviewed is mock-only, tenant-matched, requires explicit framework version and limitations; candidate/reviewed → validated denied with `ACTUAL_CONTROL_TEST_REQUIRED`; any certification/attestation attempt denied. Review cannot mutate original candidate. No automatic validation even with arbitrary evidence reference or claimed reviewer role.
+- **Errors:** unsupported framework or missing version, unsafe reference, missing reviewer, wrong tenant, invalid UTC, fake validated state and positive certification claim all reject with explicit error and no data mutation.
+- **Human sign-off missing:** exact approved edition, mappings, test evidence provenance/integrity, sufficient control operation period, reviewer identity, permitted limitations and report wording. DEC-2026-05 pending. A real control test may itself still be insufficient to claim organization-wide compliance.

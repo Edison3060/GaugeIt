@@ -39,3 +39,6 @@ After every JR involving another app, append/update the relevant entry and refer
 - **Fields:** tenant namespace, snapshotId, framework ID/version, control ID, evidence refs, review actor/date and limitations, all in test-only reference. No real framework implementation or control mapping claimed.
 - **Reconciliation:** Map real control catalog/version and approved evidence references, authenticate reviewers, verify actual control tests and admissible claims, later compliance phase JR-141–JR-160. Status PROVISIONAL; real compliance audit **PENDING**.
 
+
+### Session 02 compliance survey supplement, 2026-11-06
+INT-002 remains PROVISIONAL. Source: `GaugeIt - Product Spec.md`, original JR-016–020; no actual validated mappings, framework edition or control test evidence in app tree. `SYN-*` is an illustration-only evidence reference format, not a real proof/URI, and null certification cannot be interpreted as pass. Future replacement must authenticate reviewer, verify source evidence and tested control period, record applicable framework edition, track revocation and independent audit approval. Actual control tests/certification **PENDING**.

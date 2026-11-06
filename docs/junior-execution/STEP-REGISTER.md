@@ -19,7 +19,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-013 | Build Trust, completeness and privacy component | 02 | IN REVIEW | Synthetic privacy adapter and 11 Node tests staged, V8 6/12=50% preflight PASS; no real policy/server auth | 2026-11-06T13:36:31.048Z |
 | JR-014 | Demonstrate Trust, completeness and privacy expected output | 02 | IN REVIEW | V8 8/8 deterministic 6/12=50% and cutoff assertions PASS; demo and GitHub CI workflow staged; no API/browser | 2026-11-06T13:37:41.232Z |
 | JR-015 | Exercise Trust, completeness and privacy failure/abuse | 02 | IN REVIEW | V8 exact committed source 19/19 negative/privacy checks PASS; Node CI run 0, no HTTP/security approval | 2026-11-06T13:38:55.210Z |
-| JR-016 | Survey Compliance and interpretive guardrails | 02 | NOT STARTED | — | — |
+| JR-016 | Survey Compliance and interpretive guardrails | 02 | DONE | Dated survey of spec/control register and absence of framework editions, evidence or approved reviewers; no compliance attestations | 2026-11-06T13:40:11.451Z |
 | JR-017 | Specify Compliance and interpretive guardrails behavior | 02 | NOT STARTED | — | — |
 | JR-018 | Build Compliance and interpretive guardrails component | 02 | NOT STARTED | — | — |
 | JR-019 | Demonstrate Compliance and interpretive guardrails expected output | 02 | NOT STARTED | — | — |
