@@ -36,3 +36,9 @@ This is review material, not a finalized API, formal schema, tenant policy or im
 - **Why blocked:** No signed JR-002 report/interface contract or application runtime exists; implementing a service now would select owner-reserved policy.
 - **Expected versus observed:** Expected source compilation and API tests; observed backend/frontend absent, no executable app; command not run/no exit code.
 - **Security/rollback:** No runtime behavior or source data changed; no accepted live feature exists; later revert proposed code after approval if a regression appears.
+
+## JR-004: acceptance not met (BLOCKED)
+- **Exact requirement:** Normal-path synthetic known-denominator chart/report with precise UTC window, source cutoff, expected versus API/browser/persisted output.
+- **Cause:** No owner-signed chart/report features, signed population, PatchIt fixture, API or browser to compare.
+- **Expected and actual:** Illustrative 3 affected of 10 eligible assets could yield 30% only after same-unit denominator and counting rules are approved; observed no metric/API/UI; no command, exit code or report evidence.
+- **Rollback:** No deployed source, data changes or migration. In future refuse unsafe operations on server side and test no side effect.

@@ -59,3 +59,18 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Blocker → resolution or outstanding prerequisite:** No signed JR-002 report/interface contract or application runtime exists; implementing a service now would select owner-reserved policy.
 - **GitHub:** work/gaugeit-phase-01, parent checkpoint `63cfc2a2f601434704a60e572adbc010cf244f0b`; this JR checkpoint SHA in next follow-up.
 - **Learning / next eligible JR:** JR-004 assessment, runtime blocked.
+
+### 2026-11-06T11:02:00Z | Session 01 | JR-003 checkpoint SHA follow-up
+- **GitHub verified:** `9f629d8393e75a6c67eeb5d7726b2ce79d88a2db` contains the previous JR checkpoint.
+
+### 2026-11-06T11:02:00Z | Session 01 | JR-004 | BLOCKED
+- **What / affected files:** Assessed acceptance and failure/expected-output evidence; updated register, log, readiness and handoff; no app sources modified.
+- **Why / method:** No owner-signed chart/report features, signed population, PatchIt fixture, API or browser to compare.
+- **Previous → new status:** NOT STARTED → BLOCKED.
+- **Exact requirement:** Normal-path synthetic known-denominator chart/report with precise UTC window, source cutoff, expected versus API/browser/persisted output.
+- **Observed evidence:** Illustrative 3 affected of 10 eligible assets could yield 30% only after same-unit denominator and counting rules are approved; observed no metric/API/UI; no command, exit code or report evidence.
+- **Security / reporting semantics:** Do not infer a compliance result from a vulnerability or treat read-only offline reports as live. Tenant role/population, age of source and denominator still pending; no mutation attempted.
+- **Decision / owner approval:** DEC-2026-01 PENDING. Reviewer: Builder Lead (assessment only), no acceptance sign-off.
+- **Blocker → resolution or outstanding prerequisite:** Approval of JR-002, implemented JR-003, authentic producer fixture and runtime tests.
+- **GitHub:** `work/gaugeit-phase-01`; parent SHA `9f629d8393e75a6c67eeb5d7726b2ce79d88a2db`; own SHA follows in next entry.
+- **Learning / next eligible JR:** JR-005.
