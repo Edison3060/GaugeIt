@@ -42,3 +42,9 @@ This is review material, not a finalized API, formal schema, tenant policy or im
 - **Cause:** No owner-signed chart/report features, signed population, PatchIt fixture, API or browser to compare.
 - **Expected and actual:** Illustrative 3 affected of 10 eligible assets could yield 30% only after same-unit denominator and counting rules are approved; observed no metric/API/UI; no command, exit code or report evidence.
 - **Rollback:** No deployed source, data changes or migration. In future refuse unsafe operations on server side and test no side effect.
+
+## JR-005: acceptance not met (BLOCKED)
+- **Exact requirement:** Reject proposed direct PatchIt database access and live rescoring with safe error, no mutation or unsupported risk/compliance statements.
+- **Cause:** There is no server route, data connection or scoring code in which to enforce live PatchIt access/rescore rejection.
+- **Expected and actual:** Expected explicit deny and nonmutation; observed absence of backend and runtime, no HTTP/security test executed or exit code; a documented prohibition is not an enforced check.
+- **Rollback:** No deployed source, data changes or migration. In future refuse unsafe operations on server side and test no side effect.

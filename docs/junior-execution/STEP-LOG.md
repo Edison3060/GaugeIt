@@ -74,3 +74,18 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Blocker → resolution or outstanding prerequisite:** Approval of JR-002, implemented JR-003, authentic producer fixture and runtime tests.
 - **GitHub:** `work/gaugeit-phase-01`; parent SHA `9f629d8393e75a6c67eeb5d7726b2ce79d88a2db`; own SHA follows in next entry.
 - **Learning / next eligible JR:** JR-005.
+
+### 2026-11-06T11:02:00Z | Session 01 | JR-004 checkpoint SHA follow-up
+- **GitHub verified:** `cd20ecb344edfcd23a418ffb969bf0040aeb8f51` contains the previous JR checkpoint.
+
+### 2026-11-06T11:02:00Z | Session 01 | JR-005 | BLOCKED
+- **What / affected files:** Assessed acceptance and failure/expected-output evidence; updated register, log, readiness and handoff; no app sources modified.
+- **Why / method:** There is no server route, data connection or scoring code in which to enforce live PatchIt access/rescore rejection.
+- **Previous → new status:** NOT STARTED → BLOCKED.
+- **Exact requirement:** Reject proposed direct PatchIt database access and live rescoring with safe error, no mutation or unsupported risk/compliance statements.
+- **Observed evidence:** Expected explicit deny and nonmutation; observed absence of backend and runtime, no HTTP/security test executed or exit code; a documented prohibition is not an enforced check.
+- **Security / reporting semantics:** Do not infer a compliance result from a vulnerability or treat read-only offline reports as live. Tenant role/population, age of source and denominator still pending; no mutation attempted.
+- **Decision / owner approval:** DEC-2026-01 PENDING. Reviewer: Builder Lead (assessment only), no acceptance sign-off.
+- **Blocker → resolution or outstanding prerequisite:** Approval of JR-002, implemented JR-003, authentic producer fixture and runtime tests.
+- **GitHub:** `work/gaugeit-phase-01`; parent SHA `cd20ecb344edfcd23a418ffb969bf0040aeb8f51`; own SHA follows in next entry.
+- **Learning / next eligible JR:** JR-006.
