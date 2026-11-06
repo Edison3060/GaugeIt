@@ -370,3 +370,12 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Status:** NOT STARTED → IN REVIEW, pending DEC-2026-05 real reviewer, framework editions, tested controls and signed report language; INT-002 PROVISIONAL.
 - **Review/rollback:** Lead source/preflight review, can revert isolated module/tests/fixture without production impact. Parent SHA ccfdfcfe4f65fbd9587a6a9eefd04da50e19c913; own JR-018 checkpoint in GitHub.
 - **Next:** JR-019 normal-path review demo and evidence.
+
+### 2026-11-06T13:44:45.364Z | Session 02 | JR-019 | IN REVIEW
+- **Requirement:** Demonstrate compliance reviewer framework version, mapping limitations and report language with known-valued source, expected vs actual persisted/API/browser results.
+- **What/why:** Added session-02-reference/compliance-demo.mjs and COMPLIANCE-REVIEW-REGISTER.md. Hypothetical Example-Framework draft-v0 + synthetic mapping EX-1 linked to synthetic-q1 cutoff; fictional reviewer-1, no actual signed approval, test-only evidence handle SYN-ref1.
+- **Executed normal case:** V8 evaluated **exact GitHub committed** compliance.mjs plus synthetic fixture. 9/9 assertions PASS: candidate CANDIDATE_MAPPING_ONLY, mock review REVIEWED_MAPPING_ONLY, original unchanged, source cutoff 2026-04-02Z, both complianceAssertion=null and certification NOT_ASSESSED. Node CLI demo staged, not executed by Node; no persisted API/browser/audit evidence.
+- **Method/security:** Reference is in-memory frozen candidate and mock reviewer; never real human approval/authenticated review. No actual control test, real framework mapping or certification, none claimed.
+- **Status:** NOT STARTED → IN REVIEW until actual compliance owner signs scope/version/test evidence and real app tests. INT-002 PROVISIONAL, DEC-2026-05 pending.
+- **Review/rollback:** Lead reviewed source/example/guardrails; revert test-only demo + mock register. Parent SHA 22a820710826611c0e3509c17ebd7120b14108fc, own JR-019 checkpoint in GitHub.
+- **Next:** JR-020 negative controls and phase gate.
