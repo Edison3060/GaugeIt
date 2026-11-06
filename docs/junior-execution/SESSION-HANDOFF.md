@@ -37,3 +37,9 @@ Revert the new Session 01 follow-up commits on `work/gaugeit-phase-01` to remove
 
 ## 2026-11-06T11:43:47.690Z numerical review correction
 The provisional source now reports FUTURE_CUTOFF with null age when reference time is before source cutoff and does not round nonzero tiny affected ratio to 0%. Local Node 20/20 PASS exit 0; the extra two tests are in the same committed repo suite. Rendering precision remains a product decision for later integration. Branch HEAD is the commit containing this correction.
+
+## Final integrity check (2026-11-06T11:45:16.504Z)
+- 11/11 GitHub source/scope assertions PASS, after confirming the exact locally executed Node source and test blob SHAs: `345e5e4d1fb359e8df26d59220020e13bff54b3f` and `04e1a84235f6284dc056261e62e319dde7b9c63e`.
+- Full reference suite Node v22 20/20 PASS exit 0; JSON Schema synthetic fixture checks 5/5 PASS exit 0. No real server security, CI, React/browser or authentic PatchIt test is claimed.
+- 10 original JRs assessed: 2 DONE surveys, 8 IN REVIEW synthetic evidence, **zero BLOCKED**. Production integration/real contract gates remain for later review. No JR-011 or Session 02 executed.
+- JR-010 refinement SHA `30a2d839f7fe7091e1266f2d4644a57c2dd733ba`; this latest audit file is in a later docs-only follow-up commit. Read actual GitHub branch head at next startup, not a presumed SHA.

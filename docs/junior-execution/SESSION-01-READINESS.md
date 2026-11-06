@@ -141,3 +141,6 @@ Command `node --test --test-name-pattern='unknown version|unknown method|missing
 
 ## JR-010 refinement: nonzero precision and future time
 After code review, future source cutoff is not considered fresh (`FUTURE_CUTOFF` and age null). A positive but very small numerator/denominator ratio remains positive rather than being rounded to 0%. Revised test suite: 20/20 PASS, Node exit 0. Real display rounding and skew tolerance remain unapproved; code does not silently choose them.
+
+## Final audit (2026-11-06T11:45:16.504Z)
+11/11 checks PASS for source/test Git blob identity, exactly 20 declared tests, ten scoped statuses, no BLOCKED, two surveys DONE/eight provisional IN REVIEW, decision provenance, handoff ceiling and no PR/scope drift. Locally executed Node source/test match the GitHub blobs byte-for-byte (source 345e5e4, tests 04e1a84). No actual producer, auth, Java backend or integration/CI test is implied.
