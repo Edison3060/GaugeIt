@@ -50,3 +50,5 @@ Owner approved the two recommendations as **operating approaches**. This does no
 2026-11-06T11:40:07.548Z: JR-007 IN REVIEW, synthetic schema validator 5/5 and Node targeted 3/3 PASS exit 0. Actual PatchIt versioned payload and signed contract still unavailable; proceed JR-008 consumer verification.
 
 2026-11-06T11:40:31.947Z: JR-008 IN REVIEW; provisional in-memory import component targeted 4/4 PASS exit 0 (idempotency, conflict, overlap, tenant mock). Not the production importer; next JR-009.
+
+2026-11-06T11:41:00.203Z: JR-009 IN REVIEW; known-value normal/sparse/stale tests 4/4 PASS exit 0, demo 3/10=30%, age 86400s, no certification. Authentic producer and persisted/browser output not verified; next JR-010.

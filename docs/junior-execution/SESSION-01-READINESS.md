@@ -125,3 +125,6 @@ Draft 2020-12 provisional schema; `jsonschema` 4.26.0 `check_schema` passed; val
 
 ## JR-008 resumed importer verification
 In-memory synthetic-only consumer already committed from JR-003. `node --check` exit 0; targeted Node idempotency/conflict/overlap/tenant tests expected 4/4 observed 4/4 PASS exit 0. No real PATCHIT export or authenticated HTTP import, PostgreSQL migration or production build; JR-008 IN REVIEW.
+
+## JR-009 resumed normal-path evidence
+Command `node --test --test-name-pattern='known numerator|source cutoff|zero denominator|unseen tenant' session-01-reference/test.mjs`, expected 4 PASS actual 4 PASS exit 0. Demo exit 0: synthetic distinct assets 3/10 = 30%, excludes 2 assets outside population, source cutoff 2026-04-02T00:00:00Z, reference date 2026-04-03T00:00:00Z, age=86400 seconds, method distinct-eligible-assets-v0; null riskConclusion/complianceAssertion. Zero denominator => null, stale source => STALE under specified test threshold. **Not a real PatchIt sample, browser screenshot or production API/persistence.** JR-009 IN REVIEW.

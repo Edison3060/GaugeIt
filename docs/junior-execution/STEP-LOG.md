@@ -252,3 +252,14 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Owner/decision:** DEC-2026-03 allowed the provisional model; producer compatibility and signed policies remain integration acceptance review.
 - **GitHub:** `work/gaugeit-phase-01`, parent `6522633f7cadf9e63a16ea7c6c8b59ba0b639e7d`; verification-only JR-008 checkpoint.
 - **Next:** JR-009 demonstrate normal producer-shaped synthetic output.
+
+### 2026-11-06T11:41:00.203Z | Session 01 resumed | JR-009 | IN REVIEW
+- **What / files:** Demonstrated same in-process synthetic consumer from committed `session-01-reference/fixtures/valid.synthetic.json`, `zero.synthetic.json` and `demo.mjs`; wrote evidence into readiness/register/handoff.
+- **Why / method:** Use an explicit synthetic fixture with a hand-computable denominator and source cutoff, avoiding invented real producer provenance or unsupported rates.
+- **Previous → new status:** BLOCKED → IN REVIEW. Synthetic expected path works; genuine PatchIt producer+consumer signature and persisted/API/browser path not available.
+- **Requirement:** Approved real producer snapshot with known counts, stale/sparse cases, real and invalid fixtures, exact output, source cutoff and signed methods.
+- **Executed evidence:** Node v22.16.0 `node --test --test-name-pattern='known numerator|source cutoff|zero denominator|unseen tenant' session-01-reference/test.mjs`, expected 4/4 PASS, observed 4/4 PASS exit=0. `node session-01-reference/demo.mjs` exit=0: snapshot `synthetic-q1`, 2026-01-01T00:00:00Z to 2026-04-01T00:00:00Z; cutoff 2026-04-02T00:00:00Z; count 3/10; 2 excluded outside denominator; percentage 30.00; age 86400 seconds as at 2026-04-03; source-freshness marker WITHIN_PROVISIONAL_THRESHOLD under explicit demo 172800s threshold, null riskConclusion and complianceAssertion. Zero-eligible fixture percentage is null/N/A; stale tested at 2026-06-01, no false current claim. No real PatchIt source.
+- **Security / methodology:** Distinct eligible assets method is an explicitly fictional method `distinct-eligible-assets-v0`; no production denominator/method approved. Freshness threshold only test config, not policy. No real sensitive tenant information.
+- **Owner/decision:** DEC-2026-03 provisional delegation; original full producer+consumer acceptance still IN REVIEW.
+- **GitHub:** `work/gaugeit-phase-01`, previous SHA `e564346ae88ed524efbc6bd848bab40c7ba8f945`, JR-009 checkpoint.
+- **Next:** JR-010 verify unknown-version, null/missing cutoff, invalid metric/security cases.
