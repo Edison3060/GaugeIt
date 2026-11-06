@@ -352,3 +352,12 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Status:** NOT STARTED → DONE survey, not compliance acceptance. DEC-2026-05 pending, later control phase depends on actual proof. Review by Builder Lead.
 - **Security:** Do not show certification or invent control failures from vulnerabilities. Rollback docs-only inventory.
 - **GitHub:** branch work/gaugeit-phase-01, previous e85324bee03c69991e3efd9a98d4c01d12f39fd4, own SHA in JR-016 checkpoint. Next JR-017.
+
+### 2026-11-06T13:40:11.451Z | Session 02 | JR-017 | IN REVIEW
+- **Requirement:** Typed states candidate/reviewed/validated, traceable evidence refs, framework version, genuine sample, decision approval and output wording.
+- **What/why:** Added typed synthetic mapping protocol and status transitions to SESSION-02-READINESS and integration ledger. Recommended candidate→reviewed only with mock reviewer, version, limitations; validated/certified denied until actual control tests and authorized evidence review. Does not invent real framework controls.
+- **Input/expected:** Local fixture fields `tenantId, snapshotId, frameworkId, frameworkVersion, controlId, evidenceRefs` and reviewer metadata. `SYN-*` refs only; output `complianceAssertion:null` and `certification:NOT_ASSESSED`. Invalid/missing framework/version, spoof reviewer, forged evidence and positive attestation must reject.
+- **Tests:** Specification and evidence-coverage review only, **0 executable new compliance tests run**; JR-018–020 will stage and exercise. No signed producer sample.
+- **Approval/security:** DEC-2026-05 and INT-002 are PROVISIONAL. Actual control-test proof, trust in reviewer and report language must be signed before production. Owner authorization covers provisional harness only.
+- **Status:** NOT STARTED → IN REVIEW, not certified/released; reviewer Builder Lead (not external compliance reviewer). Revert docs-only protocol if superseded.
+- **GitHub:** branch work/gaugeit-phase-01, parent 37246a87ef251d054f60a94f42aea9c07c61ede6; own SHA in JR-017 checkpoint. Next JR-018.
