@@ -24,7 +24,7 @@
 ## Complete resumption steps
 1. Re-read AGENTS.md, planning/README.md, all docs/junior-execution guides, mirrored Master Prompt and Rules, suite spec/2026 research/handoff/scoping, Product Spec and original Phase 01 tasks.
 2. Inspect actual GitHub HEAD, branch and PR/CI state, and DECISIONS/STEP-REGISTER/STEP-LOG; do not confuse documented draft with genuine tests or an approved schema.
-3. Obtain DEC-2026-01 and DEC-2026-02 authorization, specific roles/privacy/tenant policy and signed producer-owned file with real positive/negative fixtures. Resume the same blocked JRs, test actual outputs/failures, then update tracking files and commit/push separate checkpoints.
+3. DEC-2026-01 and DEC-2026-02 **approaches** have been authorized by owner on 2026-11-06. Obtain the still-missing specific roles/privacy/tenant policy and signed producer-owned file with real positive/negative fixtures. Resume the same blocked JRs, test actual outputs/failures, then update tracking files and commit/push separate checkpoints.
 4. Preserve one-way offline JSON, no live database or patch ticket access, no invented snapshots/denominators, no stale-as-current and no certification assertion. No production deployment or accepted-phase merge without proof.
 
 ## Rollback and integrity
