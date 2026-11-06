@@ -29,3 +29,18 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Blocker → resolution or outstanding prerequisite:** Survey complete; JR-002 must receive explicit product contract sign-off before implementation.
 - **GitHub:** work/gaugeit-phase-01, parent `f75a7fcf5f899a82104b5d6291e707ce2a1c09f0`; JR checkpoint SHA will be recorded in following log entry.
 - **Learning / next eligible JR:** JR-002 contract draft and pending decision packet.
+
+### 2026-11-06T11:00:00Z | Session 01 | JR-001 checkpoint SHA follow-up
+- **GitHub verified:** `a4d4b0c9fdcc763fd5eae4ba463e2cc5a2bb00ed` contains the prior JR checkpoint.
+
+### 2026-11-06T11:00:00Z | Session 01 | JR-002 | BLOCKED
+- **What / affected files:** Assessed and recorded JR-002 requirements in SESSION-01-READINESS.md and tracking files. Added unsigned view contract and DEC-2026-01.
+- **Why / method:** A signed report model, tenant authorization and denominator definitions do not exist. Prepared unsigned typed interface draft and negative-case matrix.
+- **Previous → new status:** NOT STARTED → BLOCKED.
+- **Exact requirement:** Typed API/UI model, genuine producer fixture, units, tenant, timezones/nullability, invalid cases and owner sign-off.
+- **Observed evidence:** Proposed-only synthetic 3 affected assets / 10 eligible assets = 30% if both are distinct assets within one signed population. Expected 30%; observed not executable, no endpoint/producer fixture; no command or exit code. Not a GaugeIt report figure.
+- **Security / reporting semantics:** No invented metrics, no unsanctioned tenant access, no real-time PatchIt connection, no compliance certification; source cutoff and ratio definitions required before outputs.
+- **Decision / owner approval:** DEC-2026-01 PENDING. Reviewer: Builder Lead self-assessment; no owner/independent sign-off.
+- **Blocker → resolution or outstanding prerequisite:** A signed report model, tenant authorization and denominator definitions do not exist. Prepared unsigned typed interface draft and negative-case matrix.
+- **GitHub:** work/gaugeit-phase-01, parent checkpoint `a4d4b0c9fdcc763fd5eae4ba463e2cc5a2bb00ed`; this JR checkpoint SHA in next follow-up.
+- **Learning / next eligible JR:** JR-003, blocked on JR-002 signature.

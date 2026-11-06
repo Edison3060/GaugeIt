@@ -11,3 +11,22 @@ Date: 2026-11-06 UTC. Owner-selected scope: JR-001 through JR-010 only. Status: 
 
 ## Decision-gate policy common to JR-002 through JR-010
 No *unapproved* JSON envelope, tenant namespace, denominator, MTTR population, trend semantics, data-freshness policy, reporting role or compliance certification is operative. Do not fabricate a producer example or display an expected dashboard as real. No live reads/writes to PatchIt, backward workflow, rescoring or operational-ticket access. No application implementation until the respective signed contract exists.
+
+## JR-002: unsigned leadership-view contract proposal (NOT approved)
+This is review material, not a finalized API, formal schema, tenant policy or implementation. Boundary established at suite level: human leadership reports consume **offline imported** PatchIt metrics, are **periodic**, and do not query or mutate operational tickets. The GaugeIt server would own calculations. Role-level access and field-level privacy rules are **unapproved**, so no report endpoint should be activated.
+
+| Proposed typed input/display field | Type and nullability | Rule / still requires signature |
+|---|---|---|
+| `snapshotId` | source-owned opaque string, required | Namespace + uniqueness with tenant/source TBD; preserve identity |
+| `schemaVersion` | producer-owned version identifier, required | Exact version grammar and compatibility TBD; unknown reject |
+| `tenant` | source-scoped identity string/object, required | Identity mapping / authorization scheme TBD; never infer from upload name |
+| `periodStartUtc`, `periodEndUtc` | ISO 8601 UTC instants, required | Start before end; inclusive/exclusive semantics TBD |
+| `sourceCutoffUtc` | ISO 8601 UTC instant, required | Staleness thresholds and how to compare period/cutoff TBD |
+| `denominator` | nonnegative integer plus named population/exclusions, when rate exists | Population/units not chosen; zero is **N/A**, never safe/0% |
+| `measure` | named metric with integer count or decimal value, explicit units, numerator/method ID, nullable only per signed schema | All names, units, method IDs and empty/missing semantics producer-owned TBD; never silently infer |
+| `provenance` | evidence/source reference(s), shape TBD | Require auditability without importing raw customer tickets |
+| `viewStatus` | application-computed status, type TBD | No green/safe/current/compliant output without valid provenance and approved access |
+
+*Success contract, pending owner:* a tenant-authorized viewer sees a sourced periodic summary, metric population and denominator, explicit source-cutoff age, method and limitations; no live data promise. *Synthetic example only:* **3 distinct affected eligible assets out of 10 distinct eligible assets => 30%**, provided the exact asset population, counting unit and window are signed. This is **not** a PatchIt sample, approved metric or executed test. Zero eligible assets gives N/A (not 0%). Unknown period, missing source cutoff, unknown version, unsupported measure semantics, unauthorized tenant and proposed direct DB/live scoring must deny or remain unreportable. Never treat a vulnerability as proof of control failure.
+
+**Unmet acceptance:** owner and reviewer signatures; genuine PatchIt sample; compiled server; exact API/browser response, authentication and numerical regression tests. DEC-2026-01 asks approval to finish this step.
