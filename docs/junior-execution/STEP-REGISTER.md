@@ -1,0 +1,246 @@
+# GaugeIt: 240-JR step-status register
+
+All 240 tasks start NOT STARTED. Update the exact row for each attempted task and append a detailed entry in STEP-LOG.md **after every JR**. Update SESSION-HANDOFF.md and push the tracking files with each JR commit. Status is NOT STARTED, IN PROGRESS, IN REVIEW, BLOCKED or DONE. Evidence of actual tests is required for DONE; planning source and scaffolding do not count.
+
+| JR | Exact original title | Session | Status | Evidence / SHA / PR | Last updated UTC |
+|---|---|---:|---|---|---|
+| JR-001 | Survey Leadership-only product boundary | 01 | NOT STARTED | — | — |
+| JR-002 | Specify Leadership-only product boundary behavior | 01 | NOT STARTED | — | — |
+| JR-003 | Build Leadership-only product boundary component | 01 | NOT STARTED | — | — |
+| JR-004 | Demonstrate Leadership-only product boundary expected output | 01 | NOT STARTED | — | — |
+| JR-005 | Exercise Leadership-only product boundary failure/abuse | 01 | NOT STARTED | — | — |
+| JR-006 | Survey Consumer snapshot agreement | 01 | NOT STARTED | — | — |
+| JR-007 | Specify Consumer snapshot agreement behavior | 01 | NOT STARTED | — | — |
+| JR-008 | Build Consumer snapshot agreement component | 01 | NOT STARTED | — | — |
+| JR-009 | Demonstrate Consumer snapshot agreement expected output | 01 | NOT STARTED | — | — |
+| JR-010 | Exercise Consumer snapshot agreement failure/abuse | 01 | NOT STARTED | — | — |
+| JR-011 | Survey Trust, completeness and privacy | 02 | NOT STARTED | — | — |
+| JR-012 | Specify Trust, completeness and privacy behavior | 02 | NOT STARTED | — | — |
+| JR-013 | Build Trust, completeness and privacy component | 02 | NOT STARTED | — | — |
+| JR-014 | Demonstrate Trust, completeness and privacy expected output | 02 | NOT STARTED | — | — |
+| JR-015 | Exercise Trust, completeness and privacy failure/abuse | 02 | NOT STARTED | — | — |
+| JR-016 | Survey Compliance and interpretive guardrails | 02 | NOT STARTED | — | — |
+| JR-017 | Specify Compliance and interpretive guardrails behavior | 02 | NOT STARTED | — | — |
+| JR-018 | Build Compliance and interpretive guardrails component | 02 | NOT STARTED | — | — |
+| JR-019 | Demonstrate Compliance and interpretive guardrails expected output | 02 | NOT STARTED | — | — |
+| JR-020 | Exercise Compliance and interpretive guardrails failure/abuse | 02 | NOT STARTED | — | — |
+| JR-021 | Survey Java backend and health | 03 | NOT STARTED | — | — |
+| JR-022 | Specify Java backend and health behavior | 03 | NOT STARTED | — | — |
+| JR-023 | Build Java backend and health component | 03 | NOT STARTED | — | — |
+| JR-024 | Demonstrate Java backend and health expected output | 03 | NOT STARTED | — | — |
+| JR-025 | Exercise Java backend and health failure/abuse | 03 | NOT STARTED | — | — |
+| JR-026 | Survey PostgreSQL Flyway schema | 03 | NOT STARTED | — | — |
+| JR-027 | Specify PostgreSQL Flyway schema behavior | 03 | NOT STARTED | — | — |
+| JR-028 | Build PostgreSQL Flyway schema component | 03 | NOT STARTED | — | — |
+| JR-029 | Demonstrate PostgreSQL Flyway schema expected output | 03 | NOT STARTED | — | — |
+| JR-030 | Exercise PostgreSQL Flyway schema failure/abuse | 03 | NOT STARTED | — | — |
+| JR-031 | Survey Snapshot and metrics domain model | 04 | NOT STARTED | — | — |
+| JR-032 | Specify Snapshot and metrics domain model behavior | 04 | NOT STARTED | — | — |
+| JR-033 | Build Snapshot and metrics domain model component | 04 | NOT STARTED | — | — |
+| JR-034 | Demonstrate Snapshot and metrics domain model expected output | 04 | NOT STARTED | — | — |
+| JR-035 | Exercise Snapshot and metrics domain model failure/abuse | 04 | NOT STARTED | — | — |
+| JR-036 | Survey Local stack and backend contracts | 04 | NOT STARTED | — | — |
+| JR-037 | Specify Local stack and backend contracts behavior | 04 | NOT STARTED | — | — |
+| JR-038 | Build Local stack and backend contracts component | 04 | NOT STARTED | — | — |
+| JR-039 | Demonstrate Local stack and backend contracts expected output | 04 | NOT STARTED | — | — |
+| JR-040 | Exercise Local stack and backend contracts failure/abuse | 04 | NOT STARTED | — | — |
+| JR-041 | Survey User/role and session identity | 05 | NOT STARTED | — | — |
+| JR-042 | Specify User/role and session identity behavior | 05 | NOT STARTED | — | — |
+| JR-043 | Build User/role and session identity component | 05 | NOT STARTED | — | — |
+| JR-044 | Demonstrate User/role and session identity expected output | 05 | NOT STARTED | — | — |
+| JR-045 | Exercise User/role and session identity failure/abuse | 05 | NOT STARTED | — | — |
+| JR-046 | Survey Tenant scoping and object authorization | 05 | NOT STARTED | — | — |
+| JR-047 | Specify Tenant scoping and object authorization behavior | 05 | NOT STARTED | — | — |
+| JR-048 | Build Tenant scoping and object authorization component | 05 | NOT STARTED | — | — |
+| JR-049 | Demonstrate Tenant scoping and object authorization expected output | 05 | NOT STARTED | — | — |
+| JR-050 | Exercise Tenant scoping and object authorization failure/abuse | 05 | NOT STARTED | — | — |
+| JR-051 | Survey CSRF, rate and export constraints | 06 | NOT STARTED | — | — |
+| JR-052 | Specify CSRF, rate and export constraints behavior | 06 | NOT STARTED | — | — |
+| JR-053 | Build CSRF, rate and export constraints component | 06 | NOT STARTED | — | — |
+| JR-054 | Demonstrate CSRF, rate and export constraints expected output | 06 | NOT STARTED | — | — |
+| JR-055 | Exercise CSRF, rate and export constraints failure/abuse | 06 | NOT STARTED | — | — |
+| JR-056 | Survey React routing and auth UX | 06 | NOT STARTED | — | — |
+| JR-057 | Specify React routing and auth UX behavior | 06 | NOT STARTED | — | — |
+| JR-058 | Build React routing and auth UX component | 06 | NOT STARTED | — | — |
+| JR-059 | Demonstrate React routing and auth UX expected output | 06 | NOT STARTED | — | — |
+| JR-060 | Exercise React routing and auth UX failure/abuse | 06 | NOT STARTED | — | — |
+| JR-061 | Survey Producer schema parsing | 07 | NOT STARTED | — | — |
+| JR-062 | Specify Producer schema parsing behavior | 07 | NOT STARTED | — | — |
+| JR-063 | Build Producer schema parsing component | 07 | NOT STARTED | — | — |
+| JR-064 | Demonstrate Producer schema parsing expected output | 07 | NOT STARTED | — | — |
+| JR-065 | Exercise Producer schema parsing failure/abuse | 07 | NOT STARTED | — | — |
+| JR-066 | Survey Import journal and deduplication | 07 | NOT STARTED | — | — |
+| JR-067 | Specify Import journal and deduplication behavior | 07 | NOT STARTED | — | — |
+| JR-068 | Build Import journal and deduplication component | 07 | NOT STARTED | — | — |
+| JR-069 | Demonstrate Import journal and deduplication expected output | 07 | NOT STARTED | — | — |
+| JR-070 | Exercise Import journal and deduplication failure/abuse | 07 | NOT STARTED | — | — |
+| JR-071 | Survey Period overlap and source cutoff | 08 | NOT STARTED | — | — |
+| JR-072 | Specify Period overlap and source cutoff behavior | 08 | NOT STARTED | — | — |
+| JR-073 | Build Period overlap and source cutoff component | 08 | NOT STARTED | — | — |
+| JR-074 | Demonstrate Period overlap and source cutoff expected output | 08 | NOT STARTED | — | — |
+| JR-075 | Exercise Period overlap and source cutoff failure/abuse | 08 | NOT STARTED | — | — |
+| JR-076 | Survey Import review and quality flags | 08 | NOT STARTED | — | — |
+| JR-077 | Specify Import review and quality flags behavior | 08 | NOT STARTED | — | — |
+| JR-078 | Build Import review and quality flags component | 08 | NOT STARTED | — | — |
+| JR-079 | Demonstrate Import review and quality flags expected output | 08 | NOT STARTED | — | — |
+| JR-080 | Exercise Import review and quality flags failure/abuse | 08 | NOT STARTED | — | — |
+| JR-081 | Survey Population and denominator metadata | 09 | NOT STARTED | — | — |
+| JR-082 | Specify Population and denominator metadata behavior | 09 | NOT STARTED | — | — |
+| JR-083 | Build Population and denominator metadata component | 09 | NOT STARTED | — | — |
+| JR-084 | Demonstrate Population and denominator metadata expected output | 09 | NOT STARTED | — | — |
+| JR-085 | Exercise Population and denominator metadata failure/abuse | 09 | NOT STARTED | — | — |
+| JR-086 | Survey MTTR and SLA methodology | 09 | NOT STARTED | — | — |
+| JR-087 | Specify MTTR and SLA methodology behavior | 09 | NOT STARTED | — | — |
+| JR-088 | Build MTTR and SLA methodology component | 09 | NOT STARTED | — | — |
+| JR-089 | Demonstrate MTTR and SLA methodology expected output | 09 | NOT STARTED | — | — |
+| JR-090 | Exercise MTTR and SLA methodology failure/abuse | 09 | NOT STARTED | — | — |
+| JR-091 | Survey Risk counts and severity distribution | 10 | NOT STARTED | — | — |
+| JR-092 | Specify Risk counts and severity distribution behavior | 10 | NOT STARTED | — | — |
+| JR-093 | Build Risk counts and severity distribution component | 10 | NOT STARTED | — | — |
+| JR-094 | Demonstrate Risk counts and severity distribution expected output | 10 | NOT STARTED | — | — |
+| JR-095 | Exercise Risk counts and severity distribution failure/abuse | 10 | NOT STARTED | — | — |
+| JR-096 | Survey Quality and comparability scoring | 10 | NOT STARTED | — | — |
+| JR-097 | Specify Quality and comparability scoring behavior | 10 | NOT STARTED | — | — |
+| JR-098 | Build Quality and comparability scoring component | 10 | NOT STARTED | — | — |
+| JR-099 | Demonstrate Quality and comparability scoring expected output | 10 | NOT STARTED | — | — |
+| JR-100 | Exercise Quality and comparability scoring failure/abuse | 10 | NOT STARTED | — | — |
+| JR-101 | Survey Chronology and window ordering | 11 | NOT STARTED | — | — |
+| JR-102 | Specify Chronology and window ordering behavior | 11 | NOT STARTED | — | — |
+| JR-103 | Build Chronology and window ordering component | 11 | NOT STARTED | — | — |
+| JR-104 | Demonstrate Chronology and window ordering expected output | 11 | NOT STARTED | — | — |
+| JR-105 | Exercise Chronology and window ordering failure/abuse | 11 | NOT STARTED | — | — |
+| JR-106 | Survey Counts and rate time series | 11 | NOT STARTED | — | — |
+| JR-107 | Specify Counts and rate time series behavior | 11 | NOT STARTED | — | — |
+| JR-108 | Build Counts and rate time series component | 11 | NOT STARTED | — | — |
+| JR-109 | Demonstrate Counts and rate time series expected output | 11 | NOT STARTED | — | — |
+| JR-110 | Exercise Counts and rate time series failure/abuse | 11 | NOT STARTED | — | — |
+| JR-111 | Survey MTTR and comparison windows | 12 | NOT STARTED | — | — |
+| JR-112 | Specify MTTR and comparison windows behavior | 12 | NOT STARTED | — | — |
+| JR-113 | Build MTTR and comparison windows component | 12 | NOT STARTED | — | — |
+| JR-114 | Demonstrate MTTR and comparison windows expected output | 12 | NOT STARTED | — | — |
+| JR-115 | Exercise MTTR and comparison windows failure/abuse | 12 | NOT STARTED | — | — |
+| JR-116 | Survey Freshness and trend warnings | 12 | NOT STARTED | — | — |
+| JR-117 | Specify Freshness and trend warnings behavior | 12 | NOT STARTED | — | — |
+| JR-118 | Build Freshness and trend warnings component | 12 | NOT STARTED | — | — |
+| JR-119 | Demonstrate Freshness and trend warnings expected output | 12 | NOT STARTED | — | — |
+| JR-120 | Exercise Freshness and trend warnings failure/abuse | 12 | NOT STARTED | — | — |
+| JR-121 | Survey Stable aggregate asset identity | 13 | NOT STARTED | — | — |
+| JR-122 | Specify Stable aggregate asset identity behavior | 13 | NOT STARTED | — | — |
+| JR-123 | Build Stable aggregate asset identity component | 13 | NOT STARTED | — | — |
+| JR-124 | Demonstrate Stable aggregate asset identity expected output | 13 | NOT STARTED | — | — |
+| JR-125 | Exercise Stable aggregate asset identity failure/abuse | 13 | NOT STARTED | — | — |
+| JR-126 | Survey Risk grouping methodology | 13 | NOT STARTED | — | — |
+| JR-127 | Specify Risk grouping methodology behavior | 13 | NOT STARTED | — | — |
+| JR-128 | Build Risk grouping methodology component | 13 | NOT STARTED | — | — |
+| JR-129 | Demonstrate Risk grouping methodology expected output | 13 | NOT STARTED | — | — |
+| JR-130 | Exercise Risk grouping methodology failure/abuse | 13 | NOT STARTED | — | — |
+| JR-131 | Survey Heatmap rendering and legend | 14 | NOT STARTED | — | — |
+| JR-132 | Specify Heatmap rendering and legend behavior | 14 | NOT STARTED | — | — |
+| JR-133 | Build Heatmap rendering and legend component | 14 | NOT STARTED | — | — |
+| JR-134 | Demonstrate Heatmap rendering and legend expected output | 14 | NOT STARTED | — | — |
+| JR-135 | Exercise Heatmap rendering and legend failure/abuse | 14 | NOT STARTED | — | — |
+| JR-136 | Survey Asset privacy and drilldowns | 14 | NOT STARTED | — | — |
+| JR-137 | Specify Asset privacy and drilldowns behavior | 14 | NOT STARTED | — | — |
+| JR-138 | Build Asset privacy and drilldowns component | 14 | NOT STARTED | — | — |
+| JR-139 | Demonstrate Asset privacy and drilldowns expected output | 14 | NOT STARTED | — | — |
+| JR-140 | Exercise Asset privacy and drilldowns failure/abuse | 14 | NOT STARTED | — | — |
+| JR-141 | Survey Framework/version registry | 15 | NOT STARTED | — | — |
+| JR-142 | Specify Framework/version registry behavior | 15 | NOT STARTED | — | — |
+| JR-143 | Build Framework/version registry component | 15 | NOT STARTED | — | — |
+| JR-144 | Demonstrate Framework/version registry expected output | 15 | NOT STARTED | — | — |
+| JR-145 | Exercise Framework/version registry failure/abuse | 15 | NOT STARTED | — | — |
+| JR-146 | Survey Candidate mapping lifecycle | 15 | NOT STARTED | — | — |
+| JR-147 | Specify Candidate mapping lifecycle behavior | 15 | NOT STARTED | — | — |
+| JR-148 | Build Candidate mapping lifecycle component | 15 | NOT STARTED | — | — |
+| JR-149 | Demonstrate Candidate mapping lifecycle expected output | 15 | NOT STARTED | — | — |
+| JR-150 | Exercise Candidate mapping lifecycle failure/abuse | 15 | NOT STARTED | — | — |
+| JR-151 | Survey Evidence sufficiency and exceptions | 16 | NOT STARTED | — | — |
+| JR-152 | Specify Evidence sufficiency and exceptions behavior | 16 | NOT STARTED | — | — |
+| JR-153 | Build Evidence sufficiency and exceptions component | 16 | NOT STARTED | — | — |
+| JR-154 | Demonstrate Evidence sufficiency and exceptions expected output | 16 | NOT STARTED | — | — |
+| JR-155 | Exercise Evidence sufficiency and exceptions failure/abuse | 16 | NOT STARTED | — | — |
+| JR-156 | Survey Framework reporting widgets | 16 | NOT STARTED | — | — |
+| JR-157 | Specify Framework reporting widgets behavior | 16 | NOT STARTED | — | — |
+| JR-158 | Build Framework reporting widgets component | 16 | NOT STARTED | — | — |
+| JR-159 | Demonstrate Framework reporting widgets expected output | 16 | NOT STARTED | — | — |
+| JR-160 | Exercise Framework reporting widgets failure/abuse | 16 | NOT STARTED | — | — |
+| JR-161 | Survey Dashboard information hierarchy | 17 | NOT STARTED | — | — |
+| JR-162 | Specify Dashboard information hierarchy behavior | 17 | NOT STARTED | — | — |
+| JR-163 | Build Dashboard information hierarchy component | 17 | NOT STARTED | — | — |
+| JR-164 | Demonstrate Dashboard information hierarchy expected output | 17 | NOT STARTED | — | — |
+| JR-165 | Exercise Dashboard information hierarchy failure/abuse | 17 | NOT STARTED | — | — |
+| JR-166 | Survey Filters and server-backed queries | 17 | NOT STARTED | — | — |
+| JR-167 | Specify Filters and server-backed queries behavior | 17 | NOT STARTED | — | — |
+| JR-168 | Build Filters and server-backed queries component | 17 | NOT STARTED | — | — |
+| JR-169 | Demonstrate Filters and server-backed queries expected output | 17 | NOT STARTED | — | — |
+| JR-170 | Exercise Filters and server-backed queries failure/abuse | 17 | NOT STARTED | — | — |
+| JR-171 | Survey Accessible visualization library | 18 | NOT STARTED | — | — |
+| JR-172 | Specify Accessible visualization library behavior | 18 | NOT STARTED | — | — |
+| JR-173 | Build Accessible visualization library component | 18 | NOT STARTED | — | — |
+| JR-174 | Demonstrate Accessible visualization library expected output | 18 | NOT STARTED | — | — |
+| JR-175 | Exercise Accessible visualization library failure/abuse | 18 | NOT STARTED | — | — |
+| JR-176 | Survey Empty, stale and failure interfaces | 18 | NOT STARTED | — | — |
+| JR-177 | Specify Empty, stale and failure interfaces behavior | 18 | NOT STARTED | — | — |
+| JR-178 | Build Empty, stale and failure interfaces component | 18 | NOT STARTED | — | — |
+| JR-179 | Demonstrate Empty, stale and failure interfaces expected output | 18 | NOT STARTED | — | — |
+| JR-180 | Exercise Empty, stale and failure interfaces failure/abuse | 18 | NOT STARTED | — | — |
+| JR-181 | Survey Report sections and provenance | 19 | NOT STARTED | — | — |
+| JR-182 | Specify Report sections and provenance behavior | 19 | NOT STARTED | — | — |
+| JR-183 | Build Report sections and provenance component | 19 | NOT STARTED | — | — |
+| JR-184 | Demonstrate Report sections and provenance expected output | 19 | NOT STARTED | — | — |
+| JR-185 | Exercise Report sections and provenance failure/abuse | 19 | NOT STARTED | — | — |
+| JR-186 | Survey Narrative and risk interpretation | 19 | NOT STARTED | — | — |
+| JR-187 | Specify Narrative and risk interpretation behavior | 19 | NOT STARTED | — | — |
+| JR-188 | Build Narrative and risk interpretation component | 19 | NOT STARTED | — | — |
+| JR-189 | Demonstrate Narrative and risk interpretation expected output | 19 | NOT STARTED | — | — |
+| JR-190 | Exercise Narrative and risk interpretation failure/abuse | 19 | NOT STARTED | — | — |
+| JR-191 | Survey Report generation and download | 20 | NOT STARTED | — | — |
+| JR-192 | Specify Report generation and download behavior | 20 | NOT STARTED | — | — |
+| JR-193 | Build Report generation and download component | 20 | NOT STARTED | — | — |
+| JR-194 | Demonstrate Report generation and download expected output | 20 | NOT STARTED | — | — |
+| JR-195 | Exercise Report generation and download failure/abuse | 20 | NOT STARTED | — | — |
+| JR-196 | Survey Approval, revision and retention | 20 | NOT STARTED | — | — |
+| JR-197 | Specify Approval, revision and retention behavior | 20 | NOT STARTED | — | — |
+| JR-198 | Build Approval, revision and retention component | 20 | NOT STARTED | — | — |
+| JR-199 | Demonstrate Approval, revision and retention expected output | 20 | NOT STARTED | — | — |
+| JR-200 | Exercise Approval, revision and retention failure/abuse | 20 | NOT STARTED | — | — |
+| JR-201 | Survey Input and HTTP security matrix | 21 | NOT STARTED | — | — |
+| JR-202 | Specify Input and HTTP security matrix behavior | 21 | NOT STARTED | — | — |
+| JR-203 | Build Input and HTTP security matrix component | 21 | NOT STARTED | — | — |
+| JR-204 | Demonstrate Input and HTTP security matrix expected output | 21 | NOT STARTED | — | — |
+| JR-205 | Exercise Input and HTTP security matrix failure/abuse | 21 | NOT STARTED | — | — |
+| JR-206 | Survey Persistence and disaster recovery | 21 | NOT STARTED | — | — |
+| JR-207 | Specify Persistence and disaster recovery behavior | 21 | NOT STARTED | — | — |
+| JR-208 | Build Persistence and disaster recovery component | 21 | NOT STARTED | — | — |
+| JR-209 | Demonstrate Persistence and disaster recovery expected output | 21 | NOT STARTED | — | — |
+| JR-210 | Exercise Persistence and disaster recovery failure/abuse | 21 | NOT STARTED | — | — |
+| JR-211 | Survey CI supply chain and migration | 22 | NOT STARTED | — | — |
+| JR-212 | Specify CI supply chain and migration behavior | 22 | NOT STARTED | — | — |
+| JR-213 | Build CI supply chain and migration component | 22 | NOT STARTED | — | — |
+| JR-214 | Demonstrate CI supply chain and migration expected output | 22 | NOT STARTED | — | — |
+| JR-215 | Exercise CI supply chain and migration failure/abuse | 22 | NOT STARTED | — | — |
+| JR-216 | Survey Performance, telemetry and UI quality | 22 | NOT STARTED | — | — |
+| JR-217 | Specify Performance, telemetry and UI quality behavior | 22 | NOT STARTED | — | — |
+| JR-218 | Build Performance, telemetry and UI quality component | 22 | NOT STARTED | — | — |
+| JR-219 | Demonstrate Performance, telemetry and UI quality expected output | 22 | NOT STARTED | — | — |
+| JR-220 | Exercise Performance, telemetry and UI quality failure/abuse | 22 | NOT STARTED | — | — |
+| JR-221 | Survey PatchIt → GaugeIt authentic contract | 23 | NOT STARTED | — | — |
+| JR-222 | Specify PatchIt → GaugeIt authentic contract behavior | 23 | NOT STARTED | — | — |
+| JR-223 | Build PatchIt → GaugeIt authentic contract component | 23 | NOT STARTED | — | — |
+| JR-224 | Demonstrate PatchIt → GaugeIt authentic contract expected output | 23 | NOT STARTED | — | — |
+| JR-225 | Exercise PatchIt → GaugeIt authentic contract failure/abuse | 23 | NOT STARTED | — | — |
+| JR-226 | Survey Reporting truth and regression suite | 23 | NOT STARTED | — | — |
+| JR-227 | Specify Reporting truth and regression suite behavior | 23 | NOT STARTED | — | — |
+| JR-228 | Build Reporting truth and regression suite component | 23 | NOT STARTED | — | — |
+| JR-229 | Demonstrate Reporting truth and regression suite expected output | 23 | NOT STARTED | — | — |
+| JR-230 | Exercise Reporting truth and regression suite failure/abuse | 23 | NOT STARTED | — | — |
+| JR-231 | Survey Private release and operations evidence | 24 | NOT STARTED | — | — |
+| JR-232 | Specify Private release and operations evidence behavior | 24 | NOT STARTED | — | — |
+| JR-233 | Build Private release and operations evidence component | 24 | NOT STARTED | — | — |
+| JR-234 | Demonstrate Private release and operations evidence expected output | 24 | NOT STARTED | — | — |
+| JR-235 | Exercise Private release and operations evidence failure/abuse | 24 | NOT STARTED | — | — |
+| JR-236 | Survey Continuity and sign-off | 24 | NOT STARTED | — | — |
+| JR-237 | Specify Continuity and sign-off behavior | 24 | NOT STARTED | — | — |
+| JR-238 | Build Continuity and sign-off component | 24 | NOT STARTED | — | — |
+| JR-239 | Demonstrate Continuity and sign-off expected output | 24 | NOT STARTED | — | — |
+| JR-240 | Exercise Continuity and sign-off failure/abuse | 24 | NOT STARTED | — | — |
