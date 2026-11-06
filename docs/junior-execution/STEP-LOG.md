@@ -361,3 +361,12 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Approval/security:** DEC-2026-05 and INT-002 are PROVISIONAL. Actual control-test proof, trust in reviewer and report language must be signed before production. Owner authorization covers provisional harness only.
 - **Status:** NOT STARTED → IN REVIEW, not certified/released; reviewer Builder Lead (not external compliance reviewer). Revert docs-only protocol if superseded.
 - **GitHub:** branch work/gaugeit-phase-01, parent 37246a87ef251d054f60a94f42aea9c07c61ede6; own SHA in JR-017 checkpoint. Next JR-018.
+
+### 2026-11-06T13:42:30.335Z | Session 02 | JR-018 | IN REVIEW
+- **Requirement:** Implement reviewed candidate mappings, explicit framework/version and evidence refs, no certification from hints; provide tested source/component.
+- **What/why:** Created session-02-reference/compliance.mjs and fixtures/mapping.synthetic.json; appended 11 Node tests to session-02-reference/test.mjs. Schema for hypothetical Example-Framework draft-v0 is not a real SOC/ISO/PCI implementation. In-process branded/frozen candidate and mock-reviewed states; no promoted validation path, actual control evidence absent.
+- **Executed preflight:** V8 evaluates candidate module directly with synthetic fixture. Expected candidate→mock reviewed, candidate unchanged, view REVIEWED_MAPPING_ONLY, certification NOT_ASSESSED, complianceAssertion=null, forged validation rejected ACTUAL_CONTROL_TEST_REQUIRED; observed 5/5 PASS. Node test file staged, not yet Node-executed; no real HTTP/control audit.
+- **Negative/security:** Whitelist safe SYN-* evidence ref strings, strict versions/UTC/reviewer/tenant/limitations; actor and WeakSet are in-process mock, not production security or signature proof. No client evidence or external API.
+- **Status:** NOT STARTED → IN REVIEW, pending DEC-2026-05 real reviewer, framework editions, tested controls and signed report language; INT-002 PROVISIONAL.
+- **Review/rollback:** Lead source/preflight review, can revert isolated module/tests/fixture without production impact. Parent SHA ccfdfcfe4f65fbd9587a6a9eefd04da50e19c913; own JR-018 checkpoint in GitHub.
+- **Next:** JR-019 normal-path review demo and evidence.

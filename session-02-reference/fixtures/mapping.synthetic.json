@@ -1,0 +1,9 @@
+{
+  "tenantId": "tenant-a",
+  "snapshotId": "synthetic-q1",
+  "frameworkId": "Example-Framework",
+  "frameworkVersion": "draft-v0",
+  "controlId": "EX-1",
+  "sourceCutoffUtc": "2026-04-02T00:00:00Z",
+  "evidenceRefs": ["SYN-ref1"]
+}

@@ -46,3 +46,67 @@ test('JR-015 injected asset and email never appear in whitelisted response',()=>
  assert.equal(r.includes('secret@example.invalid'),false);
 });
 test('JR-012 demo min group is not an approved real policy',()=>{assert.equal(TEST_MIN_GROUP,5);assert.equal(TEST_POLICY,'preview-privacy-v0');});
+
+import {candidateMapping,mockReviewMapping,mappingPreview,validateControl,issueCertification,
+  COMPLIANCE_PREVIEW_VERSION} from './compliance.mjs';
+const candidateInput=JSON.parse(readFileSync(new URL('./fixtures/mapping.synthetic.json',import.meta.url),'utf8'));
+const reviewer={tenantId:'tenant-a',id:'reviewer-1',roles:['mock-compliance-reviewer']};
+const reviewInput={reviewerId:'reviewer-1',reviewedAtUtc:'2026-04-03T00:00:00Z',
+ frameworkVersionConfirmed:'draft-v0',limitations:'MAPPING_ONLY_NO_CONTROL_TEST'};
+const candidateWith=(changes={})=>candidateMapping({...candidateInput,...changes});
+test('JR-019 candidate displays version/source cutoff, never certification',()=>{
+ const v=mappingPreview(candidateWith());
+ assert.equal(v.status,'CANDIDATE_MAPPING_ONLY');
+ assert.equal(v.frameworkVersion,'draft-v0');assert.equal(v.sourceCutoffUtc,'2026-04-02T00:00:00Z');
+ assert.equal(v.certification,'NOT_ASSESSED');assert.equal(v.complianceAssertion,null);
+});
+test('JR-019 mock review preserves original candidate, only review statement allowed',()=>{
+ const original=candidateWith();const reviewed=mockReviewMapping(original,reviewInput,reviewer);
+ assert.equal(original.state,'candidate');assert.equal(Object.isFrozen(original),true);
+ assert.equal(reviewed.state,'reviewed');assert.equal(Object.isFrozen(reviewed),true);
+ const display=mappingPreview(reviewed);assert.equal(display.status,'REVIEWED_MAPPING_ONLY');
+ assert.equal(display.complianceAssertion,null);assert.equal(display.certification,'NOT_ASSESSED');
+});
+test('JR-020 missing framework version and injected certification field rejected',()=>{
+ fail('INVALID_MAPPING_ID',()=>candidateWith({frameworkVersion:''}));
+ fail('UNKNOWN_MAPPING_FIELDS',()=>candidateMapping({...candidateInput,certified:true}));
+});
+test('JR-020 traversal, raw email and duplicate evidence references rejected',()=>{
+ fail('UNSAFE_EVIDENCE_REFERENCE',()=>candidateWith({evidenceRefs:['../../secret']}));
+ fail('UNSAFE_EVIDENCE_REFERENCE',()=>candidateWith({evidenceRefs:['user@example.invalid']}));
+ fail('UNSAFE_EVIDENCE_REFERENCE',()=>candidateWith({evidenceRefs:['SYN-ref1','SYN-ref1']}));
+});
+test('JR-020 invalid UTC date or source cutoff rejected',()=>{
+ fail('INVALID_REVIEW_TIME',()=>candidateWith({sourceCutoffUtc:'2026-02-30T00:00:00Z'}));
+ fail('INVALID_REVIEW_TIME',()=>candidateWith({sourceCutoffUtc:'2026-04-02T07:00:00+07:00'}));
+});
+test('JR-020 reviewer spoof, wrong tenant and missing role denied',()=>{
+ const c=candidateWith();
+ fail('REVIEWER_DENIED',()=>mockReviewMapping(c,reviewInput,{...reviewer,tenantId:'tenant-b'}));
+ fail('REVIEWER_DENIED',()=>mockReviewMapping(c,reviewInput,{...reviewer,id:'another'}));
+ fail('REVIEWER_DENIED',()=>mockReviewMapping(c,reviewInput,{...reviewer,roles:[]}));
+});
+test('JR-020 missing limitation and framework revision mismatch denied',()=>{
+ const c=candidateWith();
+ fail('LIMITATIONS_REQUIRED',()=>mockReviewMapping(c,{...reviewInput,limitations:''},reviewer));
+ fail('FRAMEWORK_VERSION_MISMATCH',()=>mockReviewMapping(c,{...reviewInput,frameworkVersionConfirmed:'v2'},reviewer));
+ fail('INVALID_REVIEW_TIME',()=>mockReviewMapping(c,{...reviewInput,reviewedAtUtc:'2026-02-30T00:00:00Z'},reviewer));
+});
+test('JR-020 fabricated reviewed mapping lacks in-process provenance',()=>{
+ const fake={...candidateInput,state:'reviewed'};
+ fail('UNTRUSTED_MAPPING',()=>mappingPreview(fake));
+ fail('UNREVIEWABLE_MAPPING',()=>mockReviewMapping(fake,reviewInput,reviewer));
+});
+test('JR-020 validated/control-test/attestation always denied',()=>{
+ const c=candidateWith();
+ fail('ACTUAL_CONTROL_TEST_REQUIRED',()=>validateControl(c,{evidence:'forged'}));
+ fail('CERTIFICATION_FORBIDDEN',()=>issueCertification(c));
+});
+test('JR-020 review replay rejected, cannot mutate source candidate',()=>{
+ const c=candidateWith(),r=mockReviewMapping(c,reviewInput,reviewer);
+ fail('UNREVIEWABLE_MAPPING',()=>mockReviewMapping(r,reviewInput,reviewer));
+ assert.equal(c.state,'candidate');assert.equal(c.review,null);
+});
+test('JR-017 version is synthetic, never approved framework edition',()=>{
+ assert.equal(COMPLIANCE_PREVIEW_VERSION,'synthetic-review-v0');
+});
