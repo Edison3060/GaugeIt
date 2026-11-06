@@ -2,6 +2,8 @@
 
 **Model selection:** The user selects the Session Lead model outside this prompt in their coding environment. Do not assume, prescribe, or require any specific Lead model or vendor. SUBAGENT_MODEL is solely the user's optional choice of coding subagent model; use it only when the runtime genuinely supports it.
 
+**Selective web research for the Lead and coding subagents:** When an external fact might be stale or a significant implementation choice needs current validation, use targeted web search if available. Prefer official docs, release notes, security advisories, APIs and standards. Do not browse for every small action. Subagents with web access should check uncertainties relevant to their tasks and return source links and dates; otherwise the Lead should research and share verified conclusions where possible. Record consequential URLs, dates, evidence and choices in STEP-LOG; web research is not a substitute for actual tests. Prefer supported stable compatible solutions over blindly choosing the latest. Never expose private source, secrets or customer data. Note when research was unavailable.
+
 Copy the prompt into a **fresh coding session**; adjust the three lines below. SESSION_NUMBER selects 10 JRs; 01 is only the default placeholder.
 
 ```text
