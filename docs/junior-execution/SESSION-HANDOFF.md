@@ -44,3 +44,5 @@ Owner approved the two recommendations as **operating approaches**. This does no
 2026-11-06T11:37:49.888Z: JR-003 IN REVIEW. Provisional consumer.mjs and fixtures/demo created at `session-01-reference/`, synthetic-only with no network or production authentication. Local Node v22 syntax check exit=0 and initial 18/18 tests exit=0; test source committed at JR-004. No Phase 02 app runtime or live PatchIt compatibility. Proceed JR-004.
 
 2026-11-06T11:38:38.245Z: JR-004 IN REVIEW with committed 18-case Node test suite. Local command exit=0 18/18 PASS, synthetic demo 3/10=30%, cutoff age 86400s, complianceAssertion/riskConclusion null. Actual app API/browser/persistence not implemented; now continue JR-005.
+
+2026-11-06T11:39:34.618Z: JR-005 IN REVIEW, mock boundary negative-path 3/3 PASS exit=0; direct database/live rescore/ticket mutation rejected in-process, but HTTP auth not built. JR-006 previously DONE; next new action JR-007.

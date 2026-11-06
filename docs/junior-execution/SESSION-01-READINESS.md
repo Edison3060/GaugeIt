@@ -116,3 +116,6 @@ GitHub connector read-only final audit on 2026-11-06: 8/8 documentation/history 
 
 ## 2026-11-06 Session 01 resumed, owner delegated provisional integration
 For **JR-002**, a strictly synthetic-only JSON Schema Draft 2020-12 and method proposal now lives in `session-01-reference/`. It is a design assumption, not a signed PatchIt producer file. Future real versions are deliberately denied. No production tenant/role or denominator policy was chosen. Separate modeled known-value and negative tests are executed during the JR-003/004/005/008/009/010 checkpoints; pending authentic producer/API/browser gates remain IN REVIEW, not BLOCKED or DONE.
+
+## JR-005 resumed negative path
+Node v22.16.0, `node --test --test-name-pattern='live integration|cross-tenant|unauthenticated' session-01-reference/test.mjs`, expected 3 PASS, actual 3 PASS, exit 0. Live PatchIt queries, rescoring and ticket mutation throw explicit codes. In-process mocked roles deny cross-tenant requests. **No real Spring Security/HTTP/BOLA tests**, so JR-005 IN REVIEW.

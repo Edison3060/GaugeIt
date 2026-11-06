@@ -218,3 +218,14 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Decision / limitation:** DEC-2026-03 delegated assumptions. Genuine producer/source signed schema, report role/method and Java HTTP/browser acceptance await integration review; not an upstream blocker to synthetic work.
 - **GitHub:** `work/gaugeit-phase-01`, previous SHA `10e07519b54c7444fb661f7ea624ec3a0c050661`; JR-004 committed test fixture and evidence.
 - **Next:** JR-005 verify failure/abuse tests explicitly.
+
+### 2026-11-06T11:39:34.618Z | Session 01 resumed | JR-005 | IN REVIEW
+- **What / files:** Reviewed `session-01-reference/consumer.mjs` deny methods and boundary tests committed at JR-004; added acceptance results to readiness, register and handoff. No source changes needed.
+- **Why / method:** Fail closed on proposed live PatchIt DB access, rescoring and ticket changes, with cross-tenant mock isolation; explicitly not a real authentication boundary.
+- **Previous → new status:** BLOCKED → IN REVIEW (synthetic in-process negative path works, production HTTP/auth acceptance not verified).
+- **Requirement:** Direct PatchIt DB access/live rescore rejected with safe errors; no unintended mutation, positive risk/compliance claim or data exposure.
+- **Executed tests:** Node v22.16.0 `node --test --test-name-pattern='live integration|cross-tenant|unauthenticated' session-01-reference/test.mjs`, exit=0, expected 3 named tests, observed 3/3 PASS. Explicit rejected operations: LIVE_CONNECTOR_FORBIDDEN, RESCORE_FORBIDDEN, OPERATIONAL_MUTATION_FORBIDDEN; cross-tenant error TENANT_DENIED and role error ROLE_DENIED; no in-memory snapshot changed. Full suite earlier 18/18 PASS.
+- **Security/reporting:** Mock caller-supplied roles are test-only and cannot stand in for server-authenticated tenant permissions; no public port opened. No risk/compliance assertions.
+- **Decision/approvals:** DEC-2026-03 synthetic scope owner delegated. Real role policy and HTTP security will need real server tests before release.
+- **GitHub:** `work/gaugeit-phase-01`, parent `b12f643ab0aadca089b8d0694878c1bd88e618e4`; docs-only verification checkpoint, not proof of production DONE.
+- **Next:** JR-006 survey already DONE in this session; resume JR-007 specification against provisional schema.

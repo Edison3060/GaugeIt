@@ -8,7 +8,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-002 | Specify Leadership-only product boundary behavior | 01 | IN REVIEW | Provisional synthetic schema+contract; runtime demo tests to follow; authentic roles/producer still unverified | 2026-11-06T11:36:52.916Z |
 | JR-003 | Build Leadership-only product boundary component | 01 | IN REVIEW | Runnable synthetic-only in-process consumer and explicit forbidden live operations; no production server/auth | 2026-11-06T11:37:49.888Z |
 | JR-004 | Demonstrate Leadership-only product boundary expected output | 01 | IN REVIEW | Synthetic CLI demonstration: 3/10=30%, age 86400s, cutoff UTC, no compliance claims; 18 Node tests pass; API/browser unbuilt | 2026-11-06T11:38:38.245Z |
-| JR-005 | Exercise Leadership-only product boundary failure/abuse | 01 | BLOCKED | No signed runtime contract/testable API; DEC-2026-01; SESSION-01-READINESS.md | 2026-11-06T11:02:00Z |
+| JR-005 | Exercise Leadership-only product boundary failure/abuse | 01 | IN REVIEW | 3/3 targeted mock-boundary tests passed, no mutation; production auth/HTTP not verified | 2026-11-06T11:39:34.618Z |
 | JR-006 | Survey Consumer snapshot agreement | 01 | DONE | Dated source/consumer and PatchIt inventory; genuine fixture absent; SESSION-01-READINESS.md | 2026-11-06T11:03:00Z |
 | JR-007 | Specify Consumer snapshot agreement behavior | 01 | BLOCKED | Unsigned producer-owned version/fields/real sample; DEC-2026-02; SESSION-01-READINESS.md | 2026-11-06T11:04:00Z |
 | JR-008 | Build Consumer snapshot agreement component | 01 | BLOCKED | Missing producer-owned signed schema and runtime; DEC-2026-02; SESSION-01-READINESS.md | 2026-11-06T11:05:00Z |
