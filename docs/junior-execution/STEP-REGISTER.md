@@ -23,7 +23,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-017 | Specify Compliance and interpretive guardrails behavior | 02 | IN REVIEW | Versioned synthetic framework/control mapping protocol; mock reviewed and validated-denied states, unsigned review policy | 2026-11-06T13:40:11.451Z |
 | JR-018 | Build Compliance and interpretive guardrails component | 02 | IN REVIEW | Synthetic mock candidate/review mapping + 11 Node tests staged; V8 review/denial 5/5 PASS; no real control test | 2026-11-06T13:42:30.335Z |
 | JR-019 | Demonstrate Compliance and interpretive guardrails expected output | 02 | IN REVIEW | Exact committed compliance V8 9/9 mock candidate/review checks PASS; actual human review, DB/API/browser absent | 2026-11-06T13:44:45.364Z |
-| JR-020 | Exercise Compliance and interpretive guardrails failure/abuse | 02 | NOT STARTED | — | — |
+| JR-020 | Exercise Compliance and interpretive guardrails failure/abuse | 02 | IN REVIEW | Node24 GitHub Actions run 42227990047: 42/42 tests PASS, 0 failed; mock control validation/certification denied; real controls unsigned | 2026-11-06T13:49:25.461Z |
 | JR-021 | Survey Java backend and health | 03 | NOT STARTED | — | — |
 | JR-022 | Specify Java backend and health behavior | 03 | NOT STARTED | — | — |
 | JR-023 | Build Java backend and health component | 03 | NOT STARTED | — | — |

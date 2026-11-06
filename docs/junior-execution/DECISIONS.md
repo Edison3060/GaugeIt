@@ -73,3 +73,7 @@ _No JR execution-session decisions have yet been recorded._
 - **Why:** Review of a candidate crosswalk cannot establish control implementation or compliance. Tests cannot substitute human audit evidence.
 - **Alternatives:** Treat reviewed as compliant (unsafe, reject) or omit review lifecycle (less useful, reject).
 - **Approval:** PENDING compliance owner and reviewer, scope restricted to synthetic harness.
+
+### 2026-11-06 | DEC-2026-04/05 execution review | NOT AN OWNER OR COMPLIANCE SIGN-OFF
+- Synthetic reference Node 24 regression is 42/42 PASS at GitHub Actions run 42227990047, with known 6/12=50% privacy preview and explicitly no certification; 3/10 original synthetic sample withheld under test-only minimum group five.
+- This **does not** approve minimum cohort, roles, tenant namespace, retention, genuine PatchIt contract, actual control tests, framework edition, reviewer authority or report wording. DEC-2026-04 and DEC-2026-05 remain PENDING. Phase 01 accepted merge remains blocked. Recommendation unchanged: keep production exports and validated claims disabled until verified policy and control evidence.

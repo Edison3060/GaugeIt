@@ -27,3 +27,5 @@ jobs:
           node --test session-01-reference/test.mjs session-02-reference/test.mjs
       - name: Known-value output demo
         run: node session-02-reference/demo.mjs
+      - name: Synthetic compliance review demo (no certification)
+        run: node session-02-reference/compliance-demo.mjs
