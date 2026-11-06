@@ -30,3 +30,9 @@ This is review material, not a finalized API, formal schema, tenant policy or im
 *Success contract, pending owner:* a tenant-authorized viewer sees a sourced periodic summary, metric population and denominator, explicit source-cutoff age, method and limitations; no live data promise. *Synthetic example only:* **3 distinct affected eligible assets out of 10 distinct eligible assets => 30%**, provided the exact asset population, counting unit and window are signed. This is **not** a PatchIt sample, approved metric or executed test. Zero eligible assets gives N/A (not 0%). Unknown period, missing source cutoff, unknown version, unsupported measure semantics, unauthorized tenant and proposed direct DB/live scoring must deny or remain unreportable. Never treat a vulnerability as proof of control failure.
 
 **Unmet acceptance:** owner and reviewer signatures; genuine PatchIt sample; compiled server; exact API/browser response, authentication and numerical regression tests. DEC-2026-01 asks approval to finish this step.
+
+## JR-003: BLOCKED acceptance evidence
+- **Requirement:** Implement only approved service/API/presentation, immutable snapshots and server-side calculations; build and narrow tests compile.
+- **Why blocked:** No signed JR-002 report/interface contract or application runtime exists; implementing a service now would select owner-reserved policy.
+- **Expected versus observed:** Expected source compilation and API tests; observed backend/frontend absent, no executable app; command not run/no exit code.
+- **Security/rollback:** No runtime behavior or source data changed; no accepted live feature exists; later revert proposed code after approval if a regression appears.

@@ -44,3 +44,18 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Blocker → resolution or outstanding prerequisite:** A signed report model, tenant authorization and denominator definitions do not exist. Prepared unsigned typed interface draft and negative-case matrix.
 - **GitHub:** work/gaugeit-phase-01, parent checkpoint `a4d4b0c9fdcc763fd5eae4ba463e2cc5a2bb00ed`; this JR checkpoint SHA in next follow-up.
 - **Learning / next eligible JR:** JR-003, blocked on JR-002 signature.
+
+### 2026-11-06T11:00:00Z | Session 01 | JR-002 checkpoint SHA follow-up
+- **GitHub verified:** `63cfc2a2f601434704a60e572adbc010cf244f0b` contains the prior JR checkpoint.
+
+### 2026-11-06T11:00:00Z | Session 01 | JR-003 | BLOCKED
+- **What / affected files:** Assessed and recorded JR-003 requirements in SESSION-01-READINESS.md and tracking files.
+- **Why / method:** No signed JR-002 report/interface contract or application runtime exists; implementing a service now would select owner-reserved policy.
+- **Previous → new status:** NOT STARTED → BLOCKED.
+- **Exact requirement:** Implement only approved service/API/presentation, immutable snapshots and server-side calculations; build and narrow tests compile.
+- **Observed evidence:** Expected source compilation and API tests; observed backend/frontend absent, no executable app; command not run/no exit code.
+- **Security / reporting semantics:** No invented metrics, no unsanctioned tenant access, no real-time PatchIt connection, no compliance certification; source cutoff and ratio definitions required before outputs.
+- **Decision / owner approval:** DEC-2026-01 PENDING. Reviewer: Builder Lead self-assessment; no owner/independent sign-off.
+- **Blocker → resolution or outstanding prerequisite:** No signed JR-002 report/interface contract or application runtime exists; implementing a service now would select owner-reserved policy.
+- **GitHub:** work/gaugeit-phase-01, parent checkpoint `63cfc2a2f601434704a60e572adbc010cf244f0b`; this JR checkpoint SHA in next follow-up.
+- **Learning / next eligible JR:** JR-004 assessment, runtime blocked.
