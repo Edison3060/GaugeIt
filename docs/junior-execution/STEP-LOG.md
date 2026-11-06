@@ -333,3 +333,13 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Research:** 2026-11-06 official https://github.com/actions/setup-node (v7 Node 24) and https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax (least privilege contents:read). Supported non-deployment checks.
 - **Status:** NOT STARTED → IN REVIEW, not full persisted/API/browser or approved producer/consumer result; self-reviewed by Lead. Rollback remove synthetic demo and workflow.
 - **GitHub:** work/gaugeit-phase-01, previous SHA e2d2bc6b4998ec4a99cfbcbf7a2ea18d86b2be0a; own SHA in JR-014 commit. Next JR-015.
+
+### 2026-11-06T13:38:55.210Z | Session 02 | JR-015 | IN REVIEW
+- **Requirement:** Exercise tiny cohort, sensitive identifier and unauthenticated export failures, no client data leaks or unintended mutation.
+- **What/why:** Evaluated existing committed governance/consumer against suppressed cohorts and all mock auth/export denial paths. Added standalone README and reproducibility notes; retained no real client data.
+- **Executed:** V8 exact GitHub-fetched module source with ASCII Buffer and clone shims, 19/19 assertions PASS (original 3/10 suppressed, 4/2, 10/6 complement, 10/10, zero denominator, stale/future, missing policy/threshold, wrong tenant/no actor/no role, export, asset IDs, retention, injected asset/email not reflected, empty source, no mutation). Expected each denial code/status, observed the same. These are actual in-process JS checks, **NOT Node test runner, authenticated HTTP or production security validation**.
+- **CI:** GitHub Actions runs listing checked after JR-014 push, **0 runs**. No CI pass is claimed. Node tests in session-02-reference/test.mjs committed but not yet executed by runner.
+- **Risk:** Caller-controlled mock actor can be forged, so cannot expose real data; no privacy/retention approval, no real producer compatibility. No certification or risk claims.
+- **Status:** NOT STARTED → IN REVIEW, real security acceptance and signed owner policy pending DEC-2026-04 / INT-001.
+- **Review/rollback:** Lead checked negative paths and no mutation, reference-only README reversible.
+- **GitHub:** branch work/gaugeit-phase-01, parent 9e473d3d940791cfad0dafebb72ff0a13770d8f7, checkpoint JR-015 SHA in commit history. Next JR-016.
