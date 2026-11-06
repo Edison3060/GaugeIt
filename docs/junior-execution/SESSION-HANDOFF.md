@@ -48,3 +48,5 @@ Owner approved the two recommendations as **operating approaches**. This does no
 2026-11-06T11:39:34.618Z: JR-005 IN REVIEW, mock boundary negative-path 3/3 PASS exit=0; direct database/live rescore/ticket mutation rejected in-process, but HTTP auth not built. JR-006 previously DONE; next new action JR-007.
 
 2026-11-06T11:40:07.548Z: JR-007 IN REVIEW, synthetic schema validator 5/5 and Node targeted 3/3 PASS exit 0. Actual PatchIt versioned payload and signed contract still unavailable; proceed JR-008 consumer verification.
+
+2026-11-06T11:40:31.947Z: JR-008 IN REVIEW; provisional in-memory import component targeted 4/4 PASS exit 0 (idempotency, conflict, overlap, tenant mock). Not the production importer; next JR-009.

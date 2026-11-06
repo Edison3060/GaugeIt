@@ -241,3 +241,14 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Research:** https://json-schema.org/draft/2020-12/ and https://json-schema.org/draft/2020-12/json-schema-validation (checked 2026-11-06): format may be annotation; semantic UTC checks also in code.
 - **GitHub:** `work/gaugeit-phase-01`, previous SHA `c5c5a2dc0852a45290d46fffc1ef6dd2bd7996ce`; docs-only schema evidence review checkpoint.
 - **Next:** JR-008 verify the concrete in-memory consumer.
+
+### 2026-11-06T11:40:31.947Z | Session 01 resumed | JR-008 | IN REVIEW
+- **What / files:** Verified concrete `session-01-reference/consumer.mjs` and fixtures, introduced at JR-003; importer validates provisional schema fields, preserves immutable parsed clone per snapshot ID and reports data without overwriting source totals.
+- **Why / method:** With upstream absent, implement a bounded in-process adapter independently, preserving offline-only and clearly rejecting any genuine unreviewed producer data. Real Spring Boot/PostgreSQL importer belongs to later phases.
+- **Previous → new status:** BLOCKED → IN REVIEW (synthetic implementation works; application backend and producer contracts are not accepted).
+- **Requirement:** Implement consumer service with exact schema validation, immutable snapshot, tenant-scoped import and tested build.
+- **Observed evidence:** Node v22.16.0 `node --check session-01-reference/consumer.mjs` exit=0; `node --test --test-name-pattern='idempotent|same snapshot|period overlap|cross-tenant' session-01-reference/test.mjs` expected 4/4 PASS, observed 4/4 PASS exit=0. Identical+reordered reimport => duplicate, same ID changed value => SNAPSHOT_CONFLICT and original percent still 30, overlapping window => OVERLAPPING_WINDOW, cross-tenant mock actor => TENANT_DENIED. Full suite 18/18 PASS.
+- **Security/reporting:** In-process mock actor is NOT server authentication; no HTTP endpoint was created and no sensitive real payload accepted. Size limited to 8192 bytes in reference, not formal production upload limit. Local in-memory store is not audited durable PostgreSQL.
+- **Owner/decision:** DEC-2026-03 allowed the provisional model; producer compatibility and signed policies remain integration acceptance review.
+- **GitHub:** `work/gaugeit-phase-01`, parent `6522633f7cadf9e63a16ea7c6c8b59ba0b639e7d`; verification-only JR-008 checkpoint.
+- **Next:** JR-009 demonstrate normal producer-shaped synthetic output.

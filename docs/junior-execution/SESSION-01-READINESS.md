@@ -122,3 +122,6 @@ Node v22.16.0, `node --test --test-name-pattern='live integration|cross-tenant|u
 
 ## JR-007 resumed schema evidence
 Draft 2020-12 provisional schema; `jsonschema` 4.26.0 `check_schema` passed; valid fixture A and zero fixture B accepted; altered unknown version/missing cutoff/unknown method rejected: 5/5 expected outcomes, exit 0. Node schema/unknown method/missing cutoff targeted cases 3/3 PASS exit 0. These are synthetic fixtures, not genuine producer approval. JR-007 IN REVIEW.
+
+## JR-008 resumed importer verification
+In-memory synthetic-only consumer already committed from JR-003. `node --check` exit 0; targeted Node idempotency/conflict/overlap/tenant tests expected 4/4 observed 4/4 PASS exit 0. No real PATCHIT export or authenticated HTTP import, PostgreSQL migration or production build; JR-008 IN REVIEW.
