@@ -16,9 +16,9 @@
 | Real PatchIt producer | Main `7720806e3384574f07ae3713f75220aa4183b90e`, 48 tracked planning/config files; no source or genuine posture JSON fixture |
 | Tests and numerical evidence | 7/7 read-only GaugeIt GitHub tree inventory assertions PASS and 8/8 final GitHub documentation/history consistency assertions PASS; PatchIt tree survey confirms no source fixture. No numerical/API/DB/browser/security/regression/Maven/npm/CI tests executed. Conditional 3/10=30% is NOT an application output |
 | Contract/schema/migration/source changes | No functional changes or approved contract. Unsigned candidate tables in SESSION-01-READINESS.md; no schema implemented |
-| Owner decisions | DEC-2026-01 for periodic leadership shell/roles and DEC-2026-02 for producer/consumer snapshot schema, denominators, cutoff/version/method/tenant approval; BOTH PENDING |
+| Owner decisions | DEC-2026-01 offline read-only shell approach and DEC-2026-02 producer-first contract process APPROVED by owner on 2026-11-06; specific roles/tenant/privacy, reporting population/denominators/cutoff and real producer-owned JSON schema/fixture still PENDING |
 | Master Prompt operating phase | Handoff, Session 01 10/10 assessed with blocked implementation work |
-| Exact next safe action | Request owner approval and a real PatchIt producer contract/fixture; then **resume Session 01** at JR-002 and JR-007, followed by dependent build/tests. No Session 02 yet |
+| Exact next safe action | Get real PatchIt schema/export and signed details for tenant roles, privacy, populations/denominators, method and freshness; then **resume Session 01** at JR-002 and JR-007 and dependent tests. No Session 02 yet |
 | Sign-off | Pending owner review |
 
 ## Complete resumption steps
@@ -34,3 +34,6 @@ Governance-only commits; revert a checkpoint commit if the draft/decision packet
 - JR-010 checkpoint: `2e540b0cab1a28d8eec9943786ad6e465dc609b7`. Ten sequential JR-labelled commits verified; separate closing documentation-audit commit is this file's current commit (see branch HEAD). No branch merge or PR.
 - Verified official sources on 2026-11-06: https://json-schema.org/specification, https://json-schema.org/draft/2020-12/json-schema-validation, https://api-security.owasp.org/editions/2023/en/0x11-t10/ . Relevant only to recommended future schema/tenant/size safeguards, not accepted application implementation.
 - Direct GitHub checks found **zero** workflow runs or commit status checks at intake. No CI workflow exists in tracked repository. No code/migrations/tenant data were modified.
+
+## Owner instruction after Session 01 (2026-11-06)
+Owner approved the two recommendations as **operating approaches**. This does not supply unknown role, tenant, metric, denominator, privacy, cutoff, overlap or producer-schema fields, and does not prove implementation. JR-001 and JR-006 remain DONE surveys; JR-002–JR-005 and JR-007–JR-010 remain BLOCKED. PatchIt main remains planning-only. No new JR attempted, no app source committed, no PR, no deployment or phase merge. This follow-up is committed after the ten JR checkpoints. STOP at the JR-010 session boundary, no Session 02 until separately authorized and the first session's blockers are resolved.

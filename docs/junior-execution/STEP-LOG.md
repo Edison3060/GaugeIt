@@ -175,3 +175,13 @@ _None. The roadmap and initial scaffolding do not establish tests or completed J
 - **Approach and alternatives:** Recommend producer-owned signed Draft 2020-12 contract **only if PatchIt accepts it** versus inventing GaugeIt schema or treating JSON `format` annotation alone as all validation. A parser must separately enforce date/time UTC and tenant/source semantics. See DEC-2026-02. No dependency selected or upgraded this session.
 - **Reviewer/security:** Builder Lead self-reviewed; no owner/producer signature, no secrets or real customer fixture accessed, no deployment.
 - **Handoff:** Two surveys DONE, eight steps BLOCKED; request DEC-2026-01/02 and genuine PatchIt fixture, then resume Session 01. Stop before Session 02.
+
+### 2026-11-06 | Session 01 after JR-010 | Explicit owner decision, no status inflation
+- **What:** Recorded owner agreement with DEC-2026-01's conservative reporting shell and DEC-2026-02's producer-first contract process, updated owner-decision ledger, readiness and self-contained handoff.
+- **Why:** Owner authorization of a method is not a signed producer schema or permission to invent report access, source cutoff, populations, denominators, freshness thresholds or privacy policy.
+- **Previous → new:** Both decision *approaches* pending → approved; all JR statuses remain JR-001/JR-006 DONE surveys and JR-002–JR-005/JR-007–JR-010 BLOCKED.
+- **Acceptance / observed:** No source/schema/test fixture emerged: PatchIt main `7720806e3384574f07ae3713f75220aa4183b90e` contains 48 files but no producer app/export. No GaugeIt backend/frontend/CI exists. Expected genuine producer samples, signed metrics and executed HTTP/auth/numerical tests; observed absent, commands not runnable, no exit codes. Do not count documentation inspection as application security validation.
+- **Security/reporting:** Do not expose a public endpoint or unscoped report. Do not claim currency, safety or certification from a hypothetical snapshot. No customer data, app state, other repositories or production changed.
+- **Decision:** Owner authorization exact quote: "Do what you recommend, then proceed until the step you are supposed to." Residual data/tenant/role approvals remain pending.
+- **GitHub:** `work/gaugeit-phase-01`, previous pushed SHA `1a86580bede1f98bb78f9ec8e9fb79274e2ef97b`; decision follow-up SHA is the branch commit containing this entry. No PR or phase merge.
+- **Next:** Remain within Session 01 until JR-002 and JR-007 can receive real signed inputs, then build/test dependent steps. JR-010 is the maximum selected range. STOP before JR-011.
