@@ -50,3 +50,10 @@ INT-002 remains PROVISIONAL. Source: `GaugeIt - Product Spec.md`, original JR-01
 
 ### INT-001/INT-002 latest verified local synthetic evidence, 2026-11-06T13:50:56.814Z
 - JR-020 commit `48addeced4069c494862bf5e808c5181dee989f1` and CI run https://github.com/Edison3060/GaugeIt/actions/runs/42228640514, job 127928500868, Node 24 **42/42 PASS** with numerical 6/12=50% and compliance candidate/reviewed NOT_ASSESSED; does NOT upgrade either entry to CONFIRMED. Must replace with genuine PatchIt and real control reviewer verified evidence before release.
+
+### INT-003 | PROVISIONAL | JR-027–030 | Isolated PostgreSQL schema for synthetic PatchIt aggregates
+- **Ground truth:** GaugeIt phase-02 backend and Flyway plan; genuine PatchIt producer schema/export still absent. Earlier INT-001 `gaugeit.patchit.provisional.0` mock 3/10 valid fixture, 2026-01-01..2026-04-01 period, cutoff 2026-04-02, 2 excluded. No producer source accepted.
+- **Assumed contract:** non-null UUID tenant, snapshotId per-tenant, source namespace/version/revision, 64-hex SHA256, UTC instants start inclusive/end exclusive/cutoff and received time, methodId distinct-assets-v0, eligible/affected/excluded BIGINT; synthetic-only v0 allowed. No direct network/shared DB or sensitive raw JSON. Mapping candidate/reviewed and fictional evidence refs, no validation/certification.
+- **Boundary:** PostgreSQL V1 + future importer adapter (Phase 04); no cross-app calls, independent DB; app authentication Phase 03.
+- **Fixtures/tests:** docs/backend/SNAPSHOT-DB-CONTRACT.md synthetic-q1; real Postgres16 CI migration tests will run JR-028–030, results tracked in step log. Actual PatchIt interoperability: **PENDING**, local test never confirms real producer.
+- **Reconcile:** PatchIt producer field ownership, evidence byte hashes, source cutoff, population/method and tenant contract; swap version checks via new migration; approved privacy, authorization, control evidence and retention. Owners PatchIt producer / GaugeIt consumer and compliance reviewers. Status PROVISIONAL.
