@@ -1,7 +1,7 @@
 # GaugeIt Session 03 live handoff
 
 - Recorded UTC: 2026-11-07T04:26:46.257Z; controller claimed Session 03 (JR-021–030), work branch `work/gaugeit-phase-02` STACKED on unmerged `work/gaugeit-phase-01`; no PR/merge or deployment.
-- Last assessed: JR-027 IN REVIEW; typed provisional PostgreSQL contract committed; SQL migration/tests follow. Prior JR-025 CI outcome to recheck. No backend source in inherited tree; Java 21 available locally, Maven/PostgreSQL/Docker not locally available. Real CI must compile backend with a PostgreSQL service.
+- Last assessed: JR-028 IN REVIEW; PostgreSQL Flyway V1 and integration schema-presence test committed, CI pending. JR-025 negative CI to recheck. No backend source in inherited tree; Java 21 available locally, Maven/PostgreSQL/Docker not locally available. Real CI must compile backend with a PostgreSQL service.
 - Remaining current-session work: JR-022–025 Java bootstrap/health contract, implementation and positive/negative tests; JR-026–030 PostgreSQL Flyway schema inventory, spec, migration, repeated/idempotent and adversarial verification. Update register/log/handoff and push separate checkpoint for each JR.
 - Phase 01: 4 survey DONE, 16 IN REVIEW. Producer schema, tenant/roles, privacy and compliance approvals NOT signed; synthetic Node CI 42/42 only. Never claim production readiness. Use offline provisional data, DB isolated, release gates remain.
-- Next exact task: JR-028 (implement Flyway V1 and associated DB test cases). Next-session controller must NOT advance until JR-030 assessed and all checkpoints pushed.
+- Next exact task: JR-029 (repeat migration + known-value persisted fixture tests). Next-session controller must NOT advance until JR-030 assessed and all checkpoints pushed.
