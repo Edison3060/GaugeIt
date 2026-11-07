@@ -32,7 +32,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-026 | Survey PostgreSQL Flyway schema | 03 | DONE | 2026-11-07 GitHub migration directory GET 404; Boot4.1.2 pom Flyway+PostgreSQL16 declared, no V1 SQL/data model; Phase01 source contract unsigned; inventory only | 2026-11-07T04:30:49.864Z |
 | JR-027 | Specify PostgreSQL Flyway schema behavior | 03 | IN REVIEW | docs/backend/SNAPSHOT-DB-CONTRACT.md: typed tenant/immutable snapshot/provenance+period+denominator and candidate/reviewed mappings, synthetic version only; real producer/auth policy unsigned | 2026-11-07T04:31:53.966Z |
 | JR-028 | Build PostgreSQL Flyway schema component | 03 | IN REVIEW | V1__gaugeit_aggregate_baseline.sql synthetic-only tenant/snapshot/composite FK/immutability/controls; @SpringBootTest schema-presence added; Maven/PG CI pending | 2026-11-07T04:32:42.095Z |
-| JR-029 | Demonstrate PostgreSQL Flyway schema expected output | 03 | NOT STARTED | — | — |
+| JR-029 | Demonstrate PostgreSQL Flyway schema expected output | 03 | IN REVIEW | SnapshotPersistenceTest.java positive SQL fixture 3/10=30%, exact UTC cutoff, distinct tenant same ID, repeat Flyway no-op; actual Postgres CI pending | 2026-11-07T04:33:19.288Z |
 | JR-030 | Exercise PostgreSQL Flyway schema failure/abuse | 03 | NOT STARTED | — | — |
 | JR-031 | Survey Snapshot and metrics domain model | 04 | NOT STARTED | — | — |
 | JR-032 | Specify Snapshot and metrics domain model behavior | 04 | NOT STARTED | — | — |
