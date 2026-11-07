@@ -118,7 +118,8 @@ class SnapshotConstraintsTest {
         jdbc.execute("CREATE SCHEMA " + schema);
         try {
             Flyway isolated = Flyway.configure().dataSource(dataSource).schemas(schema)
-                .defaultSchema(schema).locations("classpath:db/migration").load();
+                .defaultSchema(schema).locations("classpath:db/migration")
+                .ignoreMigrationPatterns(new String[0]).load();
             isolated.migrate();
             jdbc.update("INSERT INTO " + schema + """
                 .flyway_schema_history (installed_rank, version, description, type, script,

@@ -1,7 +1,7 @@
 name: Synthetic reference regressions (not production acceptance)
 on:
   push:
-    branches: [work/gaugeit-phase-01]
+    branches: [work/gaugeit-phase-01, work/gaugeit-phase-02]
   pull_request:
 permissions:
   contents: read
