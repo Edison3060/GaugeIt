@@ -29,7 +29,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-023 | Build Java backend and health component | 03 | IN REVIEW | Boot4.1.2 pom/Java entry point/db-required properties/health-only Actuator/Node-free Postgres16 CI added; static 6/6, Maven build pending Actions; no owner approval | 2026-11-07T04:28:16.844Z |
 | JR-024 | Demonstrate Java backend and health expected output | 03 | IN REVIEW | Actual Actions 42338611617 on 8f27e58: Maven verify BUILD SUCCESS 1 test/0 failures; Postgres16 startup; localhost /actuator/health/readiness UP and /health UP; no snapshot sample/persisted API | 2026-11-07T04:29:48.032Z |
 | JR-025 | Exercise Java backend and health failure/abuse | 03 | IN REVIEW | backend/scripts/verify-fail-closed.sh CI negative missing/unreachable datasource with explicit nonzero/no Started/no timeout; CI outcome pending; no prod mutation | 2026-11-07T04:30:21.066Z |
-| JR-026 | Survey PostgreSQL Flyway schema | 03 | NOT STARTED | — | — |
+| JR-026 | Survey PostgreSQL Flyway schema | 03 | DONE | 2026-11-07 GitHub migration directory GET 404; Boot4.1.2 pom Flyway+PostgreSQL16 declared, no V1 SQL/data model; Phase01 source contract unsigned; inventory only | 2026-11-07T04:30:49.864Z |
 | JR-027 | Specify PostgreSQL Flyway schema behavior | 03 | NOT STARTED | — | — |
 | JR-028 | Build PostgreSQL Flyway schema component | 03 | NOT STARTED | — | — |
 | JR-029 | Demonstrate PostgreSQL Flyway schema expected output | 03 | NOT STARTED | — | — |
