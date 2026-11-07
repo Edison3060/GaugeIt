@@ -12,3 +12,6 @@ JR-021–025: Java backend/start/readiness, including database-fail-closed behav
 
 ## JR-024 real normal path, 2026-11-07T04:29:48.032Z
 - GitHub Actions run 42338611617 on `8f27e58`: Java 21 + Boot 4.1.2 Maven verify BUILD SUCCESS, 1/1 JUnit; PostgreSQL 16 startup and health/readiness on loopback reports UP; unknown/env routes not exposed. Source: https://github.com/Edison3060/GaugeIt/actions/runs/42338611617 . No snapshot persisted, no real PatchIt, no UI or denominator comparison (in review).
+
+## JR-030 negative cases staged 2026-11-07T04:34:42.484Z
+- Isolated schema unknown applied Flyway V999, duplicate composite key, unapproved producer version, negative count, invalid period, UPDATE/DELETE immutable records, cross-tenant mapping and pseudo-validated mapping: 9 JUnit assertions staged. CI expected to run against ephemeral PostgreSQL 16. No production alterations; real source/auth/retention and phase gates remain outstanding.
