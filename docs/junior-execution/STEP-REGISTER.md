@@ -25,7 +25,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-019 | Demonstrate Compliance and interpretive guardrails expected output | 02 | IN REVIEW | Node24 compliance demo 42228640514: candidate/reviewed, certification NOT_ASSESSED; no human signoff | 2026-11-06T13:51:51.547Z |
 | JR-020 | Exercise Compliance and interpretive guardrails failure/abuse | 02 | IN REVIEW | Node24 CI 42228640514: 42/42 PASS, control validation/certification negative tests PASS; real controls unsigned | 2026-11-06T13:51:51.547Z |
 | JR-021 | Survey Java backend and health | 03 | DONE | 2026-11-07 inventory: phase-01 tree 83 items, no backend/pom.xml or Java/health; runtime Java 21.0.12, Maven/Docker/psql unavailable locally; Phase01 unaccepted, stacked branch; survey only | 2026-11-07T04:26:46.257Z |
-| JR-022 | Specify Java backend and health behavior | 03 | NOT STARTED | — | — |
+| JR-022 | Specify Java backend and health behavior | 03 | IN REVIEW | docs/backend/BOOT-HEALTH-CONTRACT.md: Boot4.1.2/Java21 typed env and Actuator readiness contract with missing-DB negative, but owner production/auth review unsigned; no real PatchIt fixture | 2026-11-07T04:27:26.975Z |
 | JR-023 | Build Java backend and health component | 03 | NOT STARTED | — | — |
 | JR-024 | Demonstrate Java backend and health expected output | 03 | NOT STARTED | — | — |
 | JR-025 | Exercise Java backend and health failure/abuse | 03 | NOT STARTED | — | — |

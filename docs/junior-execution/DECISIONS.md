@@ -77,3 +77,9 @@ _No JR execution-session decisions have yet been recorded._
 ### 2026-11-06 | DEC-2026-04/05 execution review | NOT AN OWNER OR COMPLIANCE SIGN-OFF
 - Synthetic reference Node 24 regression is 42/42 PASS at GitHub Actions run 42227990047, with known 6/12=50% privacy preview and explicitly no certification; 3/10 original synthetic sample withheld under test-only minimum group five.
 - This **does not** approve minimum cohort, roles, tenant namespace, retention, genuine PatchIt contract, actual control tests, framework edition, reviewer authority or report wording. DEC-2026-04 and DEC-2026-05 remain PENDING. Phase 01 accepted merge remains blocked. Recommendation unchanged: keep production exports and validated claims disabled until verified policy and control evidence.
+
+### DEC-2026-06 | 2026-11-07T04:27:26.975Z | Provisional backend version and readiness scope (JR-022)
+- **Recommended and selected for reversible development:** Java 21, Spring Boot 4.1.2 GA, Boot-managed Flyway/JDBC, PostgreSQL 16; bind localhost by default and expose only Actuator health/readiness with JDBC included. Build on stacked phase branch, never accept Phase 01 gate by implication.
+- **Why:** published Boot 3.5.16 is last 3.5 OSS release (https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now); Boot 4.1.2 announced 2026-10-23 (https://spring.io/blog/2026/10/23/spring-boot-4-1-2-available-now). Avoid unmaintained base when starting new backend; Boot 4 is a deliberate candidate divergence from old spec, pending owner build stack approval.
+- **Alternatives rejected for this phase:** Boot 3.5.16 EOL; unsupported release candidates; H2 substitution as proof of PostgreSQL schema; public/unauthenticated metrics API.
+- **Pending:** CI actual compile and database tests; owner ratification of stack, authenticated policy, infrastructure and production exposure, real PatchIt schema. JR-022 IN REVIEW, not signed approval.
