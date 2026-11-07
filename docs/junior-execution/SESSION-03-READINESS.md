@@ -9,3 +9,6 @@
 
 ## Scope
 JR-021–025: Java backend/start/readiness, including database-fail-closed behavior. JR-026–030: versioned PostgreSQL Flyway baseline schema with tenant-scoped immutable snapshot provenance and candidate/reviewed mappings; test new and repeated migration, duplicate identity and unknown schema version rejection.
+
+## JR-024 real normal path, 2026-11-07T04:29:48.032Z
+- GitHub Actions run 42338611617 on `8f27e58`: Java 21 + Boot 4.1.2 Maven verify BUILD SUCCESS, 1/1 JUnit; PostgreSQL 16 startup and health/readiness on loopback reports UP; unknown/env routes not exposed. Source: https://github.com/Edison3060/GaugeIt/actions/runs/42338611617 . No snapshot persisted, no real PatchIt, no UI or denominator comparison (in review).
