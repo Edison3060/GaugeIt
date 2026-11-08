@@ -92,3 +92,10 @@ _No JR execution-session decisions have yet been recorded._
 
 ### 2026-11-07T04:36:45.036Z | JR-030 migration validation correction to DEC-2026-07
 - Initial test run 42339075369 FAIL (13/14). Flyway default future migration exception would allow unexpected applied schema V999, inconsistent with specified fail-closed contract. Selected empty `spring.flyway.ignore-migration-patterns` (and isolated Flyway test override), retaining validation on migrate. Tradeoff: a DB with a newer migration cannot start an older binary; this is intentional until explicit controlled upgrade/rollback plan. No schema history tampering or repair command used. Need real CI confirmation, not accepted at commit time.
+
+
+### DEC-2026-08 | 2026-11-08T09:55:17.617Z | JR-032 | Explicit UTC-only synthetic domain V2
+- **Selected reversible design:** type immutable synthetic snapshots in Java records and persist `reporting_timezone='UTC'` through additive Flyway V2; reuse V1 tenant/scoped identity, provenance and counts; no raw producer data or authenticated API.
+- **Why:** Original v0 is UTC-only; explicit timezone keeps a source fact rather than relying on JVM default. Derived percentages N/A for zero denominator. Reject non-UTC rather than guessing offsets.
+- **Alternatives:** Store arbitrary timezones (not producer-approved); overwrite V1 (breaks applied migrations); dynamic customer JSON (privacy/release breach). Rejected.
+- **Pending:** Real PatchIt sample/producer signature, tenant authorization/retention and metric methodology approval. This is not product owner sign-off, PR approval or release authorization; JR-032 remains IN REVIEW.
