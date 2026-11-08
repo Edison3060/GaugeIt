@@ -89,3 +89,7 @@ INT-002 remains PROVISIONAL. Source: `GaugeIt - Product Spec.md`, original JR-01
 
 ### 2026-11-08T10:05:23.798Z | INT-004/JR-038 security boundary checkpoint
 - Local-only static HTTP contract exposes no real/synthetic metrics, denies snapshots (403). No PatchIt network call or source payload; only internal tenant-scoped JDBC repository persists synthetic test fixtures. Dockerfiles/Compose are provisional development, not producer interoperability or deployment acceptance. Test execution pending at push.
+
+
+### 2026-11-08T10:07:46.133Z | INT-004/JR-039 local Compose test scope
+- Added isolated ephemeral CI Docker Compose proof for static v0 contract and DB readiness, not a real PatchIt adapter. The snapshots HTTP endpoint remains forbidden. CI results pending; no signed producer schema, digest byte verification, owner privacy acceptance or actual customer database.

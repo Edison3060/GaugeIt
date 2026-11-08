@@ -65,3 +65,20 @@ jobs:
       - name: Verify missing and unreachable DB fail closed
         shell: bash
         run: bash backend/scripts/verify-fail-closed.sh
+
+  local-compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "true"
+      POSTGRES_DB: gaugeit_compose_ci
+      POSTGRES_USER: gaugeit_compose_ci
+      POSTGRES_PASSWORD: ci-ephemeral-only
+      POSTGRES_HOST_PORT: "15432"
+      GAUGEIT_HOST_PORT: "18080"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Render and run isolated loopback-only Compose, verify HTTP
+        run: bash backend/scripts/verify-local-compose.sh

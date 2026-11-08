@@ -42,7 +42,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-036 | Survey Local stack and backend contracts | 04 | DONE | Dated actual Compose/backend/web/CI inventory docs/backend/LOCAL-STACK-SURVEY.md; 4 static assertions, Docker unavailable, no public app security acceptance | 2026-11-08T10:01:23.954Z |
 | JR-037 | Specify Local stack and backend contracts behavior | 04 | IN REVIEW | docs/api/LOCAL-BACKEND-CONTRACT.md: fail-closed Compose secrets, localhost DB/backend, 1-100 page, bounded 400/403 errors; owner/real auth unsigned | 2026-11-08T10:03:23.666Z |
 | JR-038 | Build Local stack and backend contracts component | 04 | IN REVIEW | Loopback-only compose, mandatory env, nonroot Dockerfile, disabled production template, metadata-only API with 403 snapshots/400 invalid page; CI pending | 2026-11-08T10:05:23.798Z |
-| JR-039 | Demonstrate Local stack and backend contracts expected output | 04 | NOT STARTED | — | — |
+| JR-039 | Demonstrate Local stack and backend contracts expected output | 04 | IN REVIEW | Added isolated GitHub Compose job: config/loopback/health/200 metadata/403 snapshot/400 invalid; actual CI pending at commit, local Docker missing | 2026-11-08T10:07:46.133Z |
 | JR-040 | Exercise Local stack and backend contracts failure/abuse | 04 | NOT STARTED | — | — |
 | JR-041 | Survey User/role and session identity | 05 | NOT STARTED | — | — |
 | JR-042 | Specify User/role and session identity behavior | 05 | NOT STARTED | — | — |
