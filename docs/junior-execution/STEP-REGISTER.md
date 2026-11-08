@@ -37,7 +37,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-031 | Survey Snapshot and metrics domain model | 04 | DONE | 2026-11-08T09:54:03.886Z real phase-02 tree and V1 source survey; docs/backend/SNAPSHOT-MODEL-SURVEY.md; no producer/owner acceptance | 2026-11-08T09:54:03.886Z |
 | JR-032 | Specify Snapshot and metrics domain model behavior | 04 | IN REVIEW | Provisional typed snapshot/metrics V2 timezone contract docs/backend/SNAPSHOT-DOMAIN-CONTRACT.md; external signer/producer absent | 2026-11-08T09:55:17.617Z |
 | JR-033 | Build Snapshot and metrics domain model component | 04 | IN REVIEW | Java records/JDBC repository and Flyway V2 timezone, DomainValueTest; GitHub Java21/Postgres16 CI pending at checkpoint | 2026-11-08T09:56:56.016Z |
-| JR-034 | Demonstrate Snapshot and metrics domain model expected output | 04 | NOT STARTED | — | — |
+| JR-034 | Demonstrate Snapshot and metrics domain model expected output | 04 | IN REVIEW | New Java/Postgres16 JUnit roundtrip: 3/10, excluded2, UTC cutoff, tenant pages and zero N/A; CI not yet observed at commit | 2026-11-08T09:58:29.999Z |
 | JR-035 | Exercise Snapshot and metrics domain model failure/abuse | 04 | NOT STARTED | — | — |
 | JR-036 | Survey Local stack and backend contracts | 04 | NOT STARTED | — | — |
 | JR-037 | Specify Local stack and backend contracts behavior | 04 | NOT STARTED | — | — |

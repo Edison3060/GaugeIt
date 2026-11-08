@@ -73,3 +73,7 @@ INT-002 remains PROVISIONAL. Source: `GaugeIt - Product Spec.md`, original JR-01
 
 ### 2026-11-08T09:56:56.016Z | INT-004 implementation checkpoint JR-033 (PROVISIONAL)
 - Added Java immutable records, typed JDBC repository and additive Flyway V2 `reporting_timezone='UTC'`; no real producer adapter/import HTTP or digest byte verification. New DomainValueTest and CI Maven/Postgres pending at push. No external interoperability claimed. All policies and upstream contract remain PENDING.
+
+
+### 2026-11-08T09:58:29.999Z | INT-004 JR-034 test fixture evidence status
+- Three newly committed Postgres JDBC integration tests use synthetic IDs, method/version and UTC intervals only; expected 3/10=30%, 2 excluded, empty rate when eligible=0 and tenant-scoped reads. GitHub Actions execution PENDING at checkpoint; no real PatchIt exports or approved privacy threshold. Contract remains PROVISIONAL.
