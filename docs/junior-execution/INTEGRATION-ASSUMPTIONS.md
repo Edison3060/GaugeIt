@@ -85,3 +85,7 @@ INT-002 remains PROVISIONAL. Source: `GaugeIt - Product Spec.md`, original JR-01
 
 ### 2026-11-08T10:03:23.666Z | INT-004 JR-033–035 real local test reconciliation, STILL PROVISIONAL
 - Java21/Postgres16 Actions run 42469525492 job128696820029 `mvn -B -f backend/pom.xml verify` 24/24 PASS, synthetic 3/10, 2 excluded, UTC cutoff, zero N/A, tenant read scoping and invalid cases. Repaired V2 Flyway test; previous failures 42469326208 and 42469424258 retained. No authentic PatchIt bytes/source/hash match or real authorization/privacy approval. Future reconciliation unchanged.
+
+
+### 2026-11-08T10:05:23.798Z | INT-004/JR-038 security boundary checkpoint
+- Local-only static HTTP contract exposes no real/synthetic metrics, denies snapshots (403). No PatchIt network call or source payload; only internal tenant-scoped JDBC repository persists synthetic test fixtures. Dockerfiles/Compose are provisional development, not producer interoperability or deployment acceptance. Test execution pending at push.
