@@ -81,3 +81,7 @@ INT-002 remains PROVISIONAL. Source: `GaugeIt - Product Spec.md`, original JR-01
 
 ### 2026-11-08T09:59:59.531Z | INT-004 JR-035 validation and regression evidence
 - Real JR-033 CI run 42469326208 FAIL 15/16: fixed-rank Flyway negative test collided after additive V2; correction uses dynamic history rank in isolated throwaway schema. Added 5 JUnit negative cases for source fields/period, nonfinite decimal not representable, page bounds; CI rerun PENDING. Real producer schema/auth/privacy still PENDING, no external confirmation.
+
+
+### 2026-11-08T10:03:23.666Z | INT-004 JR-033–035 real local test reconciliation, STILL PROVISIONAL
+- Java21/Postgres16 Actions run 42469525492 job128696820029 `mvn -B -f backend/pom.xml verify` 24/24 PASS, synthetic 3/10, 2 excluded, UTC cutoff, zero N/A, tenant read scoping and invalid cases. Repaired V2 Flyway test; previous failures 42469326208 and 42469424258 retained. No authentic PatchIt bytes/source/hash match or real authorization/privacy approval. Future reconciliation unchanged.

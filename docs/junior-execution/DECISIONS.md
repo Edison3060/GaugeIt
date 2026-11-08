@@ -99,3 +99,10 @@ _No JR execution-session decisions have yet been recorded._
 - **Why:** Original v0 is UTC-only; explicit timezone keeps a source fact rather than relying on JVM default. Derived percentages N/A for zero denominator. Reject non-UTC rather than guessing offsets.
 - **Alternatives:** Store arbitrary timezones (not producer-approved); overwrite V1 (breaks applied migrations); dynamic customer JSON (privacy/release breach). Rejected.
 - **Pending:** Real PatchIt sample/producer signature, tenant authorization/retention and metric methodology approval. This is not product owner sign-off, PR approval or release authorization; JR-032 remains IN REVIEW.
+
+
+### DEC-2026-09 | 2026-11-08T10:03:23.666Z | JR-037 | Local-only Compose and fail-closed HTTP
+- **Selected:** replace old root Compose with backend/DB only, force local host 127.0.0.1 binds, required env, nonroot backend container, real CI Compose config/up. Keep /api/v1/contract metadata-only and snapshots 403 until authenticated tenant rights exist. Bound page 1–100/0–10000 and static error payloads.
+- **Why:** old public Postgres and public backend host mappings are unsafe; a synthetic database adapter must not become an unapproved dashboard API.
+- **Rejected:** publish 5432/8080 on all interfaces, retain nonexistent frontend placeholder, invent users/privacy policy or expose raw source aggregates. Separate production deployment remains forbidden.
+- **Pending:** actual Compose/HTTP CI and owner policy/signed producer, real security. Not production or human contract approval.
