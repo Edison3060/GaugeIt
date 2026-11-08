@@ -121,11 +121,15 @@ class SnapshotConstraintsTest {
                 .defaultSchema(schema).locations("classpath:db/migration")
                 .ignoreMigrationPatterns(new String[0]).load();
             isolated.migrate();
+            // Do not hard-code rank 2: additive V2 already occupies the next history row.
+            int nextRank = jdbc.queryForObject(
+                "SELECT COALESCE(MAX(installed_rank), 0) + 1 FROM " + schema + ".flyway_schema_history",
+                Integer.class);
             jdbc.update("INSERT INTO " + schema + """
                 .flyway_schema_history (installed_rank, version, description, type, script,
                 checksum, installed_by, execution_time, success)
-                VALUES (2, '999', 'unknown', 'SQL', 'V999__unknown.sql', 0, 'ci', 0, true)
-                """);
+                VALUES (?, '999', 'unknown', 'SQL', 'V999__unknown.sql', 0, 'ci', 0, true)
+                """, nextRank);
             assertThrows(FlywayException.class, isolated::validate);
         } finally {
             jdbc.execute("DROP SCHEMA " + schema + " CASCADE");

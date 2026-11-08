@@ -77,3 +77,7 @@ INT-002 remains PROVISIONAL. Source: `GaugeIt - Product Spec.md`, original JR-01
 
 ### 2026-11-08T09:58:29.999Z | INT-004 JR-034 test fixture evidence status
 - Three newly committed Postgres JDBC integration tests use synthetic IDs, method/version and UTC intervals only; expected 3/10=30%, 2 excluded, empty rate when eligible=0 and tenant-scoped reads. GitHub Actions execution PENDING at checkpoint; no real PatchIt exports or approved privacy threshold. Contract remains PROVISIONAL.
+
+
+### 2026-11-08T09:59:59.531Z | INT-004 JR-035 validation and regression evidence
+- Real JR-033 CI run 42469326208 FAIL 15/16: fixed-rank Flyway negative test collided after additive V2; correction uses dynamic history rank in isolated throwaway schema. Added 5 JUnit negative cases for source fields/period, nonfinite decimal not representable, page bounds; CI rerun PENDING. Real producer schema/auth/privacy still PENDING, no external confirmation.
