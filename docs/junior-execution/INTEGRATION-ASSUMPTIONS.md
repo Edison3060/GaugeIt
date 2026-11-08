@@ -69,3 +69,7 @@ INT-002 remains PROVISIONAL. Source: `GaugeIt - Product Spec.md`, original JR-01
 - **Assumption/version:** `gaugeit.patchit.provisional.0`, UTC-only timezone stored by V2, `distinct-eligible-assets-v0` counts and method, synthetic provenance SHA256 lower-hex provided by caller but not independently verified against source bytes yet. No percentage, privacy policy, or certification. Tenant UUID is local only.
 - **Replaceable boundary:** `domain/PostureSnapshot.java`, `MetricValue.java`, `repository/SnapshotRepository.java`, V2 Flyway. No network/shared DB. Tests planned `mvn -B -f backend/pom.xml verify` with Postgres16; actual results to append after CI. Invalid counts/period/version/timezone and cross-tenant ID must deny without mutation.
 - **Reconciliation:** PatchIt producer/consumer sign version/fields, timezone/offset semantics, digest verification and method/population, approved tenant auth/privacy/retention and new migration/adapter; responsible PatchIt/GaugeIt owners in Phases 03/04/08/12. **PROVISIONAL, interoperability PENDING**.
+
+
+### 2026-11-08T09:56:56.016Z | INT-004 implementation checkpoint JR-033 (PROVISIONAL)
+- Added Java immutable records, typed JDBC repository and additive Flyway V2 `reporting_timezone='UTC'`; no real producer adapter/import HTTP or digest byte verification. New DomainValueTest and CI Maven/Postgres pending at push. No external interoperability claimed. All policies and upstream contract remain PENDING.

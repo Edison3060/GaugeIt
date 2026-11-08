@@ -1,0 +1,92 @@
+package io.muzoo.ssc.gaugeit.repository;
+
+import io.muzoo.ssc.gaugeit.domain.MetricValue;
+import io.muzoo.ssc.gaugeit.domain.PostureSnapshot;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.UUID;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.stereotype.Repository;
+
+/**
+ * Internal synthetic-only persistence; intentionally NOT wired to an HTTP endpoint.
+ * Callers must authenticate/authorize tenants in Phase 03 before any production use.
+ */
+@Repository
+public class SnapshotRepository {
+    private static final int MAX_PAGE_SIZE = 100;
+    private static final int MAX_OFFSET = 10_000;
+    private final JdbcTemplate jdbc;
+    private final RowMapper<PostureSnapshot> mapper = (rs, rowNum) -> fromRow(rs);
+
+    public SnapshotRepository(JdbcTemplate jdbc) {
+        this.jdbc = Objects.requireNonNull(jdbc);
+    }
+
+    public void insert(PostureSnapshot snapshot) {
+        Objects.requireNonNull(snapshot);
+        if (snapshot.ingestedAt() != null) {
+            throw new IllegalArgumentException("Ingestion timestamp must be database-owned");
+        }
+        jdbc.update("""
+            INSERT INTO imported_snapshots (
+                tenant_id, snapshot_id, source_namespace, source_schema_version,
+                producer_revision, payload_sha256, reporting_start_utc, reporting_end_utc,
+                source_cutoff_utc, reporting_timezone, population_method_id,
+                eligible_assets, affected_assets, excluded_assets, synthetic
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            """,
+            snapshot.tenantId(), snapshot.snapshotId(), snapshot.sourceNamespace(),
+            snapshot.sourceSchemaVersion(), snapshot.producerRevision(), snapshot.payloadSha256(),
+            Timestamp.from(snapshot.reportingStartUtc()), Timestamp.from(snapshot.reportingEndUtc()),
+            Timestamp.from(snapshot.sourceCutoffUtc()), snapshot.reportingTimezone(),
+            snapshot.metrics().populationMethodId(), snapshot.metrics().eligibleAssets(),
+            snapshot.metrics().affectedAssets(), snapshot.metrics().excludedAssets(), true);
+    }
+
+    public Optional<PostureSnapshot> findById(UUID tenantId, String snapshotId) {
+        Objects.requireNonNull(tenantId, "tenantId");
+        if (snapshotId == null || snapshotId.isBlank()) throw new IllegalArgumentException("Invalid snapshotId");
+        List<PostureSnapshot> rows = jdbc.query("""
+            SELECT * FROM imported_snapshots WHERE tenant_id = ? AND snapshot_id = ?
+            """, mapper, tenantId, snapshotId);
+        return rows.stream().findFirst();
+    }
+
+    public List<PostureSnapshot> findPage(UUID tenantId, int limit, int offset) {
+        Objects.requireNonNull(tenantId, "tenantId");
+        validatePage(limit, offset);
+        return List.copyOf(jdbc.query("""
+            SELECT * FROM imported_snapshots
+            WHERE tenant_id = ?
+            ORDER BY ingested_at DESC, snapshot_id ASC
+            LIMIT ? OFFSET ?
+            """, mapper, tenantId, limit, offset));
+    }
+
+    public static void validatePage(int limit, int offset) {
+        if (limit < 1 || limit > MAX_PAGE_SIZE || offset < 0 || offset > MAX_OFFSET) {
+            throw new IllegalArgumentException("Pagination out of bounds");
+        }
+    }
+
+    private static PostureSnapshot fromRow(ResultSet rs) throws SQLException {
+        return new PostureSnapshot(
+            rs.getObject("tenant_id", UUID.class), rs.getString("snapshot_id"),
+            rs.getString("source_namespace"), rs.getString("source_schema_version"),
+            rs.getString("producer_revision"), rs.getString("payload_sha256").trim(),
+            rs.getTimestamp("reporting_start_utc").toInstant(),
+            rs.getTimestamp("reporting_end_utc").toInstant(),
+            rs.getTimestamp("source_cutoff_utc").toInstant(),
+            rs.getString("reporting_timezone"),
+            new MetricValue(rs.getString("population_method_id"), rs.getLong("eligible_assets"),
+                rs.getLong("affected_assets"), rs.getLong("excluded_assets")),
+            rs.getTimestamp("ingested_at").toInstant()
+        );
+    }
+}
