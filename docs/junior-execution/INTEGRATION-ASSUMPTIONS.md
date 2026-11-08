@@ -93,3 +93,7 @@ INT-002 remains PROVISIONAL. Source: `GaugeIt - Product Spec.md`, original JR-01
 
 ### 2026-11-08T10:07:46.133Z | INT-004/JR-039 local Compose test scope
 - Added isolated ephemeral CI Docker Compose proof for static v0 contract and DB readiness, not a real PatchIt adapter. The snapshots HTTP endpoint remains forbidden. CI results pending; no signed producer schema, digest byte verification, owner privacy acceptance or actual customer database.
+
+
+### 2026-11-08T10:09:36.986Z | INT-004 JR-040 fail-closed Compose security assertions (execution pending)
+- CI-only missing secrets and port-conflict test plus oversized query envelopes and source-row count=0 added; no data import method enabled. On real source signatures and owner auth/privacy approval still PENDING, local CI will not upgrade interoperability from PROVISIONAL.
