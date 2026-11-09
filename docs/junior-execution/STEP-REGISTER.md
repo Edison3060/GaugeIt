@@ -45,7 +45,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-039 | Demonstrate Local stack and backend contracts expected output | 04 | IN REVIEW | IN REVIEW Compose stack config/up success and HTTP 200 readiness+contract, 403 snapshots, no public DB; 42470235415 local-compose job 128699060896 PASS | 2026-11-08T10:14:57.918Z |
 | JR-040 | Exercise Local stack and backend contracts failure/abuse | 04 | IN REVIEW | IN REVIEW 42470235415 job 128699060896 PASS: 3 missing creds, occupied DB port, 7 invalid/huge page 400 <=256B, snapshots denied and zero row mutation | 2026-11-08T10:14:57.918Z |
 | JR-041 | Survey User/role and session identity | 05 | DONE | Actual Phase02 source inventory; docs/security/AUTH-SURVEY.md; pending owner policy and real auth acceptance | 2026-11-09T18:26:14.099Z |
-| JR-042 | Specify User/role and session identity behavior | 05 | NOT STARTED | — | — |
+| JR-042 | Specify User/role and session identity behavior | 05 | IN REVIEW | Unsigned provisional docs/security/AUTH-CONTRACT.md; no owner tenant, account and session approvals or authentic PatchIt fixture | 2026-11-09T18:27:43.688Z |
 | JR-043 | Build User/role and session identity component | 05 | NOT STARTED | — | — |
 | JR-044 | Demonstrate User/role and session identity expected output | 05 | NOT STARTED | — | — |
 | JR-045 | Exercise User/role and session identity failure/abuse | 05 | NOT STARTED | — | — |
