@@ -51,7 +51,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-045 | Exercise User/role and session identity failure/abuse | 05 | IN REVIEW | Added anonymous/stale cookie/CSRF/bad-password/forbidden report negative MockMvc cases; runtime CI pending | 2026-11-09T18:31:11.981Z |
 | JR-046 | Survey Tenant scoping and object authorization | 05 | DONE | Actual V1/V3 composite tenant FK, SnapshotRepository, principal and missing reports inventory in docs/security/TENANT-SURVEY.md | 2026-11-09T18:33:32.769Z |
 | JR-047 | Specify Tenant scoping and object authorization behavior | 05 | IN REVIEW | Unsigned docs/security/TENANT-CONTRACT.md, current-membership revalidation and test-only preview/API denial matrix | 2026-11-09T18:34:50.205Z |
-| JR-048 | Build Tenant scoping and object authorization component | 05 | NOT STARTED | — | — |
+| JR-048 | Build Tenant scoping and object authorization component | 05 | IN REVIEW | TenantGuard DB membership recheck, disabled default synthetic snapshot/mapping preview, denied reports; CI pending owner policy unsigned | 2026-11-09T18:36:58.017Z |
 | JR-049 | Demonstrate Tenant scoping and object authorization expected output | 05 | NOT STARTED | — | — |
 | JR-050 | Exercise Tenant scoping and object authorization failure/abuse | 05 | NOT STARTED | — | — |
 | JR-051 | Survey CSRF, rate and export constraints | 06 | NOT STARTED | — | — |
