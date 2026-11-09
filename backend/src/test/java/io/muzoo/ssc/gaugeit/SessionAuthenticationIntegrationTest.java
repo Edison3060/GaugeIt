@@ -110,4 +110,19 @@ class SessionAuthenticationIntegrationTest {
         assertFalse(session.isInvalid(), "Missing CSRF must not revoke session");
         mvc.perform(get("/api/v1/auth/session").session(session)).andExpect(status().isOk());
     }
+
+    @Test @Transactional
+    void previewIsDisabledByDefaultEvenForValidMember() throws Exception {
+        UUID tenant = UUID.randomUUID();
+        String username = member(tenant, "CISO", true);
+        var loggedIn = mvc.perform(post("/login").with(csrf())
+            .param("username", username).param("password", "local-synthetic-password"))
+            .andReturn();
+        MockHttpSession session = (MockHttpSession) loggedIn.getRequest().getSession(false);
+        assertNotNull(session);
+        mvc.perform(get("/api/v1/tenants/" + tenant + "/snapshots").session(session))
+            .andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/tenants/" + tenant + "/mappings").session(session))
+            .andExpect(status().isForbidden());
+    }
 }

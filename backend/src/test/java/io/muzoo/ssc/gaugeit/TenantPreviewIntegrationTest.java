@@ -125,4 +125,58 @@ class TenantPreviewIntegrationTest {
         mvc.perform(get("/api/v1/tenants/" + a + "/mappings").session(session))
             .andExpect(status().isForbidden());
     }
+
+    @Test @Transactional
+    void guessedForeignTenantAndObjectIdsNeverExposeOrMutateData() throws Exception {
+        UUID a = tenant(), b = tenant();
+        snapshot(a, "a-only", 10, 3, 2);
+        snapshot(b, "b-secret", 12, 6, 1);
+        UUID bMapping = reviewed(b, "b-secret");
+        String username = user(a, "CISO");
+        MockHttpSession session = login(username);
+        int before = jdbc.queryForObject("SELECT count(*) FROM imported_snapshots", Integer.class);
+
+        mvc.perform(get("/api/v1/tenants/" + b + "/snapshots").session(session))
+            .andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/tenants/" + b + "/mappings").session(session))
+            .andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/tenants/" + b + "/reports/" + bMapping).session(session))
+            .andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/tenants/" + a + "/reports/" + bMapping).session(session))
+            .andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/tenants/" + a + "/snapshots/b-secret").session(session))
+            .andExpect(status().isNotFound());
+        mvc.perform(get("/api/v1/tenants/" + a + "/snapshots/a-only").session(session)
+                .header("X-Tenant-ID", b.toString()))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.eligibleAssets").value(10))
+            .andExpect(jsonPath("$.dataStatus").value("SYNTHETIC_NOT_APPROVED"));
+        mvc.perform(get("/api/v1/tenants/" + a + "/snapshots?limit=101").session(session))
+            .andExpect(status().isBadRequest());
+        mvc.perform(get("/api/v1/tenants/" + a + "/snapshots?offset=10001").session(session))
+            .andExpect(status().isBadRequest());
+        mvc.perform(get("/api/v1/tenants/" + a + "/snapshots?limit=abc").session(session))
+            .andExpect(status().isBadRequest());
+        assertEquals(before, jdbc.queryForObject("SELECT count(*) FROM imported_snapshots", Integer.class));
+        assertEquals(0, jdbc.queryForObject(
+            "SELECT count(*) FROM control_mappings WHERE tenant_id=? AND snapshot_id='a-only'",
+            Integer.class, a));
+    }
+
+    @Test @Transactional
+    void disablingUserOrChangingMembershipRevokesAccessEvenIfSessionExists() throws Exception {
+        UUID a = tenant(), b = tenant();
+        snapshot(a, "synthetic-only", 10, 3, 2);
+        String username = user(a, "REVIEWER");
+        MockHttpSession session = login(username);
+        mvc.perform(get("/api/v1/tenants/" + a + "/snapshots").session(session))
+            .andExpect(status().isOk());
+        jdbc.update("UPDATE tenant_memberships SET tenant_id=? WHERE username=?", b, username);
+        mvc.perform(get("/api/v1/tenants/" + a + "/snapshots").session(session))
+            .andExpect(status().isForbidden());
+        jdbc.update("UPDATE tenant_memberships SET tenant_id=? WHERE username=?", a, username);
+        jdbc.update("UPDATE app_users SET enabled=false WHERE username=?", username);
+        mvc.perform(get("/api/v1/tenants/" + a + "/snapshots").session(session))
+            .andExpect(status().isForbidden());
+    }
 }

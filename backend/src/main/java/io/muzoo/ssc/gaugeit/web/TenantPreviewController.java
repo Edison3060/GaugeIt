@@ -61,6 +61,21 @@ public class TenantPreviewController {
             .map(TenantPreviewController::snapshotView).toList();
     }
 
+
+    @GetMapping(path = "/snapshots/{snapshotId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public SnapshotPreview snapshotById(@PathVariable UUID tenantId,
+                                        @PathVariable String snapshotId,
+                                        Authentication authentication) {
+        guard.requireTenant(authentication, tenantId, "CISO", "REVIEWER", "BOARD_VIEWER");
+        requirePreview();
+        if (snapshotId.isBlank() || snapshotId.length() > 128) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
+        return snapshots.findById(tenantId, snapshotId)
+            .map(TenantPreviewController::snapshotView)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
     @GetMapping(path = "/mappings", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<MappingPreview> mappings(@PathVariable UUID tenantId,
         @RequestParam(name = "limit", defaultValue = "20") int limit,
