@@ -48,7 +48,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-042 | Specify User/role and session identity behavior | 05 | IN REVIEW | Unsigned provisional docs/security/AUTH-CONTRACT.md; no owner tenant, account and session approvals or authentic PatchIt fixture | 2026-11-09T18:27:43.688Z |
 | JR-043 | Build User/role and session identity component | 05 | IN REVIEW | Spring Security/BCrypt/session, V3 offline accounts, AuthController and CI branch; Maven CI pending, owner role sign-off absent | 2026-11-09T18:29:18.471Z |
 | JR-044 | Demonstrate User/role and session identity expected output | 05 | IN REVIEW | Ephemeral tenant/login/logout MockMvc JUnit added; CI Maven runtime pending, no browser or owner-approved accounts | 2026-11-09T18:30:25.238Z |
-| JR-045 | Exercise User/role and session identity failure/abuse | 05 | NOT STARTED | — | — |
+| JR-045 | Exercise User/role and session identity failure/abuse | 05 | IN REVIEW | Added anonymous/stale cookie/CSRF/bad-password/forbidden report negative MockMvc cases; runtime CI pending | 2026-11-09T18:31:11.981Z |
 | JR-046 | Survey Tenant scoping and object authorization | 05 | NOT STARTED | — | — |
 | JR-047 | Specify Tenant scoping and object authorization behavior | 05 | NOT STARTED | — | — |
 | JR-048 | Build Tenant scoping and object authorization component | 05 | NOT STARTED | — | — |

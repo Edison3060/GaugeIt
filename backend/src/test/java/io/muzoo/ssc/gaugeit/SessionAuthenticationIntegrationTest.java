@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
+import jakarta.servlet.http.Cookie;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -72,5 +73,41 @@ class SessionAuthenticationIntegrationTest {
             .andExpect(status().is3xxRedirection())
             .andExpect(redirectedUrl("/login?error"));
         mvc.perform(get("/api/v1/auth/session")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void anonymousAndForgedExpiredSessionCannotReadSnapshotOrReport() throws Exception {
+        mvc.perform(get("/api/v1/auth/session")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/v1/auth/session").cookie(new Cookie("JSESSIONID", "expired-id")))
+            .andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/v1/tenants/" + UUID.randomUUID() + "/snapshots"))
+            .andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/v1/reports/" + UUID.randomUUID()))
+            .andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/v1/snapshots"))
+            .andExpect(status().isForbidden())
+            .andExpect(jsonPath("$.error.code").value("AUTH_REQUIRED"));
+    }
+
+    @Test @Transactional
+    void invalidPasswordAndMissingCsrfNeverAuthenticateOrLogOut() throws Exception {
+        String username = member(UUID.randomUUID(), "REVIEWER", true);
+        mvc.perform(post("/login").param("username", username)
+                .param("password", "local-synthetic-password"))
+            .andExpect(status().isForbidden());
+        mvc.perform(post("/login").with(csrf()).param("username", username)
+                .param("password", "wrong-password"))
+            .andExpect(status().is3xxRedirection())
+            .andExpect(redirectedUrl("/login?error"));
+        mvc.perform(get("/api/v1/auth/session")).andExpect(status().isUnauthorized());
+
+        var loggedIn = mvc.perform(post("/login").with(csrf())
+                .param("username", username).param("password", "local-synthetic-password"))
+            .andReturn();
+        MockHttpSession session = (MockHttpSession) loggedIn.getRequest().getSession(false);
+        assertNotNull(session);
+        mvc.perform(post("/logout").session(session)).andExpect(status().isForbidden());
+        assertFalse(session.isInvalid(), "Missing CSRF must not revoke session");
+        mvc.perform(get("/api/v1/auth/session").session(session)).andExpect(status().isOk());
     }
 }
