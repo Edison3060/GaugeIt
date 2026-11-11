@@ -10,3 +10,5 @@
 
 ## Next step
 Reconcile Node24/frontend and Java21/PG16 CI including initial TS failure 43024537118; correct defects, audit ten rows, retain draft PR, update controller if safe, STOP/test controls JR-053–055, survey/build/test React routing/auth/accessibility JR-056–060. Ten-JR boundary STOP, no JR-061 work. Read control branch on resume and check current head before writing.
+
+- 2026-11-11T12:59:03.936Z corrective JR-060: Vitest4 nested incompatible Vite7 types caused 43024765441 fail after initial App/Vite fixes; bumped Vitest5.1.0 for direct Vite8 peer, latest CI pending, do not call frontend passed yet.
