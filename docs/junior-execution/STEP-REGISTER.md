@@ -58,7 +58,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-052 | Specify CSRF, rate and export constraints behavior | 06 | IN REVIEW | Unsigned docs/security/HTTP-SAFETY-CONTRACT.md; typed token, HTTP 429/413/503, limits, real import/export disabled; no owner policy or producer fixture | 2026-11-11T12:41:53.160Z |
 | JR-053 | Build CSRF, rate and export constraints component | 06 | IN REVIEW | Server CSRF JSON bootstrap + bounded request, rate and preview response filters; reports/import/edit remain denied; Java21 CI pending, owner cap approval pending | 2026-11-11T12:44:41.239Z |
 | JR-054 | Demonstrate CSRF, rate and export constraints expected output | 06 | IN REVIEW | Real CSRF token GET→POST login→opt-in synthetic 3/10 UTC preview→fresh-token logout MockMvc integration test added; GitHub Java21/PG16 CI pending; actual import/mapping mutations unapproved | 2026-11-11T12:46:20.031Z |
-| JR-055 | Exercise CSRF, rate and export constraints failure/abuse | 06 | NOT STARTED | — | — |
+| JR-055 | Exercise CSRF, rate and export constraints failure/abuse | 06 | IN REVIEW | Added real MockMvc+PG16 missing/invalid CSRF, >1MiB 413, disabled import 404/no mutation, 61st preview 429, >64KiB test fixture 503; CI pending, no production policy | 2026-11-11T12:47:44.987Z |
 | JR-056 | Survey React routing and auth UX | 06 | NOT STARTED | — | — |
 | JR-057 | Specify React routing and auth UX behavior | 06 | NOT STARTED | — | — |
 | JR-058 | Build React routing and auth UX component | 06 | NOT STARTED | — | — |
