@@ -124,3 +124,8 @@ _No JR execution-session decisions have yet been recorded._
 - **Why:** No owner-approved import/export roles, privacy/retention, genuine PatchIt schema, distributed rate architecture or final transport policy. Testable reversible caps prevent development preview from becoming an open data service.
 - **Alternatives rejected:** disable CSRF for SPA, expose bearer secret in URL, enable import/mapping mutation based on synthetic data, unlimited exports, trust forwarded tenant. Production proxy-level limits/independent security review remain required.
 - **Approval:** NONE. Original JR-052, JR-053–055 IN REVIEW; no release or phase-merge acceptance.
+
+### DEC-2026-13 | 2026-11-11T12:52:57.573Z | JR-057 | Provisional same-origin React shell (PENDING approval)
+- **Recommended choice:** React19 stable/React Router7/Vite8/Node24 TypeScript, /sign-in distinct from Spring backend /login, protected dashboard/reports and 401/403/offline. Browser roles never authorize backend; server sessions and CSRF remain authoritative. No current metrics, real importer or report download.
+- **Why/alternatives:** UI-only navigation with no customer data is reversible; reject JWT/localStorage and client-derived tenant or fake reports. Backend HTML template instead would not satisfy original React roadmap. HTTPS cookie, CSP, privacy, production gateway and independent mobile/accessibility review remain mandatory.
+- **Sources:** React https://react.dev/versions and https://www.npmjs.com/package/react, Vite https://vite.dev/releases, Router https://reactrouter.com/api/declarative-routers/BrowserRouter checked 2026-11-11. Owner review NONE; JR-057–060 IN REVIEW for original gates.
