@@ -71,7 +71,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-065 | Exercise Producer schema parsing failure/abuse | 07 | IN REVIEW | Eight JUnit parser abuse cases unknown version/malformed UTC/missing denominator/tenant/duplicate/overflow/non-synthetic/size; CI PENDING; no real producer review | 2026-11-11T19:31:49.481Z |
 | JR-066 | Survey Import journal and deduplication | 07 | DONE | Dated Phase03 tree+DB inventory docs/ingest/IMPORT-JOURNAL-SURVEY.md, journal/service absent, dependency and approval list; N/A survey runtime | 2026-11-11T19:34:19.467Z |
 | JR-067 | Specify Import journal and deduplication behavior | 07 | IN REVIEW | Unsigned journal/transaction V4 contract docs/ingest/IMPORT-JOURNAL-CONTRACT.md, tenant lock and metadata-only immutable attempts; owner/producer approval absent | 2026-11-11T19:34:28.561Z |
-| JR-068 | Build Import journal and deduplication component | 07 | NOT STARTED | — | — |
+| JR-068 | Build Import journal and deduplication component | 07 | IN REVIEW | V4 immutable metadata journal, tenant-row serialized private parser+import service, source SHA dedup/concurrent guard; prior Jackson3 CI fail corrected, new Java21/PG16 CI PENDING; real producer/owner gates absent | 2026-11-11T19:40:15.510Z |
 | JR-069 | Demonstrate Import journal and deduplication expected output | 07 | NOT STARTED | — | — |
 | JR-070 | Exercise Import journal and deduplication failure/abuse | 07 | NOT STARTED | — | — |
 | JR-071 | Survey Period overlap and source cutoff | 08 | NOT STARTED | — | — |

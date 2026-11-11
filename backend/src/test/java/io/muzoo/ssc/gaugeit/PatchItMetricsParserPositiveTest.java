@@ -49,8 +49,8 @@ class PatchItMetricsParserPositiveTest {
     @Test
     void zeroDenominatorIsAbsentNotFalseZeroRisk() throws Exception {
         String value = new String(fixture(), StandardCharsets.UTF_8)
-            .replace("\\\"eligibleAssets\\\": 10", "\\\"eligibleAssets\\\": 0")
-            .replace("\\\"affectedAssets\\\": 3", "\\\"affectedAssets\\\": 0");
+            .replace("\"eligibleAssets\": 10", "\"eligibleAssets\": 0")
+            .replace("\"affectedAssets\": 3", "\"affectedAssets\": 0");
         var parsed = new PatchItMetricsParser().parse(value.getBytes(StandardCharsets.UTF_8),
             UUID.randomUUID(), "tenant-a");
         assertEquals(0, parsed.snapshot().metrics().eligibleAssets());
