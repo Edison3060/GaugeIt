@@ -67,7 +67,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-061 | Survey Producer schema parsing | 07 | DONE | Dated source/tree survey docs/ingest/PRODUCER-SCHEMA-SURVEY.md; authentic PatchIt/schema/signature absent; inspection only, no runtime test | 2026-11-11T19:27:12.808Z |
 | JR-062 | Specify Producer schema parsing behavior | 07 | IN REVIEW | Unsigned synthetic-only typed parser contract docs/ingest/PRODUCER-SCHEMA-CONTRACT.md; real producer/owner signature absent; spec review, runtime N/A | 2026-11-11T19:30:00.519Z |
 | JR-063 | Build Producer schema parsing component | 07 | IN REVIEW | Private fail-closed Jackson3 parser, original-byte SHA256, tenant crosswalk guard, strict UTC/counts; backend CI PENDING; real PatchIt absent | 2026-11-11T19:30:11.304Z |
-| JR-064 | Demonstrate Producer schema parsing expected output | 07 | NOT STARTED | — | — |
+| JR-064 | Demonstrate Producer schema parsing expected output | 07 | IN REVIEW | JUnit positive synthetic fixture exact UTC, SHA256, 3/10=30%, excluded2, zero=N/A; Actions Java/PG16 PENDING; authentic producer/API absent | 2026-11-11T19:31:38.963Z |
 | JR-065 | Exercise Producer schema parsing failure/abuse | 07 | NOT STARTED | — | — |
 | JR-066 | Survey Import journal and deduplication | 07 | NOT STARTED | — | — |
 | JR-067 | Specify Import journal and deduplication behavior | 07 | NOT STARTED | — | — |
