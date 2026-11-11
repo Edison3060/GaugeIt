@@ -54,7 +54,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-048 | Build Tenant scoping and object authorization component | 05 | IN REVIEW | IN REVIEW: TenantGuard DB member recheck and synthetic-only disabled-by-default snapshot/mapping preview, reports 403; CI 42675906597 36/36 PASS, owner approval pending | 2026-11-09T18:43:57.151Z |
 | JR-049 | Demonstrate Tenant scoping and object authorization expected output | 05 | IN REVIEW | IN REVIEW: A/B synthetic SQL 3/10=30% vs 6/12=50%, 2 excluded, UTC cutoff, reviewed mapping NOT_CERTIFIED; 4/4 tenant JUnit run 42675906597; real PatchIt missing | 2026-11-09T18:43:57.151Z |
 | JR-050 | Exercise Tenant scoping and object authorization failure/abuse | 05 | IN REVIEW | IN REVIEW: BOLA wrong tenant/snapshot/report UUID, forged header, revocation, 400 invalid pages and no mutation; 4/4 tenant JUnit run 42675906597; owner gates pending | 2026-11-09T18:43:57.151Z |
-| JR-051 | Survey CSRF, rate and export constraints | 06 | NOT STARTED | — | — |
+| JR-051 | Survey CSRF, rate and export constraints | 06 | DONE | Actual Spring Security/CSRF, preview, no-export, no-frontend source inventory: docs/security/HTTP-SAFETY-SURVEY.md at 2b9a2ef1; pending policy/real importer stated | 2026-11-11T12:38:54.298Z |
 | JR-052 | Specify CSRF, rate and export constraints behavior | 06 | NOT STARTED | — | — |
 | JR-053 | Build CSRF, rate and export constraints component | 06 | NOT STARTED | — | — |
 | JR-054 | Demonstrate CSRF, rate and export constraints expected output | 06 | NOT STARTED | — | — |
