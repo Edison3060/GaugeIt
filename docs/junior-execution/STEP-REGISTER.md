@@ -63,7 +63,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-057 | Specify React routing and auth UX behavior | 06 | IN REVIEW | Unsigned docs/frontend/ROUTING-UX-CONTRACT.md, typed session/CSRF/role, 401/403/offline and accessible routes; no owner, security or real producer signoff | 2026-11-11T12:52:57.573Z |
 | JR-058 | Build React routing and auth UX component | 06 | IN REVIEW | Created frontend React19/Router7/Vite8 TS SPA /sign-in,/dashboard,/reports, server session and CSRF API, mobile/keyboard CSS and Node24 CI; tests pending, no owner/privacy/browser acceptance | 2026-11-11T12:55:21.107Z |
 | JR-059 | Demonstrate React routing and auth UX expected output | 06 | IN REVIEW | Added real Vitest/React Testing Library DOM positive keyboard sign-in/dashboard empty/report/logout tests and fixed CI type inference; Node24 Actions pending, real browser/mobile/owner approval missing | 2026-11-11T12:56:55.683Z |
-| JR-060 | Exercise React routing and auth UX failure/abuse | 06 | NOT STARTED | — | — |
+| JR-060 | Exercise React routing and auth UX failure/abuse | 06 | IN REVIEW | Vitest/jsdom 401 expired deep-link, 403, network retry, bad login, unknown path tests; Node24 Actions pending, real HTTPS/browser/mobile and owner/privacy gates outstanding | 2026-11-11T12:57:52.128Z |
 | JR-061 | Survey Producer schema parsing | 07 | NOT STARTED | — | — |
 | JR-062 | Specify Producer schema parsing behavior | 07 | NOT STARTED | — | — |
 | JR-063 | Build Producer schema parsing component | 07 | NOT STARTED | — | — |
