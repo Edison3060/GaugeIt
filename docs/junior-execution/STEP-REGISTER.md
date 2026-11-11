@@ -73,7 +73,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-067 | Specify Import journal and deduplication behavior | 07 | IN REVIEW | Unsigned journal/transaction V4 contract docs/ingest/IMPORT-JOURNAL-CONTRACT.md, tenant lock and metadata-only immutable attempts; owner/producer approval absent | 2026-11-11T19:34:28.561Z |
 | JR-068 | Build Import journal and deduplication component | 07 | IN REVIEW | V4 immutable metadata journal, tenant-row serialized private parser+import service, source SHA dedup/concurrent guard; prior Jackson3 CI fail corrected, new Java21/PG16 CI PENDING; real producer/owner gates absent | 2026-11-11T19:40:15.510Z |
 | JR-069 | Demonstrate Import journal and deduplication expected output | 07 | IN REVIEW | PG16 @SpringBootTest expected 1 immutable snapshot/2 attempt rows (IMPORTED,DUPLICATE), byte SHA/3-of-10/UTC cutoff, second tenant isolation; new CI PENDING, authentic PatchIt absent | 2026-11-11T19:41:33.128Z |
-| JR-070 | Exercise Import journal and deduplication failure/abuse | 07 | NOT STARTED | — | — |
+| JR-070 | Exercise Import journal and deduplication failure/abuse | 07 | IN REVIEW | Six PG16 abuse cases: changed same ID CONFLICT/audited no overwrite, invalid version/denominator/tenant no mutation, unprovisioned tenant, overlap, SQL update/delete immutable; new Actions CI PENDING; human/producer approval missing | 2026-11-11T19:43:06.152Z |
 | JR-071 | Survey Period overlap and source cutoff | 08 | NOT STARTED | — | — |
 | JR-072 | Specify Period overlap and source cutoff behavior | 08 | NOT STARTED | — | — |
 | JR-073 | Build Period overlap and source cutoff component | 08 | NOT STARTED | — | — |
