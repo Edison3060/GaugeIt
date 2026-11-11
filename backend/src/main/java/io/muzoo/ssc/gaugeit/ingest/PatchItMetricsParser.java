@@ -6,7 +6,6 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
-import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.Objects;
 import java.util.Set;
@@ -91,9 +90,10 @@ public final class PatchItMetricsParser {
 
     private static void exactFields(JsonNode value, Set<String> required) {
         if (value == null || !value.isObject()) throw invalid("INVALID_FIELDS");
-        var found = new HashSet<String>();
-        value.fieldNames().forEachRemaining(found::add);
-        if (!found.equals(required)) throw invalid("INVALID_FIELDS");
+        if (value.size() != required.size()) throw invalid("INVALID_FIELDS");
+        for (String field : required) {
+            if (value.get(field) == null) throw invalid("INVALID_FIELDS");
+        }
     }
 
     private static String text(JsonNode node, String key, String code) {
