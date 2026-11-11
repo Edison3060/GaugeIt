@@ -61,7 +61,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-055 | Exercise CSRF, rate and export constraints failure/abuse | 06 | IN REVIEW | Added real MockMvc+PG16 missing/invalid CSRF, >1MiB 413, disabled import 404/no mutation, 61st preview 429, >64KiB test fixture 503; CI pending, no production policy | 2026-11-11T12:47:44.987Z |
 | JR-056 | Survey React routing and auth UX | 06 | DONE | Source inventory finds no frontend; verified Spring sessions/CSRF, loopback Compose and historical Caddy; docs/frontend/ROUTING-UX-SURVEY.md, 02887c1d | 2026-11-11T12:50:50.687Z |
 | JR-057 | Specify React routing and auth UX behavior | 06 | IN REVIEW | Unsigned docs/frontend/ROUTING-UX-CONTRACT.md, typed session/CSRF/role, 401/403/offline and accessible routes; no owner, security or real producer signoff | 2026-11-11T12:52:57.573Z |
-| JR-058 | Build React routing and auth UX component | 06 | NOT STARTED | — | — |
+| JR-058 | Build React routing and auth UX component | 06 | IN REVIEW | Created frontend React19/Router7/Vite8 TS SPA /sign-in,/dashboard,/reports, server session and CSRF API, mobile/keyboard CSS and Node24 CI; tests pending, no owner/privacy/browser acceptance | 2026-11-11T12:55:21.107Z |
 | JR-059 | Demonstrate React routing and auth UX expected output | 06 | NOT STARTED | — | — |
 | JR-060 | Exercise React routing and auth UX failure/abuse | 06 | NOT STARTED | — | — |
 | JR-061 | Survey Producer schema parsing | 07 | NOT STARTED | — | — |
