@@ -1,0 +1,19 @@
+# JR-067: provisional immutable import journal specification (UNSIGNED)
+
+**Owner:** GaugeIt. **Reviewer:** Builder Lead technical self-review. **Status:** IN REVIEW pending genuine PatchIt contract and owner data-governance/release review. Independent PostgreSQL16, Flyway V4 additive only.
+
+## Internal interface and transaction
+`SnapshotImportService.importSynthetic(byte[] rawJson, UUID trustedTenant, String provisionedSourceTenant)`: offline, server-internal and synthetic-only. Parse BEFORE DB transaction writes; parser computes lowercase hex SHA256 of exact JSON bytes (not canonicalized JSON), verifies only provisional version, source namespace PatchIt-mock and trusted source alias mapping. Guard tenant existence and serialize imports via `SELECT ... tenant_scopes FOR UPDATE` to prevent concurrent same-tenant insert races. No HTTP caller or role assignment, no approval to upload real client data.
+
+- New valid source identity `(tenant_id, source_namespace, snapshot_id)`; **V1 snapshot PK** is `(tenant_id,snapshot_id)` only and the parser permits exactly one source `PatchIt-mock`. Other sources must reject before database insertion, do not silently share IDs. Real multi-source key shape requires explicit signed PatchIt contract/additive migration. Same snapshotId in different local tenant allowed.
+- First accepted valid bytes: insert one immutable `imported_snapshots` row, then journal attempt `IMPORTED` in same transaction.
+- Same tenant/source/ID, same original-byte SHA256: leave original row unchanged, append `DUPLICATE` attempt, return DUPLICATE. Same identity different SHA256 or namespace: leave original row unchanged, append `CONFLICT` attempt, return CONFLICT with no metrics/reporting claim. Caller MUST refuse conflict as success.
+- Malformed unknown version/tenant/UTC/method/counter: parser rejects **before any DB mutations**, no attempt row because no trustworthy parsed identity. Unexpected DB insert failures roll back both rows. All valid attempts store immutable metadata, not raw JSON or secrets. DB timestamp `attempted_at` distinct from source cutoff and immutable snapshot `ingested_at`.
+
+## V4 schema and retention
+`snapshot_import_attempts`: `attempt_id UUID PRIMARY KEY`, `tenant_id UUID NOT NULL FK tenant_scopes`, `source_namespace VARCHAR(128) NOT NULL`, `snapshot_id VARCHAR(128) NOT NULL`, `payload_sha256 CHAR(64) NOT NULL`, `outcome VARCHAR(16) NOT NULL` limited to IMPORTED/DUPLICATE/CONFLICT, `attempted_at TIMESTAMPTZ NOT NULL DEFAULT now()`, `synthetic BOOLEAN NOT NULL DEFAULT TRUE CHECK true`. Plain metadata only, no source bytes, no asset/ticket/employee fields. Immutable UPDATE/DELETE rejection trigger. Index by tenant,source,ID,time. No retention purge until owner-approved immutable journal retention/legal requirements and plan.
+
+## Reproducible expected and abuse cases
+Fixture `backend/src/test/resources/fixtures/patchit-provisional-valid.json`: Q1 [2026-01-01,2026-04-01), cutoff 2026-04-02, 3/10=30%, 2 excluded distinct assets. Expected first/second import outcomes IMPORTED,DUPLICATE; snapshot rows=1, attempts=2, digest identical and source cutoff preserved. Alter affectedAssets 3→4 for same ID: CONFLICT, no rewrite, attempts=3, reporting remains 3/10. Wrong tenant source alias, missing denominator, unsupported version: fail before mutation; non-provisioned local tenant fail. Cross-tenant same ID remains isolated. Journal UPDATE/DELETE rejected. Concurrency tenant lock serializes valid commits but a distributed/public uploader is not in scope.
+
+**Release gates:** signed real producer/consumer schema and fixtures; owner source namespace/tenant crosswalk, privacy/retention, real auth/CSRF/size quotas, overlap policy JR071+, independent security and phase acceptance. Not an external endpoint or producer interoperability proof. No certification claims.
