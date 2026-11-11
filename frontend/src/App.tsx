@@ -50,7 +50,7 @@ export function App() {
     if (auth.kind === 'forbidden') return <main id="main"><h1>Access forbidden</h1>
       <p role="alert">Your account is not authorized. No posture data is displayed.</p>
       <Link to="/sign-in">Sign in</Link></main>;
-    if (auth.kind === 'anonymous') return <Navigate to="/sign-in" replace />;
+    if (auth.kind !== 'authenticated') return <Navigate to="/sign-in" replace />;
     return <AppShell session={auth.session} onLogout={logout}>
       {logoutError && <p role="alert">{logoutError}</p>}
       {content}
