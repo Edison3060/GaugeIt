@@ -1,0 +1,136 @@
+package io.muzoo.ssc.gaugeit.ingest;
+
+import io.muzoo.ssc.gaugeit.domain.MetricValue;
+import io.muzoo.ssc.gaugeit.domain.PostureSnapshot;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
+import java.util.HashSet;
+import java.util.HexFormat;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
+import java.util.regex.Pattern;
+import org.springframework.stereotype.Component;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.StreamReadFeature;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+
+/** Strictly private synthetic fixture adapter; not a PatchIt production contract or HTTP importer. */
+@Component
+public final class PatchItMetricsParser {
+    public static final int MAX_BYTES = 8192;
+    private static final Pattern ID = Pattern.compile("[A-Za-z0-9_-]{1,64}");
+    private static final Pattern UTC = Pattern.compile("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z");
+    private static final long MAX_SAFE_INTEGER = 9_007_199_254_740_991L;
+    private static final Set<String> ROOT = Set.of("schemaVersion", "sourceApp", "synthetic",
+        "snapshotId", "tenantId", "periodStartUtc", "periodEndUtc", "sourceCutoffUtc",
+        "population", "provenance");
+    private static final Set<String> POP = Set.of("methodId", "eligibleAssets", "affectedAssets", "excludedAssets");
+    private static final JsonMapper STRICT_JSON = JsonMapper.builder()
+        .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION).build();
+
+    public record Parsed(PostureSnapshot snapshot, String sourceTenantId, int sourceBytes) { }
+
+    public Parsed parse(byte[] originalBytes, UUID localTenant, String provisionedSourceTenant) {
+        Objects.requireNonNull(localTenant, "localTenant");
+        if (originalBytes == null || originalBytes.length == 0 || originalBytes.length > MAX_BYTES) {
+            throw invalid("INVALID_SIZE");
+        }
+        if (provisionedSourceTenant == null || !ID.matcher(provisionedSourceTenant).matches()) {
+            throw invalid("TENANT_MISMATCH");
+        }
+        JsonNode root;
+        try {
+            root = STRICT_JSON.readTree(originalBytes);
+        } catch (JacksonException ex) {
+            throw invalid("INVALID_JSON");
+        }
+        exactFields(root, ROOT);
+        if (!PostureSnapshot.PROVISIONAL_VERSION.equals(text(root, "schemaVersion", "UNKNOWN_VERSION"))) {
+            throw invalid("UNKNOWN_VERSION");
+        }
+        if (!"PatchIt-mock".equals(text(root, "sourceApp", "INVALID_SOURCE"))
+            || root.get("synthetic") == null || !root.get("synthetic").isBoolean()
+            || !root.get("synthetic").booleanValue()) {
+            throw invalid("NON_SYNTHETIC_SOURCE");
+        }
+        String id = identifier(root, "snapshotId", "INVALID_ID");
+        String sourceTenant = identifier(root, "tenantId", "INVALID_ID");
+        if (!sourceTenant.equals(provisionedSourceTenant)) throw invalid("TENANT_MISMATCH");
+        Instant start = utc(root, "periodStartUtc");
+        Instant end = utc(root, "periodEndUtc");
+        Instant cutoff = utc(root, "sourceCutoffUtc");
+        if (!start.isBefore(end)) throw invalid("INVALID_WINDOW");
+        if (cutoff.isBefore(start)) throw invalid("INVALID_CUTOFF");
+        JsonNode population = root.get("population");
+        exactFields(population, POP);
+        if (!MetricValue.PROVISIONAL_METHOD.equals(text(population, "methodId", "UNKNOWN_METHOD"))) {
+            throw invalid("UNKNOWN_METHOD");
+        }
+        long eligible = count(population, "eligibleAssets");
+        long affected = count(population, "affectedAssets");
+        long excluded = count(population, "excludedAssets");
+        if (affected > eligible) throw invalid("INVALID_COUNTS");
+        JsonNode provenance = root.get("provenance");
+        exactFields(provenance, Set.of("producerRevision"));
+        String revision = identifier(provenance, "producerRevision", "INVALID_PROVENANCE");
+        String digest;
+        try {
+            digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(originalBytes));
+        } catch (NoSuchAlgorithmException ex) {
+            throw new IllegalStateException("SHA-256 unavailable", ex);
+        }
+        var snapshot = new PostureSnapshot(localTenant, id, "PatchIt-mock",
+            PostureSnapshot.PROVISIONAL_VERSION, revision, digest, start, end, cutoff,
+            "UTC", new MetricValue(MetricValue.PROVISIONAL_METHOD, eligible, affected, excluded), null);
+        return new Parsed(snapshot, sourceTenant, originalBytes.length);
+    }
+
+    private static void exactFields(JsonNode value, Set<String> required) {
+        if (value == null || !value.isObject()) throw invalid("INVALID_FIELDS");
+        var found = new HashSet<String>();
+        value.fieldNames().forEachRemaining(found::add);
+        if (!found.equals(required)) throw invalid("INVALID_FIELDS");
+    }
+
+    private static String text(JsonNode node, String key, String code) {
+        JsonNode field = node.get(key);
+        if (field == null || !field.isTextual()) throw invalid(code);
+        return field.textValue();
+    }
+
+    private static String identifier(JsonNode node, String key, String code) {
+        String value = text(node, key, code);
+        if (!ID.matcher(value).matches()) throw invalid(code);
+        return value;
+    }
+
+    private static Instant utc(JsonNode node, String key) {
+        String literal = text(node, key, "INVALID_UTC");
+        if (!UTC.matcher(literal).matches()) throw invalid("INVALID_UTC");
+        try {
+            Instant parsed = Instant.parse(literal);
+            if (!literal.equals(parsed.toString())) throw invalid("INVALID_UTC");
+            return parsed;
+        } catch (DateTimeParseException ex) {
+            throw invalid("INVALID_UTC");
+        }
+    }
+
+    private static long count(JsonNode node, String field) {
+        JsonNode value = node.get(field);
+        if (value == null || !value.isIntegralNumber() || !value.canConvertToLong()) {
+            throw invalid("INVALID_COUNTS");
+        }
+        long n = value.longValue();
+        if (n < 0 || n > MAX_SAFE_INTEGER) throw invalid("INVALID_COUNTS");
+        return n;
+    }
+
+    private static IllegalArgumentException invalid(String code) {
+        return new IllegalArgumentException(code);
+    }
+}
