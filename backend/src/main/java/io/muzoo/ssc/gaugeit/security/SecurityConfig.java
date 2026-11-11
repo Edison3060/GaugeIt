@@ -8,7 +8,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.csrf.CsrfFilter;
 
 @Configuration
 public class SecurityConfig {
@@ -23,7 +25,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(authorize -> authorize
                 // This legacy route itself returns fixed 403; never returns data.
                 .requestMatchers("/api/v1/contract", "/api/v1/snapshots",
-                    "/actuator/health", "/actuator/health/**", "/error").permitAll()
+                    "/api/v1/auth/csrf", "/actuator/health",
+                    "/actuator/health/**", "/error").permitAll()
                 .anyRequest().authenticated())
             .formLogin(Customizer.withDefaults())
             .logout(logout -> logout.invalidateHttpSession(true)
@@ -33,6 +36,8 @@ public class SecurityConfig {
             .exceptionHandling(errors -> errors.defaultAuthenticationEntryPointFor(
                 new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
                 request -> request.getRequestURI().startsWith("/api/")))
+            .addFilterBefore(new RequestSizeFilter(1_048_576L), CsrfFilter.class)
+            .addFilterAfter(new AnalyticsBudgetFilter(60, 65_536), AuthorizationFilter.class)
             .build();
     }
 }
