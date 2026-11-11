@@ -64,16 +64,16 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-058 | Build React routing and auth UX component | 06 | IN REVIEW | React19/Router7/Vite8 /sign-in,/dashboard,/reports, same-origin session, responsive shell, Node24 CI 43025051512 build+typecheck PASS; 27768fd6 + JR060 toolchain fix a917c344; real browser unavailable | 2026-11-11T13:03:31.692Z |
 | JR-059 | Demonstrate React routing and auth UX expected output | 06 | IN REVIEW | React DOM positive keyboard/login/empty/report/logout 3/3 PASS 43025051512; 300e729c; no real mobile/HTTPS acceptance | 2026-11-11T13:03:31.692Z |
 | JR-060 | Exercise React routing and auth UX failure/abuse | 06 | IN REVIEW | DOM 401/403/offline retry/invalid login/404 5/5 PASS 43025051512; bd392fe7 + a917c344 Vitest fix; human security review pending | 2026-11-11T13:03:31.692Z |
-| JR-061 | Survey Producer schema parsing | 07 | undefined | undefined | 2026-11-11T19:50:24.191Z |
-| JR-062 | Specify Producer schema parsing behavior | 07 | undefined | undefined | 2026-11-11T19:50:24.191Z |
-| JR-063 | Build Producer schema parsing component | 07 | undefined | undefined | 2026-11-11T19:50:24.191Z |
-| JR-064 | Demonstrate Producer schema parsing expected output | 07 | undefined | undefined | 2026-11-11T19:50:24.191Z |
-| JR-065 | Exercise Producer schema parsing failure/abuse | 07 | undefined | undefined | 2026-11-11T19:50:24.191Z |
-| JR-066 | Survey Import journal and deduplication | 07 | undefined | undefined | 2026-11-11T19:50:24.191Z |
-| JR-067 | Specify Import journal and deduplication behavior | 07 | undefined | undefined | 2026-11-11T19:50:24.191Z |
-| JR-068 | Build Import journal and deduplication component | 07 | undefined | undefined | 2026-11-11T19:50:24.191Z |
-| JR-069 | Demonstrate Import journal and deduplication expected output | 07 | undefined | undefined | 2026-11-11T19:50:24.191Z |
-| JR-070 | Exercise Import journal and deduplication failure/abuse | 07 | undefined | undefined | 2026-11-11T19:50:24.191Z |
+| JR-061 | Survey Producer schema parsing | 07 | DONE | Survey actual GaugeIt parser/schema/source and 2026-11-12 PatchIt main tree; docs/ingest/PRODUCER-SCHEMA-SURVEY.md; ede9b108; inventory only N/A runtime | 2026-11-11T19:51:31.166Z |
+| JR-062 | Specify Producer schema parsing behavior | 07 | IN REVIEW | Unsigned producer-parser synthetic spec docs/ingest/PRODUCER-SCHEMA-CONTRACT.md; d3dd60de; PatchIt producer contract/signatures absent | 2026-11-11T19:51:31.166Z |
+| JR-063 | Build Producer schema parsing component | 07 | IN REVIEW | Java21 strict Jackson3 parser 4751868b + da7a42d compile correction; 59/59 Java/PG16 PASS run 43089820148; real producer unverified | 2026-11-11T19:51:31.166Z |
+| JR-064 | Demonstrate Producer schema parsing expected output | 07 | IN REVIEW | 2/2 synthetic parser positives exact Q1 3/10=30%, excluded2, SHA256 UTC cutoff/zero=N/A; 95fb54ed + dc38722a fixture correction; 43089820148 PASS; real producer/API absent | 2026-11-11T19:51:31.166Z |
+| JR-065 | Exercise Producer schema parsing failure/abuse | 07 | IN REVIEW | 8/8 parser negatives unknown version, bad UTC, missing denominator, forged tenant, duplicate keys, unsafe integer, non-synthetic, oversized input; 5aa46eb8; CI43089820148 PASS; approval pending | 2026-11-11T19:51:31.166Z |
+| JR-066 | Survey Import journal and deduplication | 07 | DONE | Actual Flyway V1–V3/immutable SnapshotRepository inventory docs/ingest/IMPORT-JOURNAL-SURVEY.md; 54b19d87; inspection only N/A runtime | 2026-11-11T19:51:31.166Z |
+| JR-067 | Specify Import journal and deduplication behavior | 07 | IN REVIEW | Unsigned metadata-only immutable attempt/tenant lock transaction design docs/ingest/IMPORT-JOURNAL-CONTRACT.md; f5a04294; owner retention/source signature pending | 2026-11-11T19:51:31.166Z |
+| JR-068 | Build Import journal and deduplication component | 07 | IN REVIEW | V4 immutable journal and private transaction/service/tenant row lock, original SHA dedup; dc38722a; 59/59 Java/PG16+Compose PASS 43089820148; real owner/producer gates pending | 2026-11-11T19:51:31.166Z |
+| JR-069 | Demonstrate Import journal and deduplication expected output | 07 | IN REVIEW | 2/2 PG16 positive tests original bytes imported twice -> one snapshot/two attempts, SHA 3/10=30% UTC, tenant isolation; 09dc4f2b; 43089820148 PASS; real file/UI absent | 2026-11-11T19:51:31.166Z |
+| JR-070 | Exercise Import journal and deduplication failure/abuse | 07 | IN REVIEW | 6/6 PG16 abuse tests changed ID content CONFLICT/no overwrite, malformed source no mutation, unprovisioned tenant, overlap, immutable SQL; ee702111; 43089820148 PASS; human acceptance pending | 2026-11-11T19:51:31.166Z |
 | JR-071 | Survey Period overlap and source cutoff | 08 | NOT STARTED | — | — |
 | JR-072 | Specify Period overlap and source cutoff behavior | 08 | NOT STARTED | — | — |
 | JR-073 | Build Period overlap and source cutoff component | 08 | NOT STARTED | — | — |
