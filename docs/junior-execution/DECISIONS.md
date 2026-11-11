@@ -132,3 +132,8 @@ _No JR execution-session decisions have yet been recorded._
 
 ### 2026-11-11T12:59:03.936Z | DEC-2026-13 tooling correction | JR-060
 - Vite8.3.6 and Vitest4.0.14 on Node24 caused duplicate incompatible Vite7 vs Vite8 plugin TypeScript types at Actions 43024765441. Select Vitest5.1.0 with Vite8 installed as direct peer (official https://vitest.dev/guide/migration/ and https://vitest.dev/releases.html, checked 2026-11-11). No change to browser auth, CSRF, tenant guard or privacy; evidence needs fresh CI before any readiness claim.
+
+### DEC-2026-14 | 2026-11-11T19:30:00.519Z | JR-062–JR-065 | PROVISIONAL parser, genuine producer acceptance PENDING
+- **Recommended implemented choice:** Strict internal synthetic-only `gaugeit.patchit.provisional.0` parser, exact fixture fields, Jackson3 duplicate-key protection, bounded 8KiB original bytes, source SHA256, caller-provisioned source tenant alias distinct from local UUID; no HTTP upload. Producer still owns actual schema and signed sample.
+- **Why:** Existing Java V1 accepts synthetic-only and cannot substantiate real producer method/tenant/source signatures. A replaceable boundary permits local tests without inventing production acceptance.
+- **Alternative rejected:** Accept arbitrary real JSON or trust source-asserted tenant; direct PatchIt API/DB; silent mapping. Owner and PatchIt/independent security acceptance PENDING. Sources official Boot4 Jackson3 docs https://docs.spring.io/spring-boot/4.0/reference/features/json.html and StreamReadFeature https://javadoc.io/static/tools.jackson.core/jackson-core/3.2.2/tools.jackson.core/tools/jackson/core/StreamReadFeature.html checked 2026-11-12. Rollback class/method; no production state. INT-008.

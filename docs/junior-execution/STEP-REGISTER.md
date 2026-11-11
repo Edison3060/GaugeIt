@@ -65,7 +65,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-059 | Demonstrate React routing and auth UX expected output | 06 | IN REVIEW | React DOM positive keyboard/login/empty/report/logout 3/3 PASS 43025051512; 300e729c; no real mobile/HTTPS acceptance | 2026-11-11T13:03:31.692Z |
 | JR-060 | Exercise React routing and auth UX failure/abuse | 06 | IN REVIEW | DOM 401/403/offline retry/invalid login/404 5/5 PASS 43025051512; bd392fe7 + a917c344 Vitest fix; human security review pending | 2026-11-11T13:03:31.692Z |
 | JR-061 | Survey Producer schema parsing | 07 | DONE | Dated source/tree survey docs/ingest/PRODUCER-SCHEMA-SURVEY.md; authentic PatchIt/schema/signature absent; inspection only, no runtime test | 2026-11-11T19:27:12.808Z |
-| JR-062 | Specify Producer schema parsing behavior | 07 | NOT STARTED | — | — |
+| JR-062 | Specify Producer schema parsing behavior | 07 | IN REVIEW | Unsigned synthetic-only typed parser contract docs/ingest/PRODUCER-SCHEMA-CONTRACT.md; real producer/owner signature absent; spec review, runtime N/A | 2026-11-11T19:30:00.519Z |
 | JR-063 | Build Producer schema parsing component | 07 | NOT STARTED | — | — |
 | JR-064 | Demonstrate Producer schema parsing expected output | 07 | NOT STARTED | — | — |
 | JR-065 | Exercise Producer schema parsing failure/abuse | 07 | NOT STARTED | — | — |
