@@ -3,6 +3,7 @@ import { Link, Navigate, Route, Routes, useNavigate } from 'react-router';
 import { ApiProblem, readSession, signIn, signOut, type SessionView } from './api';
 import { AppShell } from './components/AppShell';
 import { Login } from './pages/Login';
+import { Imports } from './pages/Imports';
 
 type AuthState =
   | { kind: 'checking' | 'anonymous' | 'forbidden' | 'offline' }
@@ -68,6 +69,9 @@ export function App() {
       <p>Snapshots require a verified PatchIt export, reviewed reporting method, and tenant privacy approval.</p>
       <p>No figures or freshness claims are shown until validation is complete.</p>
     </section>)} />
+    <Route path="/imports" element={protectedView(auth.kind === 'authenticated' && auth.session.role === 'CISO'
+      ? <Imports key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+      : <p role="alert">Import review requires CISO access.</p>)} />
     <Route path="/reports" element={protectedView(<section>
       <h1>Executive reports</h1>
       <p role="status">Reports are unavailable pending human review and authorization.</p>

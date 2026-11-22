@@ -13,6 +13,7 @@ export function AppShell({ session, onLogout, children }: {
       <nav aria-label="Main navigation">
         <NavLink to="/dashboard">Dashboard</NavLink>
         <NavLink to="/reports">Reports</NavLink>
+        {session.role === 'CISO' && <NavLink to="/imports">Imports</NavLink>}
       </nav>
       <div className="account">
         <span>Signed in as {session.username} ({session.role})</span>
