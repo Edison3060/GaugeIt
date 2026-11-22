@@ -818,3 +818,10 @@ Invalid, partial, duplicate and conflict outcomes omit posture figures.
 Added MockMvc/PostgreSQL tests for invalid or missing values, multiple JSON documents, size, cutoff, replay, zero denominator, disabled mode, tenant/CISO access and CSRF. Initial DOM test at JR-079 failed because jsdom considered the uploaded file input invalid under native required validation; PR run 45006392193 failed. Rely on the submit handler plus disabled button for missing-file gating. Node 24.22.3: npm typecheck 0, DOM 16/16 pass exit 0, Vite build exit 0, reference 42/42 exit 0. Test data rolls back. Final backend and PR CI pending.
 
 Builder Lead technical self-review. Next: Reconcile exactly these ten checkpoints, final CI, and Phase 04 acceptance.
+
+
+### 2026-11-22T09:16:33.971Z | Session 08 final evidence | READY WITH PROVISIONAL INTEGRATION
+
+All ten JR checkpoints verified on the GitHub phase branch from baseline 57c25091 through 96a605c536527e0332e3fd89e0e75b7403e70c1d. JR-071 and JR-076 DONE. JR-072–075 and JR-077–080 IN REVIEW. Phase 04 totals are four DONE surveys and sixteen IN REVIEW. Source branch and PR both ran `mvn -B -f backend/pom.xml verify` with 67 passed and 0 failed/errored/skipped under Java21/PostgreSQL16.16. Push 45006527865 and PR 45006532152 also passed isolated Compose and readiness checks. Frontend 45006532167 passed typecheck, 16 DOM tests and bundle build. Reference 45006532156 passed 42 tests. JR-079 frontend 45006392193 failed due to simulated native file-input validation; JR-080 fixed the submission path and passed. Local Node24.22.3 also passed all 16 DOM and 42 reference tests. Exact fixture values, commands, links and SHAs are in SESSION-08-READINESS.md.
+
+No genuine PatchIt exporter exists in the checked upstream tree. INT-010/011 and DEC-2026-16/17 document the test assumptions and unresolved approvals. Preserve the stacked draft PR and keep Phase 04 gated. Technical self-review only. Next independent assignment, after the controller write and in a separate run, is Session 09 JR-081–JR-090 on Phase 05 stacked on Phase 04.

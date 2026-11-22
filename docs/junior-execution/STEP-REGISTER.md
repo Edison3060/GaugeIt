@@ -74,16 +74,16 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-068 | Build Import journal and deduplication component | 07 | IN REVIEW | V4 immutable journal and private transaction/service/tenant row lock, original SHA dedup; dc38722a; 59/59 Java/PG16+Compose PASS 43089820148; real owner/producer gates pending | 2026-11-11T19:51:31.166Z |
 | JR-069 | Demonstrate Import journal and deduplication expected output | 07 | IN REVIEW | 2/2 PG16 positive tests original bytes imported twice -> one snapshot/two attempts, SHA 3/10=30% UTC, tenant isolation; 09dc4f2b; 43089820148 PASS; real file/UI absent | 2026-11-11T19:51:31.166Z |
 | JR-070 | Exercise Import journal and deduplication failure/abuse | 07 | IN REVIEW | 6/6 PG16 abuse tests changed ID content CONFLICT/no overwrite, malformed source no mutation, unprovisioned tenant, overlap, immutable SQL; ee702111; 43089820148 PASS; human acceptance pending | 2026-11-11T19:51:31.166Z |
-| JR-071 | Survey Period overlap and source cutoff | 08 | DONE | Source inventory at 57c25091 and read-only PatchIt tree 9b492fb2. | 2026-11-22T09:06:44Z |
-| JR-072 | Specify Period overlap and source cutoff behavior | 08 | IN REVIEW | Provisional typed period contract in docs/ingest/PERIOD-CONTRACT.md, DEC-2026-16 and INT-010. | 2026-11-22T09:07:26Z |
-| JR-073 | Build Period overlap and source cutoff component | 08 | IN REVIEW | Private PeriodValidator and tenant-scoped snapshot chronology implemented. | 2026-11-22T09:07:54Z |
-| JR-074 | Demonstrate Period overlap and source cutoff expected output | 08 | IN REVIEW | Added Phase 04 synthetic Q2 fixture and ordered PostgreSQL chronology regression. | 2026-11-22T09:08:23Z |
-| JR-075 | Exercise Period overlap and source cutoff failure/abuse | 08 | IN REVIEW | PostgreSQL coverage for incomplete/overlapping windows and cutoff inversions in both arrival orders. | 2026-11-22T09:08:48Z |
-| JR-076 | Survey Import review and quality flags | 08 | DONE | Inventory of existing web, React, authentication, request limits and journal in docs/ingest/IMPORT-REVIEW-SURVEY.md. | 2026-11-22T09:09:16Z |
-| JR-077 | Specify Import review and quality flags behavior | 08 | IN REVIEW | Provisional outcome, count, tenant, provenance and quality response contract. | 2026-11-22T09:09:46Z |
-| JR-078 | Build Import review and quality flags component | 08 | IN REVIEW | Implemented bounded test-profile upload, typed quality results, strict single-document parsing and CISO import UI. | 2026-11-22T09:11:10Z |
-| JR-079 | Demonstrate Import review and quality flags expected output | 08 | IN REVIEW | Added authenticated MockMvc/PostgreSQL upload proof and UI DOM review case. | 2026-11-22T09:12:12Z |
-| JR-080 | Exercise Import review and quality flags failure/abuse | 08 | IN REVIEW | Invalid, partial, duplicate and conflict outcomes omit posture figures. | 2026-11-22T09:13:57Z |
+| JR-071 | Survey Period overlap and source cutoff | 08 | DONE | Surveyed source 57c25091 and PatchIt tree 9b492fb2; 4b9560f7 | 2026-11-22T09:16:33.971Z |
+| JR-072 | Specify Period overlap and source cutoff behavior | 08 | IN REVIEW | DEC-2026-16 and INT-010 provisional period contract; approval pending; 1080873f | 2026-11-22T09:16:33.971Z |
+| JR-073 | Build Period overlap and source cutoff component | 08 | IN REVIEW | Half-open period validator under tenant lock; Java and PG16 run 45006527865; d3381389 | 2026-11-22T09:16:33.971Z |
+| JR-074 | Demonstrate Period overlap and source cutoff expected output | 08 | IN REVIEW | Reverse arrival yielded Q1/Q2 and exact metrics/cutoffs; PG16 45006527865; d0952dc5 | 2026-11-22T09:16:33.971Z |
+| JR-075 | Exercise Period overlap and source cutoff failure/abuse | 08 | IN REVIEW | Overlap, incomplete coverage and both cutoff inversions left state unchanged; PG16 45006527865; 90d08475 | 2026-11-22T09:16:33.971Z |
+| JR-076 | Survey Import review and quality flags | 08 | DONE | Surveyed auth, journal, limits and missing import surface; bca4023d | 2026-11-22T09:16:33.971Z |
+| JR-077 | Specify Import review and quality flags behavior | 08 | IN REVIEW | DEC-2026-17 and INT-011 provisional review contract; approval pending; a3d73559 | 2026-11-22T09:16:33.971Z |
+| JR-078 | Build Import review and quality flags component | 08 | IN REVIEW | Opt-in CISO fixture review; backend 45006532152 and frontend 45006532167; 23b521be | 2026-11-22T09:16:33.971Z |
+| JR-079 | Demonstrate Import review and quality flags expected output | 08 | IN REVIEW | MockMvc exact provenance/counts and DOM review; 45006532152 and 45006532167; 109a5ef8 | 2026-11-22T09:16:33.971Z |
+| JR-080 | Exercise Import review and quality flags failure/abuse | 08 | IN REVIEW | Default off, validation, immutability, CSRF and tenant/role regressions; 45006532152 and 45006532167; 96a605c5 | 2026-11-22T09:16:33.971Z |
 | JR-081 | Survey Population and denominator metadata | 09 | NOT STARTED | — | — |
 | JR-082 | Specify Population and denominator metadata behavior | 09 | NOT STARTED | — | — |
 | JR-083 | Build Population and denominator metadata component | 09 | NOT STARTED | — | — |
