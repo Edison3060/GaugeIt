@@ -1,11 +1,14 @@
-# GaugeIt Session 07 complete handoff (ten JRs, provisional only)
+# GaugeIt Session 08 handoff
 
-**Updated UTC:** 2026-11-11T19:50:24.191Z. Controller run `gpt6-direct-s07-20261111T192328367Z`; `work/gaugeit-phase-04` stacked on unmerged Phase03 `483a323b`; final tested code SHA `ee702111aa43d610faf320fde5fd72b57c885115`, this docs-only readiness audit to follow. [Draft stacked PR #3](https://github.com/Edison3060/GaugeIt/pull/3) still unmerged; Phase02 draft #1 / Phase03 draft #2 unmerged, Phase01 unaccepted.
+Updated 2026-11-22T09:06:44Z. Session 08 covers JR-071–JR-080 on `work/gaugeit-phase-04`, stacked on
+`work/gaugeit-phase-03` via [draft PR #3](https://github.com/Edison3060/GaugeIt/pull/3).
+See the branch commit labeled JR-071 for this checkpoint and the step register and log for earlier evidence.
 
-**Exactly JR061–070 assessed and individually pushed:** 061/066 DONE source surveys, 062–065/067–070 IN REVIEW for authentic PatchIt producer and human policy/release gates. Private Java Jackson3 synthetic-only 8KiB parser, strict version/key/UTC/count/alias validation, source-byte SHA256, zero=N/A; V4 immutable attempt journal, tenant-lock private `@Transactional` import with IMPORTED/DUPLICATE/CONFLICT, overlap deny, no real HTTP import/export. No actual PatchIt schema/export/verified tenant/methods or release.
+Last assessed JR-071, DONE. Source inventory at 57c25091 and read-only PatchIt tree 9b492fb2.
+Read the parser, domain, V1/V2/V4, import and snapshot repositories, synthetic fixture, and original Phase 04 roadmap. Expected and observed a half-open overlap check and ingest-ordered existing paging; cutoff before period end can still pass. No runtime change or new test for this source survey. Evidence in docs/ingest/PERIOD-SURVEY.md.
 
-**Actual CI:** Java21/PostgreSQL16 final push [43089820148](https://github.com/Edison3060/GaugeIt/actions/runs/43089820148) **59/59 JUnit PASS**, Compose local/abuse SUCCESS; PR backend [43090037830](https://github.com/Edison3060/GaugeIt/actions/runs/43090037830) **59/59+Compose SUCCESS**; Node24 frontend [43090037749](https://github.com/Edison3060/GaugeIt/actions/runs/43090037749) typecheck/build+8/8 DOM PASS; Node24 synthetic [43090037941](https://github.com/Edison3060/GaugeIt/actions/runs/43090037941) 42/42 PASS. Earlier failed Jackson3 compiler runs 43088051637/43088072190/43088467917/43088495597 and zero-denominator JR063 corrective run 43089054757 retained; fixed at da7a42d and dc38722a, green subsequent runs.
+Next: JR-072 period contract.
 
-**Producer recheck:** PatchIt `main` Git tree SHA `9b492fb2`, 59 entries without actual exporter/source/schema/fixture; only Phase10 roadmap. See `SESSION-07-READINESS.md`, `STEP-REGISTER.md`, `STEP-LOG.md`, `DECISIONS.md`, `INTEGRATION-ASSUMPTIONS.md` for all proof and decisions. INT-001/003/004/005/006/007/008/009 remain PROVISIONAL; owner tenant/auth/privacy/retention, signed producer contract and independent security/phase acceptance unapproved.
-
-**Readiness: READY WITH PROVISIONAL INTEGRATION** for separately authorized **Session08 JR-071–JR-080** on existing Phase04 branch ONLY after controller pointer persisted. Original Phase04B requires overlap/source cutoff and import review. **Do not execute JR071+ in this session**, merge draft PR, deploy, or certify controls. Review checklist in readiness doc is unsigned.
+PatchIt main tree `9b492fb2783cdfd3ee37968b3c7a585e2b6c5624` has no authentic exporter.
+Producer contract, production roles/privacy/retention and independent phase acceptance remain pending.
+Keep the draft unmerged and do not deploy. Controller advance requires all ten checkpoints and current CI.
