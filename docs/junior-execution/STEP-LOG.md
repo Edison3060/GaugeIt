@@ -762,3 +762,11 @@ Private PeriodValidator and tenant-scoped snapshot chronology implemented.
 On new identities the existing transaction lock guards half-open overlap and cutoff checks before mutation; prior duplicate/conflict handling is preserved, and no schema migration is required. Reviewed source and ran git diff --check (exit 0). Java21/PostgreSQL16 CI must compile and execute the code; owner cutoff policy and producer evidence remain pending.
 
 Builder Lead technical self-review. Next: JR-074 demonstrate ordered complete periods.
+
+
+### 2026-11-22T09:08:23Z | Session 08 | JR-074 | IN REVIEW
+
+Added Phase 04 synthetic Q2 fixture and ordered PostgreSQL chronology regression.
+Q2 imported before Q1; expected persisted order Q1 then Q2. UTC cutoffs April 2 and July 2 (2026); expected 3/10 and 6/20, both 30%, exclusions 2 and 4, plus source/tenant paging isolation. See PeriodChronologyIntegrationTest. git diff --check exit 0; backend CI execution pending at checkpoint.
+
+Builder Lead technical self-review. Next: JR-075 period rejection regressions.
