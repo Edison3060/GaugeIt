@@ -778,3 +778,11 @@ PostgreSQL coverage for incomplete/overlapping windows and cutoff inversions in 
 The expected result is an explicit bounded code and one unchanged snapshot plus its original journal entry per tenant. Transactions in PeriodRejectionIntegrationTest roll back synthetic setup. git diff --check exit 0; JUnit/PostgreSQL CI pending at checkpoint.
 
 Builder Lead technical self-review. Next: JR-076 survey review and quality flags.
+
+
+### 2026-11-22T09:09:16Z | Session 08 | JR-076 | DONE
+
+Inventory of existing web, React, authentication, request limits and journal in docs/ingest/IMPORT-REVIEW-SURVEY.md.
+Observed no Imports route or controller; private Q1 source only has 3/10, 2 excluded, April 2 cutoff and lacks producer report time. Source survey has no executable changes. Gate owners and absence of authentic PatchIt bytes recorded.
+
+Builder Lead technical self-review. Next: JR-077 import review contract.
