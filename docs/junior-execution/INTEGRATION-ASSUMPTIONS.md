@@ -149,3 +149,7 @@ INT-002 remains PROVISIONAL. Source: `GaugeIt - Product Spec.md`, original JR-01
 ### INT-010 | 2026-11-22 | PROVISIONAL | JR-072–JR-075 | Reporting periods and cutoff
 
 PatchIt planning at tree `9b492fb2` and the GaugeIt mock fixture ground the one-way offline design only. The assumed v0 scope is UTC whole-second [start, end), nondecreasing source cutoff at or after end, one preassigned source alias per tenant, integer eligible/affected/excluded asset counts, and unknown producer report time. The replaceable Java validator checks these assumptions and PostgreSQL tests use synthetic Q1/Q2. Authentic counterpart evidence is pending from the PatchIt exporter owner, with GaugeIt reporting owner review of revision, backfill, cutoff and denominator semantics before producer enablement (JR-221+).
+
+### INT-011 | 2026-11-22 | PROVISIONAL | JR-077–JR-080 | Test-only import review
+
+The app-owned response contract derives one-file counts and source facts from the mock v0 adapter and accepted persisted row. No report time or approved freshness policy exists. Tenant alias/server UUID mapping is environment-configured for one isolated fixture tenant; neither constitutes a producer crosswalk. MockMvc/PostgreSQL and React DOM regressions validate the consumer locally with synthetic data. PatchIt exporter and GaugeIt security/reporting owners still need to reconcile real bytes/schema/hash, cutoff/exclusions, final upload roles/CSRF/proxy quotas, privacy, retention and real browser evidence at integration/release review. No producer or sibling data access is added.

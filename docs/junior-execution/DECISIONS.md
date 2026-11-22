@@ -149,3 +149,7 @@ _No JR execution-session decisions have yet been recorded._
 ### DEC-2026-16 | 2026-11-22 | JR-072–JR-075 | Provisional complete-window chronology
 
 Choose adjacent half-open windows, reject overlapping identities, require cutoff at or after end, and reject inversions across complete periods independently of arrival order. This conservatively admits late historical delivery only when the source cutoff remains compatible with accepted windows. Isolate the policy in the synthetic validator and leave V1–V4 unchanged. A source report-generation timestamp is unknown. PatchIt and GaugeIt reporting owners still need to agree cutoff, backfill and replacement policies. See INT-010.
+
+### DEC-2026-17 | 2026-11-22 | JR-077–JR-080 | Isolated synthetic import review
+
+Choose an explicitly enabled test profile with a fixed server-configured tenant/alias and active CISO session, bounded application/json streaming and CSRF. A single typed result displays facts only for a newly persisted snapshot and explicit warnings for duplicate, conflict or invalid input. Neither a freshness threshold nor producer report time is approved. Production upload, distributed quotas and real identities remain unapproved. The profile is opt-in; rollback of the preview is disabling the profile and flag without altering immutable history. See INT-011.

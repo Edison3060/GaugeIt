@@ -786,3 +786,11 @@ Inventory of existing web, React, authentication, request limits and journal in 
 Observed no Imports route or controller; private Q1 source only has 3/10, 2 excluded, April 2 cutoff and lacks producer report time. Source survey has no executable changes. Gate owners and absence of authentic PatchIt bytes recorded.
 
 Builder Lead technical self-review. Next: JR-077 import review contract.
+
+
+### 2026-11-22T09:09:46Z | Session 08 | JR-077 | IN REVIEW
+
+Provisional outcome, count, tenant, provenance and quality response contract.
+See docs/ingest/IMPORT-REVIEW-CONTRACT.md, DEC-2026-17 and INT-011. Q1 synthetic expected 3/10, exclusions 2, cutoff April 2; duplicates and invalid coverage expose no metrics. Specification only, tests and authentic producer/policy approval pending.
+
+Builder Lead technical self-review. Next: JR-078 opt-in synthetic backend and UI review.
