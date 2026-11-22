@@ -34,7 +34,7 @@ export function Imports({ tenantId }: { tenantId: string }) {
     <p>Use a synthetic fixture in an enabled test environment.</p>
     <form onSubmit={event => void submit(event)}>
       <label htmlFor="snapshot-file">Synthetic JSON file</label>
-      <input id="snapshot-file" type="file" accept=".json,application/json" required disabled={pending}
+      <input id="snapshot-file" type="file" accept=".json,application/json" disabled={pending}
         onChange={event => {
           setFile(event.currentTarget.files?.[0] ?? null);
           setReview(null);

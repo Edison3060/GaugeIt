@@ -810,3 +810,11 @@ Added authenticated MockMvc/PostgreSQL upload proof and UI DOM review case.
 Expected exact Q1 counts 3/10, 30%, 2 excluded, original-byte SHA, April 2 cutoff and unassessed freshness. Backend compares persisted record; DOM verifies file/CSRF transport and result. git diff --check exit 0; test execution pending at checkpoint. Independent browser/HTTPS and authentic producer remain open.
 
 Builder Lead technical self-review. Next: JR-080 rejection and default-disabled regressions.
+
+
+### 2026-11-22T09:13:57Z | Session 08 | JR-080 | IN REVIEW
+
+Invalid, partial, duplicate and conflict outcomes omit posture figures.
+Added MockMvc/PostgreSQL tests for invalid or missing values, multiple JSON documents, size, cutoff, replay, zero denominator, disabled mode, tenant/CISO access and CSRF. Initial DOM test at JR-079 failed because jsdom considered the uploaded file input invalid under native required validation; PR run 45006392193 failed. Rely on the submit handler plus disabled button for missing-file gating. Node 24.22.3: npm typecheck 0, DOM 16/16 pass exit 0, Vite build exit 0, reference 42/42 exit 0. Test data rolls back. Final backend and PR CI pending.
+
+Builder Lead technical self-review. Next: Reconcile exactly these ten checkpoints, final CI, and Phase 04 acceptance.

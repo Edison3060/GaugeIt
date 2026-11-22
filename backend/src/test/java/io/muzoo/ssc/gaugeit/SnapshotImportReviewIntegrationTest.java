@@ -2,6 +2,7 @@ package io.muzoo.ssc.gaugeit;
 
 import com.jayway.jsonpath.JsonPath;
 import io.muzoo.ssc.gaugeit.repository.SnapshotRepository;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 import java.util.UUID;
@@ -75,6 +76,82 @@ class SnapshotImportReviewIntegrationTest {
         assertEquals(digest, stored.payloadSha256());
         assertEquals(3, stored.metrics().affectedAssets());
         assertNotNull(stored.ingestedAt());
+    }
+
+    @Test void duplicateBadPartialAndMissingFilesDoNotExposeMetrics() throws Exception {
+        Login login = login(TENANT, "CISO");
+        byte[] first = PatchItMetricsParserPositiveTest.fixture();
+        upload(PATH, login, first).andExpect(status().isOk());
+        rejected(upload(PATH, login, first), 200, "DUPLICATE", "DUPLICATE", 1);
+        rejected(upload(PATH, login, change(first, "\"affectedAssets\": 3", "\"affectedAssets\": 4")),
+            409, "CONFLICT", "CONFLICT", 0);
+        rejected(upload(PATH, login, "{".getBytes(StandardCharsets.UTF_8)),
+            400, "INVALID", "INVALID_JSON", 0);
+        byte[] concatenated = (new String(first, StandardCharsets.UTF_8) + "{}")
+            .getBytes(StandardCharsets.UTF_8);
+        rejected(upload(PATH, login, concatenated), 400, "INVALID", "INVALID_JSON", 0);
+        rejected(upload(PATH, login, change(first, "\"eligibleAssets\": 10,", "")),
+            400, "INVALID", "INVALID_FIELDS", 0);
+        rejected(upload(PATH, login, change(PeriodChronologyIntegrationTest.q2(), "2026-07-02", "2026-06-30")),
+            400, "INVALID", "INCOMPLETE_CUTOFF", 0);
+        rejected(upload(PATH, login, new byte[8193]), 413, "INVALID", "INVALID_SIZE", 0);
+        assertEquals(1L, snapshotRows());
+        assertEquals(3L, attemptRows());
+        assertEquals(3, snapshots.findById(TENANT, "synthetic-q1").orElseThrow().metrics().affectedAssets());
+    }
+
+    @Test void zeroEligibleAssetsRemainUnavailable() throws Exception {
+        Login login = login(TENANT, "CISO");
+        byte[] fixture = PatchItMetricsParserPositiveTest.fixture();
+        byte[] zero = change(change(fixture, "\"eligibleAssets\": 10", "\"eligibleAssets\": 0"),
+            "\"affectedAssets\": 3", "\"affectedAssets\": 0");
+        upload(PATH, login, zero).andExpect(status().isOk())
+            .andExpect(jsonPath("$.snapshot.eligibleAssets").value(0))
+            .andExpect(jsonPath("$.snapshot.affectedPercent").value(org.hamcrest.Matchers.nullValue()))
+            .andExpect(jsonPath("$.warnings", org.hamcrest.Matchers.hasItem("ZERO_DENOMINATOR")));
+    }
+
+    @Test void membershipAndCsrfAreEnforcedBeforeImport() throws Exception {
+        byte[] fixture = PatchItMetricsParserPositiveTest.fixture();
+        Login reviewer = login(TENANT, "REVIEWER");
+        upload(PATH, reviewer, fixture).andExpect(status().isForbidden());
+        Login ciso = login(TENANT, "CISO");
+        mvc.perform(post(PATH).session(ciso.session()).contentType(MediaType.APPLICATION_JSON)
+            .content(fixture)).andExpect(status().isForbidden());
+        UUID otherTenant = UUID.randomUUID();
+        jdbc.update("INSERT INTO tenant_scopes(tenant_id) VALUES (?)", otherTenant);
+        Login otherCiso = login(otherTenant, "CISO");
+        upload(PATH, otherCiso, fixture).andExpect(status().isForbidden());
+        upload("/api/v1/tenants/" + otherTenant + "/imports", otherCiso, fixture)
+            .andExpect(status().isForbidden());
+        assertEquals(0L, snapshotRows());
+        assertEquals(0L, attemptRows());
+    }
+
+    private static void rejected(ResultActions response, int statusCode, String outcome, String warning,
+                                 int skipped) throws Exception {
+        response.andExpect(status().is(statusCode))
+            .andExpect(jsonPath("$.outcome").value(outcome))
+            .andExpect(jsonPath("$.accepted").value(0))
+            .andExpect(jsonPath("$.skipped").value(skipped))
+            .andExpect(jsonPath("$.invalid").value(1 - skipped))
+            .andExpect(jsonPath("$.warnings[0]").value(warning))
+            .andExpect(jsonPath("$.snapshot").value(org.hamcrest.Matchers.nullValue()));
+    }
+
+    private long snapshotRows() {
+        return jdbc.queryForObject("SELECT count(*) FROM imported_snapshots WHERE tenant_id = ?",
+            Long.class, TENANT);
+    }
+
+    private long attemptRows() {
+        return jdbc.queryForObject("SELECT count(*) FROM snapshot_import_attempts WHERE tenant_id = ?",
+            Long.class, TENANT);
+    }
+
+    private static byte[] change(byte[] bytes, String original, String replacement) {
+        return new String(bytes, StandardCharsets.UTF_8).replace(original, replacement)
+            .getBytes(StandardCharsets.UTF_8);
     }
 
     private ResultActions upload(String path, Login auth, byte[] content) throws Exception {

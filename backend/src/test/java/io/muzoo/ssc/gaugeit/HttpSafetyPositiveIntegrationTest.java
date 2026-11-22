@@ -4,6 +4,7 @@ import com.jayway.jsonpath.JsonPath;
 import io.muzoo.ssc.gaugeit.domain.MetricValue;
 import io.muzoo.ssc.gaugeit.domain.PostureSnapshot;
 import io.muzoo.ssc.gaugeit.repository.SnapshotRepository;
+import io.muzoo.ssc.gaugeit.web.SnapshotImportController;
 import java.time.Instant;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -32,6 +33,10 @@ class HttpSafetyPositiveIntegrationTest {
 
     @BeforeEach void setup() {
         mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
+    }
+
+    @Test void syntheticImportIsUnavailableUnderDefaultImportConfiguration() {
+        assertTrue(context.getBeansOfType(SnapshotImportController.class).isEmpty());
     }
 
     private String provision(UUID tenant) {

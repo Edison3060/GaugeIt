@@ -61,3 +61,32 @@ it('submits original file with session CSRF and displays immutable facts with fr
     headers: { 'X-CSRF-TOKEN': 'synthetic-token-12345', 'Content-Type': 'application/json' },
   }));
 });
+
+it.each([
+  [200, 'DUPLICATE', 'DUPLICATE', 'This file was already imported.', 1],
+  [400, 'INVALID', 'INVALID_JSON', 'The file is not valid single-document JSON.', 0],
+  [400, 'INVALID', 'INCOMPLETE_CUTOFF', 'The source cutoff does not cover the complete reporting period.', 0],
+  [400, 'INVALID', 'INVALID_FIELDS', 'Required source values are missing or the file contains unsupported fields.', 0],
+  [409, 'CONFLICT', 'CONFLICT', 'A different file already uses this snapshot ID.', 0],
+] as const)('keeps posture figures hidden for %s %s %s', async (status, outcome, code, message, skipped) => {
+  mount({ outcome, accepted: 0, skipped, invalid: 1 - skipped, snapshot: null, warnings: [code] }, status);
+  await submitFixture();
+  expect(await screen.findByText(message)).toBeTruthy();
+  expect(screen.getByText(`Accepted 0 · Skipped ${skipped} · Invalid ${1 - skipped}`)).toBeTruthy();
+  expect(screen.queryByText('Affected percentage')).toBeNull();
+  expect(screen.queryByText('30%')).toBeNull();
+});
+
+it('rejects an inconsistent response instead of displaying a success', async () => {
+  mount({ ...accepted, snapshot: { ...facts, eligibleAssets: 0 } });
+  await submitFixture();
+  expect(await screen.findByRole('alert')).toHaveProperty('textContent', 'Synthetic import review is unavailable.');
+  expect(screen.queryByText('30%')).toBeNull();
+});
+
+it('does not open import review to a reviewer', async () => {
+  const fetch = mount(null, 200, 'REVIEWER');
+  expect(await screen.findByText('Import review requires CISO access.')).toBeTruthy();
+  expect(screen.queryByLabelText('Synthetic JSON file')).toBeNull();
+  expect(fetch).toHaveBeenCalledTimes(1);
+});
