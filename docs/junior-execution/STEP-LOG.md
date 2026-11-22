@@ -746,3 +746,11 @@ Source inventory at 57c25091 and read-only PatchIt tree 9b492fb2.
 Read the parser, domain, V1/V2/V4, import and snapshot repositories, synthetic fixture, and original Phase 04 roadmap. Expected and observed a half-open overlap check and ingest-ordered existing paging; cutoff before period end can still pass. No runtime change or new test for this source survey. Evidence in docs/ingest/PERIOD-SURVEY.md.
 
 Builder Lead technical self-review. Next: JR-072 period contract.
+
+
+### 2026-11-22T09:07:26Z | Session 08 | JR-072 | IN REVIEW
+
+Provisional typed period contract in docs/ingest/PERIOD-CONTRACT.md, DEC-2026-16 and INT-010.
+Specification only. Q1 and proposed Q2 are known synthetic fixtures; no genuine PatchIt bytes or signed overlap/cutoff policy. Await ordered and rejection test results at JR-074 and JR-075.
+
+Builder Lead technical self-review. Next: JR-073 private period validation and chronology.

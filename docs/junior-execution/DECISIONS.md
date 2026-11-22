@@ -145,3 +145,7 @@ _No JR execution-session decisions have yet been recorded._
 
 ### 2026-11-11T19:50:24.191Z | Session07 JR061–070 evidence review, NOT owner approval
 - Chosen DEC-2026-14/15 safe provisional directions implemented; source ee702111 GitHub Actions Java21/PostgreSQL16 59/59 + Compose PASS; frontend 8/8 and JS synthetic 42/42 PR CI PASS, no real producer proof. Read-only PatchIt main tree `9b492fb2783cdfd3ee37968b3c7a585e2b6c5624` remains planning-only, exporter/source/sample absent. Sign-off on version, tenant, source identity, overlap, retention and auth/privacy NOT obtained; no release or phase acceptance. Previous CI failures, fixes and all JRs in SESSION-07-READINESS.md.
+
+### DEC-2026-16 | 2026-11-22 | JR-072–JR-075 | Provisional complete-window chronology
+
+Choose adjacent half-open windows, reject overlapping identities, require cutoff at or after end, and reject inversions across complete periods independently of arrival order. This conservatively admits late historical delivery only when the source cutoff remains compatible with accepted windows. Isolate the policy in the synthetic validator and leave V1–V4 unchanged. A source report-generation timestamp is unknown. PatchIt and GaugeIt reporting owners still need to agree cutoff, backfill and replacement policies. See INT-010.

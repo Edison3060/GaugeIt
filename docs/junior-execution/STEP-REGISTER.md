@@ -75,7 +75,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-069 | Demonstrate Import journal and deduplication expected output | 07 | IN REVIEW | 2/2 PG16 positive tests original bytes imported twice -> one snapshot/two attempts, SHA 3/10=30% UTC, tenant isolation; 09dc4f2b; 43089820148 PASS; real file/UI absent | 2026-11-11T19:51:31.166Z |
 | JR-070 | Exercise Import journal and deduplication failure/abuse | 07 | IN REVIEW | 6/6 PG16 abuse tests changed ID content CONFLICT/no overwrite, malformed source no mutation, unprovisioned tenant, overlap, immutable SQL; ee702111; 43089820148 PASS; human acceptance pending | 2026-11-11T19:51:31.166Z |
 | JR-071 | Survey Period overlap and source cutoff | 08 | DONE | Source inventory at 57c25091 and read-only PatchIt tree 9b492fb2. | 2026-11-22T09:06:44Z |
-| JR-072 | Specify Period overlap and source cutoff behavior | 08 | NOT STARTED | — | — |
+| JR-072 | Specify Period overlap and source cutoff behavior | 08 | IN REVIEW | Provisional typed period contract in docs/ingest/PERIOD-CONTRACT.md, DEC-2026-16 and INT-010. | 2026-11-22T09:07:26Z |
 | JR-073 | Build Period overlap and source cutoff component | 08 | NOT STARTED | — | — |
 | JR-074 | Demonstrate Period overlap and source cutoff expected output | 08 | NOT STARTED | — | — |
 | JR-075 | Exercise Period overlap and source cutoff failure/abuse | 08 | NOT STARTED | — | — |
