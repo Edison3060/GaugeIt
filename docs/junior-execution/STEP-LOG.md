@@ -770,3 +770,11 @@ Added Phase 04 synthetic Q2 fixture and ordered PostgreSQL chronology regression
 Q2 imported before Q1; expected persisted order Q1 then Q2. UTC cutoffs April 2 and July 2 (2026); expected 3/10 and 6/20, both 30%, exclusions 2 and 4, plus source/tenant paging isolation. See PeriodChronologyIntegrationTest. git diff --check exit 0; backend CI execution pending at checkpoint.
 
 Builder Lead technical self-review. Next: JR-075 period rejection regressions.
+
+
+### 2026-11-22T09:08:48Z | Session 08 | JR-075 | IN REVIEW
+
+PostgreSQL coverage for incomplete/overlapping windows and cutoff inversions in both arrival orders.
+The expected result is an explicit bounded code and one unchanged snapshot plus its original journal entry per tenant. Transactions in PeriodRejectionIntegrationTest roll back synthetic setup. git diff --check exit 0; JUnit/PostgreSQL CI pending at checkpoint.
+
+Builder Lead technical self-review. Next: JR-076 survey review and quality flags.

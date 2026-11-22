@@ -78,7 +78,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-072 | Specify Period overlap and source cutoff behavior | 08 | IN REVIEW | Provisional typed period contract in docs/ingest/PERIOD-CONTRACT.md, DEC-2026-16 and INT-010. | 2026-11-22T09:07:26Z |
 | JR-073 | Build Period overlap and source cutoff component | 08 | IN REVIEW | Private PeriodValidator and tenant-scoped snapshot chronology implemented. | 2026-11-22T09:07:54Z |
 | JR-074 | Demonstrate Period overlap and source cutoff expected output | 08 | IN REVIEW | Added Phase 04 synthetic Q2 fixture and ordered PostgreSQL chronology regression. | 2026-11-22T09:08:23Z |
-| JR-075 | Exercise Period overlap and source cutoff failure/abuse | 08 | NOT STARTED | — | — |
+| JR-075 | Exercise Period overlap and source cutoff failure/abuse | 08 | IN REVIEW | PostgreSQL coverage for incomplete/overlapping windows and cutoff inversions in both arrival orders. | 2026-11-22T09:08:48Z |
 | JR-076 | Survey Import review and quality flags | 08 | NOT STARTED | — | — |
 | JR-077 | Specify Import review and quality flags behavior | 08 | NOT STARTED | — | — |
 | JR-078 | Build Import review and quality flags component | 08 | NOT STARTED | — | — |
