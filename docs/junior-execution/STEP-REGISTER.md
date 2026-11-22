@@ -82,7 +82,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-076 | Survey Import review and quality flags | 08 | DONE | Inventory of existing web, React, authentication, request limits and journal in docs/ingest/IMPORT-REVIEW-SURVEY.md. | 2026-11-22T09:09:16Z |
 | JR-077 | Specify Import review and quality flags behavior | 08 | IN REVIEW | Provisional outcome, count, tenant, provenance and quality response contract. | 2026-11-22T09:09:46Z |
 | JR-078 | Build Import review and quality flags component | 08 | IN REVIEW | Implemented bounded test-profile upload, typed quality results, strict single-document parsing and CISO import UI. | 2026-11-22T09:11:10Z |
-| JR-079 | Demonstrate Import review and quality flags expected output | 08 | NOT STARTED | — | — |
+| JR-079 | Demonstrate Import review and quality flags expected output | 08 | IN REVIEW | Added authenticated MockMvc/PostgreSQL upload proof and UI DOM review case. | 2026-11-22T09:12:12Z |
 | JR-080 | Exercise Import review and quality flags failure/abuse | 08 | NOT STARTED | — | — |
 | JR-081 | Survey Population and denominator metadata | 09 | NOT STARTED | — | — |
 | JR-082 | Specify Population and denominator metadata behavior | 09 | NOT STARTED | — | — |

@@ -802,3 +802,11 @@ Implemented bounded test-profile upload, typed quality results, strict single-do
 Source is explicitly synthetic. Authenticated CSRF flow, configured tenant alias, 8192-byte stream cap, immutable persisted readback, and warnings without invented freshness or certificate claims. No migration. git diff --check exit 0; Java/PostgreSQL and Node frontend execution pending. Production roles and authentic producer acceptance remain open.
 
 Builder Lead technical self-review. Next: JR-079 end-to-end synthetic tests and known values.
+
+
+### 2026-11-22T09:12:12Z | Session 08 | JR-079 | IN REVIEW
+
+Added authenticated MockMvc/PostgreSQL upload proof and UI DOM review case.
+Expected exact Q1 counts 3/10, 30%, 2 excluded, original-byte SHA, April 2 cutoff and unassessed freshness. Backend compares persisted record; DOM verifies file/CSRF transport and result. git diff --check exit 0; test execution pending at checkpoint. Independent browser/HTTPS and authentic producer remain open.
+
+Builder Lead technical self-review. Next: JR-080 rejection and default-disabled regressions.

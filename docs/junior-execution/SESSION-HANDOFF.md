@@ -1,13 +1,13 @@
 # GaugeIt Session 08 handoff
 
-Updated 2026-11-22T09:11:10Z. Session 08 covers JR-071–JR-080 on `work/gaugeit-phase-04`, stacked on
+Updated 2026-11-22T09:12:12Z. Session 08 covers JR-071–JR-080 on `work/gaugeit-phase-04`, stacked on
 `work/gaugeit-phase-03` via [draft PR #3](https://github.com/Edison3060/GaugeIt/pull/3).
-See the branch commit labeled JR-078 for this checkpoint and the step register and log for earlier evidence.
+See the branch commit labeled JR-079 for this checkpoint and the step register and log for earlier evidence.
 
-Last assessed JR-078, IN REVIEW. Implemented bounded test-profile upload, typed quality results, strict single-document parsing and CISO import UI.
-Source is explicitly synthetic. Authenticated CSRF flow, configured tenant alias, 8192-byte stream cap, immutable persisted readback, and warnings without invented freshness or certificate claims. No migration. git diff --check exit 0; Java/PostgreSQL and Node frontend execution pending. Production roles and authentic producer acceptance remain open.
+Last assessed JR-079, IN REVIEW. Added authenticated MockMvc/PostgreSQL upload proof and UI DOM review case.
+Expected exact Q1 counts 3/10, 30%, 2 excluded, original-byte SHA, April 2 cutoff and unassessed freshness. Backend compares persisted record; DOM verifies file/CSRF transport and result. git diff --check exit 0; test execution pending at checkpoint. Independent browser/HTTPS and authentic producer remain open.
 
-Next: JR-079 end-to-end synthetic tests and known values.
+Next: JR-080 rejection and default-disabled regressions.
 
 PatchIt main tree `9b492fb2783cdfd3ee37968b3c7a585e2b6c5624` has no authentic exporter.
 Producer contract, production roles/privacy/retention and independent phase acceptance remain pending.
