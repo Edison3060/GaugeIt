@@ -754,3 +754,11 @@ Provisional typed period contract in docs/ingest/PERIOD-CONTRACT.md, DEC-2026-16
 Specification only. Q1 and proposed Q2 are known synthetic fixtures; no genuine PatchIt bytes or signed overlap/cutoff policy. Await ordered and rejection test results at JR-074 and JR-075.
 
 Builder Lead technical self-review. Next: JR-073 private period validation and chronology.
+
+
+### 2026-11-22T09:07:54Z | Session 08 | JR-073 | IN REVIEW
+
+Private PeriodValidator and tenant-scoped snapshot chronology implemented.
+On new identities the existing transaction lock guards half-open overlap and cutoff checks before mutation; prior duplicate/conflict handling is preserved, and no schema migration is required. Reviewed source and ran git diff --check (exit 0). Java21/PostgreSQL16 CI must compile and execute the code; owner cutoff policy and producer evidence remain pending.
+
+Builder Lead technical self-review. Next: JR-074 demonstrate ordered complete periods.

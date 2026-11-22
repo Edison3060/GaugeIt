@@ -17,12 +17,14 @@ public class SnapshotImportService {
     private final PatchItMetricsParser parser;
     private final SnapshotRepository snapshots;
     private final ImportJournalRepository journal;
+    private final PeriodValidator periods;
 
     public SnapshotImportService(PatchItMetricsParser parser, SnapshotRepository snapshots,
-                                 ImportJournalRepository journal) {
+                                 ImportJournalRepository journal, PeriodValidator periods) {
         this.parser = Objects.requireNonNull(parser);
         this.snapshots = Objects.requireNonNull(snapshots);
         this.journal = Objects.requireNonNull(journal);
+        this.periods = Objects.requireNonNull(periods);
     }
 
     @Transactional
@@ -39,8 +41,7 @@ public class SnapshotImportService {
                 && existing.payloadSha256().equals(candidate.payloadSha256())
                 ? Outcome.DUPLICATE : Outcome.CONFLICT;
         } else {
-            journal.rejectOverlappingPeriod(localTenantId, candidate.sourceNamespace(),
-                candidate.reportingStartUtc(), candidate.reportingEndUtc());
+            periods.requireCompleteDisjointPeriod(candidate);
             snapshots.insert(candidate);
             outcome = Outcome.IMPORTED;
         }

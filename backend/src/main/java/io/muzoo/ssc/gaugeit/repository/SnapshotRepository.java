@@ -69,6 +69,46 @@ public class SnapshotRepository {
             """, mapper, tenantId, limit, offset));
     }
 
+    public boolean overlapsPeriod(PostureSnapshot candidate) {
+        return Boolean.TRUE.equals(jdbc.queryForObject("""
+            SELECT EXISTS (
+                SELECT 1 FROM imported_snapshots
+                WHERE tenant_id = ? AND source_namespace = ?
+                  AND reporting_start_utc < ? AND reporting_end_utc > ?
+            )
+            """, Boolean.class, candidate.tenantId(), candidate.sourceNamespace(),
+            Timestamp.from(candidate.reportingEndUtc()), Timestamp.from(candidate.reportingStartUtc())));
+    }
+
+    public boolean hasCutoffInversion(PostureSnapshot candidate) {
+        var cutoff = Timestamp.from(candidate.sourceCutoffUtc());
+        return Boolean.TRUE.equals(jdbc.queryForObject("""
+            SELECT EXISTS (
+                SELECT 1 FROM imported_snapshots
+                WHERE tenant_id = ? AND source_namespace = ?
+                  AND source_cutoff_utc >= reporting_end_utc
+                  AND ((reporting_end_utc <= ? AND source_cutoff_utc > ?)
+                    OR (reporting_start_utc >= ? AND source_cutoff_utc < ?))
+            )
+            """, Boolean.class, candidate.tenantId(), candidate.sourceNamespace(),
+            Timestamp.from(candidate.reportingStartUtc()), cutoff,
+            Timestamp.from(candidate.reportingEndUtc()), cutoff));
+    }
+
+    public List<PostureSnapshot> findCompletePeriods(UUID tenantId, String sourceNamespace,
+                                                      int limit, int offset) {
+        Objects.requireNonNull(tenantId, "tenantId");
+        Objects.requireNonNull(sourceNamespace, "sourceNamespace");
+        validatePage(limit, offset);
+        return List.copyOf(jdbc.query("""
+            SELECT * FROM imported_snapshots
+            WHERE tenant_id = ? AND source_namespace = ?
+              AND source_cutoff_utc >= reporting_end_utc
+            ORDER BY reporting_start_utc, reporting_end_utc, snapshot_id
+            LIMIT ? OFFSET ?
+            """, mapper, tenantId, sourceNamespace, limit, offset));
+    }
+
     public static void validatePage(int limit, int offset) {
         if (limit < 1 || limit > MAX_PAGE_SIZE || offset < 0 || offset > MAX_OFFSET) {
             throw new IllegalArgumentException("Pagination out of bounds");

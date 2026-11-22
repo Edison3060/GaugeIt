@@ -1,6 +1,5 @@
 package io.muzoo.ssc.gaugeit.repository;
 
-import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
@@ -26,17 +25,6 @@ public class ImportJournalRepository {
         List<UUID> rows = jdbc.query("SELECT tenant_id FROM tenant_scopes WHERE tenant_id = ? FOR UPDATE",
             (rs, index) -> rs.getObject(1, UUID.class), tenantId);
         if (rows.isEmpty()) throw new IllegalArgumentException("TENANT_UNPROVISIONED");
-    }
-
-    /** Fail-closed preliminary overlap guard; signed overlap policy is reserved to JR-071+. */
-    public void rejectOverlappingPeriod(UUID tenantId, String sourceNamespace,
-                                         Instant start, Instant end) {
-        long overlaps = jdbc.queryForObject("""
-            SELECT count(*) FROM imported_snapshots
-            WHERE tenant_id = ? AND source_namespace = ?
-              AND reporting_start_utc < ? AND reporting_end_utc > ?
-            """, Long.class, tenantId, sourceNamespace, Timestamp.from(end), Timestamp.from(start));
-        if (overlaps != 0) throw new IllegalArgumentException("OVERLAPPING_WINDOW");
     }
 
     public void record(UUID tenantId, String sourceNamespace, String snapshotId,
