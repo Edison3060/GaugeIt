@@ -1,9 +1,9 @@
-# GaugeIt Session 09 handoff
+# GaugeIt Session 10 handoff
 
-2026-11-23T02:14:14Z. Session 09 assessed JR-081–JR-090 on `work/gaugeit-phase-05` with two DONE surveys and eight IN REVIEW. Final technical checkpoint `f28976693c9505cb1223e9060516583969cb3543`. The local evidence, exact per-JR SHAs, CI run links, decisions and acceptance debt are in [Session 09 readiness](SESSION-09-READINESS.md). Phase 05 [draft PR #4](https://github.com/Edison3060/GaugeIt/pull/4) targets unmerged Phase 04 at `5a28368c`.
+2026-11-23T14:02:09Z. Session 10 covers JR-091–JR-100 on `work/gaugeit-phase-05`, stacked on unmerged Phase 04. [Draft PR #4](https://github.com/Edison3060/GaugeIt/pull/4). Latest assessment JR-091 DONE. Previous pushed head `9f0e1ac1a6ba88d94cb2d7dfbf592806ffb17391`.
 
-Java 21/PostgreSQL 16.16 `mvn -B -f backend/pom.xml verify` 76/76, including four denominator cases and five remediation cases. The same run passed isolated Compose and the HTTP/DB checks. Node 24 frontend typecheck, build and DOM 16/16, and Node 24 reference 42/42. CI evidence. [backend and Compose](https://github.com/Edison3060/GaugeIt/actions/runs/45098809432), [frontend](https://github.com/Edison3060/GaugeIt/actions/runs/45098809403), [reference](https://github.com/Edison3060/GaugeIt/actions/runs/45098809396).
+Reviewed Phase 05 9f0e1ac1, real snapshot parser/domain, tenant preview DTO, remediation aggregates, product and suite contracts, and PatchIt main 9b492fb2 tree. The existing synthetic valid fixture has three affected of ten eligible assets and lacks ticket or severity fields, as confirmed by its exact keys and Java parser schema. The paths proposed for this JR are absent. GaugeIt owns the projection. PatchIt and reporting owners owe distinct ticket and finding identity, state/event rules, exclusions, CVSS nomenclature and genuine sample. Security and privacy owners owe cohort disclosure approval. Source survey only.
 
-Actual PatchIt exporter, signed schema and original bytes/hash, denominator scope/exclusions, MTTR/reopen/calendar and SLA exceptions, production tenant/auth/privacy/retention, independent security/browser/phase review and release acceptance remain pending. Existing CI does not establish those approvals.
+Next: JR-092 specifies an offline synthetic contract.
 
-**READY WITH PROVISIONAL INTEGRATION.** The next assignment, once saved by the separate controller write, is Session 10 JR-091–JR-100 on this same branch. Read the controller first. Start with JR-091 and keep synthetic method IDs, eligible cohorts and source cutoff explicit. This session ends at JR-090.
+Pending: actual PatchIt exporter and signed schema/bytes, reporting and coverage policy, production tenant/auth/privacy, security/browser and release acceptance. Read the authoritative controller before work.
