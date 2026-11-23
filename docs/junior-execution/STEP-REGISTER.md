@@ -89,7 +89,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-083 | Build Population and denominator metadata component | 09 | IN REVIEW | Java 21 compiler module with -source 21 -target 21 -Xlint:all exited 0 for the domain and denominator service; existing HTTP shape and V1–V4 preserved. | 2026-11-23T02:07:11Z |
 | JR-084 | Demonstrate Population and denominator metadata expected output | 09 | IN REVIEW | Java 21 local smoke exit 0: v1 scope synthetic-q1-scan yields 2 of 8 = 25%; v0 yields 3 of 10 = 30%; new JUnit cases mirror both. | 2026-11-23T02:07:35Z |
 | JR-085 | Exercise Population and denominator metadata failure/abuse | 09 | IN REVIEW | Java 21 local smoke exit 0: 8 boundary checks passed. Zero/missing are unavailable, positive denominator with zero affected is 0%, and five invalid inputs throw. | 2026-11-23T02:08:02Z |
-| JR-086 | Survey MTTR and SLA methodology | 09 | NOT STARTED | — | — |
+| JR-086 | Survey MTTR and SLA methodology | 09 | DONE | Source, SQL, and fixtures reviewed; v0 does not supply a remediation population or clock. Java 21 baseline smoke exited 0 with expected asset-only outputs. | 2026-11-23T02:08:28Z |
 | JR-087 | Specify MTTR and SLA methodology behavior | 09 | NOT STARTED | — | — |
 | JR-088 | Build MTTR and SLA methodology component | 09 | NOT STARTED | — | — |
 | JR-089 | Demonstrate MTTR and SLA methodology expected output | 09 | NOT STARTED | — | — |

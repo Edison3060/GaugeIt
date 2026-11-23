@@ -38,3 +38,11 @@
 - Evidence: Java 21 local smoke exit 0: 8 boundary checks passed. Zero/missing are unavailable, positive denominator with zero affected is 0%, and five invalid inputs throw. Reviewed parent `aa3a45da7658e5fad0768d7164bc24e75a34b9d9`.
 - The pure projection does not write source facts, emit compliance claims or need rollback. Reverting projection code leaves persisted v0 rows intact. Independent review remains pending.
 - Next: JR-086 surveys the current MTTR and SLA evidence.
+
+### 2026-11-23T02:08:28Z · JR-086 · Survey MTTR and SLA methodology
+
+- Status: NOT STARTED → IN PROGRESS → DONE. Technical reviewer: Builder Lead.
+- Paths: `docs/metrics/REMEDIATION-SURVEY.md`.
+- Evidence: Source, SQL, and fixtures reviewed; v0 does not supply a remediation population or clock. Java 21 baseline smoke exited 0 with expected asset-only outputs. Reviewed parent `23ac1ea6b77dbf902a2ab9704856a6212554e9b7`.
+- Ownership and approval list recorded. PatchIt tree 9b492fb2 and the suite specification have no executable producer clock, signed methods or real export.
+- Next: JR-087 specifies provisional remediation method and safe unavailability.
