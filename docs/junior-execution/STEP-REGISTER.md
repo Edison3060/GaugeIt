@@ -102,7 +102,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-096 | Survey Quality and comparability scoring | 10 | DONE | Existing reference quality tests 20/20; production thresholds unresolved | 2026-11-23T14:08:02Z |
 | JR-097 | Specify Quality and comparability scoring behavior | 10 | IN REVIEW | Independent age/coverage arithmetic passed; signed policy pending | 2026-11-23T14:08:30Z |
 | JR-098 | Build Quality and comparability scoring component | 10 | IN REVIEW | Java/Jackson compiled, regression JUnit 9/9 | 2026-11-23T14:09:45Z |
-| JR-099 | Demonstrate Quality and comparability scoring expected output | 10 | NOT STARTED | — | — |
+| JR-099 | Demonstrate Quality and comparability scoring expected output | 10 | IN REVIEW | QualityFixtureTest 2/2; stale and partial caveats serialized | 2026-11-23T14:10:31Z |
 | JR-100 | Exercise Quality and comparability scoring failure/abuse | 10 | NOT STARTED | — | — |
 | JR-101 | Survey Chronology and window ordering | 11 | NOT STARTED | — | — |
 | JR-102 | Specify Chronology and window ordering behavior | 11 | NOT STARTED | — | — |

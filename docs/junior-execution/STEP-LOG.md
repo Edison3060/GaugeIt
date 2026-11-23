@@ -969,3 +969,10 @@ Java 21/PostgreSQL 16.16 `mvn -B -f backend/pom.xml verify` 76/76, including fou
 - Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/service/DataQualityService.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/web/QualityReview.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/QualityFixtureParser.java`.
 - Evidence: OpenJDK 21.0.13 compiler module and Jackson 3.2.2 compiled the new service, strict parser and unwired review DTO. JUnit Platform Console selected RiskFixtureTest and RemediationFixtureTest, exit 0 (9/9). Explicit source, revisions, cutoff order, expected windows, partitions, denominator and age gates prevent invented comparisons. The DTO preserves null metrics, codes and readable caveats. The adapter has no persistence, HTTP or new Spring wiring. Pending producer evidence, policy and independent integration review.
 - Next: JR-099 demonstrates stale and partial coverage output.
+
+### 2026-11-23T14:10:31Z · JR-099 · Demonstrate stale and partial quality output
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead reviewed. Parent `dde0256bc2775337f5d41c9ba8e704bfc2d6d6df`.
+- Paths: `backend/src/test/resources/fixtures/quality-fixture-v1.json`, `backend/src/test/java/io/muzoo/ssc/gaugeit/QualityFixtureTest.java`.
+- Evidence: OpenJDK 21.0.13 and JUnit Platform Console selected QualityFixtureTest, exit 0 (2/2). Fixture SHA-256 c64b5c88ac3811c213ce552ec25f0ee2c379540198c9e87d44797ab53dc9f6f4. The serialized review shows 1 of 2 covered partitions, cutoff July 1 UTC, age 345600 seconds, null count and denominator, and both readable caveats. The historical point is 3 of 10. Complete compatible evidence at exactly 172800 seconds preserves a measured zero. This proves the serialized offline DTO. Live API and browser acceptance remain pending.
+- Next: JR-100 checks missing coverage, missing windows and invalid observations.

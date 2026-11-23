@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "gaugeit.quality.fixture.1",
+  "synthetic": true,
+  "tenantId": "2136d631-c40b-4a81-8c58-21c23c617f03",
+  "seriesId": "affected-assets",
+  "observations": [
+    {
+      "periodStartUtc": "2026-01-01T00:00:00Z",
+      "periodEndUtc": "2026-04-01T00:00:00Z",
+      "sourceCutoffUtc": "2026-04-02T00:00:00Z",
+      "sourceId": "patchit-fixture",
+      "methodId": "affected-assets-v1",
+      "populationId": "fixture-estate-v1",
+      "coveredPartitions": ["east", "west"],
+      "eligibleAssets": 10,
+      "affectedAssets": 3
+    },
+    {
+      "periodStartUtc": "2026-04-01T00:00:00Z",
+      "periodEndUtc": "2026-07-01T00:00:00Z",
+      "sourceCutoffUtc": "2026-07-01T00:00:00Z",
+      "sourceId": "patchit-fixture",
+      "methodId": "affected-assets-v1",
+      "populationId": "fixture-estate-v1",
+      "coveredPartitions": ["east"],
+      "eligibleAssets": 8,
+      "affectedAssets": 2
+    }
+  ]
+}
