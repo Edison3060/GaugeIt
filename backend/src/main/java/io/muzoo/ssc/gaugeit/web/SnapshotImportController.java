@@ -4,6 +4,7 @@ import io.muzoo.ssc.gaugeit.domain.PostureSnapshot;
 import io.muzoo.ssc.gaugeit.ingest.PatchItMetricsParser;
 import io.muzoo.ssc.gaugeit.repository.SnapshotRepository;
 import io.muzoo.ssc.gaugeit.security.TenantGuard;
+import io.muzoo.ssc.gaugeit.service.DenominatorService;
 import io.muzoo.ssc.gaugeit.service.SnapshotImportService;
 import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
@@ -58,14 +59,14 @@ public class SnapshotImportController {
         Instant sourceCutoffUtc, Instant producerReportAtUtc, Instant ingestedAt, String reportingTimezone,
         String populationMethodId, long affectedAssets, long eligibleAssets, long excludedAssets,
         BigDecimal affectedPercent, String freshness) {
-        static SnapshotFacts from(PostureSnapshot snapshot) {
+        static SnapshotFacts from(PostureSnapshot snapshot, DenominatorService.Result denominator) {
             var metrics = snapshot.metrics();
             return new SnapshotFacts(snapshot.snapshotId(), snapshot.sourceNamespace(),
                 snapshot.sourceSchemaVersion(), snapshot.producerRevision(), snapshot.payloadSha256(),
                 snapshot.reportingStartUtc(), snapshot.reportingEndUtc(), snapshot.sourceCutoffUtc(),
                 null, snapshot.ingestedAt(), snapshot.reportingTimezone(), metrics.populationMethodId(),
                 metrics.affectedAssets(), metrics.eligibleAssets(), metrics.excludedAssets(),
-                metrics.affectedPercent().orElse(null), "UNASSESSED");
+                denominator.affectedPercent().orElse(null), "UNASSESSED");
         }
     }
 
@@ -100,9 +101,12 @@ public class SnapshotImportController {
                 var snapshot = snapshots.findById(tenantId, result.snapshotId()).orElseThrow();
                 var warnings = new ArrayList<>(List.of("SYNTHETIC_ONLY", "REPORT_TIME_UNAVAILABLE",
                     "FRESHNESS_UNASSESSED"));
-                if (snapshot.metrics().eligibleAssets() == 0) warnings.add("ZERO_DENOMINATOR");
+                var denominator = DenominatorService.fromImported(snapshot.metrics());
+                if (denominator.status() == DenominatorService.Status.ZERO_DENOMINATOR) {
+                    warnings.add(denominator.status().name());
+                }
                 yield ResponseEntity.ok(new Review("IMPORTED", 1, 0, 0,
-                    List.copyOf(warnings), SnapshotFacts.from(snapshot)));
+                    List.copyOf(warnings), SnapshotFacts.from(snapshot, denominator)));
             }
         };
     }

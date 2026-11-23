@@ -14,3 +14,11 @@
 - Evidence: Python fixture check exit 0: Q1 v0 is 3/10 with 2 separately excluded; specified v1 fixture expects 2/8, UTC and unavailable values. Reviewed parent `643cf08aff58f4c088192b13f5348bd7716cd66c`.
 - Signed producer sample and reporting policy pending. No pre-exclusion scope is backfilled into existing v0 snapshots.
 - Next: JR-083 implements the typed read-only projection.
+
+### 2026-11-23T02:07:11Z · JR-083 · Build read-only denominator projection
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Technical reviewer: Builder Lead.
+- Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/domain/MetricDefinition.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/domain/MetricValue.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/service/DenominatorService.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/web/SnapshotImportController.java`.
+- Evidence: Java 21 compiler module with -source 21 -target 21 -Xlint:all exited 0 for the domain and denominator service; existing HTTP shape and V1–V4 preserved. Reviewed parent `a687acb00949ffe745c0cc51877ecabfde5c35ae`.
+- Standalone javac executable unavailable (127), and the installed compiler module lacks release metadata (--release exited 2). Source and target compilation on the installed Java 21 succeeded. The synthetic review calls the service with the stored row. Gross method uses an explicit offline call. No schema changes or writes by the service. Full Spring CI pending.
+- Next: JR-084 verifies the gross fixture and legacy output.

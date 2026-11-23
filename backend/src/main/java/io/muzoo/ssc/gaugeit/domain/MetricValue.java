@@ -1,7 +1,6 @@
 package io.muzoo.ssc.gaugeit.domain;
 
 import java.math.BigDecimal;
-import java.math.MathContext;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -24,9 +23,6 @@ public record MetricValue(String populationMethodId, long eligibleAssets, long a
 
     /** Missing denominator is N/A rather than 0% or a safety assertion. */
     public Optional<BigDecimal> affectedPercent() {
-        if (eligibleAssets == 0) return Optional.empty();
-        return Optional.of(BigDecimal.valueOf(affectedAssets)
-            .multiply(BigDecimal.valueOf(100))
-            .divide(BigDecimal.valueOf(eligibleAssets), MathContext.DECIMAL128));
+        return MetricDefinition.percentage(affectedAssets, eligibleAssets);
     }
 }
