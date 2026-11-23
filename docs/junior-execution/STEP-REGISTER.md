@@ -91,7 +91,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-085 | Exercise Population and denominator metadata failure/abuse | 09 | IN REVIEW | Java 21 local smoke exit 0: 8 boundary checks passed. Zero/missing are unavailable, positive denominator with zero affected is 0%, and five invalid inputs throw. | 2026-11-23T02:08:02Z |
 | JR-086 | Survey MTTR and SLA methodology | 09 | DONE | Source, SQL, and fixtures reviewed; v0 does not supply a remediation population or clock. Java 21 baseline smoke exited 0 with expected asset-only outputs. | 2026-11-23T02:08:28Z |
 | JR-087 | Specify MTTR and SLA methodology behavior | 09 | IN REVIEW | Python exact-fraction fixture baseline exit 0: 43,200 / 3 = 14,400 seconds; one breach of four = 25%. | 2026-11-23T02:08:59Z |
-| JR-088 | Build MTTR and SLA methodology component | 09 | NOT STARTED | — | — |
+| JR-088 | Build MTTR and SLA methodology component | 09 | IN REVIEW | Java 21 compiler module -source 21 -target 21 -Xlint:all exit 0 for domain and calculation service. Jackson adapter compilation pending Maven CI. | 2026-11-23T02:09:49Z |
 | JR-089 | Demonstrate MTTR and SLA methodology expected output | 09 | NOT STARTED | — | — |
 | JR-090 | Exercise MTTR and SLA methodology failure/abuse | 09 | NOT STARTED | — | — |
 | JR-091 | Survey Risk counts and severity distribution | 10 | NOT STARTED | — | — |

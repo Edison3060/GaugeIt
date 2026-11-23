@@ -54,3 +54,11 @@
 - Evidence: Python exact-fraction fixture baseline exit 0: 43,200 / 3 = 14,400 seconds; one breach of four = 25%. Reviewed parent `4be26ab450f5d27360a721b7d8f2140093b5aec0`.
 - Choice: fixed named synthetic method with UTC clock, final verified stop, reopened treatment, and independent ticket cohorts. Producer bytes/method approval and production policy pending.
 - Next: JR-088 builds the offline fixture adapter and calculation.
+
+### 2026-11-23T02:09:49Z · JR-088 · Build offline remediation method projection
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Technical reviewer: Builder Lead.
+- Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/domain/RemediationMethod.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/service/MetricCalculationService.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/RemediationFixtureParser.java`.
+- Evidence: Java 21 compiler module -source 21 -target 21 -Xlint:all exit 0 for domain and calculation service. Jackson adapter compilation pending Maven CI. Reviewed parent `0fb7164848e671ce879a48cad79b8ccf8968e971`.
+- Aggregate only and read-only. Strict schema, synthetic flag, local tenant, cutoff and type checks in the offline adapter. No version migration, operational clock, endpoint, network or writes.
+- Next: JR-089 demonstrates the known-value synthetic JSON fixture.
