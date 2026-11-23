@@ -955,3 +955,10 @@ Java 21/PostgreSQL 16.16 `mvn -B -f backend/pom.xml verify` 76/76, including fou
 - Paths: `docs/metrics/QUALITY-SURVEY.md`.
 - Evidence: Reviewed current GaugeIt Phase 05 source, Java tenant-preview contract, React import review, Node reference freshness and absent-data tests, previous denominator and remediation statuses, and PatchIt main 9b492fb2. Node v24.22.3 node --test session-01-reference/test.mjs exited 0 (20/20) in the materialized source, including absent source, zero denominator, stale cutoff and future cutoff. The current Java DTO marks snapshots synthetic and returns nullable rates. No DataQualityService or series fixture exists. GaugeIt reporting owns expected windows and scope, and PatchIt owns coverage provenance and method version. Operations, privacy and security owners must approve thresholds and exposure.
 - Next: JR-097 specifies a provisional quality series review.
+
+### 2026-11-23T14:08:30Z · JR-097 · Specify quality and comparability rules
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead reviewed. Parent `6c7a56eda1e8b24102a4515867cfc4931a8df3c2`.
+- Paths: `docs/metrics/QUALITY-CONTRACT.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
+- Evidence: Python datetime reference calculation exited 0: July 1 to July 5 is 345600 seconds, above the explicit synthetic 172800-second limit, and one of two required partitions is partial. The requested point must hide its count and denominator and carry separate reason codes. Keep an earlier compatible observation, flag missing windows and unknown evidence, and block comparison across unavailable points. Trusted local plan determines scope and thresholds. Production sample and approvals pending.
+- Next: JR-098 builds a read-only series quality assessment.

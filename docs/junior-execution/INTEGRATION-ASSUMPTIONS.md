@@ -169,3 +169,7 @@ Java 21/PostgreSQL 16.16 `mvn -B -f backend/pom.xml verify` 76/76, including fou
 ### INT-014 | 2026-11-23 | PROVISIONAL | JR-092–JR-095 | Ticket and finding cohorts
 
 PatchIt main at `9b492fb2` has no producer export. The synthetic file uses locally bound tenant, UTC period/cutoff, unique ticket and finding IDs, state at cutoff, explicit overlapping cohort flags, CVSS:4.0/CVSS-B and nullable severity. PatchIt and GaugeIt reporting owners must approve actual identities/cardinalities, event/window semantics, risk acceptance, scoring nomenclature, schema and signed bytes. Security/privacy owners must approve cohort disclosure. See `docs/metrics/RISK-CONTRACT.md`.
+
+### INT-015 | 2026-11-23 | PROVISIONAL | JR-097–JR-100 | Coverage and comparability semantics
+
+Synthetic adapter `gaugeit.quality.fixture.1` accepts optional observations for exact local-plan windows. It assumes an authoritative fixed source, partition set, population/method revisions and explicit review clock. Missing coverage, unknown or insufficient denominator, future cutoff, incompatible methodology and stale current cutoff suppress affected counts. PatchIt and reporting owners must align official coverage and time rules and verify genuine signed bytes. Privacy/security owners must approve any public presentation. See `docs/metrics/QUALITY-CONTRACT.md`.

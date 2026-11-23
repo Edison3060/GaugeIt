@@ -165,3 +165,7 @@ Accept only named synthetic method revision evidence within one report fixture. 
 ### DEC-2026-20 | 2026-11-23 | JR-092–JR-095 | Distinct ticket and finding cohorts
 
 Use explicit synthetic ticket membership and separate CVSS-B finding counts. A grouped ticket handles multiple findings. Reject duplicate ticket and finding IDs and unknown severity labels. Expose excluded unscored items and accepted tickets without treating those as certified exclusions or business exposure. Keep the adapter offline, immutable and replaceable. See INT-014.
+
+### DEC-2026-21 | 2026-11-23 | JR-097–JR-100 | Reason codes and suppression for quality
+
+Use a trusted fixture review plan and explicit per-point caveats. Keep missing windows, coverage and counts distinct. Require compatible revisions before displaying metrics, and check latest freshness against the passed clock so historical observations remain useful. Avoid a weighted quality score or zero substitution. Production thresholds and partition evidence are unapproved. See INT-015.

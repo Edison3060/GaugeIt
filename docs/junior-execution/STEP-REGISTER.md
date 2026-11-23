@@ -100,7 +100,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-094 | Demonstrate Risk counts and severity distribution expected output | 10 | IN REVIEW | RiskFixtureTest 1/1, 3 tickets and 4 findings | 2026-11-23T14:06:45Z |
 | JR-095 | Exercise Risk counts and severity distribution failure/abuse | 10 | IN REVIEW | RiskFixtureTest 4/4, duplicate and drift checks passed | 2026-11-23T14:07:13Z |
 | JR-096 | Survey Quality and comparability scoring | 10 | DONE | Existing reference quality tests 20/20; production thresholds unresolved | 2026-11-23T14:08:02Z |
-| JR-097 | Specify Quality and comparability scoring behavior | 10 | NOT STARTED | — | — |
+| JR-097 | Specify Quality and comparability scoring behavior | 10 | IN REVIEW | Independent age/coverage arithmetic passed; signed policy pending | 2026-11-23T14:08:30Z |
 | JR-098 | Build Quality and comparability scoring component | 10 | NOT STARTED | — | — |
 | JR-099 | Demonstrate Quality and comparability scoring expected output | 10 | NOT STARTED | — | — |
 | JR-100 | Exercise Quality and comparability scoring failure/abuse | 10 | NOT STARTED | — | — |
