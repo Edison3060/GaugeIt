@@ -62,3 +62,11 @@
 - Evidence: Java 21 compiler module -source 21 -target 21 -Xlint:all exit 0 for domain and calculation service. Jackson adapter compilation pending Maven CI. Reviewed parent `0fb7164848e671ce879a48cad79b8ccf8968e971`.
 - Aggregate only and read-only. Strict schema, synthetic flag, local tenant, cutoff and type checks in the offline adapter. No version migration, operational clock, endpoint, network or writes.
 - Next: JR-089 demonstrates the known-value synthetic JSON fixture.
+
+### 2026-11-23T02:10:20Z · JR-089 · Demonstrate remediation fixture output
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Technical reviewer: Builder Lead.
+- Paths: `backend/src/test/resources/fixtures/remediation-fixture-v1.json`, `backend/src/test/java/io/muzoo/ssc/gaugeit/RemediationFixtureTest.java`.
+- Evidence: Python fixture read feeding OpenJDK calculation exited 0; 14,400 seconds (4 hours), 25% SLA breach rate, and fixture-remediation-v1 observed. Reviewed parent `a970ac2e0e99dc398b14672d97363fccf70d8843`.
+- Known durations 2h/4h/6h and separate one-of-four SLA assessment. Exact reporting cutoff 2026-04-02T00:00:00Z. Java Jackson fixture-to-result test awaits CI. No real producer fixture.
+- Next: JR-090 verifies unavailable, mixed and invalid cases.
