@@ -165,3 +165,7 @@ PatchIt main tree `9b492fb2` has no executable clock or export. The replacement 
 ### 2026-11-23T02:14:14Z | INT-012 and INT-013 | Session 09 verification
 
 Java 21/PostgreSQL 16.16 `mvn -B -f backend/pom.xml verify` 76/76, including four denominator cases and five remediation cases. The same run passed isolated Compose and the HTTP/DB checks. Node 24 frontend typecheck, build and DOM 16/16, and Node 24 reference 42/42. [backend and Compose](https://github.com/Edison3060/GaugeIt/actions/runs/45098809432), [frontend](https://github.com/Edison3060/GaugeIt/actions/runs/45098809403), [reference](https://github.com/Edison3060/GaugeIt/actions/runs/45098809396). The synthetic scope/revision, offline JSON, local tenant binding and rule outcomes were verified locally and in GaugeIt CI. Production population/cutoff, signed real producer bytes and policy approvals remain open. Both assumptions stay PROVISIONAL.
+
+### INT-014 | 2026-11-23 | PROVISIONAL | JR-092–JR-095 | Ticket and finding cohorts
+
+PatchIt main at `9b492fb2` has no producer export. The synthetic file uses locally bound tenant, UTC period/cutoff, unique ticket and finding IDs, state at cutoff, explicit overlapping cohort flags, CVSS:4.0/CVSS-B and nullable severity. PatchIt and GaugeIt reporting owners must approve actual identities/cardinalities, event/window semantics, risk acceptance, scoring nomenclature, schema and signed bytes. Security/privacy owners must approve cohort disclosure. See `docs/metrics/RISK-CONTRACT.md`.

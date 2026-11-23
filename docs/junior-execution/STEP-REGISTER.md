@@ -95,7 +95,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-089 | Demonstrate MTTR and SLA methodology expected output | 09 | IN REVIEW | Offline JSON matched 14,400 seconds and 25% with named method and UTC cutoff. 06e85499; CI 45098809432 | 2026-11-23T02:14:14Z |
 | JR-090 | Exercise MTTR and SLA methodology failure/abuse | 09 | IN REVIEW | Offline JSON rejected invalid inputs and suppressed mixed/unknown methodology. f2897669; CI 45098809432 | 2026-11-23T02:14:14Z |
 | JR-091 | Survey Risk counts and severity distribution | 10 | DONE | Phase baseline 9f0e1ac1 and PatchIt 9b492fb2 verified | 2026-11-23T14:02:09Z |
-| JR-092 | Specify Risk counts and severity distribution behavior | 10 | NOT STARTED | — | — |
+| JR-092 | Specify Risk counts and severity distribution behavior | 10 | IN REVIEW | Offline draft cohort definitions, FIRST CVSS 4.0, signature pending | 2026-11-23T14:02:38Z |
 | JR-093 | Build Risk counts and severity distribution component | 10 | NOT STARTED | — | — |
 | JR-094 | Demonstrate Risk counts and severity distribution expected output | 10 | NOT STARTED | — | — |
 | JR-095 | Exercise Risk counts and severity distribution failure/abuse | 10 | NOT STARTED | — | — |

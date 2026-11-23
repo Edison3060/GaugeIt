@@ -920,3 +920,10 @@ Java 21/PostgreSQL 16.16 `mvn -B -f backend/pom.xml verify` 76/76, including fou
 - Paths: `docs/metrics/RISK-SURVEY.md`.
 - Evidence: Reviewed Phase 05 9f0e1ac1, real snapshot parser/domain, tenant preview DTO, remediation aggregates, product and suite contracts, and PatchIt main 9b492fb2 tree. The existing synthetic valid fixture has three affected of ten eligible assets and lacks ticket or severity fields, as confirmed by its exact keys and Java parser schema. The paths proposed for this JR are absent. GaugeIt owns the projection. PatchIt and reporting owners owe distinct ticket and finding identity, state/event rules, exclusions, CVSS nomenclature and genuine sample. Security and privacy owners owe cohort disclosure approval. Source survey only.
 - Next: JR-092 specifies an offline synthetic contract.
+
+### 2026-11-23T14:02:38Z · JR-092 · Specify synthetic risk counts contract
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead reviewed. Parent `4a7dff4e9f09610a43d6a552bb414d20e65fd989`.
+- Paths: `docs/metrics/RISK-CONTRACT.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
+- Evidence: Hand-counted the planned synthetic case: three distinct tickets, two open, one resolved, one reopened, one breached and one accepted. Four distinct findings include three with CVSS-B labels and one unscored. Reopened, breached and accepted cohorts overlap and are never added to current state totals. FIRST CVSS 4.0 Qualitative Severity Rating Scale checked 2026-11-23 at https://www.first.org/cvss/v4.0/specification-document. GaugeIt validates labels and provenance as fixture evidence. Producer signature and rules pending.
+- Next: JR-093 builds the isolated risk projection.

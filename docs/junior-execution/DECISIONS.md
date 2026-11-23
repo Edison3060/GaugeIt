@@ -161,3 +161,7 @@ Keep existing v0 net eligibility and document it separately from the gross synth
 ### DEC-2026-19 | 2026-11-23 | Explicit remediation method and separate ticket cohorts
 
 Accept only named synthetic method revision evidence within one report fixture. Consume aggregate duration sum plus resolved count and breach count plus assessed count. The count-weighted input preserves exact evidence without importing raw tickets or substituting asset totals. Suppress unknown and mixed revisions. PatchIt and GaugeIt reporting owners must establish the actual clocks, calendar, SLA exceptions and sign the official fixture before use. See INT-013.
+
+### DEC-2026-20 | 2026-11-23 | JR-092–JR-095 | Distinct ticket and finding cohorts
+
+Use explicit synthetic ticket membership and separate CVSS-B finding counts. A grouped ticket handles multiple findings. Reject duplicate ticket and finding IDs and unknown severity labels. Expose excluded unscored items and accepted tickets without treating those as certified exclusions or business exposure. Keep the adapter offline, immutable and replaceable. See INT-014.
