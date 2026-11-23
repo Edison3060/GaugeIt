@@ -976,3 +976,10 @@ Java 21/PostgreSQL 16.16 `mvn -B -f backend/pom.xml verify` 76/76, including fou
 - Paths: `backend/src/test/resources/fixtures/quality-fixture-v1.json`, `backend/src/test/java/io/muzoo/ssc/gaugeit/QualityFixtureTest.java`.
 - Evidence: OpenJDK 21.0.13 and JUnit Platform Console selected QualityFixtureTest, exit 0 (2/2). Fixture SHA-256 c64b5c88ac3811c213ce552ec25f0ee2c379540198c9e87d44797ab53dc9f6f4. The serialized review shows 1 of 2 covered partitions, cutoff July 1 UTC, age 345600 seconds, null count and denominator, and both readable caveats. The historical point is 3 of 10. Complete compatible evidence at exactly 172800 seconds preserves a measured zero. This proves the serialized offline DTO. Live API and browser acceptance remain pending.
 - Next: JR-100 checks missing coverage, missing windows and invalid observations.
+
+### 2026-11-23T14:11:14Z · JR-100 · Verify absent coverage and unsafe comparisons
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead reviewed. Parent `e5c79c0441b1bdb0dbf94d5a74043228766ad807`.
+- Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/QualityFixtureTest.java`.
+- Evidence: OpenJDK 21.0.13, Jackson 3.2.2 and JUnit Platform Console selected risk, quality, denominator and remediation suites, exit 0 (20/20, including 7 quality and 4 risk). Asserted zero without coverage is suppressed with MISSING_COVERAGE. Missing window, too-small or unknown denominator, future/reversed cutoff, different source/method and invalid input are tested. A later valid review is unaffected by rejected input. Rollback by reverting isolated adapter and tests, with no persisted data. External policy, genuine producer, browser, independent security and release evidence remain pending.
+- Next: Reconcile all Phase 05 evidence and run final draft PR CI before controller handoff.

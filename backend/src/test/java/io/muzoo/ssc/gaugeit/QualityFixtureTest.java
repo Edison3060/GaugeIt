@@ -14,10 +14,12 @@ import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class QualityFixtureTest {
@@ -61,15 +63,121 @@ class QualityFixtureTest {
     }
 
     @Test void completeCompatibleWindowsAdmitMeasuredZeroAtFreshnessBoundary() throws IOException {
-        var input = input();
-        var latest = latest(input);
-        latest.put("sourceCutoffUtc", "2026-07-03T00:00:00Z");
-        latest.putArray("coveredPartitions").add("east").add("west");
-        latest.put("affectedAssets", 0);
+        var input = freshInput();
+        latest(input).put("affectedAssets", 0);
         var result = review(input);
         assertTrue(result.comparisonAvailable());
         assertEquals(0L, result.windows().getLast().affectedAssets());
         assertEquals(172_800L, result.windows().getLast().sourceAgeSeconds());
+    }
+
+    @Test void noSourceCoverageNeverReturnsTheAssertedZero() throws IOException {
+        var input = freshInput();
+        var latest = latest(input);
+        latest.put("affectedAssets", 0);
+        latest.putArray("coveredPartitions");
+        var unavailable = review(input);
+        var point = unavailable.windows().getLast();
+        assertEquals(0, point.coveredPartitions());
+        assertEquals(List.of(Reason.MISSING_COVERAGE), codes(point));
+        assertNull(point.affectedAssets());
+        assertNull(point.eligibleAssets());
+        assertFalse(unavailable.comparisonAvailable());
+
+        latest.putNull("coveredPartitions");
+        var unknown = review(input).windows().getLast();
+        assertNull(unknown.coveredPartitions());
+        assertNull(unknown.affectedAssets());
+        assertEquals(List.of(Reason.MISSING_COVERAGE), codes(unknown));
+    }
+
+    @Test void missingExpectedWindowIsExplicitAndBlocksComparison() throws IOException {
+        var input = freshInput();
+        observations(input).remove(1);
+        var result = review(input);
+        assertEquals(2, result.windows().size());
+        var missing = result.windows().getLast();
+        assertEquals(List.of(Reason.MISSING_WINDOW), codes(missing));
+        assertNull(missing.sourceCutoffUtc());
+        assertNull(missing.affectedAssets());
+        assertFalse(result.comparisonAvailable());
+    }
+
+    @Test void suppressesInsufficientUnknownAndIncompatibleEvidenceSeparately() throws IOException {
+        var input = freshInput();
+        var latest = latest(input);
+        latest.put("eligibleAssets", 3);
+        latest.put("methodId", "future-revision");
+        assertEquals(List.of(Reason.INSUFFICIENT_DENOMINATOR, Reason.INCOMPATIBLE_METHODOLOGY),
+            codes(review(input).windows().getLast()));
+        assertNull(review(input).windows().getLast().affectedAssets());
+
+        latest.putNull("eligibleAssets");
+        latest.putNull("affectedAssets");
+        latest.put("methodId", "affected-assets-v1");
+        latest.put("sourceId", "other-source");
+        assertEquals(List.of(Reason.MISSING_DENOMINATOR, Reason.MISSING_MEASURE, Reason.INCOMPATIBLE_SOURCE),
+            codes(review(input).windows().getLast()));
+        assertNull(review(input).windows().getLast().affectedAssets());
+    }
+
+    @Test void flagsInvertedAndFutureCutoffsInAnyInputOrder() throws IOException {
+        var input = freshInput();
+        ((ObjectNode) observations(input).get(0)).put("sourceCutoffUtc", "2026-07-04T00:00:00Z");
+        var ordered = review(input).windows();
+        assertEquals(List.of(Reason.CUTOFF_ORDER), codes(ordered.getFirst()));
+        assertEquals(List.of(Reason.CUTOFF_ORDER), codes(ordered.getLast()));
+        assertNull(ordered.getFirst().affectedAssets());
+
+        latest(input).put("sourceCutoffUtc", "2026-07-06T00:00:00Z");
+        var observations = observations(input);
+        var prior = observations.remove(0);
+        observations.add(prior);
+        var result = review(input);
+        assertEquals("2026-01-01T00:00:00Z", result.windows().getFirst().periodStartUtc());
+        assertEquals(List.of(Reason.FUTURE_CUTOFF), codes(result.windows().getLast()));
+        assertNull(result.windows().getLast().sourceAgeSeconds());
+        assertNull(result.windows().getLast().affectedAssets());
+        assertFalse(result.comparisonAvailable());
+    }
+
+    @Test void rejectsInvalidObservationInputsWithoutAlteringThePlan() throws IOException {
+        var input = freshInput();
+        latest(input).putArray("coveredPartitions").add("east").add("east");
+        rejects("DUPLICATE_COVERAGE_PARTITION", input);
+        latest(input).putArray("coveredPartitions").add("unknown");
+        rejects("UNKNOWN_COVERAGE_PARTITION", input);
+        latest(input).putArray("coveredPartitions").add("east").add("west");
+        latest(input).put("affectedAssets", 9);
+        rejects("INVALID_COUNTS", input);
+        latest(input).put("affectedAssets", 2);
+        latest(input).put("eligibleAssets", 9_007_199_254_740_992L);
+        rejects("INVALID_COUNT", input);
+        latest(input).put("eligibleAssets", 8);
+        latest(input).put("periodStartUtc", "2026-04-02T00:00:00Z");
+        rejects("UNEXPECTED_WINDOW", input);
+        latest(input).put("periodStartUtc", "2026-04-01T00:00:00Z");
+        observations(input).add(latest(input).deepCopy());
+        rejects("DUPLICATE_WINDOW", input);
+        var valid = review(freshInput());
+        assertTrue(valid.comparisonAvailable());
+        assertEquals(2L, valid.windows().getLast().affectedAssets());
+    }
+
+    private static void rejects(String code, ObjectNode input) {
+        assertEquals(code, assertThrows(IllegalArgumentException.class, () -> review(input)).getMessage());
+    }
+
+    private static ObjectNode freshInput() throws IOException {
+        var input = input();
+        var latest = latest(input);
+        latest.put("sourceCutoffUtc", "2026-07-03T00:00:00Z");
+        latest.putArray("coveredPartitions").add("east").add("west");
+        return input;
+    }
+
+    private static ArrayNode observations(ObjectNode input) {
+        return (ArrayNode) input.get("observations");
     }
 
     private static List<Reason> codes(QualityReview.WindowReview point) {
@@ -81,7 +189,7 @@ class QualityFixtureTest {
     }
 
     private static ObjectNode latest(ObjectNode input) {
-        return (ObjectNode) input.get("observations").get(1);
+        return (ObjectNode) observations(input).get(1);
     }
 
     private static QualityReview review(ObjectNode input) {
