@@ -85,7 +85,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-079 | Demonstrate Import review and quality flags expected output | 08 | IN REVIEW | MockMvc exact provenance/counts and DOM review; 45006532152 and 45006532167; 109a5ef8 | 2026-11-22T09:16:33.971Z |
 | JR-080 | Exercise Import review and quality flags failure/abuse | 08 | IN REVIEW | Default off, validation, immutability, CSRF and tenant/role regressions; 45006532152 and 45006532167; 96a605c5 | 2026-11-22T09:16:33.971Z |
 | JR-081 | Survey Population and denominator metadata | 09 | DONE | Phase 04 inventory verified; Node 24 reference 42/42; Q1 source fixture has 3 affected of 10 eligible and 2 separately excluded. | 2026-11-23T02:05:38Z |
-| JR-082 | Specify Population and denominator metadata behavior | 09 | NOT STARTED | — | — |
+| JR-082 | Specify Population and denominator metadata behavior | 09 | IN REVIEW | Python fixture check exit 0: Q1 v0 is 3/10 with 2 separately excluded; specified v1 fixture expects 2/8, UTC and unavailable values. | 2026-11-23T02:06:11Z |
 | JR-083 | Build Population and denominator metadata component | 09 | NOT STARTED | — | — |
 | JR-084 | Demonstrate Population and denominator metadata expected output | 09 | NOT STARTED | — | — |
 | JR-085 | Exercise Population and denominator metadata failure/abuse | 09 | NOT STARTED | — | — |

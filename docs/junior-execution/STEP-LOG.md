@@ -6,3 +6,11 @@
 - Evidence: Phase 04 inventory verified; Node 24 reference 42/42; Q1 source fixture has 3 affected of 10 eligible and 2 separately excluded. Reviewed parent `5a28368c454b3ec5921d16a33fe5e0be4e9f3271`.
 - PatchIt main tree 9b492fb2 contains planning only. Product and suite handoff assign population definitions to the producer. No files, rows or roles changed.
 - Next: JR-082 specifies explicit population contracts.
+
+### 2026-11-23T02:06:11Z · JR-082 · Specify versioned population semantics
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Technical reviewer: Builder Lead.
+- Paths: `docs/metrics/POPULATION-CONTRACT.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `docs/junior-execution/DECISIONS.md`.
+- Evidence: Python fixture check exit 0: Q1 v0 is 3/10 with 2 separately excluded; specified v1 fixture expects 2/8, UTC and unavailable values. Reviewed parent `643cf08aff58f4c088192b13f5348bd7716cd66c`.
+- Signed producer sample and reporting policy pending. No pre-exclusion scope is backfilled into existing v0 snapshots.
+- Next: JR-083 implements the typed read-only projection.

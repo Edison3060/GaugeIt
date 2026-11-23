@@ -153,3 +153,7 @@ Choose adjacent half-open windows, reject overlapping identities, require cutoff
 ### DEC-2026-17 | 2026-11-22 | JR-077–JR-080 | Isolated synthetic import review
 
 Choose an explicitly enabled test profile with a fixed server-configured tenant/alias and active CISO session, bounded application/json streaming and CSRF. A single typed result displays facts only for a newly persisted snapshot and explicit warnings for duplicate, conflict or invalid input. Neither a freshness threshold nor producer report time is approved. Production upload, distributed quotas and real identities remain unapproved. The profile is opt-in; rollback of the preview is disabling the profile and flag without altering immutable history. See INT-011.
+
+### DEC-2026-17 | 2026-11-23 | Provisional versioned population semantics
+
+Keep existing v0 net eligibility and document it separately from the gross synthetic fixture. This preserves historical percentages and makes a future producer-specific adapter replaceable. Treat unknown scope/revision and real source compatibility as unverified. PatchIt and GaugeIt reporting owners must approve any production revision and reconcile it against actual exports. See INT-012.

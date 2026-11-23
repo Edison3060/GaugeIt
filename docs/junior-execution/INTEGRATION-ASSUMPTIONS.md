@@ -153,3 +153,7 @@ PatchIt planning at tree `9b492fb2` and the GaugeIt mock fixture ground the one-
 ### INT-011 | 2026-11-22 | PROVISIONAL | JR-077–JR-080 | Test-only import review
 
 The app-owned response contract derives one-file counts and source facts from the mock v0 adapter and accepted persisted row. No report time or approved freshness policy exists. Tenant alias/server UUID mapping is environment-configured for one isolated fixture tenant; neither constitutes a producer crosswalk. MockMvc/PostgreSQL and React DOM regressions validate the consumer locally with synthetic data. PatchIt exporter and GaugeIt security/reporting owners still need to reconcile real bytes/schema/hash, cutoff/exclusions, final upload roles/CSRF/proxy quotas, privacy, retention and real browser evidence at integration/release review. No producer or sibling data access is added.
+
+### INT-012 | 2026-11-23 | PROVISIONAL | JR-082–JR-085 | Asset denominator metadata
+
+PatchIt main at tree `9b492fb2` supplies planning only. GaugeIt retains `distinct-eligible-assets-v0` as net eligibility. The offline `fixture-covered-assets-v1` adds a named synthetic scope and gross eligibility minus exclusions with zero/missing unavailable. Neither source scope identity nor counts are guessed on historical rows. Use existing one-way offline boundaries and isolated storage. PatchIt exporter and GaugeIt reporting/privacy owners must reconcile the real denominator, ticket populations, scope, cutoff and disclosure before any activation. See `docs/metrics/POPULATION-CONTRACT.md`.
