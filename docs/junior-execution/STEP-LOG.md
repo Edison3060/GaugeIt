@@ -962,3 +962,10 @@ Java 21/PostgreSQL 16.16 `mvn -B -f backend/pom.xml verify` 76/76, including fou
 - Paths: `docs/metrics/QUALITY-CONTRACT.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
 - Evidence: Python datetime reference calculation exited 0: July 1 to July 5 is 345600 seconds, above the explicit synthetic 172800-second limit, and one of two required partitions is partial. The requested point must hide its count and denominator and carry separate reason codes. Keep an earlier compatible observation, flag missing windows and unknown evidence, and block comparison across unavailable points. Trusted local plan determines scope and thresholds. Production sample and approvals pending.
 - Next: JR-098 builds a read-only series quality assessment.
+
+### 2026-11-23T14:09:45Z · JR-098 · Build offline quality review projection
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead reviewed. Parent `7eb93b9f21eb057ddeba0325ee641c5644a55d94`.
+- Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/service/DataQualityService.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/web/QualityReview.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/QualityFixtureParser.java`.
+- Evidence: OpenJDK 21.0.13 compiler module and Jackson 3.2.2 compiled the new service, strict parser and unwired review DTO. JUnit Platform Console selected RiskFixtureTest and RemediationFixtureTest, exit 0 (9/9). Explicit source, revisions, cutoff order, expected windows, partitions, denominator and age gates prevent invented comparisons. The DTO preserves null metrics, codes and readable caveats. The adapter has no persistence, HTTP or new Spring wiring. Pending producer evidence, policy and independent integration review.
+- Next: JR-099 demonstrates stale and partial coverage output.
