@@ -30,3 +30,11 @@
 - Evidence: Java 21 local smoke exit 0: v1 scope synthetic-q1-scan yields 2 of 8 = 25%; v0 yields 3 of 10 = 30%; new JUnit cases mirror both. Reviewed parent `19d796101a30a19e6b4291b674c63206a61c1d5e`.
 - Expected and actual read-only derived values match. The gross fixture is synthetic; no persisted v1 rows or browser/producer evidence. Legacy API continues separately reporting Q1 UTC cutoff 2026-04-02T00:00:00Z.
 - Next: JR-085 verifies zero, missing and invalid denominator boundaries.
+
+### 2026-11-23T02:08:02Z · JR-085 · Exercise unavailable and invalid denominators
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Technical reviewer: Builder Lead.
+- Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/DenominatorServiceTest.java`.
+- Evidence: Java 21 local smoke exit 0: 8 boundary checks passed. Zero/missing are unavailable, positive denominator with zero affected is 0%, and five invalid inputs throw. Reviewed parent `aa3a45da7658e5fad0768d7164bc24e75a34b9d9`.
+- The pure projection does not write source facts, emit compliance claims or need rollback. Reverting projection code leaves persisted v0 rows intact. Independent review remains pending.
+- Next: JR-086 surveys the current MTTR and SLA evidence.
