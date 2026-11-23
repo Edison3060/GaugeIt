@@ -94,16 +94,16 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-088 | Build MTTR and SLA methodology component | 09 | IN REVIEW | Read-only bounded adapter and aggregate calculation; no schema migration. a970ac2e; CI 45098809432 | 2026-11-23T02:14:14Z |
 | JR-089 | Demonstrate MTTR and SLA methodology expected output | 09 | IN REVIEW | Offline JSON matched 14,400 seconds and 25% with named method and UTC cutoff. 06e85499; CI 45098809432 | 2026-11-23T02:14:14Z |
 | JR-090 | Exercise MTTR and SLA methodology failure/abuse | 09 | IN REVIEW | Offline JSON rejected invalid inputs and suppressed mixed/unknown methodology. f2897669; CI 45098809432 | 2026-11-23T02:14:14Z |
-| JR-091 | Survey Risk counts and severity distribution | 10 | DONE | Phase baseline 9f0e1ac1 and PatchIt 9b492fb2 verified | 2026-11-23T14:02:09Z |
-| JR-092 | Specify Risk counts and severity distribution behavior | 10 | IN REVIEW | Offline draft cohort definitions, FIRST CVSS 4.0, signature pending | 2026-11-23T14:02:38Z |
-| JR-093 | Build Risk counts and severity distribution component | 10 | IN REVIEW | Java 21 plus Jackson compile passed; producer review pending | 2026-11-23T14:04:49Z |
-| JR-094 | Demonstrate Risk counts and severity distribution expected output | 10 | IN REVIEW | RiskFixtureTest 1/1, 3 tickets and 4 findings | 2026-11-23T14:06:45Z |
-| JR-095 | Exercise Risk counts and severity distribution failure/abuse | 10 | IN REVIEW | RiskFixtureTest 4/4, duplicate and drift checks passed | 2026-11-23T14:07:13Z |
-| JR-096 | Survey Quality and comparability scoring | 10 | DONE | Existing reference quality tests 20/20; production thresholds unresolved | 2026-11-23T14:08:02Z |
-| JR-097 | Specify Quality and comparability scoring behavior | 10 | IN REVIEW | Independent age/coverage arithmetic passed; signed policy pending | 2026-11-23T14:08:30Z |
-| JR-098 | Build Quality and comparability scoring component | 10 | IN REVIEW | Java/Jackson compiled, regression JUnit 9/9 | 2026-11-23T14:09:45Z |
-| JR-099 | Demonstrate Quality and comparability scoring expected output | 10 | IN REVIEW | QualityFixtureTest 2/2; stale and partial caveats serialized | 2026-11-23T14:10:31Z |
-| JR-100 | Exercise Quality and comparability scoring failure/abuse | 10 | IN REVIEW | JUnit targeted 20/20; no false zero with missing coverage | 2026-11-23T14:11:14Z |
+| JR-091 | Survey Risk counts and severity distribution | 10 | DONE | Phase baseline 9f0e1ac1 and PatchIt 9b492fb2 verified · 4a7dff4e | 2026-11-23T14:02:09Z |
+| JR-092 | Specify Risk counts and severity distribution behavior | 10 | IN REVIEW | Offline draft cohort definitions, FIRST CVSS 4.0, signature pending · 96630ea6 · CI 45191508519 | 2026-11-23T14:02:38Z |
+| JR-093 | Build Risk counts and severity distribution component | 10 | IN REVIEW | Java 21 plus Jackson compile passed; producer review pending · 8d198313 · CI 45191508519 | 2026-11-23T14:04:49Z |
+| JR-094 | Demonstrate Risk counts and severity distribution expected output | 10 | IN REVIEW | RiskFixtureTest 1/1, 3 tickets and 4 findings · c6b7a32b · CI 45191508519 | 2026-11-23T14:06:45Z |
+| JR-095 | Exercise Risk counts and severity distribution failure/abuse | 10 | IN REVIEW | RiskFixtureTest 4/4, duplicate and drift checks passed · 1ec865af · CI 45191508519 | 2026-11-23T14:07:13Z |
+| JR-096 | Survey Quality and comparability scoring | 10 | DONE | Existing reference quality tests 20/20; production thresholds unresolved · 6c7a56ed | 2026-11-23T14:08:02Z |
+| JR-097 | Specify Quality and comparability scoring behavior | 10 | IN REVIEW | Independent age/coverage arithmetic passed; signed policy pending · 7eb93b9f · CI 45191508519 | 2026-11-23T14:08:30Z |
+| JR-098 | Build Quality and comparability scoring component | 10 | IN REVIEW | Java/Jackson compiled, regression JUnit 9/9 · dde0256b · CI 45191508519 | 2026-11-23T14:09:45Z |
+| JR-099 | Demonstrate Quality and comparability scoring expected output | 10 | IN REVIEW | QualityFixtureTest 2/2; stale and partial caveats serialized · e5c79c04 · CI 45191508519 | 2026-11-23T14:10:31Z |
+| JR-100 | Exercise Quality and comparability scoring failure/abuse | 10 | IN REVIEW | JUnit targeted 20/20; no false zero with missing coverage · 402421d0 · CI 45191508519 | 2026-11-23T14:11:14Z |
 | JR-101 | Survey Chronology and window ordering | 11 | NOT STARTED | — | — |
 | JR-102 | Specify Chronology and window ordering behavior | 11 | NOT STARTED | — | — |
 | JR-103 | Build Chronology and window ordering component | 11 | NOT STARTED | — | — |

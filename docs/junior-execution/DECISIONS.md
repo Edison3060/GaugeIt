@@ -169,3 +169,7 @@ Use explicit synthetic ticket membership and separate CVSS-B finding counts. A g
 ### DEC-2026-21 | 2026-11-23 | JR-097–JR-100 | Reason codes and suppression for quality
 
 Use a trusted fixture review plan and explicit per-point caveats. Keep missing windows, coverage and counts distinct. Require compatible revisions before displaying metrics, and check latest freshness against the passed clock so historical observations remain useful. Avoid a weighted quality score or zero substitution. Production thresholds and partition evidence are unapproved. See INT-015.
+
+### 2026-11-23T14:14:07Z | DEC-2026-20 and DEC-2026-21 | Keep the development export quarantined
+
+PatchIt draft output uses a ticket-at-cutoff severity distribution including INFO and provides no coverage partition evidence. The chosen adapters remain versioned, offline and synthetic because a mapping would change the counting unit, cutoff and coverage assumptions. Both adapters rejected the generated producer draft with INVALID_FIELDS. Keep raw ticket/findings out of real exports and seek sign-off on explicit aggregate provenance and policy from both app owners. No change to release gates. See INT-014/015 and Session 10 readiness.
