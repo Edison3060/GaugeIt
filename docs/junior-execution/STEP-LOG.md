@@ -948,3 +948,10 @@ Java 21/PostgreSQL 16.16 `mvn -B -f backend/pom.xml verify` 76/76, including fou
 - Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/RiskFixtureTest.java`.
 - Evidence: OpenJDK 21.0.13 compiler module and JUnit 6.0.3 RiskFixtureTest exited 0 (4/4). Duplicate tickets and findings, unrecognized labels and method, wrong tenant, non-synthetic input, early cutoff, invalid booleans, duplicate fields, trailing data and oversized fixture all return fixed error codes. Valid input following rejection still returns exact counts. Label NONE remains distinct from unscored. Offline and read-only. Rollback by reverting adapter and tests; no persisted content. Genuine producer semantics and independent review remain pending.
 - Next: JR-096 surveys quality coverage and comparability.
+
+### 2026-11-23T14:08:02Z · JR-096 · Survey data quality and comparability
+
+- Status: NOT STARTED → IN PROGRESS → DONE. Builder Lead reviewed. Parent `1ec865afc3b6989c8a5a663871498e25d8fd16c0`.
+- Paths: `docs/metrics/QUALITY-SURVEY.md`.
+- Evidence: Reviewed current GaugeIt Phase 05 source, Java tenant-preview contract, React import review, Node reference freshness and absent-data tests, previous denominator and remediation statuses, and PatchIt main 9b492fb2. Node v24.22.3 node --test session-01-reference/test.mjs exited 0 (20/20) in the materialized source, including absent source, zero denominator, stale cutoff and future cutoff. The current Java DTO marks snapshots synthetic and returns nullable rates. No DataQualityService or series fixture exists. GaugeIt reporting owns expected windows and scope, and PatchIt owns coverage provenance and method version. Operations, privacy and security owners must approve thresholds and exposure.
+- Next: JR-097 specifies a provisional quality series review.
