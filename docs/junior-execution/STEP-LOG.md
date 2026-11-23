@@ -22,3 +22,11 @@
 - Evidence: Java 21 compiler module with -source 21 -target 21 -Xlint:all exited 0 for the domain and denominator service; existing HTTP shape and V1–V4 preserved. Reviewed parent `a687acb00949ffe745c0cc51877ecabfde5c35ae`.
 - Standalone javac executable unavailable (127), and the installed compiler module lacks release metadata (--release exited 2). Source and target compilation on the installed Java 21 succeeded. The synthetic review calls the service with the stored row. Gross method uses an explicit offline call. No schema changes or writes by the service. Full Spring CI pending.
 - Next: JR-084 verifies the gross fixture and legacy output.
+
+### 2026-11-23T02:07:35Z · JR-084 · Demonstrate versioned denominator output
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Technical reviewer: Builder Lead.
+- Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/DenominatorServiceTest.java`.
+- Evidence: Java 21 local smoke exit 0: v1 scope synthetic-q1-scan yields 2 of 8 = 25%; v0 yields 3 of 10 = 30%; new JUnit cases mirror both. Reviewed parent `19d796101a30a19e6b4291b674c63206a61c1d5e`.
+- Expected and actual read-only derived values match. The gross fixture is synthetic; no persisted v1 rows or browser/producer evidence. Legacy API continues separately reporting Q1 UTC cutoff 2026-04-02T00:00:00Z.
+- Next: JR-085 verifies zero, missing and invalid denominator boundaries.
