@@ -157,3 +157,7 @@ The app-owned response contract derives one-file counts and source facts from th
 ### INT-012 | 2026-11-23 | PROVISIONAL | JR-082–JR-085 | Asset denominator metadata
 
 PatchIt main at tree `9b492fb2` supplies planning only. GaugeIt retains `distinct-eligible-assets-v0` as net eligibility. The offline `fixture-covered-assets-v1` adds a named synthetic scope and gross eligibility minus exclusions with zero/missing unavailable. Neither source scope identity nor counts are guessed on historical rows. Use existing one-way offline boundaries and isolated storage. PatchIt exporter and GaugeIt reporting/privacy owners must reconcile the real denominator, ticket populations, scope, cutoff and disclosure before any activation. See `docs/metrics/POPULATION-CONTRACT.md`.
+
+### INT-013 | 2026-11-23 | PROVISIONAL | JR-087–JR-090 | Remediation methodology
+
+PatchIt main tree `9b492fb2` has no executable clock or export. The replacement boundary is the bounded offline `gaugeit.remediation.fixture.1` adapter and `fixture-remediation-v1` calculation. It assumes UTC wall-clock seconds from ticket open through final verification, a separately assessed SLA cohort, locally bound synthetic tenant and complete reporting cutoff. Genuine exporter bytes, operations/policy agreement on clock, reopen, thresholds/risk acceptance, tenant/privacy and comparison rules are pending from PatchIt and GaugeIt owners. No HTTP, shared DB or customer records enter this boundary. See `docs/metrics/REMEDIATION-CONTRACT.md`.

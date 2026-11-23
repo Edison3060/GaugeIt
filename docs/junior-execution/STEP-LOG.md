@@ -46,3 +46,11 @@
 - Evidence: Source, SQL, and fixtures reviewed; v0 does not supply a remediation population or clock. Java 21 baseline smoke exited 0 with expected asset-only outputs. Reviewed parent `23ac1ea6b77dbf902a2ab9704856a6212554e9b7`.
 - Ownership and approval list recorded. PatchIt tree 9b492fb2 and the suite specification have no executable producer clock, signed methods or real export.
 - Next: JR-087 specifies provisional remediation method and safe unavailability.
+
+### 2026-11-23T02:08:59Z · JR-087 · Specify MTTR and SLA methodology
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Technical reviewer: Builder Lead.
+- Paths: `docs/metrics/REMEDIATION-CONTRACT.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`, `docs/junior-execution/DECISIONS.md`.
+- Evidence: Python exact-fraction fixture baseline exit 0: 43,200 / 3 = 14,400 seconds; one breach of four = 25%. Reviewed parent `4be26ab450f5d27360a721b7d8f2140093b5aec0`.
+- Choice: fixed named synthetic method with UTC clock, final verified stop, reopened treatment, and independent ticket cohorts. Producer bytes/method approval and production policy pending.
+- Next: JR-088 builds the offline fixture adapter and calculation.
