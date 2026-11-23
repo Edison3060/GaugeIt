@@ -31,7 +31,7 @@ public final class RiskFixtureParser {
         Instant end = SyntheticMetricFixture.utc(input.get("periodEndUtc"));
         if (!start.isBefore(end)) throw new IllegalArgumentException("INVALID_REPORTING_WINDOW");
         Instant cutoff = SyntheticMetricFixture.cutoff(input.get("sourceCutoffUtc"), end);
-        if (!METHOD.equals(input.get("severityMethod").textValue())) {
+        if (!METHOD.equals(SyntheticMetricFixture.text(input.get("severityMethod")))) {
             throw new IllegalArgumentException("UNKNOWN_SEVERITY_METHOD");
         }
         var rows = input.get("tickets");
@@ -60,9 +60,9 @@ public final class RiskFixtureParser {
     }
 
     private static <T extends Enum<T>> T enumValue(Class<T> type, JsonNode node, String error) {
-        if (node.isTextual()) {
+        if (node.isString()) {
             try {
-                return Enum.valueOf(type, node.textValue());
+                return Enum.valueOf(type, node.asString());
             } catch (IllegalArgumentException invalid) {
                 throw new IllegalArgumentException(error);
             }

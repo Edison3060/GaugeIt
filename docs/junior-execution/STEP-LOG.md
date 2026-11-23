@@ -934,3 +934,10 @@ Java 21/PostgreSQL 16.16 `mvn -B -f backend/pom.xml verify` 76/76, including fou
 - Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/SyntheticMetricFixture.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/domain/SeveritySummary.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/service/PostureMetricsService.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/RiskFixtureParser.java`.
 - Evidence: OpenJDK 21.0.13 compiler module with -Xlint:all compiled all four changed Java files against Jackson 3.2.2, exit 0. Local Maven without proxy failed dependency DNS. The isolated adapter preserves immutable snapshots, rejects duplicates and returns fixture SHA. Upstream policy and privacy review remain pending.
 - Next: JR-094 verifies fixture to Java review output.
+
+### 2026-11-23T14:06:45Z · JR-094 · Demonstrate risk cohort reconciliation
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead reviewed. Parent `8d198313a29019b3656de5b022aebd4ed9c34d31`.
+- Paths: `backend/src/test/resources/fixtures/risk-fixture-v1.json`, `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/SyntheticMetricFixture.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/RiskFixtureParser.java`, `backend/src/test/java/io/muzoo/ssc/gaugeit/RiskFixtureTest.java`.
+- Evidence: OpenJDK 21.0.13 compiler module and JUnit Platform Console 6.0.3, selected RiskFixtureTest, exit 0 (1/1). Fixture SHA-256 2774ac1c67b59c9cf3f61f842f019c2de55af37e618dba5977371c35aa25f276. Actual 3 tickets, 2 open, 1 resolved, 1 reopened, 1 breached, 1 accepted. Of 4 findings, 1 medium, 1 high, 1 critical, and 1 explicitly unscored. Period January–March 2026 UTC with cutoff 2026-04-02T00:00:00Z. The first standalone compile included Spring types without the Spring classpath and exited 123. Scoped the standalone compile to dependency-free and Jackson components, and the new code used Jackson 3.2.2 strict string access. Output is the offline typed review. Producer and persisted/browser display acceptance remain open.
+- Next: JR-095 verifies repeated IDs, severity drift and isolation.

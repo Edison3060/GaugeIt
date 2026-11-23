@@ -37,11 +37,11 @@ final class SyntheticMetricFixture {
             throw new IllegalArgumentException("INVALID_JSON");
         }
         requireFields(root, fields);
-        if (!version.equals(root.get("schemaVersion").textValue())
+        if (!version.equals(text(root.get("schemaVersion")))
                 || !root.get("synthetic").isBoolean() || !root.get("synthetic").booleanValue()) {
             throw new IllegalArgumentException("UNSUPPORTED_FIXTURE");
         }
-        if (!tenant.toString().equals(root.get("tenantId").textValue())) {
+        if (!tenant.toString().equals(text(root.get("tenantId")))) {
             throw new IllegalArgumentException("TENANT_MISMATCH");
         }
         return root;
@@ -54,8 +54,12 @@ final class SyntheticMetricFixture {
         }
     }
 
+    static String text(JsonNode node) {
+        return node.isString() ? node.asString() : null;
+    }
+
     static String id(JsonNode node) {
-        String value = node.textValue();
+        String value = text(node);
         if (value == null || !ID.matcher(value).matches()) {
             throw new IllegalArgumentException("INVALID_ID");
         }
@@ -77,10 +81,10 @@ final class SyntheticMetricFixture {
     }
 
     static Instant utc(JsonNode node) {
-        if (node.isTextual()) {
+        if (node.isString()) {
             try {
-                Instant instant = Instant.parse(node.textValue());
-                if (instant.getNano() == 0 && instant.toString().equals(node.textValue())) {
+                Instant instant = Instant.parse(node.asString());
+                if (instant.getNano() == 0 && instant.toString().equals(node.asString())) {
                     return instant;
                 }
             } catch (DateTimeParseException invalid) {

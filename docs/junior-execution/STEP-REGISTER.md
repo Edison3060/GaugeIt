@@ -97,7 +97,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-091 | Survey Risk counts and severity distribution | 10 | DONE | Phase baseline 9f0e1ac1 and PatchIt 9b492fb2 verified | 2026-11-23T14:02:09Z |
 | JR-092 | Specify Risk counts and severity distribution behavior | 10 | IN REVIEW | Offline draft cohort definitions, FIRST CVSS 4.0, signature pending | 2026-11-23T14:02:38Z |
 | JR-093 | Build Risk counts and severity distribution component | 10 | IN REVIEW | Java 21 plus Jackson compile passed; producer review pending | 2026-11-23T14:04:49Z |
-| JR-094 | Demonstrate Risk counts and severity distribution expected output | 10 | NOT STARTED | — | — |
+| JR-094 | Demonstrate Risk counts and severity distribution expected output | 10 | IN REVIEW | RiskFixtureTest 1/1, 3 tickets and 4 findings | 2026-11-23T14:06:45Z |
 | JR-095 | Exercise Risk counts and severity distribution failure/abuse | 10 | NOT STARTED | — | — |
 | JR-096 | Survey Quality and comparability scoring | 10 | NOT STARTED | — | — |
 | JR-097 | Specify Quality and comparability scoring behavior | 10 | NOT STARTED | — | — |
