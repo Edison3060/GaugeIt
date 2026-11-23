@@ -927,3 +927,10 @@ Java 21/PostgreSQL 16.16 `mvn -B -f backend/pom.xml verify` 76/76, including fou
 - Paths: `docs/metrics/RISK-CONTRACT.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
 - Evidence: Hand-counted the planned synthetic case: three distinct tickets, two open, one resolved, one reopened, one breached and one accepted. Four distinct findings include three with CVSS-B labels and one unscored. Reopened, breached and accepted cohorts overlap and are never added to current state totals. FIRST CVSS 4.0 Qualitative Severity Rating Scale checked 2026-11-23 at https://www.first.org/cvss/v4.0/specification-document. GaugeIt validates labels and provenance as fixture evidence. Producer signature and rules pending.
 - Next: JR-093 builds the isolated risk projection.
+
+### 2026-11-23T14:04:49Z · JR-093 · Build offline risk count projection
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead reviewed. Parent `96630ea6b3ff49f89c2cdcf6e2dc3aac0e4064da`.
+- Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/SyntheticMetricFixture.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/domain/SeveritySummary.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/service/PostureMetricsService.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/RiskFixtureParser.java`.
+- Evidence: OpenJDK 21.0.13 compiler module with -Xlint:all compiled all four changed Java files against Jackson 3.2.2, exit 0. Local Maven without proxy failed dependency DNS. The isolated adapter preserves immutable snapshots, rejects duplicates and returns fixture SHA. Upstream policy and privacy review remain pending.
+- Next: JR-094 verifies fixture to Java review output.
