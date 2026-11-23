@@ -93,7 +93,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-087 | Specify MTTR and SLA methodology behavior | 09 | IN REVIEW | Python exact-fraction fixture baseline exit 0: 43,200 / 3 = 14,400 seconds; one breach of four = 25%. | 2026-11-23T02:08:59Z |
 | JR-088 | Build MTTR and SLA methodology component | 09 | IN REVIEW | Java 21 compiler module -source 21 -target 21 -Xlint:all exit 0 for domain and calculation service. Jackson adapter compilation pending Maven CI. | 2026-11-23T02:09:49Z |
 | JR-089 | Demonstrate MTTR and SLA methodology expected output | 09 | IN REVIEW | Python fixture read feeding OpenJDK calculation exited 0; 14,400 seconds (4 hours), 25% SLA breach rate, and fixture-remediation-v1 observed. | 2026-11-23T02:10:20Z |
-| JR-090 | Exercise MTTR and SLA methodology failure/abuse | 09 | NOT STARTED | — | — |
+| JR-090 | Exercise MTTR and SLA methodology failure/abuse | 09 | IN REVIEW | Java 21 local smoke exit 0: seven boundary checks verified empty, mixed, unknown, missing and invalid counts. JUnit adds strict offline JSON checks. | 2026-11-23T02:11:07Z |
 | JR-091 | Survey Risk counts and severity distribution | 10 | NOT STARTED | — | — |
 | JR-092 | Specify Risk counts and severity distribution behavior | 10 | NOT STARTED | — | — |
 | JR-093 | Build Risk counts and severity distribution component | 10 | NOT STARTED | — | — |

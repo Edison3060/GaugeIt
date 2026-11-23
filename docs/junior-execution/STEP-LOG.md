@@ -70,3 +70,11 @@
 - Evidence: Python fixture read feeding OpenJDK calculation exited 0; 14,400 seconds (4 hours), 25% SLA breach rate, and fixture-remediation-v1 observed. Reviewed parent `a970ac2e0e99dc398b14672d97363fccf70d8843`.
 - Known durations 2h/4h/6h and separate one-of-four SLA assessment. Exact reporting cutoff 2026-04-02T00:00:00Z. Java Jackson fixture-to-result test awaits CI. No real producer fixture.
 - Next: JR-090 verifies unavailable, mixed and invalid cases.
+
+### 2026-11-23T02:11:07Z · JR-090 · Exercise remediation methodology and input boundaries
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Technical reviewer: Builder Lead.
+- Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/RemediationFixtureTest.java`.
+- Evidence: Java 21 local smoke exit 0: seven boundary checks verified empty, mixed, unknown, missing and invalid counts. JUnit adds strict offline JSON checks. Reviewed parent `06e85499a62b8c582ae3763b762afa5029384f4c`.
+- Invalid fixture input yields no calculation, mixed/unknown methods explicitly suppress values, and zero resolved preserves independent SLA when available. All processing is read-only. No data migration or rollback beyond reverting code. External review and exact-head Maven/PostgreSQL and Compose CI pending.
+- Next: Reconcile this exact ten-JR session against full Phase 05 draft PR CI and refresh handoff.
