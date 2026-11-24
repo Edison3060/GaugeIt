@@ -1021,3 +1021,10 @@ Technical head `402421d0af5e45d0c07658d9b1940041cdcd196f`. Reviewed ten numbered
 - Evidence and review by the Builder Lead. Maven 3.9.11 Java 21.0.13/PostgreSQL 16.16 `-Dtest=TrendChronologyIntegrationTest,PeriodChronologyIntegrationTest test` exit 0, 2/2. The numbered checkpoint descends from `f4884c2884b4af454727881fc7b486e8d65930a1`.
 - Imported the tracked Q2 before Q1. The database-backed read yielded Q1 3/10 and Q2 6/20 with source SHA-256 values and cutoffs Apr 2 and Jul 2 UTC. A different tenant returned only missing buckets. The monthly view showed unaligned quarter evidence and the empty third quarter had no observation. Original visual/API demonstration and independent review remain open here.
 - Next. Verify unchanged snapshot state on duplicate/overlap and unavailable legacy chronology.
+
+### 2026-11-24T02:05:22Z · JR-105 · Exercise Chronology and window ordering failure/abuse
+
+- Status moved from IN PROGRESS through IN PROGRESS to IN REVIEW.
+- Evidence and review by the Builder Lead. Maven Java 21/PostgreSQL 16.16 `-Dtest=TrendChronologyRejectionIntegrationTest,PeriodRejectionIntegrationTest test` exit 0, 5/5. The numbered checkpoint descends from `4c7d531c107e9beedd52cf3a28721d806bf2cfed`.
+- An exact replay records a duplicate and keeps one immutable snapshot. An overlapping import rolls back with no snapshot or journal addition for the rejected request. Existing overlapping, partial and regressed-cutoff rows return null observations without database writes. A 100-row fixture exercises bounded failure. Independent review and original phase gate remain open.
+- Next. Survey count/rate ownership and verify the actual producer draft.
