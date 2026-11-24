@@ -11,9 +11,10 @@ Phase 06 is stacked on unmerged Phase 05 at `2bde669715bd8753c54aa3aa3158b483744
 - JR-116 DONE. Survey source cutoff and trend freshness ownership. Parent `4d8bdd4873f9efd677c252c1f4fa6ffa92d5403c`. See STEP-LOG.
 - JR-117 IN REVIEW. Specify server-clock trend freshness. Parent `bbe844f60625f0d76cb1001ec8ca416d6469bea0`. See STEP-LOG.
 - JR-118 IN REVIEW. Build source cutoff freshness and accessible warning. Parent `bcffc1afcb6465058097607a4aa3319e33592ed5`. See STEP-LOG.
+- JR-119 IN REVIEW. Demonstrate the source-age boundary with a fake UTC clock. Parent `c8698ac67a01391ecde67a48f723185627363f5f`. See STEP-LOG.
 
 ## Resume
 
-Demonstrate the exact 90-day boundary and visual refresh in JR-119.
+Verify stale import and unavailable evidence, then run the full Phase 06 gate.
 
 Signed PatchIt evidence and reporting policy, production tenant/auth/privacy/retention, independent security and browser review, and phase/release acceptance are open.

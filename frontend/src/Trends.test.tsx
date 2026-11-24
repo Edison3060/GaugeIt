@@ -179,3 +179,36 @@ it('rejects duration changes supplied for incompatible cohorts', async () => {
   expect((await screen.findByRole('alert')).textContent).toBe('Trend periods could not be loaded.');
   expect(screen.queryByRole('table')).toBeNull();
 });
+
+function freshnessSeries(sourceAgeSeconds: number) {
+  const series = knownSeries();
+  const sourceCutoffUtc = series.buckets[2].observation!.sourceCutoffUtc;
+  const asOf = Date.parse(sourceCutoffUtc) + sourceAgeSeconds * 1000;
+  const importedAtUtc = new Date(Date.parse(sourceCutoffUtc) + (7776000 - 3600) * 1000).toISOString();
+  return {
+    ...series,
+    freshness: {
+      status: sourceAgeSeconds >= 7776000 ? 'STALE' : 'WITHIN_THRESHOLD',
+      asOfUtc: new Date(asOf).toISOString(), sourceCutoffUtc, importedAtUtc,
+      sourceAgeSeconds, importAgeSeconds: sourceAgeSeconds - 7776000 + 3600,
+      staleAfterSeconds: 7776000,
+    },
+  };
+}
+
+it('marks the source stale from the refreshed server assessment even when import is recent', async () => {
+  const before = freshnessSeries(7775999);
+  const next = freshnessSeries(7776000);
+  const view = openTrends(Response.json(before));
+  view.fetch.mockResolvedValueOnce(Response.json(next));
+
+  await screen.findByText(before.freshness.importedAtUtc);
+  expect(screen.queryByText('Source data is stale.')).toBeNull();
+  screen.getByRole('button', { name: 'Show periods' }).click();
+
+  const heading = await screen.findByText('Source data is stale.');
+  const banner = heading.closest('[role="status"]') as HTMLElement;
+  expect(within(banner).getByText(next.freshness.sourceCutoffUtc)).toBeTruthy();
+  expect(within(banner).getByText(next.freshness.importedAtUtc)).toBeTruthy();
+  expect(banner.textContent).toContain('90 elapsed days ago');
+});
