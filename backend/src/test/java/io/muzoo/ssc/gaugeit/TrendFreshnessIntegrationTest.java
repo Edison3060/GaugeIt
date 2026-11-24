@@ -1,8 +1,12 @@
 package io.muzoo.ssc.gaugeit;
 
+import io.muzoo.ssc.gaugeit.repository.SnapshotRepository;
 import io.muzoo.ssc.gaugeit.security.TenantPrincipal;
+import io.muzoo.ssc.gaugeit.service.SnapshotImportService;
+import java.nio.charset.StandardCharsets;
 import java.sql.Timestamp;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
@@ -21,6 +25,8 @@ import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
+import static org.hamcrest.Matchers.nullValue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -32,6 +38,8 @@ class TrendFreshnessIntegrationTest {
     @Autowired WebApplicationContext context;
     @Autowired JdbcTemplate jdbc;
     @Autowired TestClock clock;
+    @Autowired SnapshotImportService importer;
+    @Autowired SnapshotRepository snapshots;
     MockMvc mvc;
 
     @BeforeEach
@@ -63,6 +71,59 @@ class TrendFreshnessIntegrationTest {
             .andExpect(jsonPath("$.freshness.staleAfterSeconds").value(7776000))
             .andExpect(jsonPath("$.freshness.importAgeSeconds").value(3600))
             .andExpect(jsonPath("$.buckets[1].observation.affectedPercent").value(30));
+    }
+
+    @Test
+    void freshUploadAndDuplicateLeaveDecadesOldSourceStaleAndImmutable() throws Exception {
+        UUID tenant = tenant();
+        byte[] old = new String(TrendApiIntegrationTest.fixture(1), StandardCharsets.UTF_8)
+            .replace("2026-", "2001-").getBytes(StandardCharsets.UTF_8);
+        assertEquals(SnapshotImportService.Outcome.IMPORTED, importer.importSynthetic(old, tenant, "tenant-a").outcome());
+        var persisted = snapshots.findById(tenant, "trend-q1").orElseThrow();
+        clock.now = persisted.ingestedAt().plusSeconds(15);
+        long age = Duration.between(Instant.parse("2001-04-02T00:00:00Z"), clock.now).toSeconds();
+
+        assertEquals(SnapshotImportService.Outcome.DUPLICATE, importer.importSynthetic(old, tenant, "tenant-a").outcome());
+        read(tenant, 2001)
+            .andExpect(jsonPath("$.freshness.status").value("STALE"))
+            .andExpect(jsonPath("$.freshness.sourceAgeSeconds").value(age))
+            .andExpect(jsonPath("$.freshness.importAgeSeconds").value(15))
+            .andExpect(jsonPath("$.freshness.sourceCutoffUtc").value("2001-04-02T00:00:00Z"))
+            .andExpect(jsonPath("$.buckets[0].observation.sourceDigest").value(persisted.payloadSha256()));
+        assertEquals(persisted, snapshots.findById(tenant, "trend-q1").orElseThrow());
+        assertEquals(1, snapshots.findPage(tenant, 10, 0).size());
+        assertEquals(2, jdbc.queryForObject(
+            "SELECT count(*) FROM snapshot_import_attempts WHERE tenant_id = ?", Integer.class, tenant));
+    }
+
+    @Test
+    void reportsMissingAndChronologicallyInvalidEvidenceWithoutPublishingAges() throws Exception {
+        UUID tenant = tenant();
+        clock.now = Instant.parse("2001-09-30T00:00:00Z");
+        read(tenant, 2001)
+            .andExpect(jsonPath("$.freshness.status").value("NO_OBSERVATION"))
+            .andExpect(jsonPath("$.freshness.sourceCutoffUtc").value(nullValue()))
+            .andExpect(jsonPath("$.freshness.importedAtUtc").value(nullValue()))
+            .andExpect(jsonPath("$.freshness.sourceAgeSeconds").value(nullValue()))
+            .andExpect(jsonPath("$.freshness.importAgeSeconds").value(nullValue()));
+
+        insert(tenant, "future-import", "2001-04-01T00:00:00Z", "2001-07-01T00:00:00Z",
+            "2001-07-02T00:00:00Z", "2001-10-01T00:00:00Z");
+        read(tenant, 2001)
+            .andExpect(jsonPath("$.freshness.status").value("INVALID_TIME_ORDER"))
+            .andExpect(jsonPath("$.freshness.sourceAgeSeconds").value(nullValue()))
+            .andExpect(jsonPath("$.freshness.importAgeSeconds").value(nullValue()));
+
+        insert(tenant, "reversed-times", "2002-04-01T00:00:00Z", "2002-07-01T00:00:00Z",
+            "2002-07-02T00:00:00Z", "2002-07-01T00:00:00Z");
+        clock.now = Instant.parse("2002-10-01T00:00:00Z");
+        read(tenant, 2002)
+            .andExpect(jsonPath("$.freshness.status").value("INVALID_TIME_ORDER"))
+            .andExpect(jsonPath("$.freshness.sourceAgeSeconds").value(nullValue()))
+            .andExpect(jsonPath("$.freshness.importAgeSeconds").value(nullValue()));
+        assertEquals(2, snapshots.findPage(tenant, 10, 0).size());
+        assertEquals(0, jdbc.queryForObject(
+            "SELECT count(*) FROM snapshot_import_attempts WHERE tenant_id = ?", Integer.class, tenant));
     }
 
     private UUID tenant() {

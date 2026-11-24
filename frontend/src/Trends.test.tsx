@@ -212,3 +212,26 @@ it('marks the source stale from the refreshed server assessment even when import
   expect(within(banner).getByText(next.freshness.importedAtUtc)).toBeTruthy();
   expect(banner.textContent).toContain('90 elapsed days ago');
 });
+
+it('renders unavailable age without implying freshness when stored times are inconsistent', async () => {
+  const series = freshnessSeries(7776000);
+  openTrends(Response.json({
+    ...series,
+    freshness: {
+      ...series.freshness, status: 'INVALID_TIME_ORDER', importedAtUtc: `${year + 2}-01-01T00:00:00Z`,
+      sourceAgeSeconds: null, importAgeSeconds: null,
+    },
+  }));
+  const caveat = await screen.findByText('Source freshness is unavailable because the timestamps are inconsistent.');
+  const banner = caveat.closest('[role="status"]') as HTMLElement;
+  expect(within(banner).getByText(series.freshness.sourceCutoffUtc)).toBeTruthy();
+  expect(banner.textContent).not.toContain('elapsed days ago');
+  expect(screen.queryByText('Source data is stale.')).toBeNull();
+});
+
+it('fails closed when a reported fresh status contradicts source age', async () => {
+  const series = freshnessSeries(7776000);
+  openTrends(Response.json({ ...series, freshness: { ...series.freshness, status: 'WITHIN_THRESHOLD' } }));
+  expect((await screen.findByRole('alert')).textContent).toBe('Trend periods could not be loaded.');
+  expect(screen.queryByRole('table')).toBeNull();
+});
