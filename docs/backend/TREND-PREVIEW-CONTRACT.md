@@ -1,0 +1,9 @@
+# Provisional UTC trend chronology
+
+GaugeIt owns a read-only projection of immutable synthetic snapshots for a single authorized tenant and the fixed `PatchIt-mock` source. The read request identifies one UTC year (0001–9998) and either MONTHLY or QUARTERLY. The response provides 12 or 4 buckets respectively. Each bucket includes an inclusive UTC start and exclusive UTC end. Chronology uses start, end and source cutoff with snapshot ID as a deterministic tiebreaker. Upload time has no role in ordering.
+
+A calendar bucket receives counts only from one complete, exactly aligned source window. Monthly and quarterly views select observations at the requested cadence. They cannot combine shorter snapshots or assign one longer snapshot across shorter buckets. The import contract gives no way to establish distinct populations across component periods. Missing, unaligned, overlapping or incomplete coverage supplies an explicit reason and null observation. A supplied cutoff earlier than a previous complete disjoint observation marks the affected evidence unavailable. If the bounded candidate read is exhausted, the API reports the series as unavailable instead of silently truncating it.
+
+An observed bucket retains the snapshot ID, original SHA-256, producer revision, schema version, UTC cutoff, distinct eligible/affected/excluded asset counts and population method. Counts are integer assets. Affected percent is server-calculated from affected divided by eligible assets, with null when eligible is zero. Neither stale-data policy nor improvement claims are in this increment.
+
+The observed Phase 05 fixtures produce Q1 (3 affected / 10 eligible at 2026-04-02T00:00:00Z) and Q2 (6 / 20 at 2026-07-02T00:00:00Z). Both are 30%. The suite contract and producer draft require further sign-off, including in-period cutoff, stable denominator and comparison methods. Phase 05 remains draft. GaugeIt uses these rules only for a reversible synthetic read path.

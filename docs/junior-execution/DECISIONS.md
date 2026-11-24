@@ -173,3 +173,7 @@ Use a trusted fixture review plan and explicit per-point caveats. Keep missing w
 ### 2026-11-23T14:14:07Z | DEC-2026-20 and DEC-2026-21 | Keep the development export quarantined
 
 PatchIt draft output uses a ticket-at-cutoff severity distribution including INFO and provides no coverage partition evidence. The chosen adapters remain versioned, offline and synthetic because a mapping would change the counting unit, cutoff and coverage assumptions. Both adapters rejected the generated producer draft with INVALID_FIELDS. Keep raw ticket/findings out of real exports and seek sign-off on explicit aggregate provenance and policy from both app owners. No change to release gates. See INT-014/015 and Session 10 readiness.
+
+### DEC-2026-22 · 2026-11-24 · JR-102–JR-105 · UTC calendar buckets
+
+Choose exact UTC source windows for monthly and quarterly review. Preserve the producer cutoff and original denominator. Combining component snapshots could count the same assets or tickets more than once, so missing calendars stay unavailable. The same one-tenant preview and provisional authorization apply. Producer sign-off, acceptance of calendar policy, and phase acceptance are open.

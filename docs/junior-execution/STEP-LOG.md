@@ -1000,3 +1000,10 @@ Technical head `402421d0af5e45d0c07658d9b1940041cdcd196f`. Reviewed ten numbered
 - Evidence and review by the Builder Lead. Node 24 reference `node --test session-01-reference/test.mjs session-02-reference/test.mjs` exit 0, 42/42. Existing period tests and SQL inspected at Phase 05 head. The numbered checkpoint descends from `2bde669715bd8753c54aa3aa3158b483744e248c`.
 - GaugeIt owns aggregate storage and tenant-scoped reads. SnapshotImportService serializes tenant writes. PeriodValidator rejects overlap, incomplete cutoff and cutoff regression. SnapshotRepository has a period-ordered complete-window query while the general snapshots page sorts by ingest time. The imported Q1/Q2 fixture denominator is 10/20 with 3/6 affected. Signed producer evidence, calendar policy and Phase 05 acceptance remain open.
 - Next. Specify bounded UTC calendar observations and source provenance at JR-102.
+
+### 2026-11-24T02:00:44Z · JR-102 · Specify Chronology and window ordering behavior
+
+- Status moved from IN PROGRESS through IN PROGRESS to IN REVIEW.
+- Evidence and review by the Builder Lead. Node 24 parsed both tracked PatchIt-mock fixtures and asserted 3/10 and 6/20 and cutoff after period, exit 0. See TREND-PREVIEW-CONTRACT and INT-016. The numbered checkpoint descends from `3dd5dff20542622e0452b4c84358c99341c8fc7c`.
+- The provisional UTC calendar uses exact source periods, nullable gap observations, bounded reads, tenant-scoped provenance and no rollup by summing distinct counts. Signed approved producer and owner calendar/denominator decisions are still required.
+- Next. Build the read-only chronology service and bounded repository query.

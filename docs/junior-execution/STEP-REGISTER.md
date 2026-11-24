@@ -105,7 +105,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-099 | Demonstrate Quality and comparability scoring expected output | 10 | IN REVIEW | QualityFixtureTest 2/2; stale and partial caveats serialized · e5c79c04 · CI 45191508519 | 2026-11-23T14:10:31Z |
 | JR-100 | Exercise Quality and comparability scoring failure/abuse | 10 | IN REVIEW | JUnit targeted 20/20; no false zero with missing coverage · 402421d0 · CI 45191508519 | 2026-11-23T14:11:14Z |
 | JR-101 | Survey Chronology and window ordering | 11 | DONE | Node 24 reference `node --test session-01-reference/test.mjs session-02-reference/test.mjs` exit 0, 42/42. Existing period tests and SQL inspected at Phase 05 head | 2026-11-24T01:59:52Z |
-| JR-102 | Specify Chronology and window ordering behavior | 11 | NOT STARTED | — | — |
+| JR-102 | Specify Chronology and window ordering behavior | 11 | IN REVIEW | Node 24 parsed both tracked PatchIt-mock fixtures and asserted 3/10 and 6/20 and cutoff after period, exit 0. See TREND-PREVIEW-CONTRACT and INT-016 | 2026-11-24T02:00:44Z |
 | JR-103 | Build Chronology and window ordering component | 11 | NOT STARTED | — | — |
 | JR-104 | Demonstrate Chronology and window ordering expected output | 11 | NOT STARTED | — | — |
 | JR-105 | Exercise Chronology and window ordering failure/abuse | 11 | NOT STARTED | — | — |
