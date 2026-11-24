@@ -187,3 +187,7 @@ GaugeIt assumes UTC exact-alignment for synthetic monthly and quarterly periods.
 ### INT-017 · 2026-11-24 · JR-107–JR-110 · Ticket observations
 
 Use the provisional V1 aggregate fields and isolated tenant alias; preserve legacy V0 null ticket values and identical original-byte replay behavior. The PatchIt draft producer at `0863e280` still has an in-period cutoff and no approved SLA-evaluated cohort. GaugeIt cannot derive that cohort from the draft. Both application owners must agree on cutoff, distinct counts, resolution/reopen semantics, SLA eligibility, source revision and privacy before accepting signed interoperability. The provisional HTTP read remains under the existing synthetic preview flag.
+
+### INT-017 verification · 2026-11-24
+
+The exact PatchIt draft bytes at `0863e280` had SHA-256 `48b99c7b6b56127b2111a11f955489279474b24856732cdca6f2a40445df75f0`. The loopback application responded with HTTP 400 and `INVALID_FIELDS` during a real authenticated browser session. The three separate GaugeIt synthetic V1 fixture imports and their known values passed. This verifies the intended provisional boundary without resolving signed interoperability or accepting the draft cutoff or SLA cohort.
