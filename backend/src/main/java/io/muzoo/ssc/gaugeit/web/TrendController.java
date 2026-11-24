@@ -3,6 +3,7 @@ package io.muzoo.ssc.gaugeit.web;
 import io.muzoo.ssc.gaugeit.domain.PostureSnapshot;
 import io.muzoo.ssc.gaugeit.domain.TicketTrendMetrics;
 import io.muzoo.ssc.gaugeit.security.TenantGuard;
+import io.muzoo.ssc.gaugeit.service.FreshnessService;
 import io.muzoo.ssc.gaugeit.service.TrendComparisonService;
 import io.muzoo.ssc.gaugeit.service.TrendService;
 import io.muzoo.ssc.gaugeit.service.TrendService.Cadence;
@@ -24,7 +25,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 public class TrendController {
-    public record Series(int year, Cadence cadence, String dataStatus, List<Period> buckets) {}
+    public record Series(int year, Cadence cadence, String dataStatus, List<Period> buckets,
+                         FreshnessService.Assessment freshness) {}
     public record Period(Instant startUtc, Instant endUtc, Status status, Observation observation,
                          TrendComparisonService.Comparison mttrComparison) {}
     public record Observation(String snapshotId, String sourceSchemaVersion, String producerRevision,
@@ -38,12 +40,14 @@ public class TrendController {
 
     private final TenantGuard guard;
     private final TrendService trends;
+    private final FreshnessService freshness;
     private final boolean enabled;
 
-    public TrendController(TenantGuard guard, TrendService trends,
+    public TrendController(TenantGuard guard, TrendService trends, FreshnessService freshness,
                            @Value("${gaugeit.synthetic.preview.enabled:false}") boolean enabled) {
         this.guard = guard;
         this.trends = trends;
+        this.freshness = freshness;
         this.enabled = enabled;
     }
 
@@ -55,13 +59,15 @@ public class TrendController {
         if (year < 1 || year > 9998) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         var periods = new ArrayList<Period>();
         PostureSnapshot previous = null;
+        PostureSnapshot latest = null;
         for (var bucket : trends.read(tenantId, year, cadence)) {
             var current = bucket.snapshot();
             periods.add(new Period(bucket.startUtc(), bucket.endUtc(), bucket.status(),
                 current == null ? null : observation(current), TrendComparisonService.compare(previous, current)));
             previous = current;
+            if (current != null) latest = current;
         }
-        return new Series(year, cadence, "SYNTHETIC_NOT_APPROVED", List.copyOf(periods));
+        return new Series(year, cadence, "SYNTHETIC_NOT_APPROVED", List.copyOf(periods), freshness.assess(latest));
     }
 
     private static Observation observation(PostureSnapshot snapshot) {

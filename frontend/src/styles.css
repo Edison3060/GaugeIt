@@ -37,3 +37,7 @@
 .trend-table thead { background: #e8eff6; }
 .trend-table details { max-width: 15rem; overflow-wrap: anywhere; }
 .trend-table dd { margin: 0 0 .5rem; }
+
+.freshness { border-left: .25rem solid #62798c; background: #eef3f7; padding: .65rem .9rem; margin: 1rem 0; }
+.freshness-stale { border-color: #9b5d0c; background: #fff4da; color: #492c07; }
+.freshness p { margin: .2rem 0; }

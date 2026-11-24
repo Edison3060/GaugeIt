@@ -1109,3 +1109,9 @@ Reviewed all ten numbered development checkpoints and checked that only JR-101�
 - Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `bbe844f60625f0d76cb1001ec8ca416d6469bea0`.
 - Evidence: Compared the exact c7360138 PatchIt draft against the freshness spec. Node asserted the UTC cutoff, absent GaugeIt import time and 7776000-second threshold arithmetic, exit 0. `git diff --check` passed. Documented one assessment for the latest observed period of the guarded selection, seconds, nullability, invalid evidence, separate database import time and unchanged immutable facts. See INT-019 and DEC-2026-25. This threshold and draft producer remain pending owner sign-off.
 - Next: Build the injectable UTC service and semantic banner in JR-118.
+
+### 2026-11-24T14:15:21Z · JR-118 · Build source cutoff freshness and accessible warning
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `bcffc1afcb6465058097607a4aa3319e33592ed5`.
+- Evidence: Java 21 Maven test-compile exited 0. Node 24 `npm run typecheck && npm test && npm run build` exited 0, 24/24 tests. An initial typecheck exposed findLast outside the ES2022 target; the bounded selection now uses existing ES2022 methods. The guarded trend route captures one UTC server clock instant for the most recent observed window. Freshness uses persisted cutoff and separately reports import time, with null ages for missing or reversed evidence. Banner supplies explicit text and semantic time elements. No migration or import policy change. `git diff --check` passed. Fake clock and live UI evidence follow.
+- Next: Demonstrate the exact 90-day boundary and visual refresh in JR-119.

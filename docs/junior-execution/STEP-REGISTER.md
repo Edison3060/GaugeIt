@@ -121,8 +121,8 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-115 | Exercise MTTR and comparison windows failure/abuse | 12 | IN REVIEW | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:13:04Z |
 | JR-116 | Survey Freshness and trend warnings | 12 | DONE | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:13:32Z |
 | JR-117 | Specify Freshness and trend warnings behavior | 12 | IN REVIEW | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:14:03Z |
-| JR-118 | Build Freshness and trend warnings component | 12 | IN PROGRESS | — | 2026-11-24T14:14:03Z |
-| JR-119 | Demonstrate Freshness and trend warnings expected output | 12 | NOT STARTED | — | — |
+| JR-118 | Build Freshness and trend warnings component | 12 | IN REVIEW | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:15:21Z |
+| JR-119 | Demonstrate Freshness and trend warnings expected output | 12 | IN PROGRESS | — | 2026-11-24T14:15:21Z |
 | JR-120 | Exercise Freshness and trend warnings failure/abuse | 12 | NOT STARTED | — | — |
 | JR-121 | Survey Stable aggregate asset identity | 13 | NOT STARTED | — | — |
 | JR-122 | Specify Stable aggregate asset identity behavior | 13 | NOT STARTED | — | — |

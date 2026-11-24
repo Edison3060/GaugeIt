@@ -10,9 +10,10 @@ Phase 06 is stacked on unmerged Phase 05 at `2bde669715bd8753c54aa3aa3158b483744
 - JR-115 IN REVIEW. Exercise unsafe and absent comparison evidence. Parent `48e45b3c66e89a07d2d840ef465a68ba1d0656b4`. See STEP-LOG.
 - JR-116 DONE. Survey source cutoff and trend freshness ownership. Parent `4d8bdd4873f9efd677c252c1f4fa6ffa92d5403c`. See STEP-LOG.
 - JR-117 IN REVIEW. Specify server-clock trend freshness. Parent `bbe844f60625f0d76cb1001ec8ca416d6469bea0`. See STEP-LOG.
+- JR-118 IN REVIEW. Build source cutoff freshness and accessible warning. Parent `bcffc1afcb6465058097607a4aa3319e33592ed5`. See STEP-LOG.
 
 ## Resume
 
-Build the injectable UTC service and semantic banner in JR-118.
+Demonstrate the exact 90-day boundary and visual refresh in JR-119.
 
 Signed PatchIt evidence and reporting policy, production tenant/auth/privacy/retention, independent security and browser review, and phase/release acceptance are open.

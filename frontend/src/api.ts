@@ -257,7 +257,22 @@ export type TrendBucket = { startUtc: string; endUtc: string } & (
   | { status: keyof typeof trendGapLabels; observation: null; mttrComparison?: null }
 );
 
-export type TrendSeries = { year: number; cadence: TrendCadence; buckets: TrendBucket[] };
+export type TrendFreshness = {
+  status: 'WITHIN_THRESHOLD' | 'STALE' | 'NO_OBSERVATION' | 'MISSING_IMPORT_TIME' | 'INVALID_TIME_ORDER';
+  asOfUtc: string;
+  sourceCutoffUtc: string | null;
+  importedAtUtc: string | null;
+  sourceAgeSeconds: number | null;
+  importAgeSeconds: number | null;
+  staleAfterSeconds: number;
+};
+
+export type TrendSeries = {
+  year: number;
+  cadence: TrendCadence;
+  buckets: TrendBucket[];
+  freshness: TrendFreshness | null;
+};
 
 function isPercent(value: unknown, denominator: number): boolean {
   return denominator === 0 ? value === null :
@@ -334,6 +349,29 @@ function isTrendBucket(value: unknown, startUtc: string, endUtc: string): value 
     && value.observation === null && value.mttrComparison == null;
 }
 
+function isUtcInstant(value: unknown): value is string {
+  return typeof value === 'string' && value.endsWith('Z') && Number.isFinite(Date.parse(value));
+}
+
+function isTrendFreshness(value: unknown, buckets: TrendBucket[]): value is TrendFreshness {
+  if (!isObject(value)) return false;
+  const { status, asOfUtc, sourceCutoffUtc, importedAtUtc, sourceAgeSeconds, importAgeSeconds, staleAfterSeconds } = value;
+  const latest = buckets.filter(bucket => bucket.status === 'OBSERVED').at(-1);
+  if (!isUtcInstant(asOfUtc) || !isAssetCount(staleAfterSeconds) || staleAfterSeconds === 0
+    || sourceCutoffUtc !== (latest?.observation?.sourceCutoffUtc ?? null)) return false;
+  const agesUnavailable = sourceAgeSeconds === null && importAgeSeconds === null;
+  if (status === 'NO_OBSERVATION') return !latest && importedAtUtc === null && agesUnavailable;
+  if (!latest) return false;
+  if (status === 'MISSING_IMPORT_TIME') return importedAtUtc === null && agesUnavailable;
+  if (!isUtcInstant(importedAtUtc)) return false;
+  if (status === 'INVALID_TIME_ORDER') return agesUnavailable;
+  return isUtcInstant(sourceCutoffUtc) && Date.parse(sourceCutoffUtc) <= Date.parse(importedAtUtc)
+    && Date.parse(importedAtUtc) <= Date.parse(asOfUtc)
+    && isAssetCount(sourceAgeSeconds) && isAssetCount(importAgeSeconds) && importAgeSeconds <= sourceAgeSeconds
+    && (status === 'STALE' && sourceAgeSeconds >= staleAfterSeconds
+      || status === 'WITHIN_THRESHOLD' && sourceAgeSeconds < staleAfterSeconds);
+}
+
 export async function readTrend(tenantId: string, year: number, cadence: TrendCadence,
     signal: AbortSignal): Promise<TrendSeries> {
   const query = new URLSearchParams({ year: String(year), cadence });
@@ -351,5 +389,7 @@ export async function readTrend(tenantId: string, year: number, cadence: TrendCa
   const buckets = result.buckets.filter((bucket, index): bucket is TrendBucket =>
     isTrendBucket(bucket, calendarBoundary(year, index * months), calendarBoundary(year, (index + 1) * months)));
   if (buckets.length !== result.buckets.length) throw new ApiProblem('offline');
-  return { year, cadence, buckets };
+  const freshness = result.freshness;
+  if (freshness !== undefined && !isTrendFreshness(freshness, buckets)) throw new ApiProblem('offline');
+  return { year, cadence, buckets, freshness: freshness ?? null };
 }
