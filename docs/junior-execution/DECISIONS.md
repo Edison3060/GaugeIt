@@ -185,3 +185,7 @@ Keep the current aggregate asset source readable and extend only the explicitly 
 ### DEC-2026-24 · 2026-11-24 · JR-112–JR-115 · Compare exact aggregate ratios
 
 Choose a V2 offline synthetic aggregate alongside V0/V1. Compute from signed-off-in-future duration sums and explicit denominators rather than trying to recover them from the PatchIt draft mean. Use the immediate calendar predecessor and require a matching method, cohort definition, and policy. Allow different sample counts within an identical cohort definition. Retain absolute change for a zero baseline and withhold percent. Compare original source windows only, with no annual rollover or missing-period bridge. Production definitions require owner approval.
+
+### DEC-2026-25 · 2026-11-24 · JR-117–JR-120 · Measure source age independently from import time
+
+Use one server UTC instant and the latest observed calendar bucket for the authorized trend selection. Label stale at 90 elapsed days as a fixed synthetic preview threshold. Display the cutoff and separate import time. Preserve historical observations and show an unavailable assessment for incomplete or logically reversed timing evidence. A policy tied to the approved source cadence and reporting purposes requires owner acceptance.

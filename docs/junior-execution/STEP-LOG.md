@@ -1103,3 +1103,9 @@ Reviewed all ten numbered development checkpoints and checked that only JR-101�
 - Status: NOT STARTED → IN PROGRESS → DONE. Builder Lead self-review. Parent `4d8bdd4873f9efd677c252c1f4fa6ffa92d5403c`.
 - Evidence: TrendService selects exact complete windows by UTC chronology. SnapshotRepository reads the producer cutoff and separate database-owned ingested_at; generic read order by ingestion is unsuitable here. TrendController has no freshness clock, while import review explicitly marks freshness unassessed. The earlier offline DataQualityService accepts caller policy but is not wired to this read path. PatchIt c7360138 draft exposes a November 4 source cutoff, with no GaugeIt ingestion time or approved cadence/freshness policy. GaugeIt owns import time and UTC evaluation, and both reporting owners must approve production policy. Inspected product and suite specs and fixture with expected distinct fields; `git diff --check` exited 0 and upstream MTTR regression finished 9/9.
 - Next: Specify an explicit synthetic source-age threshold and unavailable behavior at JR-117.
+
+### 2026-11-24T14:14:03Z · JR-117 · Specify server-clock trend freshness
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `bbe844f60625f0d76cb1001ec8ca416d6469bea0`.
+- Evidence: Compared the exact c7360138 PatchIt draft against the freshness spec. Node asserted the UTC cutoff, absent GaugeIt import time and 7776000-second threshold arithmetic, exit 0. `git diff --check` passed. Documented one assessment for the latest observed period of the guarded selection, seconds, nullability, invalid evidence, separate database import time and unchanged immutable facts. See INT-019 and DEC-2026-25. This threshold and draft producer remain pending owner sign-off.
+- Next: Build the injectable UTC service and semantic banner in JR-118.

@@ -58,3 +58,21 @@ Compare only with the immediately preceding observed bucket in the requested UTC
 Current PatchIt Phase 06 draft [sample](https://github.com/Edison3060/PatchIt/blob/c7360138942936269ef04447c4467e65c4bbaf73/contracts/fixtures/session-02/valid-posture.json) reports a 172804-second mean and one resolution with a November 4 cutoff for a November 1–11 window. Its exporter integer-divides seconds by verified resolutions. It does not carry a method/cohort/policy identifier or original duration sum, and completeness is unverified. Owners must agree on clocks, reopen rules, cohort and duration denominator, policy, cutoff and signed producer bytes before real use. Keep the draft outside the synthetic fixture path.
 
 Import `mttr-provisional-q2.json` before `mttr-provisional-q1.json` and read 2026 Quarterly. The April 2 UTC cutoff has 5400 / 3 = 1800 seconds. The July 2 UTC cutoff has 8100 / 6 = 1350 seconds, a change of −450 seconds and −25%. June and March month buckets cannot be synthesized. The MTTR table uses the same UTC periods and shows each cohort, policy, denominator and source cutoff.
+
+## Source freshness
+
+`freshness` describes the most recent observed period in the requested UTC year and cadence for the authorized tenant. Later gaps stay visible in the series. The assessment accompanies historical charts and recalculates on a new request. It does not replace coverage validation or the import receipt's unassessed freshness field.
+
+| Field | Type and meaning |
+|---|---|
+| `status` | `WITHIN_THRESHOLD`, `STALE`, `NO_OBSERVATION`, `MISSING_IMPORT_TIME` or `INVALID_TIME_ORDER` |
+| `asOfUtc` | A single instant from the server clock when the trend series is read |
+| `sourceCutoffUtc` | Original UTC source cutoff for the newest observed calendar bucket, or null without an observation |
+| `importedAtUtc` | GaugeIt database-owned import timestamp for that same snapshot, nullable when unavailable |
+| `sourceAgeSeconds` | Whole elapsed seconds from source cutoff to evaluation, or null with unavailable or invalid evidence |
+| `importAgeSeconds` | Whole elapsed seconds from the database import timestamp to evaluation, or null with unavailable or invalid evidence |
+| `staleAfterSeconds` | Fixed provisional preview threshold of 7,776,000 seconds (90 elapsed days). At the threshold and later, the source is stale. |
+
+The cutoff must be at or before import and import at or before evaluation. Unavailable or inconsistent timestamps receive a caveat and no age values. Age has no cohort or asset denominator. Imports, including a recent import of old evidence, cannot reset source age. The view shows the last source cutoff and separately labels import time. The threshold applies to this synthetic preview only and has no effect on storage, historical MTTR, acceptance, retention or compliance.
+
+The reviewed PatchIt draft has `sourceDataCutoff=2026-11-04T00:00:00Z` and no GaugeIt import timestamp or approved freshness policy. GaugeIt does not derive fresh status for draft exports. GaugeIt and PatchIt owners must agree on real cadence, cutoff semantics and staleness policy, and verify signed producer bytes.

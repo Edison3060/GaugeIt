@@ -195,3 +195,7 @@ The exact PatchIt draft bytes at `0863e280` had SHA-256 `48b99c7b6b56127b2111a11
 ### INT-018 · 2026-11-24 · JR-112–JR-115 · MTTR duration cohorts
 
 V2 assumes whole elapsed seconds, measured from synthetic import or triage to independent verification. The cohort is either all verified resolutions in the window or the standard-workflow subset. Explicit synthetic policy revisions must match for comparison. No draft PatchIt field is coerced into these assumptions. The PatchIt Phase 06 draft `c7360138` supplies a rounded integer mean, resolution count and in-period cutoff with unverified completeness. PatchIt and GaugeIt owners must reconcile clocks, reopen rules, denominator, distinct-cohort proof, cutoff and signed original bytes. See the trend contract and JR logs.
+
+### INT-019 · 2026-11-24 · JR-117–JR-120 · Source freshness
+
+The trend preview assumes its original UTC source cutoff is the evidence date and the database timestamp is receipt time. The selected view determines the latest observed period. Use synthetic 90-day age only and preserve explicit no-observation and invalid-time states. PatchIt draft c7360138 reports a source cutoff only. Owners still must reconcile producer cutoff semantics, cadence, trusted clock, freshness limits and verification using genuine signed delivery. See the trend contract and JR logs.
