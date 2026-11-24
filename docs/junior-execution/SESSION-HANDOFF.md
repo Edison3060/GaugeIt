@@ -1,11 +1,9 @@
-# GaugeIt Session 10 handoff
+# GaugeIt Session 11 handoff
 
-2026-11-23T14:14:07Z. JR-091–JR-100 assessed and pushed on `work/gaugeit-phase-05`. JR-091 and JR-096 DONE. The other eight are IN REVIEW. Technical head `402421d0af5e45d0c07658d9b1940041cdcd196f`. Per-JR commits, methods, fixture results and gates are in [Session 10 readiness](SESSION-10-READINESS.md).
+Read the live controller on `control/session-state` first. This run covers JR-101–JR-110 only, on `work/gaugeit-phase-06` stacked on Phase 05 at `2bde669715bd8753c54aa3aa3158b483744e248c`. [Phase 05 draft PR #4](https://github.com/Edison3060/GaugeIt/pull/4) remains open. Prior state is preserved in [Session 10 handoff](SESSION-10-HANDOFF.md).
 
-Java 21 and PostgreSQL 16.16 `mvn -B -f backend/pom.xml verify` passed 87/87 including 4 risk and 7 quality tests. Backend loopback HTTP/readiness, fail-closed database and isolated Compose tests passed in [backend and Compose 45191508519](https://github.com/Edison3060/GaugeIt/actions/runs/45191508519). Node 24 typecheck, production bundle compilation and 16/16 DOM tests passed in [frontend 45191508508](https://github.com/Edison3060/GaugeIt/actions/runs/45191508508). Node 24 reference 42/42 passed in [reference 45191508515](https://github.com/Edison3060/GaugeIt/actions/runs/45191508515). Local Java/Jackson JUnit selected four metric suites (20/20) and focused Node reference (20/20) also passed.
+Last checkpoint JR-101, DONE. Node 24 reference `node --test session-01-reference/test.mjs session-02-reference/test.mjs` exit 0, 42/42. Existing period tests and SQL inspected at Phase 05 head. Parent `2bde669715bd8753c54aa3aa3158b483744e248c`. The per-JR log and register contain the detailed evidence.
 
-PatchIt draft exporter `459ddb5a3ac1d7563e7c7c3106fb8160a4a1c08a` passed 55 assertions and produced schema-valid synthetic bytes. GaugeIt rejected its provisional format in both new fixture adapters. Reconcile its cutoff and ticket/severity/coverage semantics before approved integration. Genuine approved producer integration, signed exporter bytes and contract, production reporting semantics and source-backed cutoffs, tenant/auth/privacy/retention, independent browser/security review, Phase 05 and release acceptance remain pending.
+Specify bounded UTC calendar observations and source provenance at JR-102.
 
-Phase 05 stacks on unmerged Phase 04 at `5a28368c454b3ec5921d16a33fe5e0be4e9f3271`. The twenty original JRs comprise four DONE surveys and sixteen IN REVIEW. The owner acceptance checklist and independent review remain open. [Draft PR #4](https://github.com/Edison3060/GaugeIt/pull/4) stays open. The next session can proceed on `work/gaugeit-phase-06` stacked on the saved Phase 05 branch after verifying the controller.
-
-**READY WITH PROVISIONAL INTEGRATION.** Read `control/session-state` first. The next assignment after its separate write is Session 11, JR-101–JR-110. Start with the chronology and window ordering survey. Carry forward explicit periods, method and denominator revisions, original provenance and per-window quality caveats.
+Signed producer semantics, cutoff, tenant/privacy/retention, independent browser/security review and phase/release acceptance remain open. Synthetic observations carry no certification or improvement claims.
