@@ -2,6 +2,7 @@ package io.muzoo.ssc.gaugeit.ingest;
 
 import io.muzoo.ssc.gaugeit.domain.MetricValue;
 import io.muzoo.ssc.gaugeit.domain.PostureSnapshot;
+import io.muzoo.ssc.gaugeit.domain.TicketTrendMetrics;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
@@ -11,6 +12,8 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.springframework.stereotype.Component;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.StreamReadFeature;
@@ -28,6 +31,10 @@ public final class PatchItMetricsParser {
     private static final Set<String> ROOT = Set.of("schemaVersion", "sourceApp", "synthetic",
         "snapshotId", "tenantId", "periodStartUtc", "periodEndUtc", "sourceCutoffUtc",
         "population", "provenance");
+    private static final Set<String> TREND_ROOT = Stream.concat(ROOT.stream(), Stream.of("tickets"))
+        .collect(Collectors.toUnmodifiableSet());
+    private static final Set<String> TICKETS = Set.of("methodId", "populationAtCutoff",
+        "openAtCutoff", "verifiedResolvedInWindow", "slaEvaluatedAtCutoff", "slaBreachedAtCutoff");
     private static final Set<String> POP = Set.of("methodId", "eligibleAssets", "affectedAssets", "excludedAssets");
     private static final JsonMapper STRICT_JSON = JsonMapper.builder()
         .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
@@ -49,8 +56,11 @@ public final class PatchItMetricsParser {
         } catch (JacksonException ex) {
             throw invalid("INVALID_JSON");
         }
-        exactFields(root, ROOT);
-        if (!PostureSnapshot.PROVISIONAL_VERSION.equals(text(root, "schemaVersion", "UNKNOWN_VERSION"))) {
+        boolean trend = root != null
+            && PostureSnapshot.PROVISIONAL_TREND_VERSION.equals(root.path("schemaVersion").textValue());
+        exactFields(root, trend ? TREND_ROOT : ROOT);
+        String version = text(root, "schemaVersion", "UNKNOWN_VERSION");
+        if (!trend && !PostureSnapshot.PROVISIONAL_VERSION.equals(version)) {
             throw invalid("UNKNOWN_VERSION");
         }
         if (!"PatchIt-mock".equals(text(root, "sourceApp", "INVALID_SOURCE"))
@@ -75,6 +85,7 @@ public final class PatchItMetricsParser {
         long affected = count(population, "affectedAssets");
         long excluded = count(population, "excludedAssets");
         if (affected > eligible) throw invalid("INVALID_COUNTS");
+        TicketTrendMetrics tickets = trend ? ticketMetrics(root.get("tickets")) : null;
         JsonNode provenance = root.get("provenance");
         exactFields(provenance, Set.of("producerRevision"));
         String revision = identifier(provenance, "producerRevision", "INVALID_PROVENANCE");
@@ -85,9 +96,19 @@ public final class PatchItMetricsParser {
             throw new IllegalStateException("SHA-256 unavailable", ex);
         }
         var snapshot = new PostureSnapshot(localTenant, id, "PatchIt-mock",
-            PostureSnapshot.PROVISIONAL_VERSION, revision, digest, start, end, cutoff,
-            "UTC", new MetricValue(MetricValue.PROVISIONAL_METHOD, eligible, affected, excluded), null);
+            version, revision, digest, start, end, cutoff,
+            "UTC", new MetricValue(MetricValue.PROVISIONAL_METHOD, eligible, affected, excluded), null, tickets);
         return new Parsed(snapshot, sourceTenant, originalBytes.length);
+    }
+
+    private static TicketTrendMetrics ticketMetrics(JsonNode node) {
+        exactFields(node, TICKETS);
+        if (!TicketTrendMetrics.METHOD.equals(text(node, "methodId", "UNKNOWN_METHOD"))) {
+            throw invalid("UNKNOWN_METHOD");
+        }
+        return new TicketTrendMetrics(count(node, "populationAtCutoff"), count(node, "openAtCutoff"),
+            count(node, "verifiedResolvedInWindow"), count(node, "slaEvaluatedAtCutoff"),
+            count(node, "slaBreachedAtCutoff"));
     }
 
     private static void exactFields(JsonNode value, Set<String> required) {

@@ -2,6 +2,7 @@ package io.muzoo.ssc.gaugeit.repository;
 
 import io.muzoo.ssc.gaugeit.domain.MetricValue;
 import io.muzoo.ssc.gaugeit.domain.PostureSnapshot;
+import io.muzoo.ssc.gaugeit.domain.TicketTrendMetrics;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
@@ -34,20 +35,27 @@ public class SnapshotRepository {
         if (snapshot.ingestedAt() != null) {
             throw new IllegalArgumentException("Ingestion timestamp must be database-owned");
         }
+        TicketTrendMetrics tickets = snapshot.tickets();
         jdbc.update("""
             INSERT INTO imported_snapshots (
                 tenant_id, snapshot_id, source_namespace, source_schema_version,
                 producer_revision, payload_sha256, reporting_start_utc, reporting_end_utc,
                 source_cutoff_utc, reporting_timezone, population_method_id,
-                eligible_assets, affected_assets, excluded_assets, synthetic
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                eligible_assets, affected_assets, excluded_assets, synthetic,
+                ticket_population, tickets_open, tickets_verified_resolved, tickets_sla_evaluated, tickets_sla_breached
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             """,
             snapshot.tenantId(), snapshot.snapshotId(), snapshot.sourceNamespace(),
             snapshot.sourceSchemaVersion(), snapshot.producerRevision(), snapshot.payloadSha256(),
             Timestamp.from(snapshot.reportingStartUtc()), Timestamp.from(snapshot.reportingEndUtc()),
             Timestamp.from(snapshot.sourceCutoffUtc()), snapshot.reportingTimezone(),
             snapshot.metrics().populationMethodId(), snapshot.metrics().eligibleAssets(),
-            snapshot.metrics().affectedAssets(), snapshot.metrics().excludedAssets(), true);
+            snapshot.metrics().affectedAssets(), snapshot.metrics().excludedAssets(), true,
+            tickets == null ? null : tickets.populationAtCutoff(),
+            tickets == null ? null : tickets.openAtCutoff(),
+            tickets == null ? null : tickets.verifiedResolvedInWindow(),
+            tickets == null ? null : tickets.slaEvaluatedAtCutoff(),
+            tickets == null ? null : tickets.slaBreachedAtCutoff());
     }
 
     public Optional<PostureSnapshot> findById(UUID tenantId, String snapshotId) {
@@ -139,7 +147,15 @@ public class SnapshotRepository {
             rs.getString("reporting_timezone"),
             new MetricValue(rs.getString("population_method_id"), rs.getLong("eligible_assets"),
                 rs.getLong("affected_assets"), rs.getLong("excluded_assets")),
-            rs.getTimestamp("ingested_at").toInstant()
+            rs.getTimestamp("ingested_at").toInstant(), ticketMetrics(rs)
         );
+    }
+
+    private static TicketTrendMetrics ticketMetrics(ResultSet rs) throws SQLException {
+        Long population = rs.getObject("ticket_population", Long.class);
+        if (population == null) return null;
+        return new TicketTrendMetrics(population, rs.getLong("tickets_open"),
+            rs.getLong("tickets_verified_resolved"), rs.getLong("tickets_sla_evaluated"),
+            rs.getLong("tickets_sla_breached"));
     }
 }

@@ -188,3 +188,101 @@ export async function submitImport(tenantId: string, file: File): Promise<Import
   return { accepted: Number(accepted), skipped: Number(skipped), invalid: Number(invalid),
     warnings, snapshot: isSnapshotFacts(snapshot) ? snapshot : null };
 }
+
+export type TrendCadence = 'MONTHLY' | 'QUARTERLY';
+
+export const trendGapLabels = {
+  MISSING_WINDOW: 'Missing period',
+  UNALIGNED_WINDOW: 'Source window does not match the calendar period',
+  OVERLAPPING_WINDOWS: 'Overlapping source windows',
+  INCOMPLETE_CUTOFF: 'Incomplete source cutoff',
+  CUTOFF_REGRESSION: 'Source cutoff is out of order',
+  CANDIDATE_LIMIT: 'Too many source windows to verify',
+} as const;
+
+type TrendTickets = {
+  methodId: string;
+  populationAtCutoff: number;
+  openAtCutoff: number;
+  verifiedResolvedInWindow: number;
+  slaEvaluatedAtCutoff: number;
+  slaBreachedAtCutoff: number;
+  slaBreachPercent: number | null;
+};
+
+type TrendObservation = Pick<SnapshotFacts,
+  'snapshotId' | 'sourceSchemaVersion' | 'producerRevision' | 'sourceDigest' |
+  'sourceCutoffUtc' | 'populationMethodId' | 'eligibleAssets' | 'affectedAssets' |
+  'excludedAssets' | 'affectedPercent'> & { tickets: TrendTickets | null };
+
+export type TrendBucket = { startUtc: string; endUtc: string } & (
+  | { status: 'OBSERVED'; observation: TrendObservation }
+  | { status: keyof typeof trendGapLabels; observation: null }
+);
+
+export type TrendSeries = { year: number; cadence: TrendCadence; buckets: TrendBucket[] };
+
+function isPercent(value: unknown, denominator: number): boolean {
+  return denominator === 0 ? value === null :
+    typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 100;
+}
+
+function isTrendTickets(value: unknown): value is TrendTickets {
+  if (!isObject(value) || value.methodId !== 'synthetic-distinct-ticket-window-v1') return false;
+  const { populationAtCutoff, openAtCutoff, verifiedResolvedInWindow, slaEvaluatedAtCutoff,
+    slaBreachedAtCutoff, slaBreachPercent } = value;
+  return isAssetCount(populationAtCutoff) && isAssetCount(openAtCutoff)
+    && isAssetCount(verifiedResolvedInWindow) && isAssetCount(slaEvaluatedAtCutoff)
+    && isAssetCount(slaBreachedAtCutoff) && openAtCutoff <= populationAtCutoff
+    && verifiedResolvedInWindow <= populationAtCutoff && slaEvaluatedAtCutoff <= populationAtCutoff
+    && slaBreachedAtCutoff <= slaEvaluatedAtCutoff && isPercent(slaBreachPercent, slaEvaluatedAtCutoff);
+}
+
+function isTrendObservation(value: unknown, endUtc: string): value is TrendObservation {
+  if (!isObject(value)) return false;
+  const { snapshotId, producerRevision, sourceDigest, sourceCutoffUtc, sourceSchemaVersion,
+    eligibleAssets, affectedAssets, excludedAssets, affectedPercent, populationMethodId, tickets } = value;
+  return typeof snapshotId === 'string' && snapshotId.length > 0 && snapshotId.length <= 128
+    && typeof producerRevision === 'string' && producerRevision.length > 0 && producerRevision.length <= 128
+    && typeof sourceDigest === 'string' && /^[a-f0-9]{64}$/.test(sourceDigest)
+    && typeof sourceCutoffUtc === 'string' && sourceCutoffUtc.endsWith('Z')
+    && Date.parse(sourceCutoffUtc) >= Date.parse(endUtc)
+    && populationMethodId === 'distinct-eligible-assets-v0'
+    && isAssetCount(eligibleAssets) && isAssetCount(affectedAssets) && isAssetCount(excludedAssets)
+    && affectedAssets <= eligibleAssets && isPercent(affectedPercent, eligibleAssets)
+    && (sourceSchemaVersion === 'gaugeit.patchit.provisional.0' && tickets === null
+      || sourceSchemaVersion === 'gaugeit.patchit.provisional.1' && isTrendTickets(tickets));
+}
+
+function calendarBoundary(year: number, monthIndex: number): string {
+  const boundaryYear = String(year + Math.floor(monthIndex / 12)).padStart(4, '0');
+  const month = String(monthIndex % 12 + 1).padStart(2, '0');
+  return `${boundaryYear}-${month}-01T00:00:00Z`;
+}
+
+function isTrendBucket(value: unknown, startUtc: string, endUtc: string): value is TrendBucket {
+  if (!isObject(value) || value.startUtc !== startUtc || value.endUtc !== endUtc) return false;
+  if (value.status === 'OBSERVED') return isTrendObservation(value.observation, endUtc);
+  return typeof value.status === 'string' && Object.hasOwn(trendGapLabels, value.status)
+    && value.observation === null;
+}
+
+export async function readTrend(tenantId: string, year: number, cadence: TrendCadence,
+    signal: AbortSignal): Promise<TrendSeries> {
+  const query = new URLSearchParams({ year: String(year), cadence });
+  const response = await fetch(`/api/v1/tenants/${encodeURIComponent(tenantId)}/trends?${query}`,
+    { ...options, signal });
+  if (response.status === 401 || response.status === 403) throw new ApiProblem('forbidden');
+  if (!response.ok) throw new ApiProblem('offline');
+  const result: unknown = await response.json();
+  const months = cadence === 'MONTHLY' ? 1 : 3;
+  if (!isObject(result) || result.year !== year || result.cadence !== cadence
+      || result.dataStatus !== 'SYNTHETIC_NOT_APPROVED'
+      || !Array.isArray(result.buckets) || result.buckets.length !== 12 / months) {
+    throw new ApiProblem('offline');
+  }
+  const buckets = result.buckets.filter((bucket, index): bucket is TrendBucket =>
+    isTrendBucket(bucket, calendarBoundary(year, index * months), calendarBoundary(year, (index + 1) * months)));
+  if (buckets.length !== result.buckets.length) throw new ApiProblem('offline');
+  return { year, cadence, buckets };
+}

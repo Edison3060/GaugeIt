@@ -4,6 +4,7 @@ import { ApiProblem, readSession, signIn, signOut, type SessionView } from './ap
 import { AppShell } from './components/AppShell';
 import { Login } from './pages/Login';
 import { Imports } from './pages/Imports';
+import { Trends } from './pages/Trends';
 
 type AuthState =
   | { kind: 'checking' | 'anonymous' | 'forbidden' | 'offline' }
@@ -69,6 +70,8 @@ export function App() {
       <p>Snapshots require a verified PatchIt export, reviewed reporting method, and tenant privacy approval.</p>
       <p>No figures or freshness claims are shown until validation is complete.</p>
     </section>)} />
+    <Route path="/trends" element={protectedView(auth.kind === 'authenticated'
+      ? <Trends key={auth.session.tenantId} tenantId={auth.session.tenantId} /> : null)} />
     <Route path="/imports" element={protectedView(auth.kind === 'authenticated' && auth.session.role === 'CISO'
       ? <Imports key={auth.session.tenantId} tenantId={auth.session.tenantId} />
       : <p role="alert">Import review requires CISO access.</p>)} />

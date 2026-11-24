@@ -1042,3 +1042,10 @@ Technical head `402421d0af5e45d0c07658d9b1940041cdcd196f`. Reviewed ten numbered
 - Evidence and review by the Builder Lead. Parsed exact producer draft fixture at `0863e280` and asserted 2 ticket population, 1 breach, in-window cutoff and absent evaluated cohort. `git diff --check` exit 0. The numbered checkpoint descends from `9b1cff03fa90a19bc56f63f39260944fcc2a872c`.
 - The source extension is versioned and synthetic. The contract specifies legacy nulls, tenant and cutoff binding, five explicit ticket counts with defined cohorts, a zero-denominator null, and server-owned calculations. The reviewed draft cannot satisfy these requirements without signed policy decisions. See INT-017.
 - Next. Build the strict synthetic extension, guarded trend API, and accessible count view.
+
+### 2026-11-24T02:10:12Z · JR-108 · Build Counts and rate time series component
+
+- Status moved from IN PROGRESS through IN PROGRESS to IN REVIEW.
+- Evidence and review by the Builder Lead. Java 21/PostgreSQL 16.16 Maven focused suites exit 0, 19/19. Flyway applied V5 from V4. `npm run typecheck && npm test && npm run build` exit 0 with 16/16 existing DOM tests. The numbered checkpoint descends from `687f0f07f6aa9ebb26534bd61db3020aea9acbc7`.
+- Strict versioned aggregate JSON, V5 nullable legacy columns, schema-specific database constraints, guarded read API, and accessible plot/table implemented. The snapshot trigger still enforces immutability. The compiled path preserves the default-off synthetic preview gate and tenant session checks. Positive V1 evidence and negative sparse/invalid response cases follow.
+- Next. Demonstrate actual API and browser-facing values from three known snapshots.

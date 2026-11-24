@@ -12,6 +12,7 @@ export function AppShell({ session, onLogout, children }: {
       <Link to="/dashboard" className="brand">GaugeIt</Link>
       <nav aria-label="Main navigation">
         <NavLink to="/dashboard">Dashboard</NavLink>
+        <NavLink to="/trends">Trends</NavLink>
         <NavLink to="/reports">Reports</NavLink>
         {session.role === 'CISO' && <NavLink to="/imports">Imports</NavLink>}
       </nav>
