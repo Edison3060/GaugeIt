@@ -7,3 +7,22 @@ A calendar bucket receives counts only from one complete, exactly aligned source
 An observed bucket retains the snapshot ID, original SHA-256, producer revision, schema version, UTC cutoff, distinct eligible/affected/excluded asset counts and population method. Counts are integer assets. Affected percent is server-calculated from affected divided by eligible assets, with null when eligible is zero. Neither stale-data policy nor improvement claims are in this increment.
 
 The observed Phase 05 fixtures produce Q1 (3 affected / 10 eligible at 2026-04-02T00:00:00Z) and Q2 (6 / 20 at 2026-07-02T00:00:00Z). Both are 30%. The suite contract and producer draft require further sign-off, including in-period cutoff, stable denominator and comparison methods. Phase 05 remains draft. GaugeIt uses these rules only for a reversible synthetic read path.
+
+## Ticket counts and rates
+
+The authenticated GET endpoint `/api/v1/tenants/{tenantId}/trends?year=2026&cadence=QUARTERLY` uses the existing synthetic preview flag, disabled by default. CISO, REVIEWER and BOARD_VIEWER must have an active membership for the tenant in the route. The endpoint applies the existing tenant request budget and no-store policy. It returns `year`, `cadence`, `dataStatus=SYNTHETIC_NOT_APPROVED`, and the bounded list of `buckets`. A bucket's `observation` is nullable and present only for OBSERVED. Source cutoff and both boundaries are UTC timestamps. Freshness remains unassessed.
+
+The offline JSON source `gaugeit.patchit.provisional.0` stays valid and produces `tickets: null`. The separate version `gaugeit.patchit.provisional.1` requires a `tickets` object and the existing asset facts and provenance. V1 is synthetic and uses the existing controlled fixture importer. Its source namespace, tenant mapping, size limits and immutable original-byte digest carry over from V0. Mixed or unknown versions and extra fields are rejected. The ticket object contains the following required fields.
+
+| Field | Meaning |
+|---|---|
+| `methodId` | `synthetic-distinct-ticket-window-v1` |
+| `populationAtCutoff` | Distinct tickets known by the source cutoff |
+| `openAtCutoff` | Distinct open tickets from that population at cutoff |
+| `verifiedResolvedInWindow` | Distinct cohort tickets independently verified resolved in [start, end) by cutoff |
+| `slaEvaluatedAtCutoff` | Distinct tickets from the cutoff population with an evaluated SLA outcome |
+| `slaBreachedAtCutoff` | Distinct breached tickets among the evaluated cohort |
+
+Counts are nonnegative safe integers. Open, verified resolutions and SLA-evaluated counts each fit within the cutoff population. Verified resolution and open can coexist for a reopened ticket. Breaches fit within the SLA-evaluated population. The server returns `slaBreachPercent` as a decimal percentage computed from breached divided by evaluated, or null when the denominator is zero. A measured zero with a positive denominator stays zero. Asset percentages continue to use the original asset denominator. The browser displays exact counts, cutoff, denominator and boundaries. Its chart uses a ticket-count scale. It does not connect or interpolate across a missing period or use the table to claim improvement or certification.
+
+The [actual PatchIt draft sample](https://github.com/Edison3060/PatchIt/blob/0863e2805814a98b8fb1da407c12639d1b0b0ad0/contracts/fixtures/session-02/valid-posture.json) has cutoff November 4 within a November 1–11 window, 2 tickets, 1 open, 1 verified resolution and 1 breach, with 1 unknown due time and unverified completeness. It supplies no approved SLA-evaluated population. Its aggregate counts are semantically distinct from the synthetic V1 contract. The importer must reject those draft bytes, pending signed approval and cutoff/population reconciliation.

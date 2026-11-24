@@ -1035,3 +1035,10 @@ Technical head `402421d0af5e45d0c07658d9b1940041cdcd196f`. Reviewed ten numbered
 - Evidence and review by the Builder Lead. Node 24 `npm run typecheck && npm test` exit 0, 16/16. Inspected live Java/React and unchanged PatchIt draft adapter/fixture at `0863e280`. The numbered checkpoint descends from `47183bccc5bf80d44b10dc9435220bba24b2d96d`.
 - GaugeIt owns the guarded trend projection and view. Existing persisted fixture versions contain asset counts only. RiskFixtureParser provides distinct-ticket review in memory, with a different cohort and no persisted trend provenance. The current dashboard omits figures. PatchIt draft carries open-at-cutoff, verified-resolution and breach counts, but incomplete coverage and no explicit SLA-evaluated cohort. Both applications need to review those definitions, the signed contract and cutoff, and GaugeIt needs owner approval for tenant/privacy/release.
 - Next. Specify a separate versioned synthetic aggregate with typed nullability, units and source evidence.
+
+### 2026-11-24T02:06:23Z · JR-107 · Specify Counts and rate time series behavior
+
+- Status moved from IN PROGRESS through IN PROGRESS to IN REVIEW.
+- Evidence and review by the Builder Lead. Parsed exact producer draft fixture at `0863e280` and asserted 2 ticket population, 1 breach, in-window cutoff and absent evaluated cohort. `git diff --check` exit 0. The numbered checkpoint descends from `9b1cff03fa90a19bc56f63f39260944fcc2a872c`.
+- The source extension is versioned and synthetic. The contract specifies legacy nulls, tenant and cutoff binding, five explicit ticket counts with defined cohorts, a zero-denominator null, and server-owned calculations. The reviewed draft cannot satisfy these requirements without signed policy decisions. See INT-017.
+- Next. Build the strict synthetic extension, guarded trend API, and accessible count view.

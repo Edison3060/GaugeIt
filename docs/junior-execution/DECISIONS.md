@@ -177,3 +177,7 @@ PatchIt draft output uses a ticket-at-cutoff severity distribution including INF
 ### DEC-2026-22 · 2026-11-24 · JR-102–JR-105 · UTC calendar buckets
 
 Choose exact UTC source windows for monthly and quarterly review. Preserve the producer cutoff and original denominator. Combining component snapshots could count the same assets or tickets more than once, so missing calendars stay unavailable. The same one-tenant preview and provisional authorization apply. Producer sign-off, acceptance of calendar policy, and phase acceptance are open.
+
+### DEC-2026-23 · 2026-11-24 · JR-107–JR-110 · Use a versioned aggregate extension
+
+Keep the current aggregate asset source readable and extend only the explicitly synthetic version with five ticket counts. Persist those counts with the immutable snapshot so they retain the same tenant, period and source digest. Reuse the offline JSON import and current access controls without accepting unsupported PatchIt draft fields. Compute rates server-side and expose a gap for missing populations. Owner and producer approvals remain open.

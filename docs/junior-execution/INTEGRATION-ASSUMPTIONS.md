@@ -183,3 +183,7 @@ The producer output has 2 tickets, 1 open, 1 verified resolution in the window, 
 ### INT-016 · 2026-11-24 · JR-102–JR-105 · Calendar observations
 
 GaugeIt assumes UTC exact-alignment for synthetic monthly and quarterly periods. Use the immutable Phase 05 V0 asset fixture and its original cutoff, producer revision and payload hash. Weekly, partial and irregular producer windows cannot establish coverage of a monthly or quarterly bucket. PatchIt and GaugeIt owners need to reconcile the cadence and cutoff rule using signed producer bytes and confirm acceptable rollup semantics. See the trend preview contract and JR logs for local observations.
+
+### INT-017 · 2026-11-24 · JR-107–JR-110 · Ticket observations
+
+Use the provisional V1 aggregate fields and isolated tenant alias; preserve legacy V0 null ticket values and identical original-byte replay behavior. The PatchIt draft producer at `0863e280` still has an in-period cutoff and no approved SLA-evaluated cohort. GaugeIt cannot derive that cohort from the draft. Both application owners must agree on cutoff, distinct counts, resolution/reopen semantics, SLA eligibility, source revision and privacy before accepting signed interoperability. The provisional HTTP read remains under the existing synthetic preview flag.
