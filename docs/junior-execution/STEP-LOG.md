@@ -1028,3 +1028,10 @@ Technical head `402421d0af5e45d0c07658d9b1940041cdcd196f`. Reviewed ten numbered
 - Evidence and review by the Builder Lead. Maven Java 21/PostgreSQL 16.16 `-Dtest=TrendChronologyRejectionIntegrationTest,PeriodRejectionIntegrationTest test` exit 0, 5/5. The numbered checkpoint descends from `4c7d531c107e9beedd52cf3a28721d806bf2cfed`.
 - An exact replay records a duplicate and keeps one immutable snapshot. An overlapping import rolls back with no snapshot or journal addition for the rejected request. Existing overlapping, partial and regressed-cutoff rows return null observations without database writes. A 100-row fixture exercises bounded failure. Independent review and original phase gate remain open.
 - Next. Survey count/rate ownership and verify the actual producer draft.
+
+### 2026-11-24T02:05:44Z · JR-106 · Survey Counts and rate time series
+
+- Status moved from IN PROGRESS through IN PROGRESS to DONE.
+- Evidence and review by the Builder Lead. Node 24 `npm run typecheck && npm test` exit 0, 16/16. Inspected live Java/React and unchanged PatchIt draft adapter/fixture at `0863e280`. The numbered checkpoint descends from `47183bccc5bf80d44b10dc9435220bba24b2d96d`.
+- GaugeIt owns the guarded trend projection and view. Existing persisted fixture versions contain asset counts only. RiskFixtureParser provides distinct-ticket review in memory, with a different cohort and no persisted trend provenance. The current dashboard omits figures. PatchIt draft carries open-at-cutoff, verified-resolution and breach counts, but incomplete coverage and no explicit SLA-evaluated cohort. Both applications need to review those definitions, the signed contract and cutoff, and GaugeIt needs owner approval for tenant/privacy/release.
+- Next. Specify a separate versioned synthetic aggregate with typed nullability, units and source evidence.

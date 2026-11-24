@@ -109,7 +109,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-103 | Build Chronology and window ordering component | 11 | IN REVIEW | Maven 3.9.11 `test-compile` on Java 21.0.13 using source/target 21 exited 0, 24 test sources compiled | 2026-11-24T02:03:47Z |
 | JR-104 | Demonstrate Chronology and window ordering expected output | 11 | IN REVIEW | Maven 3.9.11 Java 21.0.13/PostgreSQL 16.16 `-Dtest=TrendChronologyIntegrationTest,PeriodChronologyIntegrationTest test` exit 0, 2/2 | 2026-11-24T02:04:44Z |
 | JR-105 | Exercise Chronology and window ordering failure/abuse | 11 | IN REVIEW | Maven Java 21/PostgreSQL 16.16 `-Dtest=TrendChronologyRejectionIntegrationTest,PeriodRejectionIntegrationTest test` exit 0, 5/5 | 2026-11-24T02:05:22Z |
-| JR-106 | Survey Counts and rate time series | 11 | NOT STARTED | — | — |
+| JR-106 | Survey Counts and rate time series | 11 | DONE | Node 24 `npm run typecheck && npm test` exit 0, 16/16. Inspected live Java/React and unchanged PatchIt draft adapter/fixture at `0863e280` | 2026-11-24T02:05:44Z |
 | JR-107 | Specify Counts and rate time series behavior | 11 | NOT STARTED | — | — |
 | JR-108 | Build Counts and rate time series component | 11 | NOT STARTED | — | — |
 | JR-109 | Demonstrate Counts and rate time series expected output | 11 | NOT STARTED | — | — |
