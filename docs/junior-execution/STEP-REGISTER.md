@@ -113,7 +113,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-107 | Specify Counts and rate time series behavior | 11 | IN REVIEW | Parsed exact producer draft fixture at `0863e280` and asserted 2 ticket population, 1 breach, in-window cutoff and absent evaluated cohort. `git diff --check` exit 0 | 2026-11-24T02:06:23Z |
 | JR-108 | Build Counts and rate time series component | 11 | IN REVIEW | Java 21/PostgreSQL 16.16 Maven focused suites exit 0, 19/19. Flyway applied V5 from V4. `npm run typecheck && npm test && npm run build` exit 0 with 16/16 existing DOM tests | 2026-11-24T02:10:12Z |
 | JR-109 | Demonstrate Counts and rate time series expected output | 11 | IN REVIEW | Java 21/PostgreSQL 16.16 `-Dtest=TrendApiIntegrationTest,SnapshotPersistenceTest verify` exit 0, 4/4. Targeted Node 24 DOM 1/1. Draft 2020-12 validation passed all three fixtures | 2026-11-24T02:13:52Z |
-| JR-110 | Exercise Counts and rate time series failure/abuse | 11 | NOT STARTED | — | — |
+| JR-110 | Exercise Counts and rate time series failure/abuse | 11 | IN REVIEW | Full Java 21/PostgreSQL 16.16 Maven `verify` exit 0, 96/96. Node 24 frontend typecheck, build and 21/21 DOM tests. Real loopback Chromium session and 42/42 Node reference regressions passed | 2026-11-24T02:16:54Z |
 | JR-111 | Survey MTTR and comparison windows | 12 | NOT STARTED | — | — |
 | JR-112 | Specify MTTR and comparison windows behavior | 12 | NOT STARTED | — | — |
 | JR-113 | Build MTTR and comparison windows component | 12 | NOT STARTED | — | — |

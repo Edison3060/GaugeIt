@@ -21,6 +21,12 @@ class PatchItMetricsParserAbuseTest {
     @Test void unknownVersionRejected() throws Exception {
         rejected(original().replace("gaugeit.patchit.provisional.0", "unapproved.real.5"), "UNKNOWN_VERSION");
     }
+    @Test void missingOrInvalidVersionReturnsSafeValidationCode() throws Exception {
+        rejected("{\"contractVersion\":\"patchit-posture/0\"}", "INVALID_FIELDS");
+        rejected("[]", "INVALID_FIELDS");
+        rejected("null", "INVALID_FIELDS");
+        rejected(original().replace("\"gaugeit.patchit.provisional.0\"", "12"), "UNKNOWN_VERSION");
+    }
     @Test void malformedUtcRejected() throws Exception {
         rejected(original().replace("2026-04-02T00:00:00Z", "2026-02-30T00:00:00Z"), "INVALID_UTC");
     }

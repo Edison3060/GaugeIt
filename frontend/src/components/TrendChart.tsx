@@ -2,10 +2,9 @@ import { trendGapLabels, type TrendSeries } from '../api';
 
 const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const seriesLabels = ['Open at cutoff', 'Verified resolved in period', 'SLA breached at cutoff'];
-const percentFormat = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
 
 function percent(value: number | null): string {
-  return value === null ? 'Unavailable' : `${percentFormat.format(value)}%`;
+  return value === null ? 'Unavailable' : `${value}%`;
 }
 
 export function TrendChart({ series }: { series: TrendSeries }) {

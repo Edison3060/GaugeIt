@@ -70,3 +70,48 @@ it('renders three exact ticket count sets, labeled axes and the accessible sourc
   expect(within(rows[2]).getAllByText('0%')).toHaveLength(2);
   expect(within(rows[3]).getAllByText('Unavailable')).toHaveLength(2);
 });
+
+it('shows missing and legacy periods as gaps while preserving a measured zero', async () => {
+  const series = knownSeries();
+  const legacy = series.buckets[0].observation!;
+  legacy.sourceSchemaVersion = 'gaugeit.patchit.provisional.0';
+  const view = openTrends(Response.json({
+    ...series,
+    buckets: series.buckets.map((bucket, i) => i === 0
+      ? { ...bucket, observation: { ...legacy, tickets: null } }
+      : i === 2 ? { ...bucket, observation: null, status: 'MISSING_WINDOW' } : bucket),
+  }));
+  const table = await screen.findByRole('table');
+  const rows = within(table).getAllByRole('row');
+  expect(within(rows[1]).getAllByText('Unavailable')).toHaveLength(5);
+  expect(within(rows[2]).getAllByText('0%')).toHaveLength(2);
+  expect(within(rows[3]).getByText('Missing period')).toBeTruthy();
+  expect([...view.container.querySelectorAll('[data-state=gap]')].map(el => el.getAttribute('data-period')))
+    .toEqual(['Q1', 'Q3', 'Q4']);
+  expect(view.container.querySelectorAll('[data-count="0"]')).toHaveLength(1);
+});
+
+it('renders a fractional measured rate without rounding it to an apparent zero', async () => {
+  const series = knownSeries();
+  const tickets = series.buckets[0].observation!.tickets;
+  tickets.populationAtCutoff = 100_000_000;
+  tickets.slaEvaluatedAtCutoff = 100_000_000;
+  tickets.slaBreachedAtCutoff = 1;
+  tickets.slaBreachPercent = 0.000001;
+  openTrends(Response.json(series));
+  expect(await screen.findByText('0.000001%')).toBeTruthy();
+});
+
+it('does not show a table if a missing window contains fabricated values', async () => {
+  const series = knownSeries();
+  series.buckets[1].status = 'MISSING_WINDOW';
+  openTrends(Response.json(series));
+  expect((await screen.findByRole('alert')).textContent).toBe('Trend periods could not be loaded.');
+  expect(screen.queryByRole('table')).toBeNull();
+});
+
+it('keeps the trend view empty when preview access is denied', async () => {
+  openTrends(new Response(null, { status: 403 }));
+  expect((await screen.findByRole('alert')).textContent).toBe('Trend preview is unavailable for this session.');
+  expect(screen.queryByRole('table')).toBeNull();
+});

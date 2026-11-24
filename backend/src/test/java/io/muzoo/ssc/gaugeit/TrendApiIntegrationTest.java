@@ -4,6 +4,7 @@ import io.muzoo.ssc.gaugeit.repository.SnapshotRepository;
 import io.muzoo.ssc.gaugeit.security.TenantPrincipal;
 import io.muzoo.ssc.gaugeit.service.SnapshotImportService;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -75,6 +76,78 @@ class TrendApiIntegrationTest {
             .andExpect(jsonPath("$.buckets[2].observation.affectedPercent").value(nullValue()))
             .andExpect(jsonPath("$.buckets[3].status").value("MISSING_WINDOW"))
             .andExpect(jsonPath("$.buckets[3].observation").value(nullValue()));
+    }
+
+    @Test
+    void sparseAndLegacyPeriodsRemainUnavailableWithoutChangingStoredData() throws Exception {
+        UUID tenant = tenant();
+        var reviewer = member(tenant);
+        importer.importSynthetic(PatchItMetricsParserPositiveTest.fixture(), tenant, "tenant-a");
+        importer.importSynthetic(fixture(3), tenant, "tenant-a");
+        var request = get(path(tenant)).param("year", "2026").param("cadence", "QUARTERLY");
+        mvc.perform(request.with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.buckets[0].observation.affectedPercent").value(30))
+            .andExpect(jsonPath("$.buckets[0].observation.tickets").value(nullValue()))
+            .andExpect(jsonPath("$.buckets[1].status").value("MISSING_WINDOW"))
+            .andExpect(jsonPath("$.buckets[1].observation").value(nullValue()))
+            .andExpect(jsonPath("$.buckets[2].observation.tickets.slaBreachedAtCutoff").value(0))
+            .andExpect(jsonPath("$.buckets[2].observation.tickets.slaBreachPercent").value(nullValue()));
+        mvc.perform(get(path(tenant)).param("year", "2026").param("cadence", "MONTHLY")
+                .with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.buckets.length()").value(12))
+            .andExpect(jsonPath("$.buckets[0].status").value("UNALIGNED_WINDOW"))
+            .andExpect(jsonPath("$.buckets[3].status").value("MISSING_WINDOW"))
+            .andExpect(jsonPath("$.buckets[6].observation").value(nullValue()));
+        assertEquals(2, jdbc.queryForObject(
+            "SELECT count(*) FROM imported_snapshots WHERE tenant_id = ?", Integer.class, tenant));
+        assertEquals(2, jdbc.queryForObject(
+            "SELECT count(*) FROM snapshot_import_attempts WHERE tenant_id = ?", Integer.class, tenant));
+    }
+
+    @Test
+    void trendReadsRequireActiveMembershipWithBoundedCalendarInput() throws Exception {
+        UUID tenant = tenant();
+        var reviewer = member(tenant);
+        mvc.perform(get(path(tenant)).param("year", "2026").param("cadence", "QUARTERLY"))
+            .andExpect(status().isUnauthorized());
+        mvc.perform(get(path(tenant())).param("year", "2026").param("cadence", "QUARTERLY")
+                .with(authentication(reviewer)).header("X-Tenant-ID", tenant.toString()))
+            .andExpect(status().isForbidden());
+        mvc.perform(get(path(tenant)).param("year", "9999").param("cadence", "QUARTERLY")
+                .with(authentication(reviewer)))
+            .andExpect(status().isBadRequest());
+        mvc.perform(get(path(tenant)).param("year", "2026").param("cadence", "WEEKLY")
+                .with(authentication(reviewer)))
+            .andExpect(status().isBadRequest());
+        jdbc.update("UPDATE app_users SET enabled = false WHERE username = ?", reviewer.getName());
+        mvc.perform(get(path(tenant)).param("year", "2026").param("cadence", "QUARTERLY")
+                .with(authentication(reviewer)))
+            .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void rejectsUnverifiedAndMalformedTicketAggregatesWithoutWriting() throws Exception {
+        UUID tenant = tenant();
+        String fixture = new String(fixture(1), StandardCharsets.UTF_8);
+        assertRejected(tenant, fixture.replace("\"slaBreachedAtCutoff\": 2", "\"slaBreachedAtCutoff\": 9"),
+            "INVALID_COUNTS");
+        assertRejected(tenant, fixture.replace("synthetic-distinct-ticket-window-v1", "unknown"),
+            "UNKNOWN_METHOD");
+        assertRejected(tenant, fixture.replace("gaugeit.patchit.provisional.1", "gaugeit.patchit.provisional.0"),
+            "INVALID_FIELDS");
+        assertRejected(tenant, fixture.replace("2026-04-02", "2026-03-30"), "INCOMPLETE_CUTOFF");
+        assertRejected(tenant, fixture.replace("tenant-a", "foreign-tenant"), "TENANT_MISMATCH");
+        assertEquals(0, jdbc.queryForObject(
+            "SELECT count(*) FROM imported_snapshots WHERE tenant_id = ?", Integer.class, tenant));
+        assertEquals(0, jdbc.queryForObject(
+            "SELECT count(*) FROM snapshot_import_attempts WHERE tenant_id = ?", Integer.class, tenant));
+    }
+
+    private void assertRejected(UUID tenant, String json, String code) {
+        assertEquals(code, assertThrows(IllegalArgumentException.class,
+            () -> importer.importSynthetic(json.getBytes(StandardCharsets.UTF_8), tenant, "tenant-a")).getMessage());
     }
 
     static byte[] fixture(int quarter) throws IOException {

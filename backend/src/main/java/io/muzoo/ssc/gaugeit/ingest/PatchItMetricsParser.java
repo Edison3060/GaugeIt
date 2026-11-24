@@ -56,8 +56,9 @@ public final class PatchItMetricsParser {
         } catch (JacksonException ex) {
             throw invalid("INVALID_JSON");
         }
-        boolean trend = root != null
-            && PostureSnapshot.PROVISIONAL_TREND_VERSION.equals(root.path("schemaVersion").textValue());
+        JsonNode versionNode = root != null && root.isObject() ? root.get("schemaVersion") : null;
+        boolean trend = versionNode != null && versionNode.isTextual()
+            && PostureSnapshot.PROVISIONAL_TREND_VERSION.equals(versionNode.textValue());
         exactFields(root, trend ? TREND_ROOT : ROOT);
         String version = text(root, "schemaVersion", "UNKNOWN_VERSION");
         if (!trend && !PostureSnapshot.PROVISIONAL_VERSION.equals(version)) {
