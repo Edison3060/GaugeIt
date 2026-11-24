@@ -1014,3 +1014,10 @@ Technical head `402421d0af5e45d0c07658d9b1940041cdcd196f`. Reviewed ten numbered
 - Evidence and review by the Builder Lead. Maven 3.9.11 `test-compile` on Java 21.0.13 using source/target 21 exited 0, 24 test sources compiled. The numbered checkpoint descends from `702c833016c60b8925ef42c9d4e4bf0624620eb6`.
 - Added the bounded tenant/source candidate query using SQL UTC order and the read-only exact-window TrendService. The existing period index is used and the migration set is unchanged. The local runtime lacked release metadata and source/target compilation succeeded after selecting workspace Maven proxy/cache. CI release compilation, independent review and external semantics remain open.
 - Next. Verify persisted Q2-then-Q1 positive evidence at JR-104.
+
+### 2026-11-24T02:04:44Z · JR-104 · Demonstrate Chronology and window ordering expected output
+
+- Status moved from IN PROGRESS through IN PROGRESS to IN REVIEW.
+- Evidence and review by the Builder Lead. Maven 3.9.11 Java 21.0.13/PostgreSQL 16.16 `-Dtest=TrendChronologyIntegrationTest,PeriodChronologyIntegrationTest test` exit 0, 2/2. The numbered checkpoint descends from `f4884c2884b4af454727881fc7b486e8d65930a1`.
+- Imported the tracked Q2 before Q1. The database-backed read yielded Q1 3/10 and Q2 6/20 with source SHA-256 values and cutoffs Apr 2 and Jul 2 UTC. A different tenant returned only missing buckets. The monthly view showed unaligned quarter evidence and the empty third quarter had no observation. Original visual/API demonstration and independent review remain open here.
+- Next. Verify unchanged snapshot state on duplicate/overlap and unavailable legacy chronology.
