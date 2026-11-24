@@ -1,0 +1,72 @@
+import { cleanup, render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import { afterEach, expect, it, vi } from 'vitest';
+import { App } from './App';
+
+const tenantId = '11111111-1111-4111-8111-111111111111';
+const year = new Date().getUTCFullYear();
+
+function knownSeries() {
+  const dates = [`${year}-01-01`, `${year}-04-01`, `${year}-07-01`, `${year}-10-01`, `${year + 1}-01-01`];
+  const utc = (date: string) => `${date}T00:00:00Z`;
+  const cases = [
+    { assets: [10, 3, 2, 30], tickets: [12, 5, 3, 8, 2, 25] },
+    { assets: [12, 0, 1, 0], tickets: [10, 4, 6, 5, 0, 0] },
+    { assets: [0, 0, 2, null], tickets: [4, 2, 1, 0, 0, null] },
+  ];
+  return {
+    year, cadence: 'QUARTERLY', dataStatus: 'SYNTHETIC_NOT_APPROVED',
+    buckets: dates.slice(0, 4).map((date, i) => ({
+      startUtc: utc(date), endUtc: utc(dates[i + 1]), status: i < 3 ? 'OBSERVED' : 'MISSING_WINDOW',
+      observation: i < 3 ? {
+        snapshotId: `trend-q${i + 1}`, sourceSchemaVersion: 'gaugeit.patchit.provisional.1',
+        producerRevision: 'synthetic-trend-v1', sourceDigest: 'a'.repeat(64),
+        sourceCutoffUtc: utc(dates[i + 1].replace(/01$/, '02')),
+        populationMethodId: 'distinct-eligible-assets-v0',
+        eligibleAssets: cases[i].assets[0], affectedAssets: cases[i].assets[1],
+        excludedAssets: cases[i].assets[2], affectedPercent: cases[i].assets[3],
+        tickets: {
+          methodId: 'synthetic-distinct-ticket-window-v1',
+          populationAtCutoff: cases[i].tickets[0], openAtCutoff: cases[i].tickets[1],
+          verifiedResolvedInWindow: cases[i].tickets[2], slaEvaluatedAtCutoff: cases[i].tickets[3],
+          slaBreachedAtCutoff: cases[i].tickets[4], slaBreachPercent: cases[i].tickets[5],
+        },
+      } : null,
+    })),
+  };
+}
+
+function openTrends(result: Response) {
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json({
+    username: 'fixture-reviewer', tenantId, role: 'REVIEWER', source: 'SERVER_SESSION',
+  })).mockResolvedValueOnce(result);
+  vi.stubGlobal('fetch', fetch);
+  const view = render(<MemoryRouter initialEntries={['/trends']}><App /></MemoryRouter>);
+  return { ...view, fetch };
+}
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+it('renders three exact ticket count sets, labeled axes and the accessible source table', async () => {
+  const view = openTrends(Response.json(knownSeries()));
+  const table = await screen.findByRole('table', { name: `Posture observations for ${year} (UTC)` });
+  expect(view.fetch.mock.calls[1][0]).toBe(`/api/v1/tenants/${tenantId}/trends?year=${year}&cadence=QUARTERLY`);
+  expect(screen.getByText('Tickets')).toBeTruthy();
+  expect(screen.getByText(`UTC reporting period (${year})`)).toBeTruthy();
+  expect([...view.container.querySelectorAll('.trend-scale span')].map(el => el.textContent))
+    .toEqual(['6', '3', '0']);
+  expect([...view.container.querySelectorAll('.trend-period-label')].map(el => el.textContent))
+    .toEqual(['Q1', 'Q2', 'Q3', 'Q4']);
+  expect([...view.container.querySelectorAll('[data-count]')].map(el => el.getAttribute('data-count')))
+    .toEqual(['5', '3', '2', '4', '6', '0', '2', '1', '0']);
+  const rows = within(table).getAllByRole('row');
+  expect(within(rows[1]).getByRole('rowheader').textContent).toContain(`${year}-01-01 to ${year}-04-01`);
+  expect(within(rows[1]).getByText(`${year}-04-02T00:00:00Z`)).toBeTruthy();
+  expect(within(rows[1]).getByText('25%')).toBeTruthy();
+  expect(within(rows[2]).getByText('0 / 5')).toBeTruthy();
+  expect(within(rows[2]).getAllByText('0%')).toHaveLength(2);
+  expect(within(rows[3]).getAllByText('Unavailable')).toHaveLength(2);
+});

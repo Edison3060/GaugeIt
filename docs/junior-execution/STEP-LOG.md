@@ -1049,3 +1049,10 @@ Technical head `402421d0af5e45d0c07658d9b1940041cdcd196f`. Reviewed ten numbered
 - Evidence and review by the Builder Lead. Java 21/PostgreSQL 16.16 Maven focused suites exit 0, 19/19. Flyway applied V5 from V4. `npm run typecheck && npm test && npm run build` exit 0 with 16/16 existing DOM tests. The numbered checkpoint descends from `687f0f07f6aa9ebb26534bd61db3020aea9acbc7`.
 - Strict versioned aggregate JSON, V5 nullable legacy columns, schema-specific database constraints, guarded read API, and accessible plot/table implemented. The snapshot trigger still enforces immutability. The compiled path preserves the default-off synthetic preview gate and tenant session checks. Positive V1 evidence and negative sparse/invalid response cases follow.
 - Next. Demonstrate actual API and browser-facing values from three known snapshots.
+
+### 2026-11-24T02:13:52Z · JR-109 · Demonstrate Counts and rate time series expected output
+
+- Status moved from IN PROGRESS through IN PROGRESS to IN REVIEW.
+- Evidence and review by the Builder Lead. Java 21/PostgreSQL 16.16 `-Dtest=TrendApiIntegrationTest,SnapshotPersistenceTest verify` exit 0, 4/4. Targeted Node 24 DOM 1/1. Draft 2020-12 validation passed all three fixtures. The numbered checkpoint descends from `a2eda04abd492f5be77e6c09406616f7dbbc86e0`.
+- Persisted Q3/Q1/Q2 and read chronologically through guarded MockMvc. Q1 5 open, 3 resolved and 2/8 breached (25%). Q2 4 open, 6 resolved and 0/5 (0%). Q3 2 open, 1 resolved and 0/0 (null). Chart ticks 0/3/6 and table values matched in jsdom. Corrected the V4-pinned migration replay test after GitHub run 45310412618 failed with expected 4 and actual 5. Chromium 156 startup was blocked by the local UNIX socket policy (SIGABRT), so this checkpoint claims no live browser pass.
+- Next. Test sparse and unavailable observations, authorization and strict rejected imports.

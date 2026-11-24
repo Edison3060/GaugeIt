@@ -26,3 +26,16 @@ The offline JSON source `gaugeit.patchit.provisional.0` stays valid and produces
 Counts are nonnegative safe integers. Open, verified resolutions and SLA-evaluated counts each fit within the cutoff population. Verified resolution and open can coexist for a reopened ticket. Breaches fit within the SLA-evaluated population. The server returns `slaBreachPercent` as a decimal percentage computed from breached divided by evaluated, or null when the denominator is zero. A measured zero with a positive denominator stays zero. Asset percentages continue to use the original asset denominator. The browser displays exact counts, cutoff, denominator and boundaries. Its chart uses a ticket-count scale. It does not connect or interpolate across a missing period or use the table to claim improvement or certification.
 
 The [actual PatchIt draft sample](https://github.com/Edison3060/PatchIt/blob/0863e2805814a98b8fb1da407c12639d1b0b0ad0/contracts/fixtures/session-02/valid-posture.json) has cutoff November 4 within a November 1–11 window, 2 tickets, 1 open, 1 verified resolution and 1 breach, with 1 unknown due time and unverified completeness. It supplies no approved SLA-evaluated population. Its aggregate counts are semantically distinct from the synthetic V1 contract. The importer must reject those draft bytes, pending signed approval and cutoff/population reconciliation.
+
+## Known-value reproduction
+
+The three `trend-provisional-q*.json` files in the backend test resources are independent synthetic inputs. Import them in Q3, Q1, Q2 order and request 2026 quarterly. The repository and authenticated API return the following chronology. The chart shows the three count series on a ticket scale of 0, 3 and 6, with Q1 through Q4 on the UTC time axis. The table exposes the same values with column and row headers.
+
+| UTC period [start, end) | UTC source cutoff | Affected / eligible assets | Open tickets | Verified resolved | SLA breached / evaluated | SLA breach |
+|---|---|---:|---:|---:|---:|---:|
+| 2026-01-01 to 2026-04-01 | 2026-04-02T00:00:00Z | 3 / 10 | 5 | 3 | 2 / 8 | 25% |
+| 2026-04-01 to 2026-07-01 | 2026-07-02T00:00:00Z | 0 / 12 | 4 | 6 | 0 / 5 | 0% |
+| 2026-07-01 to 2026-10-01 | 2026-10-02T00:00:00Z | 0 / 0 | 2 | 1 | 0 / 0 | Unavailable |
+| 2026-10-01 to 2027-01-01 | Unavailable | Unavailable | Unavailable | Unavailable | Unavailable | Unavailable |
+
+Run `mvn -B -f backend/pom.xml -Dtest=TrendApiIntegrationTest,SnapshotPersistenceTest verify` with Java 21 and an isolated PostgreSQL 16 datasource. Run `npm test -- src/Trends.test.tsx` from `frontend` with Node 24. The JUnit test asserts the actual persistence and API values. The DOM test checks the React route against the expected response.
