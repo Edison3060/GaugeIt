@@ -39,3 +39,20 @@ The three `trend-provisional-q*.json` files in the backend test resources are in
 | 2026-10-01 to 2027-01-01 | Unavailable | Unavailable | Unavailable | Unavailable | Unavailable | Unavailable |
 
 Run `mvn -B -f backend/pom.xml -Dtest=TrendApiIntegrationTest,SnapshotPersistenceTest verify` with Java 21 and an isolated PostgreSQL 16 datasource. Run `npm test -- src/Trends.test.tsx` from `frontend` with Node 24. The JUnit test asserts the actual persistence and API values. The DOM test checks the React route against the expected response.
+
+## MTTR comparisons
+
+Synthetic source `gaugeit.patchit.provisional.2` extends the V1 ticket object with mandatory `mttr`. The rest of the offline file, tenant binding and original-byte provenance stay the same. The authenticated trend GET extends an observed bucket with `observation.mttr` and with a sibling `mttrComparison` on the bucket. V0/V1 data remain readable with null MTTR. All windows and cutoffs remain exact UTC. Phase 06 tests use synthetic revisions only.
+
+| MTTR field | Type and meaning |
+|---|---|
+| `methodId` | `synthetic-import-to-verified-v1` or `synthetic-triage-to-verified-v1`. Whole elapsed seconds on one declared clock, ending at independent verification. |
+| `cohortId` | `synthetic-all-verified-v1` or `synthetic-standard-verified-v1`. The latter is the synthetic standard-workflow subset of independently verified tickets. |
+| `policyRevision` | `synthetic-policy-v1` or `synthetic-policy-v2`. A change requires a new baseline. |
+| `totalResolutionSeconds` | Nonnegative safe integer duration sum for the declared cohort. Must be zero when its denominator is zero. |
+| `resolvedTickets` | Nonnegative safe integer number of distinct verified resolutions in [start, end) by cutoff. Bounded by the enclosing verified count and equal to it for the all-verified cohort. |
+| `meanSeconds` | Response-only decimal, total seconds divided by resolved tickets, or null when the denominator is zero. |
+
+Compare only with the immediately preceding observed bucket in the requested UTC calendar. Missing windows and missing MTTR evidence are never bridged. Compare only when the tenant, source, method, cohort, and policy revision agree. Different resolved counts may occur with the same cohort definition and remain visible beside the calculation. The response gives `status` and nullable `absoluteChangeSeconds` and `percentChange`. Available comparisons use current mean minus baseline mean, and 100 times that difference divided by the baseline mean. The server computes from exact aggregate ratios and rounds nonterminating decimal results to DECIMAL128. A measured zero baseline preserves absolute change and carries `ZERO_BASELINE` with null percent. Missing predecessor, missing denominator, and changed method/cohort/policy get explicit status and both changes null. These figures describe duration changes in synthetic samples, with no improvement or causal claim.
+
+Current PatchIt Phase 06 draft [sample](https://github.com/Edison3060/PatchIt/blob/c7360138942936269ef04447c4467e65c4bbaf73/contracts/fixtures/session-02/valid-posture.json) reports a 172804-second mean and one resolution with a November 4 cutoff for a November 1–11 window. Its exporter integer-divides seconds by verified resolutions. It does not carry a method/cohort/policy identifier or original duration sum, and completeness is unverified. Owners must agree on clocks, reopen rules, cohort and duration denominator, policy, cutoff and signed producer bytes before real use. Keep the draft outside the synthetic fixture path.

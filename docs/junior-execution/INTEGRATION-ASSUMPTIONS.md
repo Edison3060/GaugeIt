@@ -191,3 +191,7 @@ Use the provisional V1 aggregate fields and isolated tenant alias; preserve lega
 ### INT-017 verification · 2026-11-24
 
 The exact PatchIt draft bytes at `0863e280` had SHA-256 `48b99c7b6b56127b2111a11f955489279474b24856732cdca6f2a40445df75f0`. The loopback application responded with HTTP 400 and `INVALID_FIELDS` during a real authenticated browser session. The three separate GaugeIt synthetic V1 fixture imports and their known values passed. This verifies the intended provisional boundary without resolving signed interoperability or accepting the draft cutoff or SLA cohort.
+
+### INT-018 · 2026-11-24 · JR-112–JR-115 · MTTR duration cohorts
+
+V2 assumes whole elapsed seconds, measured from synthetic import or triage to independent verification. The cohort is either all verified resolutions in the window or the standard-workflow subset. Explicit synthetic policy revisions must match for comparison. No draft PatchIt field is coerced into these assumptions. The PatchIt Phase 06 draft `c7360138` supplies a rounded integer mean, resolution count and in-period cutoff with unverified completeness. PatchIt and GaugeIt owners must reconcile clocks, reopen rules, denominator, distinct-cohort proof, cutoff and signed original bytes. See the trend contract and JR logs.

@@ -181,3 +181,7 @@ Choose exact UTC source windows for monthly and quarterly review. Preserve the p
 ### DEC-2026-23 · 2026-11-24 · JR-107–JR-110 · Use a versioned aggregate extension
 
 Keep the current aggregate asset source readable and extend only the explicitly synthetic version with five ticket counts. Persist those counts with the immutable snapshot so they retain the same tenant, period and source digest. Reuse the offline JSON import and current access controls without accepting unsupported PatchIt draft fields. Compute rates server-side and expose a gap for missing populations. Owner and producer approvals remain open.
+
+### DEC-2026-24 · 2026-11-24 · JR-112–JR-115 · Compare exact aggregate ratios
+
+Choose a V2 offline synthetic aggregate alongside V0/V1. Compute from signed-off-in-future duration sums and explicit denominators rather than trying to recover them from the PatchIt draft mean. Use the immediate calendar predecessor and require a matching method, cohort definition, and policy. Allow different sample counts within an identical cohort definition. Retain absolute change for a zero baseline and withhold percent. Compare original source windows only, with no annual rollover or missing-period bridge. Production definitions require owner approval.

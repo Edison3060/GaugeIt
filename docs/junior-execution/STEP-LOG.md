@@ -1073,3 +1073,9 @@ Reviewed all ten numbered development checkpoints and checked that only JR-101�
 - Status: NOT STARTED → IN PROGRESS → DONE. Builder Lead self-review. Parent `655bdf448735772386a29a8e7bb5a8a666fe205a`.
 - Evidence: Inspected TrendService, TrendController, SnapshotRepository, immutable V0/V1, MetricCalculationService and the unconnected RemediationFixtureParser at the Phase 06 baseline. The V1 Q1 fixture supplies 3 verified resolutions and no aggregate seconds, so no MTTR is available there. PatchIt Phase 06 c7360138 draft has an in-period cutoff (2026-11-04 against a window ending 2026-11-11), one resolution and a rounded 172804-second mean with unverified completeness. It lacks the duration sum and approved method/cohort/policy revision needed here. GaugeIt owns the read projection. PatchIt and reporting owners must sign off exact export bytes, clocks, cohorts, policy and cutoff. Node 24.22.3 reference command `node --test session-01-reference/test.mjs session-02-reference/test.mjs` passed 42/42, exit 0. Maven 3.9.12 Java 21.0.13 baseline test-compile exited 0 with source/target 21.
 - Next: Specify versioned aggregate evidence and comparison caveats for JR-112.
+
+### 2026-11-24T14:06:33Z · JR-112 · Specify MTTR and comparison windows
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `4cc854a69d818d377cda724a5aaf6fbb625cdd8e`.
+- Evidence: The provisional trend contract defines nullable typed API output, validated duration sum/denominator, clock, cohort/policy, compatible adjacent windows and zero-baseline caveats. Reviewed the current PatchIt draft adapter and exact sample at c7360138. `git diff --check` exited 0. See DEC-2026-24 and INT-018. Signed producer sample and owner-method approval are pending.
+- Next: Implement the strict V2 aggregate, immutable storage and guarded comparison projection for JR-113.
