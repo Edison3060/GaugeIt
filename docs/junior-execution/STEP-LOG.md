@@ -1007,3 +1007,10 @@ Technical head `402421d0af5e45d0c07658d9b1940041cdcd196f`. Reviewed ten numbered
 - Evidence and review by the Builder Lead. Node 24 parsed both tracked PatchIt-mock fixtures and asserted 3/10 and 6/20 and cutoff after period, exit 0. See TREND-PREVIEW-CONTRACT and INT-016. The numbered checkpoint descends from `3dd5dff20542622e0452b4c84358c99341c8fc7c`.
 - The provisional UTC calendar uses exact source periods, nullable gap observations, bounded reads, tenant-scoped provenance and no rollup by summing distinct counts. Signed approved producer and owner calendar/denominator decisions are still required.
 - Next. Build the read-only chronology service and bounded repository query.
+
+### 2026-11-24T02:03:47Z · JR-103 · Build Chronology and window ordering component
+
+- Status moved from IN PROGRESS through IN PROGRESS to IN REVIEW.
+- Evidence and review by the Builder Lead. Maven 3.9.11 `test-compile` on Java 21.0.13 using source/target 21 exited 0, 24 test sources compiled. The numbered checkpoint descends from `702c833016c60b8925ef42c9d4e4bf0624620eb6`.
+- Added the bounded tenant/source candidate query using SQL UTC order and the read-only exact-window TrendService. The existing period index is used and the migration set is unchanged. The local runtime lacked release metadata and source/target compilation succeeded after selecting workspace Maven proxy/cache. CI release compilation, independent review and external semantics remain open.
+- Next. Verify persisted Q2-then-Q1 positive evidence at JR-104.

@@ -5,6 +5,7 @@ import io.muzoo.ssc.gaugeit.domain.PostureSnapshot;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -107,6 +108,18 @@ public class SnapshotRepository {
             ORDER BY reporting_start_utc, reporting_end_utc, snapshot_id
             LIMIT ? OFFSET ?
             """, mapper, tenantId, sourceNamespace, limit, offset));
+    }
+
+    public List<PostureSnapshot> findTrendCandidates(UUID tenantId, String sourceNamespace,
+                                                     Instant start, Instant end, int limit) {
+        validatePage(limit, 0);
+        return List.copyOf(jdbc.query("""
+            SELECT * FROM imported_snapshots
+            WHERE tenant_id = ? AND source_namespace = ? AND synthetic IS TRUE
+              AND reporting_start_utc < ? AND reporting_end_utc > ?
+            ORDER BY reporting_start_utc, reporting_end_utc, source_cutoff_utc, snapshot_id
+            LIMIT ?
+            """, mapper, tenantId, sourceNamespace, Timestamp.from(end), Timestamp.from(start), limit));
     }
 
     public static void validatePage(int limit, int offset) {

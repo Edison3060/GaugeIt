@@ -106,7 +106,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-100 | Exercise Quality and comparability scoring failure/abuse | 10 | IN REVIEW | JUnit targeted 20/20; no false zero with missing coverage · 402421d0 · CI 45191508519 | 2026-11-23T14:11:14Z |
 | JR-101 | Survey Chronology and window ordering | 11 | DONE | Node 24 reference `node --test session-01-reference/test.mjs session-02-reference/test.mjs` exit 0, 42/42. Existing period tests and SQL inspected at Phase 05 head | 2026-11-24T01:59:52Z |
 | JR-102 | Specify Chronology and window ordering behavior | 11 | IN REVIEW | Node 24 parsed both tracked PatchIt-mock fixtures and asserted 3/10 and 6/20 and cutoff after period, exit 0. See TREND-PREVIEW-CONTRACT and INT-016 | 2026-11-24T02:00:44Z |
-| JR-103 | Build Chronology and window ordering component | 11 | NOT STARTED | — | — |
+| JR-103 | Build Chronology and window ordering component | 11 | IN REVIEW | Maven 3.9.11 `test-compile` on Java 21.0.13 using source/target 21 exited 0, 24 test sources compiled | 2026-11-24T02:03:47Z |
 | JR-104 | Demonstrate Chronology and window ordering expected output | 11 | NOT STARTED | — | — |
 | JR-105 | Exercise Chronology and window ordering failure/abuse | 11 | NOT STARTED | — | — |
 | JR-106 | Survey Counts and rate time series | 11 | NOT STARTED | — | — |
