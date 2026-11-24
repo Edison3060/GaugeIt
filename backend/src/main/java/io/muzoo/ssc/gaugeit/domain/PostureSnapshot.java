@@ -26,6 +26,7 @@ public record PostureSnapshot(
 ) {
     public static final String PROVISIONAL_VERSION = "gaugeit.patchit.provisional.0";
     public static final String PROVISIONAL_TREND_VERSION = "gaugeit.patchit.provisional.1";
+    public static final String PROVISIONAL_MTTR_VERSION = "gaugeit.patchit.provisional.2";
     private static final Pattern SHA256 = Pattern.compile("[0-9a-f]{64}");
 
     public PostureSnapshot(UUID tenantId, String snapshotId, String sourceNamespace,
@@ -45,7 +46,8 @@ public record PostureSnapshot(
         checkText(snapshotId, 128, "snapshotId");
         checkText(sourceNamespace, 128, "sourceNamespace");
         checkText(producerRevision, 128, "producerRevision");
-        String expectedVersion = tickets == null ? PROVISIONAL_VERSION : PROVISIONAL_TREND_VERSION;
+        String expectedVersion = tickets == null ? PROVISIONAL_VERSION
+            : tickets.mttr() == null ? PROVISIONAL_TREND_VERSION : PROVISIONAL_MTTR_VERSION;
         if (!expectedVersion.equals(sourceSchemaVersion)) {
             throw new IllegalArgumentException("Unsupported source schema");
         }

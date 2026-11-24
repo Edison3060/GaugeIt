@@ -1,6 +1,7 @@
 package io.muzoo.ssc.gaugeit.ingest;
 
 import io.muzoo.ssc.gaugeit.domain.MetricValue;
+import io.muzoo.ssc.gaugeit.domain.MttrMetrics;
 import io.muzoo.ssc.gaugeit.domain.PostureSnapshot;
 import io.muzoo.ssc.gaugeit.domain.TicketTrendMetrics;
 import java.security.MessageDigest;
@@ -35,6 +36,10 @@ public final class PatchItMetricsParser {
         .collect(Collectors.toUnmodifiableSet());
     private static final Set<String> TICKETS = Set.of("methodId", "populationAtCutoff",
         "openAtCutoff", "verifiedResolvedInWindow", "slaEvaluatedAtCutoff", "slaBreachedAtCutoff");
+    private static final Set<String> TICKETS_WITH_MTTR = Stream.concat(TICKETS.stream(), Stream.of("mttr"))
+        .collect(Collectors.toUnmodifiableSet());
+    private static final Set<String> MTTR = Set.of("methodId", "cohortId", "policyRevision",
+        "totalResolutionSeconds", "resolvedTickets");
     private static final Set<String> POP = Set.of("methodId", "eligibleAssets", "affectedAssets", "excludedAssets");
     private static final JsonMapper STRICT_JSON = JsonMapper.builder()
         .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
@@ -57,8 +62,9 @@ public final class PatchItMetricsParser {
             throw invalid("INVALID_JSON");
         }
         JsonNode versionNode = root != null && root.isObject() ? root.get("schemaVersion") : null;
-        boolean trend = versionNode != null && versionNode.isTextual()
-            && PostureSnapshot.PROVISIONAL_TREND_VERSION.equals(versionNode.textValue());
+        String declaredVersion = versionNode != null && versionNode.isTextual() ? versionNode.textValue() : null;
+        boolean hasMttr = PostureSnapshot.PROVISIONAL_MTTR_VERSION.equals(declaredVersion);
+        boolean trend = hasMttr || PostureSnapshot.PROVISIONAL_TREND_VERSION.equals(declaredVersion);
         exactFields(root, trend ? TREND_ROOT : ROOT);
         String version = text(root, "schemaVersion", "UNKNOWN_VERSION");
         if (!trend && !PostureSnapshot.PROVISIONAL_VERSION.equals(version)) {
@@ -86,7 +92,7 @@ public final class PatchItMetricsParser {
         long affected = count(population, "affectedAssets");
         long excluded = count(population, "excludedAssets");
         if (affected > eligible) throw invalid("INVALID_COUNTS");
-        TicketTrendMetrics tickets = trend ? ticketMetrics(root.get("tickets")) : null;
+        TicketTrendMetrics tickets = trend ? ticketMetrics(root.get("tickets"), hasMttr) : null;
         JsonNode provenance = root.get("provenance");
         exactFields(provenance, Set.of("producerRevision"));
         String revision = identifier(provenance, "producerRevision", "INVALID_PROVENANCE");
@@ -102,14 +108,22 @@ public final class PatchItMetricsParser {
         return new Parsed(snapshot, sourceTenant, originalBytes.length);
     }
 
-    private static TicketTrendMetrics ticketMetrics(JsonNode node) {
-        exactFields(node, TICKETS);
+    private static TicketTrendMetrics ticketMetrics(JsonNode node, boolean hasMttr) {
+        exactFields(node, hasMttr ? TICKETS_WITH_MTTR : TICKETS);
         if (!TicketTrendMetrics.METHOD.equals(text(node, "methodId", "UNKNOWN_METHOD"))) {
             throw invalid("UNKNOWN_METHOD");
         }
         return new TicketTrendMetrics(count(node, "populationAtCutoff"), count(node, "openAtCutoff"),
             count(node, "verifiedResolvedInWindow"), count(node, "slaEvaluatedAtCutoff"),
-            count(node, "slaBreachedAtCutoff"));
+            count(node, "slaBreachedAtCutoff"),
+            hasMttr ? mttrMetrics(node.get("mttr")) : null);
+    }
+
+    private static MttrMetrics mttrMetrics(JsonNode node) {
+        exactFields(node, MTTR);
+        return new MttrMetrics(text(node, "methodId", "UNKNOWN_METHOD"), text(node, "cohortId", "UNKNOWN_METHOD"),
+            text(node, "policyRevision", "UNKNOWN_METHOD"), count(node, "totalResolutionSeconds"),
+            count(node, "resolvedTickets"));
     }
 
     private static void exactFields(JsonNode value, Set<String> required) {

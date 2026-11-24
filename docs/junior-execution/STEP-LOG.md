@@ -1079,3 +1079,9 @@ Reviewed all ten numbered development checkpoints and checked that only JR-101�
 - Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `4cc854a69d818d377cda724a5aaf6fbb625cdd8e`.
 - Evidence: The provisional trend contract defines nullable typed API output, validated duration sum/denominator, clock, cohort/policy, compatible adjacent windows and zero-baseline caveats. Reviewed the current PatchIt draft adapter and exact sample at c7360138. `git diff --check` exited 0. See DEC-2026-24 and INT-018. Signed producer sample and owner-method approval are pending.
 - Next: Implement the strict V2 aggregate, immutable storage and guarded comparison projection for JR-113.
+
+### 2026-11-24T14:09:36Z · JR-113 · Build immutable MTTR aggregates and the trend comparison service
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `795d2de92682a2d161ffaf8d3b446992c733123c`.
+- Evidence: Java 21.0.13, Maven 3.9.12 and loopback PostgreSQL 16.16 ran `-Dtest=TrendApiIntegrationTest,SnapshotPersistenceTest,PatchItMetricsParserPositiveTest,PatchItMetricsParserAbuseTest test`: 18/18 passed, exit 0. The first runtime setup could not create a PostgreSQL UNIX socket and the initial Maven call used an expired proxy. Loopback-only TCP and regenerating Maven proxy settings resolved both. V6 adds checked nullable columns for V0/V1 and required evidence for V2, with no changes to prior migrations. Parser, repository, controller and comparison service preserve immutable source bytes and existing tenant gates. `git diff --check` exited 0. Positive V2 readback and independent review remain pending.
+- Next: Demonstrate persisted compatible windows and browser duration values in JR-114.

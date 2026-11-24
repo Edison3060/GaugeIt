@@ -116,8 +116,8 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-110 | Exercise Counts and rate time series failure/abuse | 11 | IN REVIEW | Full Java 21/PostgreSQL 16.16 Maven `verify` exit 0, 96/96. Node 24 frontend typecheck, build and 21/21 DOM tests. Real loopback Chromium session and 42/42 Node reference regressions passed | 2026-11-24T02:16:54Z |
 | JR-111 | Survey MTTR and comparison windows | 12 | DONE | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:05:52Z |
 | JR-112 | Specify MTTR and comparison windows behavior | 12 | IN REVIEW | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:06:33Z |
-| JR-113 | Build MTTR and comparison windows component | 12 | IN PROGRESS | — | 2026-11-24T14:06:33Z |
-| JR-114 | Demonstrate MTTR and comparison windows expected output | 12 | NOT STARTED | — | — |
+| JR-113 | Build MTTR and comparison windows component | 12 | IN REVIEW | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:09:36Z |
+| JR-114 | Demonstrate MTTR and comparison windows expected output | 12 | IN PROGRESS | — | 2026-11-24T14:09:36Z |
 | JR-115 | Exercise MTTR and comparison windows failure/abuse | 12 | NOT STARTED | — | — |
 | JR-116 | Survey Freshness and trend warnings | 12 | NOT STARTED | — | — |
 | JR-117 | Specify Freshness and trend warnings behavior | 12 | NOT STARTED | — | — |
