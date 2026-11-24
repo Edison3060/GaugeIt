@@ -119,8 +119,8 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-113 | Build MTTR and comparison windows component | 12 | IN REVIEW | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:09:36Z |
 | JR-114 | Demonstrate MTTR and comparison windows expected output | 12 | IN REVIEW | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:11:22Z |
 | JR-115 | Exercise MTTR and comparison windows failure/abuse | 12 | IN REVIEW | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:13:04Z |
-| JR-116 | Survey Freshness and trend warnings | 12 | IN PROGRESS | — | 2026-11-24T14:13:04Z |
-| JR-117 | Specify Freshness and trend warnings behavior | 12 | NOT STARTED | — | — |
+| JR-116 | Survey Freshness and trend warnings | 12 | DONE | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:13:32Z |
+| JR-117 | Specify Freshness and trend warnings behavior | 12 | IN PROGRESS | — | 2026-11-24T14:13:33Z |
 | JR-118 | Build Freshness and trend warnings component | 12 | NOT STARTED | — | — |
 | JR-119 | Demonstrate Freshness and trend warnings expected output | 12 | NOT STARTED | — | — |
 | JR-120 | Exercise Freshness and trend warnings failure/abuse | 12 | NOT STARTED | — | — |

@@ -8,9 +8,10 @@ Phase 06 is stacked on unmerged Phase 05 at `2bde669715bd8753c54aa3aa3158b483744
 - JR-113 IN REVIEW. Build immutable MTTR aggregates and the trend comparison service. Parent `795d2de92682a2d161ffaf8d3b446992c733123c`. See STEP-LOG.
 - JR-114 IN REVIEW. Demonstrate persisted compatible duration windows. Parent `ba6b4cc8667c88d9c0dd19ea607b882ed6a06853`. See STEP-LOG.
 - JR-115 IN REVIEW. Exercise unsafe and absent comparison evidence. Parent `48e45b3c66e89a07d2d840ef465a68ba1d0656b4`. See STEP-LOG.
+- JR-116 DONE. Survey source cutoff and trend freshness ownership. Parent `4d8bdd4873f9efd677c252c1f4fa6ffa92d5403c`. See STEP-LOG.
 
 ## Resume
 
-Survey trusted UTC and persisted cutoff/ingest time for JR-116.
+Specify an explicit synthetic source-age threshold and unavailable behavior at JR-117.
 
 Signed PatchIt evidence and reporting policy, production tenant/auth/privacy/retention, independent security and browser review, and phase/release acceptance are open.
