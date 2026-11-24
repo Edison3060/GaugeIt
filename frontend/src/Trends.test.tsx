@@ -155,3 +155,27 @@ it('displays matched duration windows, UTC cutoffs, counts and both signed chang
   expect(within(rows[3]).getByText('No MTTR evidence')).toBeTruthy();
   expect(within(rows[4]).getByText('Missing period')).toBeTruthy();
 });
+
+it('renders an explicit zero-baseline caveat without supplying a percentage', async () => {
+  const series = mttrSeries();
+  const buckets = series.buckets.map((bucket, i) => i === 1 ? {
+    ...bucket,
+    mttrComparison: { status: 'ZERO_BASELINE', absoluteChangeSeconds: 1350, percentChange: null },
+  } : bucket);
+  openTrends(Response.json({ ...series, buckets }));
+  const table = await screen.findByRole('table', { name: 'Mean time to remediation (MTTR) by UTC period' });
+  const row = within(table).getAllByRole('row')[2];
+  expect(within(row).getByText('Unavailable')).toBeTruthy();
+  expect(within(row).getByText('Percentage unavailable because the previous mean was zero')).toBeTruthy();
+});
+
+it('rejects duration changes supplied for incompatible cohorts', async () => {
+  const series = mttrSeries();
+  const buckets = series.buckets.map((bucket, i) => i === 1 ? {
+    ...bucket,
+    mttrComparison: { status: 'COHORT_CHANGED', absoluteChangeSeconds: -450, percentChange: -25 },
+  } : bucket);
+  openTrends(Response.json({ ...series, buckets }));
+  expect((await screen.findByRole('alert')).textContent).toBe('Trend periods could not be loaded.');
+  expect(screen.queryByRole('table')).toBeNull();
+});

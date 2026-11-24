@@ -171,6 +171,97 @@ class TrendApiIntegrationTest {
             .andExpect(jsonPath("$.buckets[2].mttrComparison").value(nullValue()));
     }
 
+    @Test
+    void guardsChangesWhenMethodsCohortsOrPoliciesDiffer() throws Exception {
+        assertIncompatible("synthetic-import-to-verified-v1", "synthetic-triage-to-verified-v1", "METHOD_CHANGED");
+        assertIncompatible("synthetic-all-verified-v1", "synthetic-standard-verified-v1", "COHORT_CHANGED");
+        assertIncompatible("synthetic-policy-v1", "synthetic-policy-v2", "POLICY_CHANGED");
+    }
+
+    @Test
+    void preservesAbsoluteChangeWithZeroBaselineAndNeverBridgesGaps() throws Exception {
+        UUID tenant = tenant();
+        var reviewer = member(tenant);
+        String first = new String(mttrFixture(1), StandardCharsets.UTF_8);
+        importer.importSynthetic(first.replace("5400", "0").getBytes(StandardCharsets.UTF_8), tenant, "tenant-a");
+        String second = new String(mttrFixture(2), StandardCharsets.UTF_8);
+        importer.importSynthetic(mttrFixture(2), tenant, "tenant-a");
+        String fourth = second.replace("mttr-q2", "mttr-q4")
+            .replace("2026-04-01", "2026-10-01")
+            .replace("2026-07-01", "2027-01-01").replace("2026-07-02", "2027-01-02");
+        importer.importSynthetic(fourth.getBytes(StandardCharsets.UTF_8), tenant, "tenant-a");
+
+        mvc.perform(get(path(tenant)).param("year", "2026").param("cadence", "QUARTERLY")
+                .with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.buckets[0].observation.mttr.meanSeconds").value(0))
+            .andExpect(jsonPath("$.buckets[1].mttrComparison.status").value("ZERO_BASELINE"))
+            .andExpect(jsonPath("$.buckets[1].mttrComparison.absoluteChangeSeconds").value(1350))
+            .andExpect(jsonPath("$.buckets[1].mttrComparison.percentChange").value(nullValue()))
+            .andExpect(jsonPath("$.buckets[2].observation").value(nullValue()))
+            .andExpect(jsonPath("$.buckets[3].mttrComparison.status").value("NO_PREVIOUS_WINDOW"))
+            .andExpect(jsonPath("$.buckets[3].mttrComparison.absoluteChangeSeconds").value(nullValue()));
+        assertEquals(3, snapshots.findPage(tenant, 10, 0).size());
+        assertEquals(0, snapshots.findById(tenant, "mttr-q1").orElseThrow().tickets().mttr().totalResolutionSeconds());
+    }
+
+    @Test
+    void suppressesChangeWithoutResolvedTicketsOrLegacyMttr() throws Exception {
+        UUID tenant = tenant();
+        var reviewer = member(tenant);
+        importer.importSynthetic(fixture(1), tenant, "tenant-a");
+        String second = new String(mttrFixture(2), StandardCharsets.UTF_8)
+            .replace("\"verifiedResolvedInWindow\": 6", "\"verifiedResolvedInWindow\": 0")
+            .replace("\"resolvedTickets\": 6", "\"resolvedTickets\": 0")
+            .replace("8100", "0");
+        importer.importSynthetic(second.getBytes(StandardCharsets.UTF_8), tenant, "tenant-a");
+        String third = new String(mttrFixture(2), StandardCharsets.UTF_8).replace("mttr-q2", "mttr-q3")
+            .replace("2026-07-01", "2026-10-01").replace("2026-07-02", "2026-10-02")
+            .replace("2026-04-01", "2026-07-01");
+        importer.importSynthetic(third.getBytes(StandardCharsets.UTF_8), tenant, "tenant-a");
+
+        mvc.perform(get(path(tenant)).param("year", "2026").param("cadence", "QUARTERLY")
+                .with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.buckets[0].observation.mttr").value(nullValue()))
+            .andExpect(jsonPath("$.buckets[1].observation.mttr.meanSeconds").value(nullValue()))
+            .andExpect(jsonPath("$.buckets[1].mttrComparison.status").value("MISSING_BASELINE_MTTR"))
+            .andExpect(jsonPath("$.buckets[2].mttrComparison.status").value("NO_RESOLVED_TICKETS"))
+            .andExpect(jsonPath("$.buckets[2].mttrComparison.absoluteChangeSeconds").value(nullValue()));
+    }
+
+    @Test
+    void rejectsInvalidV2CohortAndDurationEvidenceWithoutMutation() throws Exception {
+        UUID tenant = tenant();
+        String first = new String(mttrFixture(1), StandardCharsets.UTF_8);
+        assertRejected(tenant, first.replace("synthetic-policy-v1", "unknown"), "UNKNOWN_METHOD");
+        assertRejected(tenant, first.replace("\"resolvedTickets\": 3", "\"resolvedTickets\": 4"), "INVALID_COUNTS");
+        assertRejected(tenant, first.replace("5400", "9007199254740992"), "INVALID_COUNTS");
+        assertRejected(tenant, first.replace("5400", "-1"), "INVALID_COUNTS");
+        assertRejected(tenant, first.replace("\"resolvedTickets\": 3", "\"resolvedTickets\": 0"), "INVALID_COUNTS");
+        assertRejected(tenant, first.replace("gaugeit.patchit.provisional.2", "gaugeit.patchit.provisional.1"),
+            "INVALID_FIELDS");
+        assertEquals(0, snapshots.findPage(tenant, 10, 0).size());
+        assertEquals(0, jdbc.queryForObject(
+            "SELECT count(*) FROM snapshot_import_attempts WHERE tenant_id = ?", Integer.class, tenant));
+    }
+
+    private void assertIncompatible(String original, String changed, String expected) throws Exception {
+        UUID tenant = tenant();
+        var reviewer = member(tenant);
+        importer.importSynthetic(mttrFixture(1), tenant, "tenant-a");
+        String second = new String(mttrFixture(2), StandardCharsets.UTF_8).replace(original, changed);
+        importer.importSynthetic(second.getBytes(StandardCharsets.UTF_8), tenant, "tenant-a");
+
+        mvc.perform(get(path(tenant)).param("year", "2026").param("cadence", "QUARTERLY")
+                .with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.buckets[1].mttrComparison.status").value(expected))
+            .andExpect(jsonPath("$.buckets[1].mttrComparison.absoluteChangeSeconds").value(nullValue()))
+            .andExpect(jsonPath("$.buckets[1].mttrComparison.percentChange").value(nullValue()));
+        assertEquals(2, snapshots.findPage(tenant, 10, 0).size());
+    }
+
     private static byte[] mttrFixture(int quarter) throws IOException {
         try (var source = TrendApiIntegrationTest.class.getResourceAsStream(
                 "/fixtures/mttr-provisional-q" + quarter + ".json")) {
