@@ -115,3 +115,43 @@ it('keeps the trend view empty when preview access is denied', async () => {
   expect((await screen.findByRole('alert')).textContent).toBe('Trend preview is unavailable for this session.');
   expect(screen.queryByRole('table')).toBeNull();
 });
+
+function mttrSeries() {
+  const series = knownSeries();
+  return {
+    ...series,
+    buckets: series.buckets.map((bucket, i) => i >= 2 ? bucket : {
+      ...bucket,
+      observation: {
+        ...bucket.observation!,
+        sourceSchemaVersion: 'gaugeit.patchit.provisional.2',
+        mttr: {
+          methodId: 'synthetic-import-to-verified-v1', cohortId: 'synthetic-all-verified-v1',
+          policyRevision: 'synthetic-policy-v1', totalResolutionSeconds: i === 0 ? 5400 : 8100,
+          resolvedTickets: i === 0 ? 3 : 6, meanSeconds: i === 0 ? 1800 : 1350,
+        },
+      },
+      mttrComparison: {
+        status: i === 0 ? 'NO_PREVIOUS_WINDOW' : 'AVAILABLE',
+        absoluteChangeSeconds: i === 0 ? null : -450, percentChange: i === 0 ? null : -25,
+      },
+    }),
+  };
+}
+
+it('displays matched duration windows, UTC cutoffs, counts and both signed changes', async () => {
+  openTrends(Response.json(mttrSeries()));
+  const table = await screen.findByRole('table', { name: 'Mean time to remediation (MTTR) by UTC period' });
+  const rows = within(table).getAllByRole('row');
+  expect(within(rows[1]).getByText('1800 s')).toBeTruthy();
+  expect(within(rows[1]).getByText('3')).toBeTruthy();
+  expect(within(rows[1]).getByText('No adjacent observed period')).toBeTruthy();
+  expect(within(rows[2]).getByText(`${year}-07-02T00:00:00Z`)).toBeTruthy();
+  expect(within(rows[2]).getByText('1350 s')).toBeTruthy();
+  expect(within(rows[2]).getByText('6')).toBeTruthy();
+  expect(within(rows[2]).getByText('-450 s')).toBeTruthy();
+  expect(within(rows[2]).getByText('-25%')).toBeTruthy();
+  expect(within(rows[2]).getByText(/All verified resolutions/)).toBeTruthy();
+  expect(within(rows[3]).getByText('No MTTR evidence')).toBeTruthy();
+  expect(within(rows[4]).getByText('Missing period')).toBeTruthy();
+});

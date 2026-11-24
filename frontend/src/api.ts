@@ -210,14 +210,51 @@ type TrendTickets = {
   slaBreachPercent: number | null;
 };
 
+export const mttrMethods = {
+  'synthetic-import-to-verified-v1': 'Import to independent verification',
+  'synthetic-triage-to-verified-v1': 'Triage to independent verification',
+} as const;
+
+export const mttrCohortLabels = {
+  'synthetic-all-verified-v1': 'All verified resolutions',
+  'synthetic-standard-verified-v1': 'Standard-workflow verified resolutions',
+} as const;
+
+
+export const mttrComparisonLabels = {
+  AVAILABLE: 'Comparable windows',
+  ZERO_BASELINE: 'Percentage unavailable because the previous mean was zero',
+  NO_PREVIOUS_WINDOW: 'No adjacent observed period',
+  MISSING_BASELINE_MTTR: 'Previous period has no MTTR evidence',
+  METHOD_CHANGED: 'Different duration methods',
+  COHORT_CHANGED: 'Different resolution cohorts',
+  POLICY_CHANGED: 'Different policy revisions',
+  NO_RESOLVED_TICKETS: 'One or both cohorts have no verified resolutions',
+} as const;
+
+type TrendMttr = {
+  methodId: keyof typeof mttrMethods;
+  cohortId: keyof typeof mttrCohortLabels;
+  policyRevision: 'synthetic-policy-v1' | 'synthetic-policy-v2';
+  totalResolutionSeconds: number;
+  resolvedTickets: number;
+  meanSeconds: number | null;
+};
+
+type MttrComparison = {
+  status: keyof typeof mttrComparisonLabels;
+  absoluteChangeSeconds: number | null;
+  percentChange: number | null;
+};
+
 type TrendObservation = Pick<SnapshotFacts,
   'snapshotId' | 'sourceSchemaVersion' | 'producerRevision' | 'sourceDigest' |
   'sourceCutoffUtc' | 'populationMethodId' | 'eligibleAssets' | 'affectedAssets' |
-  'excludedAssets' | 'affectedPercent'> & { tickets: TrendTickets | null };
+  'excludedAssets' | 'affectedPercent'> & { tickets: TrendTickets | null; mttr?: TrendMttr | null };
 
 export type TrendBucket = { startUtc: string; endUtc: string } & (
-  | { status: 'OBSERVED'; observation: TrendObservation }
-  | { status: keyof typeof trendGapLabels; observation: null }
+  | { status: 'OBSERVED'; observation: TrendObservation; mttrComparison?: MttrComparison | null }
+  | { status: keyof typeof trendGapLabels; observation: null; mttrComparison?: null }
 );
 
 export type TrendSeries = { year: number; cadence: TrendCadence; buckets: TrendBucket[] };
@@ -238,10 +275,35 @@ function isTrendTickets(value: unknown): value is TrendTickets {
     && slaBreachedAtCutoff <= slaEvaluatedAtCutoff && isPercent(slaBreachPercent, slaEvaluatedAtCutoff);
 }
 
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function isTrendMttr(value: unknown, verified: number): value is TrendMttr {
+  if (!isObject(value)) return false;
+  const { methodId, cohortId, policyRevision, totalResolutionSeconds, resolvedTickets, meanSeconds } = value;
+  return typeof methodId === 'string' && Object.hasOwn(mttrMethods, methodId)
+    && typeof cohortId === 'string' && Object.hasOwn(mttrCohortLabels, cohortId)
+    && (policyRevision === 'synthetic-policy-v1' || policyRevision === 'synthetic-policy-v2')
+    && isAssetCount(totalResolutionSeconds) && isAssetCount(resolvedTickets) && resolvedTickets <= verified
+    && (cohortId !== 'synthetic-all-verified-v1' || resolvedTickets === verified)
+    && (resolvedTickets === 0 ? totalResolutionSeconds === 0 && meanSeconds === null
+      : isFiniteNumber(meanSeconds) && meanSeconds >= 0 && meanSeconds <= totalResolutionSeconds);
+}
+
+function isMttrComparison(value: unknown): value is MttrComparison {
+  if (!isObject(value)) return false;
+  const { status, absoluteChangeSeconds, percentChange } = value;
+  if (typeof status !== 'string' || !Object.hasOwn(mttrComparisonLabels, status)) return false;
+  if (status === 'AVAILABLE') return isFiniteNumber(absoluteChangeSeconds) && isFiniteNumber(percentChange);
+  if (status === 'ZERO_BASELINE') return isFiniteNumber(absoluteChangeSeconds) && percentChange === null;
+  return absoluteChangeSeconds === null && percentChange === null;
+}
+
 function isTrendObservation(value: unknown, endUtc: string): value is TrendObservation {
   if (!isObject(value)) return false;
   const { snapshotId, producerRevision, sourceDigest, sourceCutoffUtc, sourceSchemaVersion,
-    eligibleAssets, affectedAssets, excludedAssets, affectedPercent, populationMethodId, tickets } = value;
+    eligibleAssets, affectedAssets, excludedAssets, affectedPercent, populationMethodId, tickets, mttr } = value;
   return typeof snapshotId === 'string' && snapshotId.length > 0 && snapshotId.length <= 128
     && typeof producerRevision === 'string' && producerRevision.length > 0 && producerRevision.length <= 128
     && typeof sourceDigest === 'string' && /^[a-f0-9]{64}$/.test(sourceDigest)
@@ -250,8 +312,10 @@ function isTrendObservation(value: unknown, endUtc: string): value is TrendObser
     && populationMethodId === 'distinct-eligible-assets-v0'
     && isAssetCount(eligibleAssets) && isAssetCount(affectedAssets) && isAssetCount(excludedAssets)
     && affectedAssets <= eligibleAssets && isPercent(affectedPercent, eligibleAssets)
-    && (sourceSchemaVersion === 'gaugeit.patchit.provisional.0' && tickets === null
-      || sourceSchemaVersion === 'gaugeit.patchit.provisional.1' && isTrendTickets(tickets));
+    && (sourceSchemaVersion === 'gaugeit.patchit.provisional.0' && tickets === null && mttr == null
+      || sourceSchemaVersion === 'gaugeit.patchit.provisional.1' && isTrendTickets(tickets) && mttr == null
+      || sourceSchemaVersion === 'gaugeit.patchit.provisional.2' && isTrendTickets(tickets)
+        && isTrendMttr(mttr, tickets.verifiedResolvedInWindow));
 }
 
 function calendarBoundary(year: number, monthIndex: number): string {
@@ -262,9 +326,12 @@ function calendarBoundary(year: number, monthIndex: number): string {
 
 function isTrendBucket(value: unknown, startUtc: string, endUtc: string): value is TrendBucket {
   if (!isObject(value) || value.startUtc !== startUtc || value.endUtc !== endUtc) return false;
-  if (value.status === 'OBSERVED') return isTrendObservation(value.observation, endUtc);
+  if (value.status === 'OBSERVED') {
+    return isTrendObservation(value.observation, endUtc)
+      && (value.observation.mttr ? isMttrComparison(value.mttrComparison) : value.mttrComparison == null);
+  }
   return typeof value.status === 'string' && Object.hasOwn(trendGapLabels, value.status)
-    && value.observation === null;
+    && value.observation === null && value.mttrComparison == null;
 }
 
 export async function readTrend(tenantId: string, year: number, cadence: TrendCadence,

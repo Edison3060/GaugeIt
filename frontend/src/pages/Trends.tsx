@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ApiProblem, readTrend, type TrendCadence, type TrendSeries } from '../api';
+import { MttrComparisonTable } from '../components/MttrComparisonTable';
 import { TrendChart } from '../components/TrendChart';
 
 type Result = { kind: 'loading' | 'forbidden' | 'offline' } | { kind: 'ready'; series: TrendSeries };
@@ -44,6 +45,9 @@ export function Trends({ tenantId }: { tenantId: string }) {
     {result.kind === 'loading' && <p role="status">Loading trend periods…</p>}
     {result.kind === 'forbidden' && <p role="alert">Trend preview is unavailable for this session.</p>}
     {result.kind === 'offline' && <p role="alert">Trend periods could not be loaded.</p>}
-    {result.kind === 'ready' && <TrendChart series={result.series} />}
+    {result.kind === 'ready' && <>
+      <TrendChart series={result.series} />
+      <MttrComparisonTable series={result.series} />
+    </>}
   </section>;
 }

@@ -6,9 +6,10 @@ Phase 06 is stacked on unmerged Phase 05 at `2bde669715bd8753c54aa3aa3158b483744
 - JR-111 DONE. Survey MTTR and comparison windows. Parent `655bdf448735772386a29a8e7bb5a8a666fe205a`. See STEP-LOG.
 - JR-112 IN REVIEW. Specify MTTR and comparison windows. Parent `4cc854a69d818d377cda724a5aaf6fbb625cdd8e`. See STEP-LOG.
 - JR-113 IN REVIEW. Build immutable MTTR aggregates and the trend comparison service. Parent `795d2de92682a2d161ffaf8d3b446992c733123c`. See STEP-LOG.
+- JR-114 IN REVIEW. Demonstrate persisted compatible duration windows. Parent `ba6b4cc8667c88d9c0dd19ea607b882ed6a06853`. See STEP-LOG.
 
 ## Resume
 
-Demonstrate persisted compatible windows and browser duration values in JR-114.
+Exercise mismatched policy/cohort/method, missing adjacency, zero baseline and invalid V2 shape in JR-115.
 
 Signed PatchIt evidence and reporting policy, production tenant/auth/privacy/retention, independent security and browser review, and phase/release acceptance are open.

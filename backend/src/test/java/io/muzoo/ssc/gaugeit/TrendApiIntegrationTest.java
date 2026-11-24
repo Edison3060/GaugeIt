@@ -145,6 +145,39 @@ class TrendApiIntegrationTest {
             "SELECT count(*) FROM snapshot_import_attempts WHERE tenant_id = ?", Integer.class, tenant));
     }
 
+    @Test
+    void comparesPersistedCompatibleMttrWindowsUsingExactCohortRatios() throws Exception {
+        UUID tenant = tenant();
+        var reviewer = member(tenant);
+        importer.importSynthetic(mttrFixture(2), tenant, "tenant-a");
+        var imported = importer.importSynthetic(mttrFixture(1), tenant, "tenant-a");
+        var persisted = snapshots.findById(tenant, "mttr-q1").orElseThrow();
+        assertEquals(imported.sourceDigest(), persisted.payloadSha256());
+        assertEquals(5400, persisted.tickets().mttr().totalResolutionSeconds());
+        assertEquals(3, persisted.tickets().mttr().resolvedTickets());
+
+        mvc.perform(get(path(tenant)).param("year", "2026").param("cadence", "QUARTERLY")
+                .with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.buckets[0].observation.sourceCutoffUtc").value("2026-04-02T00:00:00Z"))
+            .andExpect(jsonPath("$.buckets[0].observation.mttr.meanSeconds").value(1800))
+            .andExpect(jsonPath("$.buckets[0].mttrComparison.status").value("NO_PREVIOUS_WINDOW"))
+            .andExpect(jsonPath("$.buckets[1].observation.sourceCutoffUtc").value("2026-07-02T00:00:00Z"))
+            .andExpect(jsonPath("$.buckets[1].observation.mttr.resolvedTickets").value(6))
+            .andExpect(jsonPath("$.buckets[1].observation.mttr.meanSeconds").value(1350))
+            .andExpect(jsonPath("$.buckets[1].mttrComparison.status").value("AVAILABLE"))
+            .andExpect(jsonPath("$.buckets[1].mttrComparison.absoluteChangeSeconds").value(-450))
+            .andExpect(jsonPath("$.buckets[1].mttrComparison.percentChange").value(-25))
+            .andExpect(jsonPath("$.buckets[2].mttrComparison").value(nullValue()));
+    }
+
+    private static byte[] mttrFixture(int quarter) throws IOException {
+        try (var source = TrendApiIntegrationTest.class.getResourceAsStream(
+                "/fixtures/mttr-provisional-q" + quarter + ".json")) {
+            return source.readAllBytes();
+        }
+    }
+
     private void assertRejected(UUID tenant, String json, String code) {
         assertEquals(code, assertThrows(IllegalArgumentException.class,
             () -> importer.importSynthetic(json.getBytes(StandardCharsets.UTF_8), tenant, "tenant-a")).getMessage());
