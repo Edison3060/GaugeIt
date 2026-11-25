@@ -1,0 +1,5 @@
+# JR-121 asset identity inventory
+
+2026-11-25, GaugeIt Phase 06 base `1205a9a6`, Builder Lead review. GaugeIt owns the aggregate analytics and PatchIt owns the source identity and offline file. The existing `PatchItMetricsParser`, `PostureSnapshot` and `SnapshotRepository` carry the tenant, UTC times, exact input digest and population. The Q1 synthetic input reports 3 affected of 10 eligible assets. Neither its shape nor the separate `RiskFixtureParser` provides stable asset keys, period-scoped alias evidence or grouping.
+
+PatchIt Phase 06 `c748bacba` contains the draft `PostureMetricsAdapter` and `patchit-posture/0` schema. The adapter counts distinct affected asset IDs internally and publishes the total. The schema omits individual keys, aliases and grouping. Signed source data and tenant namespace authorization, stable non-recycled pseudonyms, permitted aliases and grouping, denominator/exclusion rules and privacy approval remain open. Phase 06 [draft PR #5](https://github.com/Edison3060/GaugeIt/pull/5) remains unmerged. For the exercise, use offline synthetic identities only.
