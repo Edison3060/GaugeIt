@@ -12,22 +12,71 @@
     {
       "stableKey": "asset-000000000001",
       "selectedAlias": "alias-000000000001",
-      "group": "EDGE"
+      "group": "EDGE",
+      "openAssignments": {
+        "total": 3,
+        "critical": 2,
+        "high": 1,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 0
+      },
+      "businessExposure": "CUSTOMER_FACING",
+      "assetCriticality": "HIGH",
+      "maxOpenFindingEpss": "0.3700"
     },
     {
       "stableKey": "asset-000000000002",
       "selectedAlias": "alias-000000000002",
-      "group": "EDGE"
+      "group": "EDGE",
+      "openAssignments": {
+        "total": 3,
+        "critical": 1,
+        "high": 0,
+        "medium": 1,
+        "low": 0,
+        "info": 0,
+        "unknown": 1
+      },
+      "businessExposure": null,
+      "assetCriticality": null,
+      "maxOpenFindingEpss": null
     },
     {
       "stableKey": "asset-000000000003",
       "selectedAlias": "alias-000000000003",
-      "group": "INTERNAL"
+      "group": "INTERNAL",
+      "openAssignments": {
+        "total": 3,
+        "critical": 1,
+        "high": 2,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 0
+      },
+      "businessExposure": "INTERNAL_ONLY",
+      "assetCriticality": "STANDARD",
+      "maxOpenFindingEpss": null
     },
     {
       "stableKey": "asset-000000000004",
       "selectedAlias": "alias-000000000004",
-      "group": "INTERNAL"
+      "group": "INTERNAL",
+      "openAssignments": {
+        "total": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 0
+      },
+      "businessExposure": null,
+      "assetCriticality": null,
+      "maxOpenFindingEpss": null
     }
-  ]
+  ],
+  "epssAsOfDateUtc": "2026-04-02"
 }

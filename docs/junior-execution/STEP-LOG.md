@@ -1180,3 +1180,10 @@ Verified all ten checkpoints on `87055b7841c4e47683a3d26d0f20a1ef60d1dea9` and c
 - Paths: `docs/metrics/ASSET-RISK-CONTRACT.md`, `docs/metrics/asset-risk-fixture-v1.schema.json`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`. Register, log and handoff updated.
 - Evidence: Python jsonschema 4.26.0 Draft202012Validator.check_schema exited 0. Documented open ticket–asset assignment units, required and nullable input, explicit cutoffs and grouping populations, and ranking only on critical counts. FIRST EPSS FAQ checked 2026-11-25 at https://www.first.org/epss/faq. Approved real source samples, categories, method and privacy policy remain open. See INT-021 and DEC-2026-27.
 - Next: Implement separate server-side group measures and add method metadata in JR-128.
+
+### 2026-11-25T02:13:51Z · JR-128 · Implement server-side group measures and ranking
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `1ce0ba07000750adef044468394da01626a866a7`.
+- Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/domain/AssetRiskAggregate.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/AssetRiskFixtureParser.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/service/AssetRiskService.java`, `backend/src/test/resources/fixtures/asset-risk-q1.json`, `backend/src/test/resources/fixtures/asset-risk-q2.json`. Register, log and handoff updated.
+- Evidence: Maven 3.9.12 Java 21 -Dtest=AssetIdentityFixtureTest,RiskFixtureTest test passed 8/8, exit 0. Both revised fixtures also passed Draft 2020-12 validation. The read-only service checks tenant context, ranks by open critical assignments, and returns separate classification counts and optional dated EPSS. No DB migration or release route is introduced. Phase 07 draft PR #6 provides CI and independent review remains pending.
+- Next: Verify the two known group ranks and serialized evidence in JR-129.
