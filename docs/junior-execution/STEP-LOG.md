@@ -1226,3 +1226,10 @@ All ten assigned checkpoints are present through `2ba9a8fb013912ce2a36e7fc148e4b
 - Paths: `frontend/src/assetRisk.ts`, `frontend/src/components/RiskHeatmap.tsx`, `frontend/src/pages/AssetRisk.tsx`, `frontend/src/styles.css`.
 - Evidence: Node 24.22.3 npm --prefix frontend run typecheck exited 0. React uses native table and semantic header elements, visible counts for the color cue, fixed group names, and cell focus labels. The source adapter accepts only the documented projection. This checkpoint builds the presentation with no HTTP or database change. Independent review remains open.
 - Next: Assess JR-134 in roadmap order.
+
+### 2026-11-25T14:07:42Z · JR-134 · Demonstrate known heatmap cells and keyboard order
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `6b75ef8feeb3d1102e56da2aed056f571932e0f4`.
+- Paths: `frontend/src/AssetRisk.test.tsx`.
+- Evidence: Node 24.22.3 Vitest DOM command npm --prefix frontend test -- src/AssetRisk.test.tsx passed 1/1, exit 0. The hand-calculated fixture expected Edge 3 critical and 0 low, Internal 2 high, with 3 eligible assets per group. Text and accessible names matched, including UTC period and 2026-04-02 source cutoff. Tab moved through the first two severity cells in row order. Browser and independent screen-reader review are phase evidence still to be gathered.
+- Next: Assess JR-135 in roadmap order.
