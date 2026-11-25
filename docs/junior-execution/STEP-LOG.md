@@ -1240,3 +1240,10 @@ All ten assigned checkpoints are present through `2ba9a8fb013912ce2a36e7fc148e4b
 - Paths: `frontend/src/AssetRisk.test.tsx`.
 - Evidence: Node 24.22.3 Vitest DOM command npm --prefix frontend test -- src/AssetRisk.test.tsx passed 3/3, exit 0. Seven invalid response variants were rejected, including missing or tiny denominators, invalid counts or cutoff, an extra alias field, duplicated rows, and a withheld response containing details. A valid withheld status displayed only the explanatory status text. The presentation did not mutate the input. Revert this preview checkpoint or leave the feature disabled to roll back. Independent accessibility and disclosure review remains open.
 - Next: Assess JR-136 in roadmap order.
+
+### 2026-11-25T14:08:38Z · JR-136 · Survey tenant boundary and aggregate disclosure ownership
+
+- Status: NOT STARTED → IN PROGRESS → DONE. Builder Lead self-review. Parent `0be61519be472aa6ba25c704aa82c6c8aefd5086`.
+- Paths: Session register, log and handoff.
+- Evidence: Verified the phase branch has no AssetRiskController or asset detail route. TenantGuard checks roles and revalidates database membership per protected read. Existing trend and tenant preview routes are default-disabled, and the AssetRiskService computes group counts offline. The source draft has no approved group publication or reidentification policy. GaugeIt owns authorization and aggregate projection. PatchIt owns the signed source fields. Owner/privacy/security reviews and browser evidence are release dependencies. No routes changed.
+- Next: Assess JR-137 in roadmap order.
