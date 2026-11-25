@@ -1219,3 +1219,10 @@ All ten assigned checkpoints are present through `2ba9a8fb013912ce2a36e7fc148e4b
 - Paths: `docs/metrics/ASSET-HEATMAP-PREVIEW.md`.
 - Evidence: Documented statuses, nullability, UTC bounds, distinct-asset denominator, severity units, fixed group codes, and suppression. The hand-checked PatchIt draft has prototype aggregate fields without an authorized group sample. W3C guidance supports table headers, captions and text alongside color. The fixed fixture and small-cohort threshold are provisional choices pending owner, producer and accessibility review.
 - Next: Assess JR-133 in roadmap order.
+
+### 2026-11-25T14:07:14Z · JR-133 · Implement keyboard-readable heatmap component
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `6b6deae2ac085f0e66bd1ab2f388a31f5640e8da`.
+- Paths: `frontend/src/assetRisk.ts`, `frontend/src/components/RiskHeatmap.tsx`, `frontend/src/pages/AssetRisk.tsx`, `frontend/src/styles.css`.
+- Evidence: Node 24.22.3 npm --prefix frontend run typecheck exited 0. React uses native table and semantic header elements, visible counts for the color cue, fixed group names, and cell focus labels. The source adapter accepts only the documented projection. This checkpoint builds the presentation with no HTTP or database change. Independent review remains open.
+- Next: Assess JR-134 in roadmap order.

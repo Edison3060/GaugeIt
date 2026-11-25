@@ -136,7 +136,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-130 | Exercise Risk grouping methodology failure/abuse | 13 | IN REVIEW | Verify unavailable scores and reject inconsistent evidence. See STEP-LOG. | 2026-11-25T02:16:27Z |
 | JR-131 | Survey Heatmap rendering and legend | 14 | DONE | Session 14 Survey asset heatmap and legend ownership. See STEP-LOG.md. | 2026-11-25T14:05:45Z |
 | JR-132 | Specify Heatmap rendering and legend behavior | 14 | IN REVIEW | Session 14 Specify accessible aggregate heatmap behavior. See STEP-LOG.md. | 2026-11-25T14:06:31Z |
-| JR-133 | Build Heatmap rendering and legend component | 14 | NOT STARTED | — | — |
+| JR-133 | Build Heatmap rendering and legend component | 14 | IN REVIEW | Session 14 Implement keyboard-readable heatmap component. See STEP-LOG.md. | 2026-11-25T14:07:14Z |
 | JR-134 | Demonstrate Heatmap rendering and legend expected output | 14 | NOT STARTED | — | — |
 | JR-135 | Exercise Heatmap rendering and legend failure/abuse | 14 | NOT STARTED | — | — |
 | JR-136 | Survey Asset privacy and drilldowns | 14 | NOT STARTED | — | — |
