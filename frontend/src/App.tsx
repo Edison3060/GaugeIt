@@ -5,6 +5,7 @@ import { AppShell } from './components/AppShell';
 import { Login } from './pages/Login';
 import { Imports } from './pages/Imports';
 import { Trends } from './pages/Trends';
+import { AssetRiskPage } from './pages/AssetRisk';
 
 type AuthState =
   | { kind: 'checking' | 'anonymous' | 'forbidden' | 'offline' }
@@ -72,6 +73,9 @@ export function App() {
     </section>)} />
     <Route path="/trends" element={protectedView(auth.kind === 'authenticated'
       ? <Trends key={auth.session.tenantId} tenantId={auth.session.tenantId} /> : null)} />
+    <Route path="/asset-risk" element={protectedView(auth.kind === 'authenticated' && auth.session.role === 'CISO'
+      ? <AssetRiskPage key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+      : <p role="alert">Asset risk preview requires CISO access.</p>)} />
     <Route path="/imports" element={protectedView(auth.kind === 'authenticated' && auth.session.role === 'CISO'
       ? <Imports key={auth.session.tenantId} tenantId={auth.session.tenantId} />
       : <p role="alert">Import review requires CISO access.</p>)} />

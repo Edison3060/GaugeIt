@@ -1254,3 +1254,10 @@ All ten assigned checkpoints are present through `2ba9a8fb013912ce2a36e7fc148e4b
 - Paths: `docs/metrics/ASSET-HEATMAP-PREVIEW.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
 - Evidence: Specified the tenant-bound, separately default-disabled read-only GET, CISO-only preview, no selector or per-asset drilldown, fixed allowlist and no-store. Documented decision DEC-2026-28 and INT-022. Reviewed OWASP access control guidance on 2026-11-25. Source and production disclosure, privacy, retention and independent authorization review remain unapproved.
 - Next: Assess JR-138 in roadmap order.
+
+### 2026-11-25T14:11:10Z · JR-138 · Wire guarded synthetic asset heatmap preview
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `47bd9f6944916c8d7a2d8a8755cd9453d1fbe37a`.
+- Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/service/AssetHeatmapPreview.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/web/AssetRiskController.java`, `backend/src/main/resources/fixtures/asset-heatmap-preview.json`, `frontend/src/App.tsx`, `frontend/src/components/AppShell.tsx`, `frontend/src/pages/AssetRisk.tsx`.
+- Evidence: Node 24.22.3 frontend typecheck and build exited 0, and 30/30 DOM tests passed. The route reuses TenantGuard and the existing no-store analytics budget filter. The adapter reduces one fixed input to a severity allowlist and clears all period metadata and rows when suppressed. The fixture adds two explicitly synthetic zero-assignment assets to Q1 to demonstrate denominators of three. No migrations, report writes or upstream calls. Local Maven reached compile after a proxy fix, then found only a JRE compiler runtime. Backend compilation and HTTP verification are tracked at the next checkpoints and CI. Production and independent review gates remain open.
+- Next: Assess JR-139 in roadmap order.
