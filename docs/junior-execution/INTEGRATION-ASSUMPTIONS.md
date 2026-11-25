@@ -207,3 +207,13 @@ PatchIt Phase 06 at `c748bacba` publishes total affected and eligible assets wit
 ## INT-021 · Open assignments and group methodology (provisional)
 
 The PatchIt draft at `c748bacba` has no per-asset group counts or dated EPSS. GaugeIt's synthetic fixture assumes mutually exclusive source partitions of open ticket–asset assignments at cutoff and exact eligible asset membership. Optional exposure and criticality classifications remain separate. One fixture-wide date applies to optional EPSS probabilities, with group maxima limited to supplied values. Signed counterpart evidence needs to establish assignment deduplication, severity taxonomy, group coverage, classification and EPSS semantics. Confirm group disclosure, retention and production role/tenant rules before use. See [contract](../metrics/ASSET-RISK-CONTRACT.md).
+
+## INT-022 · Aggregate heatmap preview (provisional)
+
+The PatchIt Phase 07 draft at bca37b14 emits overall counts and lacks signed asset
+group evidence. GaugeIt adds a bundled fixture with two known groups and three
+distinct eligible assets per group. Its six severity buckets count open
+ticket–asset assignments at cutoff. The CISO-only view accepts no filters or
+detail requests and withholds all data for a small group. Reconcile signed
+producer fields and methods, production access roles, disclosure and retention
+before activation. See [preview contract](../metrics/ASSET-HEATMAP-PREVIEW.md).

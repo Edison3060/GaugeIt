@@ -197,3 +197,13 @@ Use one bounded offline JSON version with exact asset population and opaque, ten
 ## DEC-2026-27 · Session 13 group method
 
 Use open critical ticket–asset assignments as the single rank input. Maintain separate partitions for severity, source business exposure and source criticality. Report optional dated EPSS with its coverage and no derived group probability. Weighted ranking would need approved coefficients and would mask missing evidence. Group methods, source categories, release privacy and any production EPSS use require owner and producer agreement. See INT-021.
+
+## DEC-2026-28 · Session 14 synthetic heatmap disclosure
+
+Use a separate default-disabled, CISO-only synthetic GET with a server-owned
+allowlist. Withhold the entire period if any nonempty group has fewer than three
+eligible assets. This avoids releasing a small group indirectly through the same
+response. A ranked or filterable view would expose more information and would
+need a reviewed disclosure policy. Keep asset and ticket drilldowns disabled.
+The synthetic threshold and roles are preview choices. Production permission,
+contributor thresholds, retention and repeat-query rules require approval.

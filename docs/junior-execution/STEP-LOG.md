@@ -1247,3 +1247,10 @@ All ten assigned checkpoints are present through `2ba9a8fb013912ce2a36e7fc148e4b
 - Paths: Session register, log and handoff.
 - Evidence: Verified the phase branch has no AssetRiskController or asset detail route. TenantGuard checks roles and revalidates database membership per protected read. Existing trend and tenant preview routes are default-disabled, and the AssetRiskService computes group counts offline. The source draft has no approved group publication or reidentification policy. GaugeIt owns authorization and aggregate projection. PatchIt owns the signed source fields. Owner/privacy/security reviews and browser evidence are release dependencies. No routes changed.
 - Next: Assess JR-137 in roadmap order.
+
+### 2026-11-25T14:09:07Z · JR-137 · Specify scoped synthetic aggregate access
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `f7c7c751c4b6d8adf35296ff1bd0639280a94067`.
+- Paths: `docs/metrics/ASSET-HEATMAP-PREVIEW.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
+- Evidence: Specified the tenant-bound, separately default-disabled read-only GET, CISO-only preview, no selector or per-asset drilldown, fixed allowlist and no-store. Documented decision DEC-2026-28 and INT-022. Reviewed OWASP access control guidance on 2026-11-25. Source and production disclosure, privacy, retention and independent authorization review remain unapproved.
+- Next: Assess JR-138 in roadmap order.

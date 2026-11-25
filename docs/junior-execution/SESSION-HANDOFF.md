@@ -9,8 +9,9 @@ Session 14 on `work/gaugeit-phase-07`, stacked on unmerged Phase 06. [Draft PR #
 | JR-133 | IN REVIEW | `6b75ef8feeb3d1102e56da2aed056f571932e0f4` |
 | JR-134 | IN REVIEW | `945fe7dadd2d1cb66d016a934cc3687e68eb4746` |
 | JR-135 | IN REVIEW | `0be61519be472aa6ba25c704aa82c6c8aefd5086` |
-| JR-136 | DONE | This commit |
+| JR-136 | DONE | `f7c7c751c4b6d8adf35296ff1bd0639280a94067` |
+| JR-137 | IN REVIEW | This commit |
 
-Verified the phase branch has no AssetRiskController or asset detail route. TenantGuard checks roles and revalidates database membership per protected read. Existing trend and tenant preview routes are default-disabled, and the AssetRiskService computes group counts offline. The source draft has no approved group publication or reidentification policy. GaugeIt owns authorization and aggregate projection. PatchIt owns the signed source fields. Owner/privacy/security reviews and browser evidence are release dependencies. No routes changed.
+Specified the tenant-bound, separately default-disabled read-only GET, CISO-only preview, no selector or per-asset drilldown, fixed allowlist and no-store. Documented decision DEC-2026-28 and INT-022. Reviewed OWASP access control guidance on 2026-11-25. Source and production disclosure, privacy, retention and independent authorization review remain unapproved.
 
-Resume JR-137 on the same branch. Signed producer evidence, privacy and production role approvals, and independent review remain open.
+Resume JR-138 on the same branch. Signed producer evidence, privacy and production role approvals, and independent review remain open.
