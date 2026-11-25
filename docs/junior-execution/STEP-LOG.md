@@ -1166,3 +1166,10 @@ Verified all ten checkpoints on `87055b7841c4e47683a3d26d0f20a1ef60d1dea9` and c
 - Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/AssetIdentityFixtureTest.java`. Register, log and handoff updated.
 - Evidence: Maven 3.9.12 Java 21 -Dtest=AssetIdentityFixtureTest test passed 4/4, exit 0. Reused alias returned DIFFERENT_ASSETS; absent alias and reused IP returned UNKNOWN_ALIAS. Wrong tenant was rejected before matching. Duplicate keys, ambiguous aliases, unsupported version, early cutoff, over-limit JSON, duplicate JSON keys and extra hostname failed with bounded errors. Snapshot lists still had four rows each. The offline review path has no write or rollback requirement. Independent acknowledgment is pending.
 - Next: Survey actual severity, trend and source method ownership in JR-126.
+
+### 2026-11-25T02:11:18Z · JR-126 · Survey asset risk grouping and method ownership
+
+- Status: NOT STARTED → IN PROGRESS → DONE. Builder Lead self-review. Parent `229dc2e0f9474005ef98deacf14da926ca659903`.
+- Paths: `docs/metrics/ASSET-RISK-SURVEY.md`. Register, log and handoff updated.
+- Evidence: Maven 3.9.12 Java 21 -Dtest=RiskFixtureTest test passed 4/4, exit 0, preserving distinct-ticket and finding severity behavior with explicit unscored evidence. Reviewed real PostureMetricsService, SeveritySummary, TrendComparisonService, PatchIt schema/export code and the approved suite boundaries. No method registry exists for per-asset grouping. Source and approval dependencies are listed.
+- Next: Specify the declared assignment unit, method and missing-evidence behavior in JR-127.
