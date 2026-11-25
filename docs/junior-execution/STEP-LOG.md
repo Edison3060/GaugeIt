@@ -1145,3 +1145,10 @@ Verified all ten checkpoints on `87055b7841c4e47683a3d26d0f20a1ef60d1dea9` and c
 - Paths: `docs/metrics/ASSET-RISK-CONTRACT.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`. Register, log and handoff updated.
 - Evidence: Node 24 contract assertions exited 0 for version, time boundaries, denominator and digest. The contract defines required fields, tenant binding, UTC, exact distinct population and mismatch/unknown outcomes. DEC-2026-26 and INT-020 record the synthetic choice. Signed producer shape, identity issuance and owner approval are pending.
 - Next: Build the isolated immutable Java adapter and identity model in JR-123.
+
+### 2026-11-25T02:07:53Z · JR-123 · Implement immutable identity review model and JSON adapter
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `37b43d6352a02b6e6d51810ceeadb4d863daea2b`.
+- Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/domain/AssetRiskAggregate.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/AssetRiskFixtureParser.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/service/AssetIdentityService.java`. Register, log and handoff updated.
+- Evidence: Java 21 jdk.compiler compiled the immutable domain and stable-key reconciliation service, exit 0. The fixture adapter reuses strict size, field, duplicate-key and tenant validation. No migration, HTTP route or snapshot write path is introduced. Complete adapter compilation and fixture execution proceed in the next checkpoints. Independent review is pending.
+- Next: Show a known-value positive two-period case in JR-124.
