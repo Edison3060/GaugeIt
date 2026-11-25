@@ -24,3 +24,17 @@ The same stable key in an authorized tenant reconciles across adjacent periods. 
 | 2026-04-01 to 2026-07-01 | 2026-07-02 00:00:00 | 4 | alias-000000000005 |
 
 Both aliases resolve to the same synthetic stable key. The immutable review model returns SAME_ASSET and retains the fixture revision and SHA-256. This table uses synthetic aliases and is local test evidence.
+
+## Group methodology (JR-127)
+
+| Input field | Type and meaning |
+|---|---|
+| openAssignments | Object containing total, critical, high, medium, low, info and unknown. Each is a required nonnegative integer at most 2147483647 per asset. Severity buckets partition the total. The unit is a ticket–asset assignment open at cutoff. An open ticket affecting multiple assets can contribute more than one assignment. |
+| businessExposure | CUSTOMER_FACING, INTERNAL_ONLY or null for unavailable. This is a source business classification. |
+| assetCriticality | HIGH, STANDARD or null for unavailable. This is a separate source classification. |
+| maxOpenFindingEpss | Nullable decimal string between 0 and 1, at most six fractional digits. If supplied, the asset must have an open assignment. The producer would own the finding selection and maximum for that asset. |
+| epssAsOfDateUtc | Snapshot-level UTC date or null. Required if any row supplies EPSS and absent otherwise. The date cannot be after the cutoff date. |
+
+The group method ID is `fixture-open-critical-assignment-count-v1`. For each nonempty group report the eligible count, count of distinct assets with open assignments, severity totals, business-exposure counts and criticality counts with unavailable counts. EPSS is a separate optional group maximum of reported asset maxima, along with its date and number of assets with reported values. It is unavailable when no member supplies evidence. FIRST defines EPSS for exploitation of a CVE in the next 30 days. A group maximum describes a reported input and carries no estimate of group exploitability. Reference checked 2026-11-25. https://www.first.org/epss/faq
+
+Rank groups by descending positive critical assignment counts. Equal counts share a competition rank. Group enum order resolves display order for ties. No rank is assigned to a zero count. No weighting, overall score, coverage percentage or risk/compliance claim is produced. The read model retains the UTC window, cutoff, revision, digest, counting unit, method and denominators, with group enums as the only group identifiers. The local reviewer must already have access to the selected tenant. This synthetic model makes no production disclosure decision.

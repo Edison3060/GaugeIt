@@ -203,3 +203,7 @@ The trend preview assumes its original UTC source cutoff is the evidence date an
 ## INT-020 · Asset identity preview (provisional)
 
 PatchIt Phase 06 at `c748bacba` publishes total affected and eligible assets with no key, alias or group fields. The GaugeIt-only `gaugeit.asset-risk.fixture.1` offline JSON uses a trusted local tenant UUID, a UTC reporting window and cutoff, a synthetic revision, opaque stable keys and period-local aliases, a single group per key and a complete distinct-asset denominator. This is an isolated immutable input adapter. PatchIt and GaugeIt owners need approved producer bytes and a signed version, namespace, key ownership/non-reuse, permitted aliases, eligible population, privacy and disclosure policy before activation. See [contract](../metrics/ASSET-RISK-CONTRACT.md).
+
+## INT-021 · Open assignments and group methodology (provisional)
+
+The PatchIt draft at `c748bacba` has no per-asset group counts or dated EPSS. GaugeIt's synthetic fixture assumes mutually exclusive source partitions of open ticket–asset assignments at cutoff and exact eligible asset membership. Optional exposure and criticality classifications remain separate. One fixture-wide date applies to optional EPSS probabilities, with group maxima limited to supplied values. Signed counterpart evidence needs to establish assignment deduplication, severity taxonomy, group coverage, classification and EPSS semantics. Confirm group disclosure, retention and production role/tenant rules before use. See [contract](../metrics/ASSET-RISK-CONTRACT.md).

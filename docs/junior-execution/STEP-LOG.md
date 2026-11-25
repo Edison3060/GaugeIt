@@ -1173,3 +1173,10 @@ Verified all ten checkpoints on `87055b7841c4e47683a3d26d0f20a1ef60d1dea9` and c
 - Paths: `docs/metrics/ASSET-RISK-SURVEY.md`. Register, log and handoff updated.
 - Evidence: Maven 3.9.12 Java 21 -Dtest=RiskFixtureTest test passed 4/4, exit 0, preserving distinct-ticket and finding severity behavior with explicit unscored evidence. Reviewed real PostureMetricsService, SeveritySummary, TrendComparisonService, PatchIt schema/export code and the approved suite boundaries. No method registry exists for per-asset grouping. Source and approval dependencies are listed.
 - Next: Specify the declared assignment unit, method and missing-evidence behavior in JR-127.
+
+### 2026-11-25T02:12:04Z · JR-127 · Specify transparent group concentration methodology
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `3680468db229b2ab6ab4429d318d21d2d747788b`.
+- Paths: `docs/metrics/ASSET-RISK-CONTRACT.md`, `docs/metrics/asset-risk-fixture-v1.schema.json`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`. Register, log and handoff updated.
+- Evidence: Python jsonschema 4.26.0 Draft202012Validator.check_schema exited 0. Documented open ticket–asset assignment units, required and nullable input, explicit cutoffs and grouping populations, and ranking only on critical counts. FIRST EPSS FAQ checked 2026-11-25 at https://www.first.org/epss/faq. Approved real source samples, categories, method and privacy policy remain open. See INT-021 and DEC-2026-27.
+- Next: Implement separate server-side group measures and add method metadata in JR-128.

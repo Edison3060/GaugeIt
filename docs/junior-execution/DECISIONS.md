@@ -193,3 +193,7 @@ Use one server UTC instant and the latest observed calendar bucket for the autho
 ## DEC-2026-26 · Session 13 synthetic identity
 
 Use one bounded offline JSON version with exact asset population and opaque, tenant-scoped synthetic keys. Bind each alias to the period that declared it and compare only stable keys. Avoid cross-period alias carry-forward, which could join unrelated assets when an alias is reused. Publish no identity data through HTTP or exports in this session. The real PatchIt namespace, authorized aliases and counting policy require producer and reporting/security/privacy approval. See INT-020.
+
+## DEC-2026-27 · Session 13 group method
+
+Use open critical ticket–asset assignments as the single rank input. Maintain separate partitions for severity, source business exposure and source criticality. Report optional dated EPSS with its coverage and no derived group probability. Weighted ranking would need approved coefficients and would mask missing evidence. Group methods, source categories, release privacy and any production EPSS use require owner and producer agreement. See INT-021.
