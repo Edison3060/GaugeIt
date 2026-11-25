@@ -1187,3 +1187,10 @@ Verified all ten checkpoints on `87055b7841c4e47683a3d26d0f20a1ef60d1dea9` and c
 - Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/domain/AssetRiskAggregate.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/AssetRiskFixtureParser.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/service/AssetRiskService.java`, `backend/src/test/resources/fixtures/asset-risk-q1.json`, `backend/src/test/resources/fixtures/asset-risk-q2.json`. Register, log and handoff updated.
 - Evidence: Maven 3.9.12 Java 21 -Dtest=AssetIdentityFixtureTest,RiskFixtureTest test passed 8/8, exit 0. Both revised fixtures also passed Draft 2020-12 validation. The read-only service checks tenant context, ranks by open critical assignments, and returns separate classification counts and optional dated EPSS. No DB migration or release route is introduced. Phase 07 draft PR #6 provides CI and independent review remains pending.
 - Next: Verify the two known group ranks and serialized evidence in JR-129.
+
+### 2026-11-25T02:15:00Z · JR-129 · Demonstrate exact group ranks and aggregate JSON
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `9b47b33aaa3d326cd4fc343e9c6c02863df1e8d8`.
+- Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/AssetRiskFixtureTest.java`, `docs/metrics/ASSET-RISK-CONTRACT.md`. Register, log and handoff updated.
+- Evidence: Maven 3.9.12 Java 21 -Dtest=AssetRiskFixtureTest test passed 2/2, exit 0. Q1 EDGE then INTERNAL had 3 and 1 critical assignments, Q2 INTERNAL then EDGE had 5 and 2. Each group had 2 eligible assets, tenant total 4. The group JSON retained UTC cutoff, revision, digest and method, with no aliases, stable keys or tenant ID. The evidence table records exact fixture digests. This is serialized offline output, with independent review and real producer evidence still pending.
+- Next: Test missing evidence and malformed risk inputs, then run full regressions for JR-130.

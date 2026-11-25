@@ -38,3 +38,16 @@ Both aliases resolve to the same synthetic stable key. The immutable review mode
 The group method ID is `fixture-open-critical-assignment-count-v1`. For each nonempty group report the eligible count, count of distinct assets with open assignments, severity totals, business-exposure counts and criticality counts with unavailable counts. EPSS is a separate optional group maximum of reported asset maxima, along with its date and number of assets with reported values. It is unavailable when no member supplies evidence. FIRST defines EPSS for exploitation of a CVE in the next 30 days. A group maximum describes a reported input and carries no estimate of group exploitability. Reference checked 2026-11-25. https://www.first.org/epss/faq
 
 Rank groups by descending positive critical assignment counts. Equal counts share a competition rank. Group enum order resolves display order for ties. No rank is assigned to a zero count. No weighting, overall score, coverage percentage or risk/compliance claim is produced. The read model retains the UTC window, cutoff, revision, digest, counting unit, method and denominators, with group enums as the only group identifiers. The local reviewer must already have access to the selected tenant. This synthetic model makes no production disclosure decision.
+
+### Group output example (JR-129)
+
+| Fixture | Source cutoff (UTC) | Group | Eligible assets | Assets with open assignments | Open assignments | Critical assignments | Critical rank |
+|---|---|---|---:|---:|---:|---:|---:|
+| Q1 | 2026-04-02 00:00:00 | EDGE | 2 | 2 | 6 | 3 | 1 |
+| Q1 | 2026-04-02 00:00:00 | INTERNAL | 2 | 1 | 3 | 1 | 2 |
+| Q2 | 2026-07-02 00:00:00 | INTERNAL | 2 | 2 | 6 | 5 | 1 |
+| Q2 | 2026-07-02 00:00:00 | EDGE | 2 | 2 | 3 | 2 | 2 |
+
+Both fixtures report four distinct eligible assets. The method is `fixture-open-critical-assignment-count-v1`. For Q1 EDGE, the exposure counts are one customer-facing and one unavailable. The criticality counts are one high and one unavailable. The EPSS maximum is 0.3700 from one reported asset on 2026-04-02. Q1 INTERNAL has no EPSS evidence. Q2 INTERNAL reports a maximum of 0.4400 from two assets on 2026-07-02. Tests compare the read model with these values and verify its JSON shape and absence of alias and stable-key fields.
+
+Fixture SHA-256 Q1 `884b6146b9bc41dffb5eb595e355d2cc6250f509cca8dd98c63a63d9a9562927`, Q2 `94549a10ccccbf1c8968786110a0c07f5230634db4fddaefb68d6812d2f7ed28`.
