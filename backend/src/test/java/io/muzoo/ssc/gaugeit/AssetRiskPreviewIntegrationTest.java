@@ -1,5 +1,7 @@
 package io.muzoo.ssc.gaugeit;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
@@ -60,6 +62,34 @@ class AssetRiskPreviewIntegrationTest {
             .andExpect(jsonPath("$.groups[1].eligibleAssets").value(3))
             .andExpect(jsonPath("$.groups[1].assignments.critical").value(1))
             .andExpect(jsonPath("$.groups[1].assignments.high").value(2));
+    }
+
+    @Test
+    void deniesUnauthorizedOrRevokedReadersWithoutChangingSnapshotState() throws Exception {
+        Integer snapshotsBefore = jdbc.queryForObject("SELECT count(*) FROM imported_snapshots", Integer.class);
+        var reviewer = signIn(TENANT, "REVIEWER");
+        var otherTenant = UUID.randomUUID();
+        var outsider = signIn(otherTenant, "CISO");
+        var ciso = signIn(TENANT, "CISO");
+
+        mvc.perform(get(PATH)).andExpect(status().isUnauthorized());
+        mvc.perform(get(PATH).session(reviewer.session())).andExpect(status().isForbidden());
+        mvc.perform(get(PATH).session(outsider.session())).andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/tenants/" + otherTenant + "/asset-risk").session(outsider.session()))
+            .andExpect(status().isForbidden());
+        mvc.perform(get(PATH).session(ciso.session()).param("detail", "unused"))
+            .andExpect(status().isBadRequest());
+        mvc.perform(get(PATH + "/detail").session(ciso.session())).andExpect(status().isNotFound());
+
+        var body = mvc.perform(get(PATH).session(ciso.session())).andExpect(status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        for (String field : new String[] { "tenantId", "stableKey", "selectedAlias", "assetName",
+                "ticketId", "criticalRank", "businessExposure", "epss" }) {
+            assertFalse(body.contains("\"" + field + "\""), field);
+        }
+        jdbc.update("DELETE FROM tenant_memberships WHERE username = ?", ciso.username());
+        mvc.perform(get(PATH).session(ciso.session())).andExpect(status().isForbidden());
+        assertEquals(snapshotsBefore, jdbc.queryForObject("SELECT count(*) FROM imported_snapshots", Integer.class));
     }
 
     private record Member(String username, MockHttpSession session) {}

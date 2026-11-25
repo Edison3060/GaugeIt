@@ -113,7 +113,7 @@ class SessionAuthenticationIntegrationTest {
 
     @Test @Transactional
     void previewIsDisabledByDefaultEvenForValidMember() throws Exception {
-        UUID tenant = UUID.randomUUID();
+        UUID tenant = UUID.fromString("00000000-0000-4000-8000-000000000001");
         String username = member(tenant, "CISO", true);
         var loggedIn = mvc.perform(post("/login").with(csrf())
             .param("username", username).param("password", "local-synthetic-password"))
@@ -123,6 +123,8 @@ class SessionAuthenticationIntegrationTest {
         mvc.perform(get("/api/v1/tenants/" + tenant + "/snapshots").session(session))
             .andExpect(status().isForbidden());
         mvc.perform(get("/api/v1/tenants/" + tenant + "/mappings").session(session))
+            .andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/tenants/" + tenant + "/asset-risk").session(session))
             .andExpect(status().isForbidden());
     }
 }
