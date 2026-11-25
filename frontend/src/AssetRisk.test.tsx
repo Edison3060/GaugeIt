@@ -47,3 +47,30 @@ test('reads known counts, denominator, period and legend with keyboard and table
   expect(document.activeElement?.getAttribute('aria-label')).toBe('Edge, High, 1 open assignments, 3 eligible assets');
   expect(screen.getByText(/unshaded cells contain zero/i)).toBeTruthy();
 });
+
+test('renders withheld evidence as a status without an aggregate, timing or legend', () => {
+  const { methodId, populationMethod } = observed();
+  const view = parseAssetRisk({ status: 'WITHHELD', period: null, groups: [], methodId, populationMethod });
+  if (!view) throw new Error('Withheld status failed validation');
+  render(<AssetRisk view={view} />);
+  expect(screen.getByRole('status').textContent).toMatch(/minimum cohort rule/);
+  expect(screen.queryByRole('table')).toBeNull();
+  expect(screen.queryByText(/source cutoff/i)).toBeNull();
+});
+
+test('fails closed on incomplete populations, tiny groups or an invalid cutoff', () => {
+  const value = observed();
+  const [edge] = value.groups;
+  const invalid = [
+    { ...value, groups: [{ ...edge, eligibleAssets: undefined }] },
+    { ...value, groups: [{ ...edge, eligibleAssets: 2 }] },
+    { ...value, groups: [{ ...edge, assignments: { ...edge.assignments, low: -1 } }] },
+    { ...value, groups: [{ ...edge, alias: 'unapproved' }] },
+    { ...value, groups: [edge, edge] },
+    { ...value, period: { ...value.period, cutoffUtc: value.period.startUtc } },
+    { ...value, status: 'WITHHELD' },
+  ];
+  for (const sample of invalid) expect(parseAssetRisk(sample)).toBeNull();
+  expect(value.groups[0]).toBe(edge);
+  expect(edge.eligibleAssets).toBe(3);
+});

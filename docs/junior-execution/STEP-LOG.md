@@ -1233,3 +1233,10 @@ All ten assigned checkpoints are present through `2ba9a8fb013912ce2a36e7fc148e4b
 - Paths: `frontend/src/AssetRisk.test.tsx`.
 - Evidence: Node 24.22.3 Vitest DOM command npm --prefix frontend test -- src/AssetRisk.test.tsx passed 1/1, exit 0. The hand-calculated fixture expected Edge 3 critical and 0 low, Internal 2 high, with 3 eligible assets per group. Text and accessible names matched, including UTC period and 2026-04-02 source cutoff. Tab moved through the first two severity cells in row order. Browser and independent screen-reader review are phase evidence still to be gathered.
 - Next: Assess JR-135 in roadmap order.
+
+### 2026-11-25T14:08:07Z · JR-135 · Verify missing evidence and cohort suppression states
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `945fe7dadd2d1cb66d016a934cc3687e68eb4746`.
+- Paths: `frontend/src/AssetRisk.test.tsx`.
+- Evidence: Node 24.22.3 Vitest DOM command npm --prefix frontend test -- src/AssetRisk.test.tsx passed 3/3, exit 0. Seven invalid response variants were rejected, including missing or tiny denominators, invalid counts or cutoff, an extra alias field, duplicated rows, and a withheld response containing details. A valid withheld status displayed only the explanatory status text. The presentation did not mutate the input. Revert this preview checkpoint or leave the feature disabled to roll back. Independent accessibility and disclosure review remains open.
+- Next: Assess JR-136 in roadmap order.
