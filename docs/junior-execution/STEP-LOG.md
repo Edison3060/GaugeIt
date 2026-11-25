@@ -1138,3 +1138,10 @@ Verified all ten checkpoints on `87055b7841c4e47683a3d26d0f20a1ef60d1dea9` and c
 - Paths: `docs/metrics/ASSET-RISK-SURVEY.md`. Register, log and handoff updated.
 - Evidence: Node 24 assertion on patchit-provisional-valid.json exited 0. Expected and observed 3 affected of 10 eligible and no asset rows. Reviewed the actual PatchIt exporter/schema at c748bacba and the GaugeIt parser, repository and existing fixture adapter. Inventory documents owners, missing evidence and approvals.
 - Next: Specify the strictly synthetic tenant-scoped identity fixture in JR-122.
+
+### 2026-11-25T02:06:40Z · JR-122 · Specify stable identity and period-local aliases
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `28f28f34bec7f5d74914a3b36037c29230b3bf83`.
+- Paths: `docs/metrics/ASSET-RISK-CONTRACT.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`. Register, log and handoff updated.
+- Evidence: Node 24 contract assertions exited 0 for version, time boundaries, denominator and digest. The contract defines required fields, tenant binding, UTC, exact distinct population and mismatch/unknown outcomes. DEC-2026-26 and INT-020 record the synthetic choice. Signed producer shape, identity issuance and owner approval are pending.
+- Next: Build the isolated immutable Java adapter and identity model in JR-123.

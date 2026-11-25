@@ -189,3 +189,7 @@ Choose a V2 offline synthetic aggregate alongside V0/V1. Compute from signed-off
 ### DEC-2026-25 · 2026-11-24 · JR-117–JR-120 · Measure source age independently from import time
 
 Use one server UTC instant and the latest observed calendar bucket for the authorized trend selection. Label stale at 90 elapsed days as a fixed synthetic preview threshold. Display the cutoff and separate import time. Preserve historical observations and show an unavailable assessment for incomplete or logically reversed timing evidence. A policy tied to the approved source cadence and reporting purposes requires owner acceptance.
+
+## DEC-2026-26 · Session 13 synthetic identity
+
+Use one bounded offline JSON version with exact asset population and opaque, tenant-scoped synthetic keys. Bind each alias to the period that declared it and compare only stable keys. Avoid cross-period alias carry-forward, which could join unrelated assets when an alias is reused. Publish no identity data through HTTP or exports in this session. The real PatchIt namespace, authorized aliases and counting policy require producer and reporting/security/privacy approval. See INT-020.

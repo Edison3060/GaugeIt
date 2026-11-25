@@ -125,7 +125,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-119 | Demonstrate Freshness and trend warnings expected output | 12 | IN REVIEW | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:16:50Z |
 | JR-120 | Exercise Freshness and trend warnings failure/abuse | 12 | IN REVIEW | Session 12 evidence in STEP-LOG and SESSION-HANDOFF. | 2026-11-24T14:18:37Z |
 | JR-121 | Survey Stable aggregate asset identity | 13 | DONE | Survey stable aggregate asset identity. See STEP-LOG. | 2026-11-25T02:06:05Z |
-| JR-122 | Specify Stable aggregate asset identity behavior | 13 | NOT STARTED | — | — |
+| JR-122 | Specify Stable aggregate asset identity behavior | 13 | IN REVIEW | Specify stable identity and period-local aliases. See STEP-LOG. | 2026-11-25T02:06:40Z |
 | JR-123 | Build Stable aggregate asset identity component | 13 | NOT STARTED | — | — |
 | JR-124 | Demonstrate Stable aggregate asset identity expected output | 13 | NOT STARTED | — | — |
 | JR-125 | Exercise Stable aggregate asset identity failure/abuse | 13 | NOT STARTED | — | — |

@@ -199,3 +199,7 @@ V2 assumes whole elapsed seconds, measured from synthetic import or triage to in
 ### INT-019 · 2026-11-24 · JR-117–JR-120 · Source freshness
 
 The trend preview assumes its original UTC source cutoff is the evidence date and the database timestamp is receipt time. The selected view determines the latest observed period. Use synthetic 90-day age only and preserve explicit no-observation and invalid-time states. PatchIt draft c7360138 reports a source cutoff only. Owners still must reconcile producer cutoff semantics, cadence, trusted clock, freshness limits and verification using genuine signed delivery. See the trend contract and JR logs.
+
+## INT-020 · Asset identity preview (provisional)
+
+PatchIt Phase 06 at `c748bacba` publishes total affected and eligible assets with no key, alias or group fields. The GaugeIt-only `gaugeit.asset-risk.fixture.1` offline JSON uses a trusted local tenant UUID, a UTC reporting window and cutoff, a synthetic revision, opaque stable keys and period-local aliases, a single group per key and a complete distinct-asset denominator. This is an isolated immutable input adapter. PatchIt and GaugeIt owners need approved producer bytes and a signed version, namespace, key ownership/non-reuse, permitted aliases, eligible population, privacy and disclosure policy before activation. See [contract](../metrics/ASSET-RISK-CONTRACT.md).
