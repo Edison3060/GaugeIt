@@ -134,7 +134,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-128 | Build Risk grouping methodology component | 13 | IN REVIEW | Implement server-side group measures and ranking. See STEP-LOG. | 2026-11-25T02:13:51Z |
 | JR-129 | Demonstrate Risk grouping methodology expected output | 13 | IN REVIEW | Demonstrate exact group ranks and aggregate JSON. See STEP-LOG. | 2026-11-25T02:15:00Z |
 | JR-130 | Exercise Risk grouping methodology failure/abuse | 13 | IN REVIEW | Verify unavailable scores and reject inconsistent evidence. See STEP-LOG. | 2026-11-25T02:16:27Z |
-| JR-131 | Survey Heatmap rendering and legend | 14 | NOT STARTED | — | — |
+| JR-131 | Survey Heatmap rendering and legend | 14 | DONE | Session 14 Survey asset heatmap and legend ownership. See STEP-LOG.md. | 2026-11-25T14:05:45Z |
 | JR-132 | Specify Heatmap rendering and legend behavior | 14 | NOT STARTED | — | — |
 | JR-133 | Build Heatmap rendering and legend component | 14 | NOT STARTED | — | — |
 | JR-134 | Demonstrate Heatmap rendering and legend expected output | 14 | NOT STARTED | — | — |
