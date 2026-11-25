@@ -128,7 +128,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-122 | Specify Stable aggregate asset identity behavior | 13 | IN REVIEW | Specify stable identity and period-local aliases. See STEP-LOG. | 2026-11-25T02:06:40Z |
 | JR-123 | Build Stable aggregate asset identity component | 13 | IN REVIEW | Implement immutable identity review model and JSON adapter. See STEP-LOG. | 2026-11-25T02:07:53Z |
 | JR-124 | Demonstrate Stable aggregate asset identity expected output | 13 | IN REVIEW | Demonstrate a stable key across adjacent quarters. See STEP-LOG. | 2026-11-25T02:09:51Z |
-| JR-125 | Exercise Stable aggregate asset identity failure/abuse | 13 | NOT STARTED | — | — |
+| JR-125 | Exercise Stable aggregate asset identity failure/abuse | 13 | IN REVIEW | Reject false identity joins and invalid fixture evidence. See STEP-LOG. | 2026-11-25T02:10:53Z |
 | JR-126 | Survey Risk grouping methodology | 13 | NOT STARTED | — | — |
 | JR-127 | Specify Risk grouping methodology behavior | 13 | NOT STARTED | — | — |
 | JR-128 | Build Risk grouping methodology component | 13 | NOT STARTED | — | — |

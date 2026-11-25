@@ -1159,3 +1159,10 @@ Verified all ten checkpoints on `87055b7841c4e47683a3d26d0f20a1ef60d1dea9` and c
 - Paths: `docs/metrics/ASSET-RISK-CONTRACT.md`, `backend/src/test/resources/fixtures/asset-risk-q1.json`, `backend/src/test/resources/fixtures/asset-risk-q2.json`, `backend/src/test/java/io/muzoo/ssc/gaugeit/AssetIdentityFixtureTest.java`. Register, log and handoff updated.
 - Evidence: Java 21 and JUnit console executed AssetIdentityFixtureTest: 1/1 passed, exit 0. Both periods returned 4 eligible assets and UTC cutoffs 2026-04-02 and 2026-07-02. Different selected aliases matched the same stable key, the digest matched exact Q1 bytes and the row list rejected mutation. Initial Maven attempt hit a stale runtime proxy; direct Java/JUnit succeeded. The contract table records the values. Producer and independent review remain pending.
 - Next: Verify unknown/reused aliases, tenant isolation and invalid inputs in JR-125.
+
+### 2026-11-25T02:10:53Z · JR-125 · Reject false identity joins and invalid fixture evidence
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `5c68b5fc2af9cb5eecfe6981ec8ef44241ced468`.
+- Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/AssetIdentityFixtureTest.java`. Register, log and handoff updated.
+- Evidence: Maven 3.9.12 Java 21 -Dtest=AssetIdentityFixtureTest test passed 4/4, exit 0. Reused alias returned DIFFERENT_ASSETS; absent alias and reused IP returned UNKNOWN_ALIAS. Wrong tenant was rejected before matching. Duplicate keys, ambiguous aliases, unsupported version, early cutoff, over-limit JSON, duplicate JSON keys and extra hostname failed with bounded errors. Snapshot lists still had four rows each. The offline review path has no write or rollback requirement. Independent acknowledgment is pending.
+- Next: Survey actual severity, trend and source method ownership in JR-126.
