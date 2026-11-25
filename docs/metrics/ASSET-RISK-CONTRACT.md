@@ -15,3 +15,12 @@ GaugeIt owns the read model. PatchIt owns the eventual offline export and must a
 | Provenance | The immutable review object retains the declared revision and exact parsed-byte SHA-256. |
 
 The same stable key in an authorized tenant reconciles across adjacent periods. Within a period a declared alias resolves to its stable key. Comparing two aliases that resolve to different keys returns a mismatch even when their strings match. An alias absent from either period returns an explicit unknown result. Historical aliases, hostnames and IP addresses cannot establish identity. Reject duplicate keys, ambiguous aliases, unsupported versions, wrong tenants, bad dates and population mismatches. Stable-key matches assume producer keys are non-recycled. Track production namespace and issuance approval separately. Asset keys and aliases are internal only.
+
+### Identity example (JR-124)
+
+| Window (UTC, end exclusive) | Cutoff (UTC) | Eligible assets | Selected alias |
+|---|---|---:|---|
+| 2026-01-01 to 2026-04-01 | 2026-04-02 00:00:00 | 4 | alias-000000000001 |
+| 2026-04-01 to 2026-07-01 | 2026-07-02 00:00:00 | 4 | alias-000000000005 |
+
+Both aliases resolve to the same synthetic stable key. The immutable review model returns SAME_ASSET and retains the fixture revision and SHA-256. This table uses synthetic aliases and is local test evidence.

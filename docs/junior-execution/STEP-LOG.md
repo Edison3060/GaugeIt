@@ -1152,3 +1152,10 @@ Verified all ten checkpoints on `87055b7841c4e47683a3d26d0f20a1ef60d1dea9` and c
 - Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/domain/AssetRiskAggregate.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/ingest/AssetRiskFixtureParser.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/service/AssetIdentityService.java`. Register, log and handoff updated.
 - Evidence: Java 21 jdk.compiler compiled the immutable domain and stable-key reconciliation service, exit 0. The fixture adapter reuses strict size, field, duplicate-key and tenant validation. No migration, HTTP route or snapshot write path is introduced. Complete adapter compilation and fixture execution proceed in the next checkpoints. Independent review is pending.
 - Next: Show a known-value positive two-period case in JR-124.
+
+### 2026-11-25T02:09:51Z · JR-124 · Demonstrate a stable key across adjacent quarters
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `907ff99e1984d7c73e628fed4d92302998bb608e`.
+- Paths: `docs/metrics/ASSET-RISK-CONTRACT.md`, `backend/src/test/resources/fixtures/asset-risk-q1.json`, `backend/src/test/resources/fixtures/asset-risk-q2.json`, `backend/src/test/java/io/muzoo/ssc/gaugeit/AssetIdentityFixtureTest.java`. Register, log and handoff updated.
+- Evidence: Java 21 and JUnit console executed AssetIdentityFixtureTest: 1/1 passed, exit 0. Both periods returned 4 eligible assets and UTC cutoffs 2026-04-02 and 2026-07-02. Different selected aliases matched the same stable key, the digest matched exact Q1 bytes and the row list rejected mutation. Initial Maven attempt hit a stale runtime proxy; direct Java/JUnit succeeded. The contract table records the values. Producer and independent review remain pending.
+- Next: Verify unknown/reused aliases, tenant isolation and invalid inputs in JR-125.

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "gaugeit.asset-risk.fixture.1",
+  "synthetic": true,
+  "tenantId": "00000000-0000-4000-8000-000000000001",
+  "periodStartUtc": "2026-04-01T00:00:00Z",
+  "periodEndUtc": "2026-07-01T00:00:00Z",
+  "sourceCutoffUtc": "2026-07-02T00:00:00Z",
+  "producerRevision": "rev-000000000002",
+  "populationMethod": "fixture-complete-distinct-assets-v1",
+  "eligibleAssetCount": 4,
+  "assets": [
+    {
+      "stableKey": "asset-000000000001",
+      "selectedAlias": "alias-000000000005",
+      "group": "EDGE"
+    },
+    {
+      "stableKey": "asset-000000000002",
+      "selectedAlias": "alias-000000000006",
+      "group": "EDGE"
+    },
+    {
+      "stableKey": "asset-000000000003",
+      "selectedAlias": "alias-000000000001",
+      "group": "INTERNAL"
+    },
+    {
+      "stableKey": "asset-000000000004",
+      "selectedAlias": "alias-000000000004",
+      "group": "INTERNAL"
+    }
+  ]
+}
