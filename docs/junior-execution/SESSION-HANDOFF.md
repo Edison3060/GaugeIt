@@ -4,9 +4,9 @@ Session 14 on `work/gaugeit-phase-07`, stacked on unmerged Phase 06. [Draft PR #
 
 | Step | Status | Checkpoint |
 |---|---|---|
+| JR-131 | DONE | `918ba28854a9b4398a95efdc1343c4370e04f816` |
+| JR-132 | IN REVIEW | This commit |
 
-| JR-131 | DONE | This commit |
+Documented statuses, nullability, UTC bounds, distinct-asset denominator, severity units, fixed group codes, and suppression. The hand-checked PatchIt draft has prototype aggregate fields without an authorized group sample. W3C guidance supports table headers, captions and text alongside color. The fixed fixture and small-cohort threshold are provisional choices pending owner, producer and accessibility review.
 
-Verified pinned Phase 07 source and Git tree `3d83c8b3`. The proposed page and component were absent. The React App/AppShell own routing and the existing Trends page presents accessible tables. The fixture parser and AssetRiskService own group counts. Q1 documentation lists EDGE 3 and INTERNAL 1 open critical assignments from two eligible assets each. The PatchIt draft at `bca37b14` has an overall denominator and severity counts without group assignments or signed provenance. GaugeIt owns the view. Producer count definitions, group disclosure, roles and independent accessibility review remain open. Read W3C Use of Color and Tables on 2026-11-25. Inventory reviewed against the source and fixture. No runtime behavior changed.
-
-Resume JR-132 on the same branch. Signed producer evidence, privacy and production role approvals, and independent review remain open.
+Resume JR-133 on the same branch. Signed producer evidence, privacy and production role approvals, and independent review remain open.
