@@ -55,3 +55,14 @@ have explicit outcomes. Asset and ticket disclosure requires a separately
 approved tenant policy, with review of repeated-query and differential
 disclosure. See [OWASP access control guidance](https://devguide.owasp.org/en/04-design/02-web-app-checklist/07-access-controls/),
 accessed 2026-11-25.
+
+## Known synthetic output
+
+Window 2026-01-01 00:00 UTC through 2026-04-01 00:00 UTC, end exclusive.
+Source cutoff 2026-04-02 00:00 UTC. Fixture SHA-256
+`9f15f0ada8a207a047c18e8b3a7741152ceb2e12e9dacc65bdf780e66b609394`.
+
+| Group | Eligible assets | Critical | High | Medium | Low | Informational | Unknown severity |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Edge | 3 | 3 | 1 | 1 | 0 | 0 | 1 |
+| Internal | 3 | 1 | 2 | 0 | 0 | 0 | 0 |

@@ -142,7 +142,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-136 | Survey Asset privacy and drilldowns | 14 | DONE | Session 14 Survey tenant boundary and aggregate disclosure ownership. See STEP-LOG.md. | 2026-11-25T14:08:38Z |
 | JR-137 | Specify Asset privacy and drilldowns behavior | 14 | IN REVIEW | Session 14 Specify scoped synthetic aggregate access. See STEP-LOG.md. | 2026-11-25T14:09:07Z |
 | JR-138 | Build Asset privacy and drilldowns component | 14 | IN REVIEW | Session 14 Wire guarded synthetic asset heatmap preview. See STEP-LOG.md. | 2026-11-25T14:11:10Z |
-| JR-139 | Demonstrate Asset privacy and drilldowns expected output | 14 | NOT STARTED | — | — |
+| JR-139 | Demonstrate Asset privacy and drilldowns expected output | 14 | IN REVIEW | Session 14 Pin the known aggregate HTTP and browser evidence. See STEP-LOG.md. | 2026-11-25T14:14:20Z |
 | JR-140 | Exercise Asset privacy and drilldowns failure/abuse | 14 | NOT STARTED | — | — |
 | JR-141 | Survey Framework/version registry | 15 | NOT STARTED | — | — |
 | JR-142 | Specify Framework/version registry behavior | 15 | NOT STARTED | — | — |
