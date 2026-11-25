@@ -4,8 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import io.muzoo.ssc.gaugeit.domain.AssetRiskAggregate.Snapshot;
 import io.muzoo.ssc.gaugeit.domain.AssetRiskAggregate.Group;
 import io.muzoo.ssc.gaugeit.domain.AssetRiskAggregate.OpenAssignments;
 import io.muzoo.ssc.gaugeit.ingest.AssetRiskFixtureParser;
@@ -19,11 +21,14 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.Consumer;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 class AssetRiskFixtureTest {
     private static final UUID TENANT = UUID.fromString("00000000-0000-4000-8000-000000000001");
+    private final JsonMapper mapper = JsonMapper.builder().build();
     private final AssetRiskService service = new AssetRiskService();
 
     @Test
@@ -70,7 +75,6 @@ class AssetRiskFixtureTest {
     @Test
     void serializesOnlyGroupedMeasuresAndProvenance() throws IOException {
         var input = AssetRiskFixtureParser.read(bytes(1), TENANT);
-        var mapper = JsonMapper.builder().build();
         String json = mapper.writeValueAsString(service.summarize(TENANT, input));
         var output = mapper.readTree(json);
         assertEquals(input.fixtureSha256(), output.get("fixtureSha256").asString());
@@ -87,6 +91,87 @@ class AssetRiskFixtureTest {
         assertFalse(json.contains("asset-000"));
         assertFalse(json.contains("alias-000"));
         assertNull(output.get("tenantId"));
+    }
+
+    @Test
+    void missingClassificationAndEpssNeverFabricateScoresOrChangeRanks() throws IOException {
+        var fixture = (ObjectNode) mapper.readTree(bytes(2));
+        for (var asset : fixture.get("assets")) {
+            ((ObjectNode) asset).putNull("assetCriticality").putNull("maxOpenFindingEpss").putNull("businessExposure");
+        }
+        fixture.putNull("epssAsOfDateUtc");
+        var snapshot = read(fixture);
+        var report = service.summarize(TENANT, snapshot);
+
+        assertEquals(List.of(1, 2), report.groups().stream().map(group -> group.criticalRank()).toList());
+        for (var group : report.groups()) {
+            assertEquals(new ExposureCounts(0, 0, 2), group.measures().businessExposure());
+            assertEquals(new CriticalityCounts(0, 0, 2), group.measures().assetCriticality());
+            assertEquals(new EpssEvidence(0, null, null), group.measures().epss());
+        }
+        String json = mapper.writeValueAsString(report);
+        assertFalse(json.contains("riskScore"));
+        assertFalse(json.contains("certified"));
+        assertEquals(4, snapshot.assets().size());
+        assertEquals("TENANT_MISMATCH", assertThrows(IllegalArgumentException.class,
+            () -> service.summarize(UUID.randomUUID(), snapshot)).getMessage());
+    }
+
+    @Test
+    void tiesHaveEqualRanksAndZeroCriticalCountsRemainUnranked() throws IOException {
+        var fixture = (ObjectNode) mapper.readTree(bytes(1));
+        counts(fixture, 2).put("critical", 3).put("high", 0);
+        var tied = service.summarize(TENANT, read(fixture));
+        assertEquals(List.of(Group.EDGE, Group.INTERNAL), tied.groups().stream()
+            .map(group -> group.measures().group()).toList());
+        assertEquals(List.of(1, 1), tied.groups().stream().map(group -> group.criticalRank()).toList());
+
+        for (int i = 0; i < fixture.get("assets").size(); i++) {
+            var counts = counts(fixture, i);
+            counts.put("unknown", counts.get("unknown").longValue() + counts.get("critical").longValue());
+            counts.put("critical", 0);
+        }
+        var zero = service.summarize(TENANT, read(fixture));
+        assertEquals(2, zero.groups().size());
+        assertTrue(zero.groups().stream().allMatch(group -> group.criticalRank() == null));
+        fixture.put("eligibleAssetCount", 0).putNull("epssAsOfDateUtc").putArray("assets");
+        var empty = service.summarize(TENANT, read(fixture));
+        assertEquals(0, empty.eligibleAssets());
+        assertTrue(empty.groups().isEmpty());
+    }
+
+    @Test
+    void rejectsUnsupportedScoringAndInconsistentSourceEvidence() throws IOException {
+        reject("INVALID_SEVERITY_PARTITION", root -> counts(root, 0).put("critical", 4));
+        reject("INVALID_COUNT", root -> counts(root, 0).put("critical", -1));
+        reject("INVALID_ASSIGNMENT_COUNT", root -> counts(root, 0).put("total", 2_147_483_648L));
+        reject("INVALID_BUSINESS_EXPOSURE", root -> asset(root, 0).put("businessExposure", "LOW"));
+        reject("INVALID_ASSET_CRITICALITY", root -> asset(root, 0).put("assetCriticality", "UNVERIFIED"));
+        reject("INVALID_EPSS_EVIDENCE", root -> asset(root, 0).put("maxOpenFindingEpss", "1.000001"));
+        reject("INVALID_EPSS_EVIDENCE", root -> asset(root, 3).put("maxOpenFindingEpss", "0.1"));
+        reject("INVALID_EPSS_DATE", root -> root.put("epssAsOfDateUtc", "2026-04-03"));
+        reject("INVALID_EPSS_DATE", root -> root.put("epssAsOfDateUtc", "2026-02-30"));
+        reject("INVALID_EPSS_DATE", root -> root.putNull("epssAsOfDateUtc"));
+        reject("INVALID_FIELDS", root -> asset(root, 0).put("riskScore", 95));
+        reject("INVALID_UTC", root -> root.put("periodEndUtc", "+12026-04-01T00:00:00Z"));
+    }
+
+    private void reject(String expected, Consumer<ObjectNode> change) throws IOException {
+        var root = (ObjectNode) mapper.readTree(bytes(1));
+        change.accept(root);
+        assertEquals(expected, assertThrows(IllegalArgumentException.class, () -> read(root)).getMessage());
+    }
+
+    private Snapshot read(ObjectNode input) {
+        return AssetRiskFixtureParser.read(mapper.writeValueAsBytes(input), TENANT);
+    }
+
+    private ObjectNode asset(ObjectNode root, int index) {
+        return (ObjectNode) root.get("assets").get(index);
+    }
+
+    private ObjectNode counts(ObjectNode root, int index) {
+        return (ObjectNode) asset(root, index).get("openAssignments");
     }
 
     private byte[] bytes(int quarter) throws IOException {

@@ -7,6 +7,7 @@ import io.muzoo.ssc.gaugeit.domain.AssetRiskAggregate.Group;
 import io.muzoo.ssc.gaugeit.domain.AssetRiskAggregate.OpenAssignments;
 import io.muzoo.ssc.gaugeit.domain.AssetRiskAggregate.Snapshot;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -34,9 +35,10 @@ public final class AssetRiskFixtureParser {
         if (!AssetRiskAggregate.POPULATION_METHOD.equals(SyntheticMetricFixture.text(input.get("populationMethod")))) {
             throw new IllegalArgumentException("INVALID_POPULATION_METHOD");
         }
-        var start = SyntheticMetricFixture.utc(input.get("periodStartUtc"));
-        var end = SyntheticMetricFixture.utc(input.get("periodEndUtc"));
-        var cutoff = SyntheticMetricFixture.cutoff(input.get("sourceCutoffUtc"), end);
+        var start = utc(input.get("periodStartUtc"));
+        var end = utc(input.get("periodEndUtc"));
+        var cutoff = utc(input.get("sourceCutoffUtc"));
+        if (cutoff.isBefore(end)) throw new IllegalArgumentException("INVALID_CUTOFF");
         Long population = SyntheticMetricFixture.nullableCount(input.get("eligibleAssetCount"));
         if (population == null) throw new IllegalArgumentException("INVALID_ASSET_POPULATION");
         var rows = input.get("assets");
@@ -89,6 +91,14 @@ public final class AssetRiskFixtureParser {
             throw new IllegalArgumentException("INVALID_EPSS_EVIDENCE");
         }
         return new BigDecimal(value);
+    }
+
+    private static Instant utc(JsonNode node) {
+        String value = SyntheticMetricFixture.text(node);
+        if (value == null || value.length() != 20 || value.startsWith("0000")) {
+            throw new IllegalArgumentException("INVALID_UTC");
+        }
+        return SyntheticMetricFixture.utc(node);
     }
 
     private static LocalDate date(JsonNode node) {

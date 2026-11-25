@@ -133,7 +133,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-127 | Specify Risk grouping methodology behavior | 13 | IN REVIEW | Specify transparent group concentration methodology. See STEP-LOG. | 2026-11-25T02:12:04Z |
 | JR-128 | Build Risk grouping methodology component | 13 | IN REVIEW | Implement server-side group measures and ranking. See STEP-LOG. | 2026-11-25T02:13:51Z |
 | JR-129 | Demonstrate Risk grouping methodology expected output | 13 | IN REVIEW | Demonstrate exact group ranks and aggregate JSON. See STEP-LOG. | 2026-11-25T02:15:00Z |
-| JR-130 | Exercise Risk grouping methodology failure/abuse | 13 | NOT STARTED | — | — |
+| JR-130 | Exercise Risk grouping methodology failure/abuse | 13 | IN REVIEW | Verify unavailable scores and reject inconsistent evidence. See STEP-LOG. | 2026-11-25T02:16:27Z |
 | JR-131 | Survey Heatmap rendering and legend | 14 | NOT STARTED | — | — |
 | JR-132 | Specify Heatmap rendering and legend behavior | 14 | NOT STARTED | — | — |
 | JR-133 | Build Heatmap rendering and legend component | 14 | NOT STARTED | — | — |
