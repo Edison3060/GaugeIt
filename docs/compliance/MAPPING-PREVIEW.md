@@ -2,7 +2,9 @@
 
 This Phase 08A backend preview is available only to in-process callers when
 the `synthetic-compliance` profile and `gaugeit.synthetic.compliance.enabled=true`
-are both active. There is no external API, page, export or PatchIt callback.
+are both active. Proposal and review stay in-process. The opt-in
+[framework report](FRAMEWORK-REPORT.md) exposes a read-only summary.
+There is no export or PatchIt callback.
 The existing tenant preview and its legacy table are independent.
 
 ## Operations

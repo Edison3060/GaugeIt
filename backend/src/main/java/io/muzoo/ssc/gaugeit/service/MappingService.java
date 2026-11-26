@@ -10,6 +10,10 @@ import io.muzoo.ssc.gaugeit.security.TenantGuard;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -26,6 +30,7 @@ import org.springframework.web.server.ResponseStatusException;
 @ConditionalOnProperty(name = "gaugeit.synthetic.compliance.enabled", havingValue = "true")
 public class MappingService {
     private static final UUID FIXTURE_TENANT = UUID.fromString("00000000-0000-4000-8000-000000000001");
+    private static final int MAX_REPORT_ROWS = 32;
     private static final Pattern SNAPSHOT_ID = Pattern.compile("[A-Za-z0-9_-]{1,128}");
 
     public enum Rejection {
@@ -52,6 +57,8 @@ public class MappingService {
             return new ControlMapping(id, reference, ControlMapping.Source.from(snapshot), state, createdAt, review);
         }
     }
+
+    private record ReportRow(FrameworkVersion.Key key, String snapshotId, ReviewState state, Instant reviewedAt) {}
 
     private final JdbcTemplate jdbc;
     private final FrameworkRegistry registry;
@@ -93,6 +100,47 @@ public class MappingService {
         requireFixtureTenant(tenant);
         guard.requireTenant(authentication, tenant, "CISO", "REVIEWER");
         return requireMapping(tenant, id);
+    }
+
+    @Transactional(readOnly = true)
+    public FrameworkReport report(Authentication authentication, UUID tenant) {
+        requireFixtureTenant(tenant);
+        guard.requireTenant(authentication, tenant, "CISO", "REVIEWER");
+        var rows = jdbc.query("""
+            SELECT r.framework_id, r.edition, r.control_id, m.snapshot_id, m.review_state, m.reviewed_at
+            FROM framework_control_references r
+            LEFT JOIN synthetic_control_mappings m
+                ON m.tenant_id = ? AND m.framework_id = r.framework_id
+                AND m.edition = r.edition AND m.control_id = r.control_id
+            ORDER BY r.framework_id, r.edition, r.control_id, m.snapshot_id
+            LIMIT ?
+            """, (row, index) -> {
+                var key = new FrameworkVersion.Key(row.getString("framework_id"), row.getString("edition"),
+                    row.getString("control_id"));
+                var state = row.getString("review_state");
+                var reviewed = row.getTimestamp("reviewed_at");
+                return new ReportRow(key, row.getString("snapshot_id"),
+                    state == null ? null : ReviewState.valueOf(state), reviewed == null ? null : reviewed.toInstant());
+            }, tenant, MAX_REPORT_ROWS + 1);
+
+        if (rows.isEmpty() || rows.size() > MAX_REPORT_ROWS) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE);
+        }
+
+        var controls = new LinkedHashMap<FrameworkVersion.Key, List<FrameworkReport.Mapping>>();
+        var sources = new HashMap<String, ControlMapping.Source>();
+        for (var row : rows) {
+            var mappings = controls.computeIfAbsent(row.key(), key -> new ArrayList<>());
+            if (row.snapshotId() == null) continue;
+            var source = sources.computeIfAbsent(row.snapshotId(), id ->
+                ControlMapping.Source.from(requireSnapshot(tenant, id)));
+            mappings.add(new FrameworkReport.Mapping(row.state(), row.reviewedAt(),
+                ControlEvidenceService.assess(row.state()), source));
+        }
+        var entries = controls.entrySet().stream()
+            .map(entry -> new FrameworkReport.Control(entry.getKey(), List.copyOf(entry.getValue())))
+            .toList();
+        return new FrameworkReport(FrameworkReport.DataStatus.SYNTHETIC_ADVISORY, entries);
     }
 
     @Transactional

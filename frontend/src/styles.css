@@ -49,3 +49,11 @@
 .asset-heatmap td { text-align: right; color: #182532; background: #fff; }
 .asset-heatmap td.asset-heatmap-present { background: #c6e2f4; }
 .asset-heatmap td:focus-visible { outline: 3px solid #153c76; outline-offset: -3px; }
+
+.framework-mapping { background: #fff; border: 1px solid #ccd5de; border-radius: .5rem;
+  margin-block: .75rem; padding: .75rem 1rem; overflow-wrap: anywhere; }
+.framework-mapping h3 { margin-block-start: 0; }
+.framework-mapping summary:focus-visible { outline: 3px solid #b46700; outline-offset: 3px; }
+.framework-mapping dd { margin: 0 0 .5rem; }
+.framework-review-badge { display: inline-block; border-radius: .3rem; padding: .15rem .5rem;
+  color: #163b62; background: #e8eff6; }

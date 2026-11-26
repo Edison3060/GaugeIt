@@ -1424,3 +1424,13 @@ Local Maven 3.9.11 with Java 21.0.9 and fresh PostgreSQL 16.16 passed 124/124 an
 - Node 24.22.3 `node --test session-01-reference/test.mjs session-02-reference/test.mjs` passed 42/42, exit 0. The Q1 expectation remains 3/10 distinct assets and cutoff April 2 UTC. Exact PatchIt draft rejection was verified at JR-155. Authentic signed fixture and owner contract still pending.
 - Selected bounded unfiltered display because a filtered result could conceal missing evidence. Production permissions, review and signed handoff remain open.
 - Next: Assess JR-158 on this branch.
+
+### 2026-11-26T14:13:41Z · Session 16 · JR-158 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `2b67b864fb4e24226e5c081a76ce09969a27dbec`. Direct Builder Lead review. [Draft PR #7](https://github.com/Edison3060/GaugeIt/pull/7).
+- Implemented a bounded exact-tuple join in MappingService, lean typed FrameworkReport, and gated GET-only FrameworkReportController. The fixture role and tenant guard run before database data is read. Immutable source facts are reused from the original tenant snapshot. No migration or mutation API was added.
+- Added Controls route, FrameworkPanel, runtime payload validation, role-gated navigation and text statuses. The report includes unmapped catalog entries, missing direct evidence and a timestamped historical source. It rejects filters or overflow instead of hiding rows.
+- `mvn -B -f backend/pom.xml -Dtest=ControlEvidenceServiceTest,FrameworkRegistryIntegrationTest,MappingServiceIntegrationTest test` passed 7/7, exit 0, with PostgreSQL 16.16 and Flyway V1–V8. Node 24 `npm run typecheck`, `npm test` 30/30, and `npm run build` passed, exit 0. Real report response and DOM cases follow at JR-159 and JR-160.
+- Production policy and independent review remain pending.
+- Next: Assess JR-159 on this branch.

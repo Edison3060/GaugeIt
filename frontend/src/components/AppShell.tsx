@@ -14,6 +14,7 @@ export function AppShell({ session, onLogout, children }: {
         <NavLink to="/dashboard">Dashboard</NavLink>
         <NavLink to="/trends">Trends</NavLink>
         {session.role === 'CISO' && <NavLink to="/asset-risk">Asset risk</NavLink>}
+        {session.role !== 'BOARD_VIEWER' && <NavLink to="/controls">Controls</NavLink>}
         <NavLink to="/reports">Reports</NavLink>
         {session.role === 'CISO' && <NavLink to="/imports">Imports</NavLink>}
       </nav>
