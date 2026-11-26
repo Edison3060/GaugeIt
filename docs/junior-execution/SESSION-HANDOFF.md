@@ -11,11 +11,12 @@ Session 15 covers JR-141–JR-150 on `work/gaugeit-phase-08`, stacked on the una
 | | JR-145 | IN REVIEW |
 | | JR-146 | DONE |
 | | JR-147 | IN REVIEW |
+| | JR-148 | IN REVIEW |
 
-Latest checkpoint is JR-147. Typed gated review contract, decision and integration assumption recorded. Its parent is `58ea7de71cf9e7dc80eef97dc33396b2c1c512f9`. See the numbered commit and the [append-only step log](STEP-LOG.md) for paths and commands.
+Latest checkpoint is JR-148. V8 service and persistence compiled, with existing tenant and migration tests passing. Its parent is `a2100fbdb695acd7d1fd3b18dce05d1222ab1534`. See the numbered commit and the [append-only step log](STEP-LOG.md) for paths and commands.
 
-Node 24.22.3 reference regressions passed 42/42 and exited 0, including historic mock candidate/review and validation denial. Documented required and nullable fields, UTC cutoff, distinct eligible asset units, conditionally available service, roles, reviewer separation, fixed rationale/evidence category, and compare-and-set. The exact unsigned PatchIt draft was separately rejected by the Java importer. Publisher rights, policy approval and qualified direct control tests remain missing. Decision DEC-2026-29 and assumption INT-023 record the chosen scope.
+Maven 3.9.11 with Java 21.0.9 and PostgreSQL 16.16 passed focused FrameworkRegistryIntegrationTest, TenantPreviewIntegrationTest, SessionAuthenticationIntegrationTest and SnapshotPersistenceTest. See local counts and final CI. V8 uses tenant/snapshot and exact control foreign keys, unique proposal, atomic review and locked current membership. Both preview gates default off and no route was added. Earlier backend PR run 45741100976 failed because the migration replay assertion pinned latest schema to 6. Updated that test to compare actual pre/post version as well as zero applied migrations, preserving replay coverage. Independent review remains pending.
 
-Implement the Spring service, active tenant lock and V8 persistence in JR-148.
+Import and review the Q1 fixture through the gated service in JR-149.
 
 Phase 07 acceptance, approved framework editions and usage rights, accountable reviewer and production role policy, signed producer integration, and independent review remain open. Keep the stacked phase unmerged.

@@ -79,8 +79,9 @@ class SnapshotPersistenceTest {
 
     @Test
     void repeatingIdenticalFlywayMigrationIsNoOp() {
+        var versionBefore = flyway.info().current().getVersion();
         var migration = flyway.migrate();
         assertEquals(0, migration.migrationsExecuted);
-        assertEquals("6", flyway.info().current().getVersion().getVersion());
+        assertEquals(versionBefore, flyway.info().current().getVersion());
     }
 }
