@@ -1318,3 +1318,10 @@ READY WITH PROVISIONAL INTEGRATION for separately initiated Session 15, JR-141�
 - Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/FrameworkRegistryIntegrationTest.java`.
 - Evidence: Maven 3.9.11 with Java 21.0.9 and PostgreSQL 16.16 ran FrameworkRegistryIntegrationTest with the local Mockito agent and passed 2/2, exit 0. Obsolete editions, mismatched framework/control, partial or lower-case keys, whitespace, missing, oversized and embedded NUL values had no result. The catalog row count did not change. The registry has no mutation operation. Keep the mapping preview disabled for rollback and preserve migration history. Independent acknowledgment remains open.
 - Next: Survey candidate mapping lifecycle ownership in JR-146.
+
+### 2026-11-26T02:15:23Z · JR-146 · Survey candidate mapping lifecycle ownership
+
+- Status: NOT STARTED → IN PROGRESS → DONE. Builder Lead self-review. Parent `8849939d903cbd177a8e8113526450b8b0b5f56d`.
+- Paths: Session register, log and handoff.
+- Evidence: Current repository has V1 control_mappings with composite snapshot FK and two states, a guarded read-only TenantPreviewController projection, and no authenticated reviewer mutation or real evidence workflow. The Node 24 compliance demo exited 0 with candidate and mock-reviewed states and no certification. Java 21.0.9 ran the production parser against exact PatchIt draft 4e603619 bytes (SHA-256 48b99c7b6b56127b2111a11f955489279474b24856732cdca6f2a40445df75f0) and returned the expected INVALID_FIELDS, exit 0. GaugeIt owns the workflow and tenant guard. PatchIt owns the signed source contract, and compliance/privacy/security owners must approve review roles, rights, evidence and retention. No source changed.
+- Next: Specify the gated synthetic lifecycle and its blocked validation path in JR-147.

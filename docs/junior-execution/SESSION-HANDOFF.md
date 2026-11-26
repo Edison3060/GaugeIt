@@ -9,11 +9,12 @@ Session 15 covers JR-141–JR-150 on `work/gaugeit-phase-08`, stacked on the una
 | | JR-143 | IN REVIEW |
 | | JR-144 | IN REVIEW |
 | | JR-145 | IN REVIEW |
+| | JR-146 | DONE |
 
-Latest checkpoint is JR-145. Unknown and malformed keys returned no result with no catalog mutation. Its parent is `4cf941f25a3ae36a828dd5216c3b7f87d1588fe1`. See the numbered commit and the [append-only step log](STEP-LOG.md) for paths and commands.
+Latest checkpoint is JR-146. Identified the existing reference harness and legacy read-only projection. Its parent is `8849939d903cbd177a8e8113526450b8b0b5f56d`. See the numbered commit and the [append-only step log](STEP-LOG.md) for paths and commands.
 
-Maven 3.9.11 with Java 21.0.9 and PostgreSQL 16.16 ran FrameworkRegistryIntegrationTest with the local Mockito agent and passed 2/2, exit 0. Obsolete editions, mismatched framework/control, partial or lower-case keys, whitespace, missing, oversized and embedded NUL values had no result. The catalog row count did not change. The registry has no mutation operation. Keep the mapping preview disabled for rollback and preserve migration history. Independent acknowledgment remains open.
+Current repository has V1 control_mappings with composite snapshot FK and two states, a guarded read-only TenantPreviewController projection, and no authenticated reviewer mutation or real evidence workflow. The Node 24 compliance demo exited 0 with candidate and mock-reviewed states and no certification. Java 21.0.9 ran the production parser against exact PatchIt draft 4e603619 bytes (SHA-256 48b99c7b6b56127b2111a11f955489279474b24856732cdca6f2a40445df75f0) and returned the expected INVALID_FIELDS, exit 0. GaugeIt owns the workflow and tenant guard. PatchIt owns the signed source contract, and compliance/privacy/security owners must approve review roles, rights, evidence and retention. No source changed.
 
-Survey candidate mapping lifecycle ownership in JR-146.
+Specify the gated synthetic lifecycle and its blocked validation path in JR-147.
 
 Phase 07 acceptance, approved framework editions and usage rights, accountable reviewer and production role policy, signed producer integration, and independent review remain open. Keep the stacked phase unmerged.
