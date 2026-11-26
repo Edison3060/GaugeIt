@@ -2,7 +2,7 @@
 
 Session 16 covers JR-151–JR-160 on `work/gaugeit-phase-08`. The branch stacks on unaccepted Phase 07 at `3cd8baaa`. [Draft PR #7](https://github.com/Edison3060/GaugeIt/pull/7) stays unmerged pending phase acceptance.
 
-Latest checkpoint JR-159, parent `7106dc04459dab8b63b553833e4eb01aa9b9af8f`. Assess JR-160 on this branch. See [the step log](STEP-LOG.md) for commands and evidence.
+Latest checkpoint JR-160, parent `d9147d1688a626f2ddadca1a1c32001aa8ed7b4e`. Reconcile this phase, verify exact-head CI and assess controller advancement. See [the step log](STEP-LOG.md) for commands and evidence.
 
 | JR | Original title | Session | Status | Evidence | Updated UTC |
 |---|---|---|---|---|---|
@@ -15,6 +15,6 @@ Latest checkpoint JR-159, parent `7106dc04459dab8b63b553833e4eb01aa9b9af8f`. Ass
 | JR-157 | Specify Framework reporting widgets behavior | 16 | IN REVIEW | Specify complete advisory report contract · 42/42 synthetic reference | 2026-11-26T14:11:14Z |
 | JR-158 | Build Framework reporting widgets component | 16 | IN REVIEW | Build guarded framework report and panel · Java 7/7 and frontend 30/30 | 2026-11-26T14:13:41Z |
 | JR-159 | Demonstrate Framework reporting widgets expected output | 16 | IN REVIEW | Demonstrate timestamped advisory report · PostgreSQL HTTP 1/1 and DOM 1/1 | 2026-11-26T14:15:29Z |
-| JR-160 | Exercise Framework reporting widgets failure/abuse | 16 | NOT STARTED | — | — |
+| JR-160 | Exercise Framework reporting widgets failure/abuse | 16 | IN REVIEW | Verify report denials and fix wire shape · Java 129/129, DOM 38/38, reference 42/42 | 2026-11-26T14:19:24Z |
 
 Signed PatchIt evidence, framework applicability and redistribution rights, qualified direct evidence, production roles and privacy/retention, independent accessibility and security review, and phase acceptance remain pending.

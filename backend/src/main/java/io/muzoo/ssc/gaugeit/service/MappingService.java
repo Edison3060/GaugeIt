@@ -138,7 +138,11 @@ public class MappingService {
                 ControlEvidenceService.assess(row.state()), source));
         }
         var entries = controls.entrySet().stream()
-            .map(entry -> new FrameworkReport.Control(entry.getKey(), List.copyOf(entry.getValue())))
+            .map(entry -> {
+                var key = entry.getKey();
+                var reportKey = new FrameworkReport.ControlKey(key.frameworkId(), key.edition(), key.controlId());
+                return new FrameworkReport.Control(reportKey, List.copyOf(entry.getValue()));
+            })
             .toList();
         return new FrameworkReport(FrameworkReport.DataStatus.SYNTHETIC_ADVISORY, entries);
     }

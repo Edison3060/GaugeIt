@@ -1444,3 +1444,14 @@ Local Maven 3.9.11 with Java 21.0.9 and fresh PostgreSQL 16.16 passed 124/124 an
 - `npm test -- src/Controls.test.tsx` passed 1/1, exit 0. The DOM case traverses Controls navigation, framework regions, badges, source provenance and explicit gaps. An initial jsdom expectation for native Enter activation did not toggle details. Used click for DOM coverage and reserved keyboard behavior for a real browser check.
 - Signed evidence, production authorization and independent accessibility review remain pending.
 - Next: Assess JR-160 on this branch.
+
+### 2026-11-26T14:19:24Z · Session 16 · JR-160 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `d9147d1688a626f2ddadca1a1c32001aa8ed7b4e`. Direct Builder Lead review. [Draft PR #7](https://github.com/Edison3060/GaugeIt/pull/7).
+- Added HTTP and DOM denial regressions for anonymous, board, foreign or revoked access, disabled-by-default preview, filters and unsupported equivalence, read-only routing, oversized results, empty reports, stale/inconsistent cutoff and unsupported certification state. Original mapping history remained unchanged. Disable either preview gate for rollback while retaining V7/V8 and source rows.
+- Live Chromium initially received HTTP 200 but the strict UI withheld the report. Jackson serialized the domain key helper as `lookupKey`. Replaced that domain record on the wire with a dedicated three-field `ControlKey` and asserted that the extra property is absent in the real HTTP test. Kept the strict client contract. A subsequent browser harness request bypassed browser cookie handling and returned 401. Reproduced through in-page fetch with the real session instead.
+- Zulu 21.0.11, Maven 3.9.11, PostgreSQL 16.16 and Mockito agent: `mvn -B -f backend/pom.xml verify` passed 129/129 exit 0. Node 24.22.3 `npm run typecheck`, `npm test` 38/38, `npm run build`, and `node --test session-01-reference/test.mjs session-02-reference/test.mjs` 42/42 passed exit 0.
+- Live Chromium 149.0.7827.55 against Vite, actual Spring Boot HTTP, form login and isolated PostgreSQL passed exit 0. At 390px it displayed candidate, reviewed and unmapped controls with the exact Q1 cutoff and 3/10 count. Enter exposed provenance without horizontal overflow. In-page requests for hideMissing and equivalentFramework each returned 400. The complete subsequent payload was deep-equal to the original.
+- Phase 08 acceptance is blocked on signed producer output, population and cutoff approval, framework applicability and rights, qualified direct evidence, production access/privacy/retention and independent security/accessibility approval. A local passing preview does not approve production use.
+- Next: Reconcile this phase, verify exact-head CI and assess controller advancement.

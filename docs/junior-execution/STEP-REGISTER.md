@@ -163,7 +163,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-157 | Specify Framework reporting widgets behavior | 16 | IN REVIEW | Specify complete advisory report contract · 42/42 synthetic reference | 2026-11-26T14:11:14Z |
 | JR-158 | Build Framework reporting widgets component | 16 | IN REVIEW | Build guarded framework report and panel · Java 7/7 and frontend 30/30 | 2026-11-26T14:13:41Z |
 | JR-159 | Demonstrate Framework reporting widgets expected output | 16 | IN REVIEW | Demonstrate timestamped advisory report · PostgreSQL HTTP 1/1 and DOM 1/1 | 2026-11-26T14:15:29Z |
-| JR-160 | Exercise Framework reporting widgets failure/abuse | 16 | NOT STARTED | — | — |
+| JR-160 | Exercise Framework reporting widgets failure/abuse | 16 | IN REVIEW | Verify report denials and fix wire shape · Java 129/129, DOM 38/38, reference 42/42 | 2026-11-26T14:19:24Z |
 | JR-161 | Survey Dashboard information hierarchy | 17 | NOT STARTED | — | — |
 | JR-162 | Specify Dashboard information hierarchy behavior | 17 | NOT STARTED | — | — |
 | JR-163 | Build Dashboard information hierarchy component | 17 | NOT STARTED | — | — |

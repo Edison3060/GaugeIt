@@ -143,6 +143,7 @@ class MappingServiceIntegrationTest {
             .andExpect(jsonPath("$.controls[0].key.frameworkId").value("ISO-27001"))
             .andExpect(jsonPath("$.controls[0].key.edition").value("2022"))
             .andExpect(jsonPath("$.controls[0].key.controlId").value("A.8.8"))
+            .andExpect(jsonPath("$.controls[0].key.lookupKey").doesNotHaveJsonPath())
             .andExpect(jsonPath("$.controls[0].mappings[0].reviewState").value("REVIEWED"))
             .andExpect(jsonPath("$.controls[0].mappings[0].reviewedAtUtc").value(reviewed.review().reviewedAtUtc().toString()))
             .andExpect(jsonPath("$.controls[0].mappings[0].actor").doesNotHaveJsonPath())
@@ -161,6 +162,49 @@ class MappingServiceIntegrationTest {
             .andExpect(jsonPath("$.controls[1].mappings[0].reviewedAtUtc").isEmpty())
             .andExpect(jsonPath("$.controls[2].key.frameworkId").value("SOC-2"))
             .andExpect(jsonPath("$.controls[2].mappings").isEmpty());
+    }
+
+    @Test
+    void frameworkReportRejectsUnauthorizedAccessAndRequestsThatCouldHideGaps() throws Exception {
+        var proposer = member(TENANT, "CISO");
+        var reviewer = member(TENANT, "REVIEWER");
+        var viewer = member(TENANT, "BOARD_VIEWER");
+        var foreignTenant = UUID.randomUUID();
+        var outsider = member(foreignTenant, "REVIEWER");
+        importSnapshot(TENANT);
+        var candidate = mappings.propose(proposer, TENANT, SNAPSHOT, CONTROL);
+
+        mvc.perform(get(REPORT)).andExpect(status().isUnauthorized());
+        mvc.perform(get(REPORT).with(authentication(viewer))).andExpect(status().isForbidden());
+        mvc.perform(get(REPORT).with(authentication(outsider))).andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/tenants/" + foreignTenant + "/framework-report").with(authentication(outsider)))
+            .andExpect(status().isForbidden());
+        mvc.perform(get(REPORT).with(authentication(reviewer)).param("hideMissing", "true"))
+            .andExpect(status().isBadRequest());
+        mvc.perform(get(REPORT).with(authentication(reviewer)).param("equivalentFramework", "PCI-DSS"))
+            .andExpect(status().isBadRequest());
+        mvc.perform(post(REPORT).with(authentication(reviewer)).with(csrf()))
+            .andExpect(status().isMethodNotAllowed());
+
+        jdbc.update("UPDATE app_users SET enabled = FALSE WHERE username = ?", proposer.getName());
+        mvc.perform(get(REPORT).with(authentication(proposer))).andExpect(status().isForbidden());
+        assertEquals(candidate, mappings.read(reviewer, TENANT, candidate.id()));
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM synthetic_control_mappings WHERE tenant_id = ?",
+            Integer.class, TENANT));
+    }
+
+    @Test
+    void oversizedFrameworkReportReturnsUnavailableWithoutPartialCoverage() throws Exception {
+        var reviewer = member(TENANT, "REVIEWER");
+        jdbc.update("""
+            INSERT INTO framework_control_references (framework_id, edition, control_id, publisher_url)
+            SELECT 'FIXTURE', '1', 'CONTROL-' || n, 'https://example.invalid'
+            FROM generate_series(1, 30) n
+            """);
+        mvc.perform(get(REPORT).with(authentication(reviewer)))
+            .andExpect(status().isServiceUnavailable())
+            .andExpect(jsonPath("$.controls").doesNotHaveJsonPath());
+        assertEquals(33, jdbc.queryForObject("SELECT count(*) FROM framework_control_references", Integer.class));
     }
 
     @Test

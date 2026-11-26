@@ -93,3 +93,40 @@ test('a reviewer can navigate to the complete advisory report and read its sourc
     cache: 'no-store', credentials: 'same-origin',
   }));
 });
+
+test('does not fetch the preview using an unapproved board session', async () => {
+  const request = mount('BOARD_VIEWER', report());
+  expect((await screen.findByRole('alert')).textContent).toContain('requires CISO or reviewer access');
+  expect(screen.queryByRole('link', { name: 'Controls' })).toBeNull();
+  expect(request).toHaveBeenCalledTimes(1);
+});
+
+test.each([403, 503])('hides figures after a denied or unavailable HTTP %s response', async status => {
+  mount('REVIEWER', report(), status);
+  expect(await screen.findByRole('alert')).toBeTruthy();
+  expect(screen.queryByText('Reviewed')).toBeNull();
+  expect(screen.queryByText(/affected of/)).toBeNull();
+});
+
+test.each([
+  ['cross-framework equivalence', () => {
+    const sample = report();
+    return { ...sample, controls: [{ ...sample.controls[0], equivalentTo: sample.controls[1].key }] };
+  }],
+  ['unsupported control state', () => {
+    const sample = report();
+    sample.controls[0].mappings[0].reviewState = 'CERTIFIED';
+    return sample;
+  }],
+  ['empty filtered coverage', () => ({ ...report(), controls: [] })],
+  ['invalid cutoff', () => {
+    const sample = report();
+    sample.controls[0].mappings[0].source.cutoffUtc = '2026-03-31T23:59:59Z';
+    return sample;
+  }],
+])('fails closed on %s in the response', async (_description, payload) => {
+  mount('REVIEWER', payload());
+  expect((await screen.findByRole('alert')).textContent).toContain('The full framework report could not be verified.');
+  expect(screen.queryByText('Reviewed')).toBeNull();
+  expect(screen.queryByText(/affected of|100%/)).toBeNull();
+});

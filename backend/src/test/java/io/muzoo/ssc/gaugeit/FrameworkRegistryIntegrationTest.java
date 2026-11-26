@@ -5,16 +5,24 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.muzoo.ssc.gaugeit.domain.FrameworkVersion;
 import io.muzoo.ssc.gaugeit.service.FrameworkRegistry;
+import io.muzoo.ssc.gaugeit.web.FrameworkReportController;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.ApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 @SpringBootTest
 class FrameworkRegistryIntegrationTest {
     @Autowired FrameworkRegistry registry;
     @Autowired JdbcTemplate jdbc;
+    @Autowired ApplicationContext context;
+
+    @Test
+    void frameworkReportIsAbsentByDefault() {
+        assertTrue(context.getBeansOfType(FrameworkReportController.class).isEmpty());
+    }
 
     @Test
     void readsThreePinnedReferencesAndPublisherPointersFromPostgres() {
