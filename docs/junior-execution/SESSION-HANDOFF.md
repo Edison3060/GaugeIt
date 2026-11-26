@@ -2,7 +2,7 @@
 
 Session 16 covers JR-151–JR-160 on `work/gaugeit-phase-08`. The branch stacks on unaccepted Phase 07 at `3cd8baaa`. [Draft PR #7](https://github.com/Edison3060/GaugeIt/pull/7) stays unmerged pending phase acceptance.
 
-Latest checkpoint JR-155, parent `e87b887e49dc92fd9af1aab7ee85b903362592b9`. Assess JR-156 on this branch. See [the step log](STEP-LOG.md) for commands and evidence.
+Latest checkpoint JR-156, parent `2589252f312fa5626219295bab6d31022ade1a15`. Assess JR-157 on this branch. See [the step log](STEP-LOG.md) for commands and evidence.
 
 | JR | Original title | Session | Status | Evidence | Updated UTC |
 |---|---|---|---|---|---|
@@ -11,7 +11,7 @@ Latest checkpoint JR-155, parent `e87b887e49dc92fd9af1aab7ee85b903362592b9`. Ass
 | JR-153 | Build Evidence sufficiency and exceptions component | 16 | IN REVIEW | Build fail-closed evidence assessment · Java focused 1/1 | 2026-11-26T14:09:02Z |
 | JR-154 | Demonstrate Evidence sufficiency and exceptions expected output | 16 | IN REVIEW | Verify stored source and explicit evidence gaps · PostgreSQL 1/1 | 2026-11-26T14:09:34Z |
 | JR-155 | Exercise Evidence sufficiency and exceptions failure/abuse | 16 | IN REVIEW | Verify validation and database denials · PostgreSQL 2/2 | 2026-11-26T14:10:23Z |
-| JR-156 | Survey Framework reporting widgets | 16 | NOT STARTED | — | — |
+| JR-156 | Survey Framework reporting widgets | 16 | DONE | Inventory framework report entry points · 8/8 paths and frontend 30/30 | 2026-11-26T14:10:40Z |
 | JR-157 | Specify Framework reporting widgets behavior | 16 | NOT STARTED | — | — |
 | JR-158 | Build Framework reporting widgets component | 16 | NOT STARTED | — | — |
 | JR-159 | Demonstrate Framework reporting widgets expected output | 16 | NOT STARTED | — | — |
