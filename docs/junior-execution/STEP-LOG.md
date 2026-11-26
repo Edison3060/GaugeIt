@@ -1379,3 +1379,12 @@ Local Maven 3.9.11 with Java 21.0.9 and fresh PostgreSQL 16.16 passed 124/124 an
 - Inspected PatchIt Phase 08 adapter at `8914caf7`. The producer draft permits an in-window cutoff and offers only remediation evidence. The synthetic Q1 complete-period fixture expects 3/10 and two excluded. `node --test session-01-reference/test.mjs session-02-reference/test.mjs` passed 42/42, exit 0.
 - Signed producer bytes and qualified review, exception authority and applicability approvals remain pending.
 - Next: Assess JR-153 on this branch.
+
+### 2026-11-26T14:09:02Z · Session 16 · JR-153 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `846b89e96cce681b6024de22d847a6bd52f8c171`. Direct Builder Lead review. [Draft PR #7](https://github.com/Edison3060/GaugeIt/pull/7).
+- Added `ControlEvidenceService` and a focused test. `MappingService.requestValidation` uses the assessment to preserve distinct review-required and direct-test-required denials. The component publishes typed unavailable statuses for direct evidence and exceptions, has no write path and leaves V1–V8 unchanged.
+- Maven 3.9.11 with Zulu 21.0.11 and Mockito agent, `mvn -B -f backend/pom.xml -Dtest=ControlEvidenceServiceTest test`, passed 1/1, exit 0. Expected both states to preserve the synthetic category and report both evidence gaps and their correct gate; observed all assertions passed. Initial runtime-only Java lacked javac, Maven's default DNS path failed, and Zulu initially lacked proxy trust. Recovered using a full JDK and the system trust store with the workspace proxy.
+- Qualified evidence and independent reviewer approval remain pending.
+- Next: Assess JR-154 on this branch.

@@ -122,10 +122,11 @@ public class MappingService {
     public void requestValidation(Authentication authentication, UUID tenant, UUID id) {
         requireFixtureTenant(tenant);
         guard.requireTenant(authentication, tenant, "REVIEWER");
-        if (requireMapping(tenant, id).reviewState() != ReviewState.REVIEWED) {
-            throw new MappingException(Rejection.REVIEW_REQUIRED);
-        }
-        throw new MappingException(Rejection.DIRECT_CONTROL_TEST_REQUIRED);
+        var assessment = ControlEvidenceService.assess(requireMapping(tenant, id).reviewState());
+        throw new MappingException(switch (assessment.validationRequirement()) {
+            case REVIEW_REQUIRED -> Rejection.REVIEW_REQUIRED;
+            case DIRECT_CONTROL_TEST_REQUIRED -> Rejection.DIRECT_CONTROL_TEST_REQUIRED;
+        });
     }
 
     private ControlMapping requireMapping(UUID tenant, UUID id) {
