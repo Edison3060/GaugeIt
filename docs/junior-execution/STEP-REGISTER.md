@@ -150,7 +150,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-144 | Demonstrate Framework/version registry expected output | 15 | IN REVIEW | Three exact control lookups matched their publisher pointers | 2026-11-26T02:13:42Z |
 | JR-145 | Exercise Framework/version registry failure/abuse | 15 | IN REVIEW | Unknown and malformed keys returned no result with no catalog mutation | 2026-11-26T02:14:24Z |
 | JR-146 | Survey Candidate mapping lifecycle | 15 | DONE | Identified the existing reference harness and legacy read-only projection | 2026-11-26T02:15:23Z |
-| JR-147 | Specify Candidate mapping lifecycle behavior | 15 | NOT STARTED | — | — |
+| JR-147 | Specify Candidate mapping lifecycle behavior | 15 | IN REVIEW | Typed gated review contract, decision and integration assumption recorded | 2026-11-26T02:15:42Z |
 | JR-148 | Build Candidate mapping lifecycle component | 15 | NOT STARTED | — | — |
 | JR-149 | Demonstrate Candidate mapping lifecycle expected output | 15 | NOT STARTED | — | — |
 | JR-150 | Exercise Candidate mapping lifecycle failure/abuse | 15 | NOT STARTED | — | — |

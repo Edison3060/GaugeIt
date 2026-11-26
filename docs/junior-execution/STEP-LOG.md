@@ -1325,3 +1325,10 @@ READY WITH PROVISIONAL INTEGRATION for separately initiated Session 15, JR-141�
 - Paths: Session register, log and handoff.
 - Evidence: Current repository has V1 control_mappings with composite snapshot FK and two states, a guarded read-only TenantPreviewController projection, and no authenticated reviewer mutation or real evidence workflow. The Node 24 compliance demo exited 0 with candidate and mock-reviewed states and no certification. Java 21.0.9 ran the production parser against exact PatchIt draft 4e603619 bytes (SHA-256 48b99c7b6b56127b2111a11f955489279474b24856732cdca6f2a40445df75f0) and returned the expected INVALID_FIELDS, exit 0. GaugeIt owns the workflow and tenant guard. PatchIt owns the signed source contract, and compliance/privacy/security owners must approve review roles, rights, evidence and retention. No source changed.
 - Next: Specify the gated synthetic lifecycle and its blocked validation path in JR-147.
+
+### 2026-11-26T02:15:42Z · JR-147 · Specify scoped advisory mapping lifecycle
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `58ea7de71cf9e7dc80eef97dc33396b2c1c512f9`.
+- Paths: `docs/compliance/MAPPING-PREVIEW.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
+- Evidence: Node 24.22.3 reference regressions passed 42/42 and exited 0, including historic mock candidate/review and validation denial. Documented required and nullable fields, UTC cutoff, distinct eligible asset units, conditionally available service, roles, reviewer separation, fixed rationale/evidence category, and compare-and-set. The exact unsigned PatchIt draft was separately rejected by the Java importer. Publisher rights, policy approval and qualified direct control tests remain missing. Decision DEC-2026-29 and assumption INT-023 record the chosen scope.
+- Next: Implement the Spring service, active tenant lock and V8 persistence in JR-148.

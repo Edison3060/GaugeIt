@@ -10,11 +10,12 @@ Session 15 covers JR-141–JR-150 on `work/gaugeit-phase-08`, stacked on the una
 | | JR-144 | IN REVIEW |
 | | JR-145 | IN REVIEW |
 | | JR-146 | DONE |
+| | JR-147 | IN REVIEW |
 
-Latest checkpoint is JR-146. Identified the existing reference harness and legacy read-only projection. Its parent is `8849939d903cbd177a8e8113526450b8b0b5f56d`. See the numbered commit and the [append-only step log](STEP-LOG.md) for paths and commands.
+Latest checkpoint is JR-147. Typed gated review contract, decision and integration assumption recorded. Its parent is `58ea7de71cf9e7dc80eef97dc33396b2c1c512f9`. See the numbered commit and the [append-only step log](STEP-LOG.md) for paths and commands.
 
-Current repository has V1 control_mappings with composite snapshot FK and two states, a guarded read-only TenantPreviewController projection, and no authenticated reviewer mutation or real evidence workflow. The Node 24 compliance demo exited 0 with candidate and mock-reviewed states and no certification. Java 21.0.9 ran the production parser against exact PatchIt draft 4e603619 bytes (SHA-256 48b99c7b6b56127b2111a11f955489279474b24856732cdca6f2a40445df75f0) and returned the expected INVALID_FIELDS, exit 0. GaugeIt owns the workflow and tenant guard. PatchIt owns the signed source contract, and compliance/privacy/security owners must approve review roles, rights, evidence and retention. No source changed.
+Node 24.22.3 reference regressions passed 42/42 and exited 0, including historic mock candidate/review and validation denial. Documented required and nullable fields, UTC cutoff, distinct eligible asset units, conditionally available service, roles, reviewer separation, fixed rationale/evidence category, and compare-and-set. The exact unsigned PatchIt draft was separately rejected by the Java importer. Publisher rights, policy approval and qualified direct control tests remain missing. Decision DEC-2026-29 and assumption INT-023 record the chosen scope.
 
-Specify the gated synthetic lifecycle and its blocked validation path in JR-147.
+Implement the Spring service, active tenant lock and V8 persistence in JR-148.
 
 Phase 07 acceptance, approved framework editions and usage rights, accountable reviewer and production role policy, signed producer integration, and independent review remain open. Keep the stacked phase unmerged.

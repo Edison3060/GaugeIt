@@ -217,3 +217,16 @@ ticket–asset assignments at cutoff. The CISO-only view accepts no filters or
 detail requests and withholds all data for a small group. Reconcile signed
 producer fields and methods, production access roles, disclosure and retention
 before activation. See [preview contract](../metrics/ASSET-HEATMAP-PREVIEW.md).
+
+## INT-023 · Synthetic mapping evidence (provisional)
+
+PatchIt Phase 07 draft `4e603619` publishes unsigned aggregate counts with an
+in-period cutoff and no framework/control identifiers, test evidence or scope
+attestations. GaugeIt uses the existing versioned one-way offline
+`gaugeit.patchit.provisional.0` fixture with a complete UTC period and known
+distinct eligible asset denominator. The catalog and reference review are
+GaugeIt-owned. An active synthetic reviewer records mapping relevance only.
+PatchIt and GaugeIt owners must verify signed source bytes, reporting periods,
+scope and denominator. Compliance and security owners must verify standards
+usage, direct testing, applicability, reviewer and privacy policy before release.
+See [the mapping contract](../compliance/MAPPING-PREVIEW.md).

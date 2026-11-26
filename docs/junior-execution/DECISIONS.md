@@ -207,3 +207,14 @@ response. A ranked or filterable view would expose more information and would
 need a reviewed disclosure policy. Keep asset and ticket drilldowns disabled.
 The synthetic threshold and roles are preview choices. Production permission,
 contributor thresholds, retention and repeat-query rules require approval.
+
+## DEC-2026-29 · Session 15 reference catalog and mapping review
+
+Pin the framework, edition and control tuple and retain its publisher pointer.
+Keep the synthetic review behind two explicit gates on a separate table with
+a foreign key to an immutable tenant snapshot. This prevents either a catalog
+fallback or a legacy row from becoming preview evidence. Use active CISO
+proposal, independent REVIEWER confirmation and a bounded rationale code. A
+free-text note or automatic equivalence could introduce private data or overstate
+the evidence. Direct control validation, retention, publisher rights, approved
+roles and production scope are open decisions. See INT-023.
