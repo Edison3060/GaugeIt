@@ -2,12 +2,12 @@
 
 Session 16 covers JR-151–JR-160 on `work/gaugeit-phase-08`. The branch stacks on unaccepted Phase 07 at `3cd8baaa`. [Draft PR #7](https://github.com/Edison3060/GaugeIt/pull/7) stays unmerged pending phase acceptance.
 
-Latest checkpoint JR-151, parent `b7c6c9e570d97c7b5457180b7f36756b88d2d77e`. Assess JR-152 on this branch. See [the step log](STEP-LOG.md) for commands and evidence.
+Latest checkpoint JR-152, parent `9d39fdb6d4d0dbfe894f8a2eb00c99221ddcde4f`. Assess JR-153 on this branch. See [the step log](STEP-LOG.md) for commands and evidence.
 
 | JR | Original title | Session | Status | Evidence | Updated UTC |
 |---|---|---|---|---|---|
 | JR-151 | Survey Evidence sufficiency and exceptions | 16 | DONE | Inventory evidence sufficiency · 6/6 source tree checks and 42/42 reference | 2026-11-26T14:06:15Z |
-| JR-152 | Specify Evidence sufficiency and exceptions behavior | 16 | NOT STARTED | — | — |
+| JR-152 | Specify Evidence sufficiency and exceptions behavior | 16 | IN REVIEW | Specify advisory evidence boundaries · 42/42 synthetic reference | 2026-11-26T14:07:09Z |
 | JR-153 | Build Evidence sufficiency and exceptions component | 16 | NOT STARTED | — | — |
 | JR-154 | Demonstrate Evidence sufficiency and exceptions expected output | 16 | NOT STARTED | — | — |
 | JR-155 | Exercise Evidence sufficiency and exceptions failure/abuse | 16 | NOT STARTED | — | — |

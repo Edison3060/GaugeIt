@@ -230,3 +230,16 @@ PatchIt and GaugeIt owners must verify signed source bytes, reporting periods,
 scope and denominator. Compliance and security owners must verify standards
 usage, direct testing, applicability, reviewer and privacy policy before release.
 See [the mapping contract](../compliance/MAPPING-PREVIEW.md).
+
+### INT-024 | PROVISIONAL | JR-152–JR-160 | Advisory evidence and report projection
+
+PatchIt Phase 08 `8914caf7` retains `PostureMetricsAdapter.java` and
+`contracts/patchit-posture-v0.schema.json` at the draft `patchit-posture/0`
+boundary. The adapter trusts a producer-supplied asset population and permits
+the cutoff inside the reporting window. GaugeIt does not map those semantics
+to its own complete-period synthetic v0, or interpret PatchIt risk acceptance
+as a control exception. The report uses existing GaugeIt immutable fixture
+provenance. See the [evidence contract](../compliance/EVIDENCE-SUFFICIENCY.md).
+Both owners must reconcile signed bytes, cutoff, population and version before
+a real one-way offline handoff can support reporting. GaugeIt compliance must
+separately approve direct evidence, exception authority and framework scope.

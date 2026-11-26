@@ -218,3 +218,12 @@ proposal, independent REVIEWER confirmation and a bounded rationale code. A
 free-text note or automatic equivalence could introduce private data or overstate
 the evidence. Direct control validation, retention, publisher rights, approved
 roles and production scope are open decisions. See INT-023.
+
+### 2026-11-26 | Routine engineering decision | JR-152–JR-160
+
+Show only an explicit evidence gap and unavailable exception status for each
+synthetic advisory record. Keep the current validation gate and persistence
+model. A separate approval must define qualified control tests, exception
+decisions, privacy and production authorization. PatchIt aggregate or
+risk acceptance values do not populate either status. See the
+[evidence contract](../compliance/EVIDENCE-SUFFICIENCY.md).

@@ -1370,3 +1370,12 @@ Local Maven 3.9.11 with Java 21.0.9 and fresh PostgreSQL 16.16 passed 124/124 an
 - Source check: six GitHub tree assertions passed, exit 0. `node --test session-01-reference/test.mjs session-02-reference/test.mjs` passed 42/42 on Node 24.22.3, exit 0. Q1 input `patchit-provisional-valid.json` expects 3 affected of 10 eligible and the original cutoff. Baseline GitHub checks on b7c6c9e5 passed.
 - GaugeIt owns review and applicability decisions. The current PatchIt Phase 08 `8914caf7` still has a draft `patchit-posture/0` adapter and aggregate contract. Its numerator and risk acceptance measures cannot establish direct evidence for a specific control. Signed bytes and denominator/cutoff approval, privacy and retention, review qualification and exception authority remain pending.
 - Next: Assess JR-152 on this branch.
+
+### 2026-11-26T14:07:09Z · Session 16 · JR-152 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `9d39fdb6d4d0dbfe894f8a2eb00c99221ddcde4f`. Direct Builder Lead review. [Draft PR #7](https://github.com/Edison3060/GaugeIt/pull/7).
+- Added `docs/compliance/EVIDENCE-SUFFICIENCY.md`, routine decision and INT-024. Typed advisory and missing evidence statuses, null review semantics, immutable source, UTC, tenant, units and separate exception qualification.
+- Inspected PatchIt Phase 08 adapter at `8914caf7`. The producer draft permits an in-window cutoff and offers only remediation evidence. The synthetic Q1 complete-period fixture expects 3/10 and two excluded. `node --test session-01-reference/test.mjs session-02-reference/test.mjs` passed 42/42, exit 0.
+- Signed producer bytes and qualified review, exception authority and applicability approvals remain pending.
+- Next: Assess JR-153 on this branch.
