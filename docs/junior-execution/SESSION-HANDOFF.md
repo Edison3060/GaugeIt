@@ -6,11 +6,12 @@ Session 15 covers JR-141–JR-150 on `work/gaugeit-phase-08`, stacked on the una
 |---|---|
 | | JR-141 | DONE |
 | | JR-142 | IN REVIEW |
+| | JR-143 | IN REVIEW |
 
-Latest checkpoint is JR-142. Pinned three exact reference tuples and documented rights and rejection rules. Its parent is `a145771e65f86ee7963f19d7b5cd0140c570eff7`. See the numbered commit and the [append-only step log](STEP-LOG.md) for paths and commands.
+Latest checkpoint is JR-143. V7 catalog and typed exact lookup compiled and migrated. Its parent is `017f879c69fbb5bf9e8ecae3621b8788be7c5f93`. See the numbered commit and the [append-only step log](STEP-LOG.md) for paths and commands.
 
-Python 3 contract check exited 0 for the three exact tuples and metadata-only rule. Publisher research checked on 2026-11-26: ISO edition and copyright, AICPA revised 2022 points of focus and CC7.1 reference, PCI SSC edition library and public 6.3.3 reference. PCI primary PDF returned 403 and ISO A.8.8 was corroborated by public statements of applicability. The contract records sources, exact IDs, no fallback and no reproduced standards content. Signed owner approval, licensed review and applicable edition/amendment decisions are open. PatchIt draft 4e603619 supplies no controls or evidence.
+Maven 3.9.11 with Zulu Java 21.0.9 and loopback PostgreSQL 16.16, -Dtest=FlywaySchemaPresenceTest,SnapshotConstraintsTest test, passed 10/10 and exited 0. Flyway applied V7 after V1–V6. Recovered local Maven proxy trust and disposable database lifecycle failures using workspace CA and same-process test database. No workflow or release setting changed. No snapshot or legacy mapping table is modified. Independent source and rights review remains pending.
 
-Build and migrate the exact catalog in JR-143.
+Compare each exact edition and control result with the catalog in JR-144.
 
 Phase 07 acceptance, approved framework editions and usage rights, accountable reviewer and production role policy, signed producer integration, and independent review remain open. Keep the stacked phase unmerged.

@@ -1297,3 +1297,10 @@ READY WITH PROVISIONAL INTEGRATION for separately initiated Session 15, JR-141�
 - Paths: `docs/compliance/FRAMEWORK-CATALOG.md`.
 - Evidence: Python 3 contract check exited 0 for the three exact tuples and metadata-only rule. Publisher research checked on 2026-11-26: ISO edition and copyright, AICPA revised 2022 points of focus and CC7.1 reference, PCI SSC edition library and public 6.3.3 reference. PCI primary PDF returned 403 and ISO A.8.8 was corroborated by public statements of applicability. The contract records sources, exact IDs, no fallback and no reproduced standards content. Signed owner approval, licensed review and applicable edition/amendment decisions are open. PatchIt draft 4e603619 supplies no controls or evidence.
 - Next: Build and migrate the exact catalog in JR-143.
+
+### 2026-11-26T02:12:02Z · JR-143 · Build exact framework reference catalog
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `017f879c69fbb5bf9e8ecae3621b8788be7c5f93`.
+- Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/domain/FrameworkVersion.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/service/FrameworkRegistry.java`, `backend/src/main/resources/db/migration/V7__framework_control_references.sql`.
+- Evidence: Maven 3.9.11 with Zulu Java 21.0.9 and loopback PostgreSQL 16.16, -Dtest=FlywaySchemaPresenceTest,SnapshotConstraintsTest test, passed 10/10 and exited 0. Flyway applied V7 after V1–V6. Recovered local Maven proxy trust and disposable database lifecycle failures using workspace CA and same-process test database. No workflow or release setting changed. No snapshot or legacy mapping table is modified. Independent source and rights review remains pending.
+- Next: Compare each exact edition and control result with the catalog in JR-144.
