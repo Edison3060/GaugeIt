@@ -56,3 +56,11 @@ PatchIt draft `4e603619` supplies a provisional aggregate with no framework or
 direct control evidence. The current offline GaugeIt synthetic import remains
 the only input for mapping demonstrations. The selected editions and control
 IDs are a provisional seed, pending owner and reviewer approval.
+
+## Local catalog check
+
+A PostgreSQL-backed test looked up all three rows and verified exact control
+keys, the HTTPS publisher host and metadata-only usage for each. This service
+has no chart or browser view. The registry itself carries no dates or
+population measures. The mapping lifecycle test traces those facts to the
+original Q1 fixture.

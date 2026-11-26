@@ -1304,3 +1304,10 @@ READY WITH PROVISIONAL INTEGRATION for separately initiated Session 15, JR-141�
 - Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/domain/FrameworkVersion.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/service/FrameworkRegistry.java`, `backend/src/main/resources/db/migration/V7__framework_control_references.sql`.
 - Evidence: Maven 3.9.11 with Zulu Java 21.0.9 and loopback PostgreSQL 16.16, -Dtest=FlywaySchemaPresenceTest,SnapshotConstraintsTest test, passed 10/10 and exited 0. Flyway applied V7 after V1–V6. Recovered local Maven proxy trust and disposable database lifecycle failures using workspace CA and same-process test database. No workflow or release setting changed. No snapshot or legacy mapping table is modified. Independent source and rights review remains pending.
 - Next: Compare each exact edition and control result with the catalog in JR-144.
+
+### 2026-11-26T02:13:42Z · JR-144 · Verify pinned control reference results
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `17e805a41ca592624f7205c19adc5a0d14748411`.
+- Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/FrameworkRegistryIntegrationTest.java`, `docs/compliance/FRAMEWORK-CATALOG.md`.
+- Evidence: Maven 3.9.11 with Java 21.0.9 and PostgreSQL 16.16, -Dtest=FrameworkRegistryIntegrationTest test, passed 1/1 and exited 0. Actual keys ISO-27001/2022/A.8.8, SOC-2/2017-TSC-2022-POF/CC7.1 and PCI-DSS/4.0.1/6.3.3 matched their expected HTTPS host and REFERENCE_METADATA_ONLY. Registry records carry no count, cutoff or UI. Session 15 lifecycle evidence links the separate reporting fixture in JR-149. Licensed source verification and independent reviewer acknowledgment remain open.
+- Next: Test rejection of unknown and malformed keys in JR-145.

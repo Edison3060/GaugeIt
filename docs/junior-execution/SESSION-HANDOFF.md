@@ -7,11 +7,12 @@ Session 15 covers JR-141–JR-150 on `work/gaugeit-phase-08`, stacked on the una
 | | JR-141 | DONE |
 | | JR-142 | IN REVIEW |
 | | JR-143 | IN REVIEW |
+| | JR-144 | IN REVIEW |
 
-Latest checkpoint is JR-143. V7 catalog and typed exact lookup compiled and migrated. Its parent is `017f879c69fbb5bf9e8ecae3621b8788be7c5f93`. See the numbered commit and the [append-only step log](STEP-LOG.md) for paths and commands.
+Latest checkpoint is JR-144. Three exact control lookups matched their publisher pointers. Its parent is `17e805a41ca592624f7205c19adc5a0d14748411`. See the numbered commit and the [append-only step log](STEP-LOG.md) for paths and commands.
 
-Maven 3.9.11 with Zulu Java 21.0.9 and loopback PostgreSQL 16.16, -Dtest=FlywaySchemaPresenceTest,SnapshotConstraintsTest test, passed 10/10 and exited 0. Flyway applied V7 after V1–V6. Recovered local Maven proxy trust and disposable database lifecycle failures using workspace CA and same-process test database. No workflow or release setting changed. No snapshot or legacy mapping table is modified. Independent source and rights review remains pending.
+Maven 3.9.11 with Java 21.0.9 and PostgreSQL 16.16, -Dtest=FrameworkRegistryIntegrationTest test, passed 1/1 and exited 0. Actual keys ISO-27001/2022/A.8.8, SOC-2/2017-TSC-2022-POF/CC7.1 and PCI-DSS/4.0.1/6.3.3 matched their expected HTTPS host and REFERENCE_METADATA_ONLY. Registry records carry no count, cutoff or UI. Session 15 lifecycle evidence links the separate reporting fixture in JR-149. Licensed source verification and independent reviewer acknowledgment remain open.
 
-Compare each exact edition and control result with the catalog in JR-144.
+Test rejection of unknown and malformed keys in JR-145.
 
 Phase 07 acceptance, approved framework editions and usage rights, accountable reviewer and production role policy, signed producer integration, and independent review remain open. Keep the stacked phase unmerged.
