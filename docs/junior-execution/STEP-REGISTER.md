@@ -144,7 +144,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-138 | Build Asset privacy and drilldowns component | 14 | IN REVIEW | Session 14 Wire guarded synthetic asset heatmap preview. See STEP-LOG.md. | 2026-11-25T14:11:10Z |
 | JR-139 | Demonstrate Asset privacy and drilldowns expected output | 14 | IN REVIEW | Session 14 Pin the known aggregate HTTP and browser evidence. See STEP-LOG.md. | 2026-11-25T14:14:20Z |
 | JR-140 | Exercise Asset privacy and drilldowns failure/abuse | 14 | IN REVIEW | Session 14 Verify aggregate access and fail-closed disclosure. See STEP-LOG.md. | 2026-11-25T14:15:50Z |
-| JR-141 | Survey Framework/version registry | 15 | NOT STARTED | — | — |
+| JR-141 | Survey Framework/version registry | 15 | DONE | Registry ownership and dependencies inventoried | 2026-11-26T02:07:16Z |
 | JR-142 | Specify Framework/version registry behavior | 15 | NOT STARTED | — | — |
 | JR-143 | Build Framework/version registry component | 15 | NOT STARTED | — | — |
 | JR-144 | Demonstrate Framework/version registry expected output | 15 | NOT STARTED | — | — |
