@@ -1346,3 +1346,10 @@ READY WITH PROVISIONAL INTEGRATION for separately initiated Session 15, JR-141�
 - Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/MappingServiceIntegrationTest.java`, `docs/compliance/MAPPING-PREVIEW.md`.
 - Evidence: Maven 3.9.11, Java 21.0.9 and PostgreSQL 16.16, -Dtest=MappingServiceIntegrationTest test with the local Mockito agent, passed 1/1, exit 0. Form login produced two real local authenticated role sessions. Observed ISO-27001/2022/A.8.8, 3 of 10 eligible assets, 2 excluded, Q1 UTC with 2026-04-02T00:00:00Z cutoff and the original SHA-256. PostgreSQL preserved the reviewer identity, timestamp and fixed rationale across readback and proposal replay. This development service has no browser or report UI. Independent human approval and direct control validation remain pending.
 - Next: Exercise forbidden transitions, tenant boundaries and default-off behavior in JR-150.
+
+### 2026-11-26T02:18:55Z · JR-150 · Verify rejected transitions and release gates
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `c4c96f2a271ae8dc0da7829b1136e88aacce412b`.
+- Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/MappingServiceIntegrationTest.java`, `backend/src/test/java/io/muzoo/ssc/gaugeit/FlywaySchemaPresenceTest.java`.
+- Evidence: Maven 3.9.11 with Java 21.0.9 and fresh loopback PostgreSQL 16.16, verify with local Mockito agent, passed 124/124 and exited 0. The database applied V1–V8. Tests cover anonymous and foreign tenant, board role, disabled reviewer, self-review after reauthentication, missing rationale, old edition, wrong key, repeated review, foreign snapshot and both validation denial states. Database savepoint checks reject VALIDATED, CERTIFIED, missing review evidence and unknown edition with immutable candidate readback. Default context has no enabled mapping service. Rollback is leaving either gate off and retaining source and review history. Independent review remains open.
+- Next: Verify technical-head pull request CI and audit the ten checkpoints before controller advancement.

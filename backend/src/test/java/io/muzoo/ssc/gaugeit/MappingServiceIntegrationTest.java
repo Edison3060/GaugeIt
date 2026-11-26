@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -13,6 +14,8 @@ import io.muzoo.ssc.gaugeit.domain.ControlMapping.ReviewRationale;
 import io.muzoo.ssc.gaugeit.domain.ControlMapping.ReviewState;
 import io.muzoo.ssc.gaugeit.domain.FrameworkVersion;
 import io.muzoo.ssc.gaugeit.service.MappingService;
+import io.muzoo.ssc.gaugeit.service.MappingService.MappingException;
+import io.muzoo.ssc.gaugeit.service.MappingService.Rejection;
 import io.muzoo.ssc.gaugeit.service.SnapshotImportService;
 import java.io.IOException;
 import java.sql.Timestamp;
@@ -20,8 +23,10 @@ import java.time.Instant;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.core.Authentication;
@@ -31,8 +36,12 @@ import org.springframework.security.web.context.HttpSessionSecurityContextReposi
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.server.ResponseStatusException;
 
 @SpringBootTest(properties = "gaugeit.synthetic.compliance.enabled=true")
 @ActiveProfiles("synthetic-compliance")
@@ -49,6 +58,7 @@ class MappingServiceIntegrationTest {
     @Autowired SnapshotImportService importer;
     @Autowired PasswordEncoder passwords;
     @Autowired WebApplicationContext context;
+    @Autowired PlatformTransactionManager transactions;
     private MockMvc mvc;
 
     @BeforeEach
@@ -103,6 +113,89 @@ class MappingServiceIntegrationTest {
         assertEquals(reviewed, mappings.propose(proposer, TENANT, SNAPSHOT, CONTROL));
         assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM synthetic_control_mappings", Integer.class));
         assertEquals(0, jdbc.queryForObject("SELECT count(*) FROM control_mappings", Integer.class));
+    }
+
+    @Test
+    void deniedReviewsAndValidationLeaveStateAndAuditFactsUnchanged() throws Exception {
+        var proposer = member(TENANT, "CISO");
+        var reviewer = member(TENANT, "REVIEWER");
+        var viewer = member(TENANT, "BOARD_VIEWER");
+        var outsider = member(UUID.randomUUID(), "REVIEWER");
+        importSnapshot(TENANT);
+        var candidate = mappings.propose(proposer, TENANT, SNAPSHOT, CONTROL);
+
+        assertStatus(401, () -> mappings.read(null, TENANT, candidate.id()));
+        assertStatus(403, () -> mappings.read(viewer, TENANT, candidate.id()));
+        assertStatus(403, () -> mappings.review(outsider, TENANT, candidate.id(), CONTROL, RATIONALE));
+        assertStatus(403, () -> mappings.review(proposer, TENANT, candidate.id(), CONTROL, RATIONALE));
+        assertRejected(Rejection.REVIEW_REQUIRED, () -> mappings.requestValidation(reviewer, TENANT, candidate.id()));
+        assertRejected(Rejection.RATIONALE_REQUIRED,
+            () -> mappings.review(reviewer, TENANT, candidate.id(), CONTROL, null));
+        assertRejected(Rejection.UNKNOWN_REFERENCE, () -> mappings.review(reviewer, TENANT, candidate.id(),
+            new FrameworkVersion.Key("ISO-27001", "2013", "A.8.8"), RATIONALE));
+        assertRejected(Rejection.MAPPING_NOT_REVIEWABLE, () -> mappings.review(reviewer, TENANT, candidate.id(),
+            new FrameworkVersion.Key("PCI-DSS", "4.0.1", "6.3.3"), RATIONALE));
+
+        jdbc.update("UPDATE tenant_memberships SET role='REVIEWER' WHERE username=?", proposer.getName());
+        var reauthenticatedProposer = signIn(proposer.getName());
+        assertRejected(Rejection.MAPPING_NOT_REVIEWABLE,
+            () -> mappings.review(reauthenticatedProposer, TENANT, candidate.id(), CONTROL, RATIONALE));
+        assertEquals(candidate, mappings.read(reviewer, TENANT, candidate.id()));
+
+        var reviewed = mappings.review(reviewer, TENANT, candidate.id(), CONTROL, RATIONALE);
+        assertRejected(Rejection.DIRECT_CONTROL_TEST_REQUIRED,
+            () -> mappings.requestValidation(reviewer, TENANT, candidate.id()));
+        assertRejected(Rejection.MAPPING_NOT_REVIEWABLE,
+            () -> mappings.review(reauthenticatedProposer, TENANT, candidate.id(), CONTROL, RATIONALE));
+        var secondReviewer = member(TENANT, "REVIEWER");
+        assertRejected(Rejection.MAPPING_NOT_REVIEWABLE,
+            () -> mappings.review(secondReviewer, TENANT, candidate.id(), CONTROL, RATIONALE));
+        assertEquals(reviewed, mappings.read(secondReviewer, TENANT, candidate.id()));
+
+        jdbc.update("UPDATE app_users SET enabled = FALSE WHERE username = ?", reviewer.getName());
+        assertStatus(403, () -> mappings.requestValidation(reviewer, TENANT, candidate.id()));
+        assertStatus(403, () -> mappings.review(reviewer, TENANT, candidate.id(), CONTROL, RATIONALE));
+        assertEquals(reviewed, mappings.read(secondReviewer, TENANT, candidate.id()));
+    }
+
+    @Test
+    void foreignSnapshotAndUnknownControlDoNotCreateCandidates() throws Exception {
+        var proposer = member(TENANT, "CISO");
+        var otherTenant = UUID.randomUUID();
+        member(otherTenant, "CISO");
+        importSnapshot(otherTenant);
+
+        assertRejected(Rejection.SNAPSHOT_UNAVAILABLE, () -> mappings.propose(proposer, TENANT, SNAPSHOT, CONTROL));
+        assertRejected(Rejection.UNKNOWN_REFERENCE, () -> mappings.propose(proposer, TENANT, SNAPSHOT,
+            new FrameworkVersion.Key("ISO-27001", "2022", "A.8.9")));
+        assertEquals(0, jdbc.queryForObject("SELECT count(*) FROM synthetic_control_mappings", Integer.class));
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM imported_snapshots", Integer.class));
+    }
+
+    @Test
+    void databaseRejectsUnsupportedStatesWithoutMutatingCandidate() throws Exception {
+        var proposer = member(TENANT, "CISO");
+        importSnapshot(TENANT);
+        var candidate = mappings.propose(proposer, TENANT, SNAPSHOT, CONTROL);
+        var savepoint = new TransactionTemplate(transactions);
+        savepoint.setPropagationBehavior(TransactionDefinition.PROPAGATION_NESTED);
+
+        for (String forbidden : new String[] { "VALIDATED", "CERTIFIED", "REVIEWED" }) {
+            assertThrows(DataIntegrityViolationException.class, () -> savepoint.executeWithoutResult(tx ->
+                jdbc.update("UPDATE synthetic_control_mappings SET review_state=? WHERE mapping_id=?",
+                    forbidden, candidate.id())));
+        }
+        assertThrows(DataIntegrityViolationException.class, () -> savepoint.executeWithoutResult(tx ->
+            jdbc.update("UPDATE synthetic_control_mappings SET edition='2013' WHERE mapping_id=?", candidate.id())));
+        assertEquals(candidate, mappings.read(proposer, TENANT, candidate.id()));
+    }
+
+    private static void assertRejected(Rejection reason, Executable operation) {
+        assertEquals(reason, assertThrows(MappingException.class, operation).reason());
+    }
+
+    private static void assertStatus(int statusCode, Executable operation) {
+        assertEquals(statusCode, assertThrows(ResponseStatusException.class, operation).getStatusCode().value());
     }
 
     private void importSnapshot(UUID tenant) throws IOException {
