@@ -154,7 +154,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-148 | Build Candidate mapping lifecycle component | 15 | IN REVIEW | V8 service and persistence compiled, with existing tenant and migration tests passing | 2026-11-26T02:16:51Z |
 | JR-149 | Demonstrate Candidate mapping lifecycle expected output | 15 | IN REVIEW | Persisted reviewer, exact control and immutable source facts matched the known fixture | 2026-11-26T02:17:40Z |
 | JR-150 | Exercise Candidate mapping lifecycle failure/abuse | 15 | IN REVIEW | Denied tenant, role and state failures while preserving original review | 2026-11-26T02:18:55Z |
-| JR-151 | Survey Evidence sufficiency and exceptions | 16 | NOT STARTED | — | — |
+| JR-151 | Survey Evidence sufficiency and exceptions | 16 | DONE | Inventory evidence sufficiency · 6/6 source tree checks and 42/42 reference | 2026-11-26T14:06:15Z |
 | JR-152 | Specify Evidence sufficiency and exceptions behavior | 16 | NOT STARTED | — | — |
 | JR-153 | Build Evidence sufficiency and exceptions component | 16 | NOT STARTED | — | — |
 | JR-154 | Demonstrate Evidence sufficiency and exceptions expected output | 16 | NOT STARTED | — | — |
