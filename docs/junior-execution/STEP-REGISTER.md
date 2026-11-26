@@ -148,7 +148,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-142 | Specify Framework/version registry behavior | 15 | IN REVIEW | Pinned three exact reference tuples and documented rights and rejection rules | 2026-11-26T02:08:47Z |
 | JR-143 | Build Framework/version registry component | 15 | IN REVIEW | V7 catalog and typed exact lookup compiled and migrated | 2026-11-26T02:12:02Z |
 | JR-144 | Demonstrate Framework/version registry expected output | 15 | IN REVIEW | Three exact control lookups matched their publisher pointers | 2026-11-26T02:13:42Z |
-| JR-145 | Exercise Framework/version registry failure/abuse | 15 | NOT STARTED | — | — |
+| JR-145 | Exercise Framework/version registry failure/abuse | 15 | IN REVIEW | Unknown and malformed keys returned no result with no catalog mutation | 2026-11-26T02:14:24Z |
 | JR-146 | Survey Candidate mapping lifecycle | 15 | NOT STARTED | — | — |
 | JR-147 | Specify Candidate mapping lifecycle behavior | 15 | NOT STARTED | — | — |
 | JR-148 | Build Candidate mapping lifecycle component | 15 | NOT STARTED | — | — |
