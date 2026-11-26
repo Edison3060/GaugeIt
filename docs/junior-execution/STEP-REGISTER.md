@@ -160,7 +160,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-154 | Demonstrate Evidence sufficiency and exceptions expected output | 16 | IN REVIEW | Verify stored source and explicit evidence gaps · PostgreSQL 1/1 | 2026-11-26T14:09:34Z |
 | JR-155 | Exercise Evidence sufficiency and exceptions failure/abuse | 16 | IN REVIEW | Verify validation and database denials · PostgreSQL 2/2 | 2026-11-26T14:10:23Z |
 | JR-156 | Survey Framework reporting widgets | 16 | DONE | Inventory framework report entry points · 8/8 paths and frontend 30/30 | 2026-11-26T14:10:40Z |
-| JR-157 | Specify Framework reporting widgets behavior | 16 | NOT STARTED | — | — |
+| JR-157 | Specify Framework reporting widgets behavior | 16 | IN REVIEW | Specify complete advisory report contract · 42/42 synthetic reference | 2026-11-26T14:11:14Z |
 | JR-158 | Build Framework reporting widgets component | 16 | NOT STARTED | — | — |
 | JR-159 | Demonstrate Framework reporting widgets expected output | 16 | NOT STARTED | — | — |
 | JR-160 | Exercise Framework reporting widgets failure/abuse | 16 | NOT STARTED | — | — |

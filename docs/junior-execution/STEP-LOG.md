@@ -1415,3 +1415,12 @@ Local Maven 3.9.11 with Java 21.0.9 and fresh PostgreSQL 16.16 passed 124/124 an
 - `npm test` on Node 24.22.3 passed 30/30, exit 0. Existing DOM fixtures cover guarded navigation and accessible asset output. No framework widget output existed to compare at entry.
 - GaugeIt owns the exact reference join, current tenant role and response. Use only an opt-in preview for existing CISO/REVIEWER roles. Production role approval, privacy/retention, row scope and independent review remain pending.
 - Next: Assess JR-157 on this branch.
+
+### 2026-11-26T14:11:14Z · Session 16 · JR-157 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `a16470fc23a6c8c148fa16cb4c2648b90e17d533`. Direct Builder Lead review. [Draft PR #7](https://github.com/Edison3060/GaugeIt/pull/7).
+- Added `docs/compliance/FRAMEWORK-REPORT.md`, DECISIONS update and references to INT-024. Defined the current tenant gates, exact reference tuples, nullable review time, no partial lists, read-only route, bounded results, no actor identifiers, UTC evidence, methodology, invalid cases and explicit missing mappings.
+- Node 24.22.3 `node --test session-01-reference/test.mjs session-02-reference/test.mjs` passed 42/42, exit 0. The Q1 expectation remains 3/10 distinct assets and cutoff April 2 UTC. Exact PatchIt draft rejection was verified at JR-155. Authentic signed fixture and owner contract still pending.
+- Selected bounded unfiltered display because a filtered result could conceal missing evidence. Production permissions, review and signed handoff remain open.
+- Next: Assess JR-158 on this branch.

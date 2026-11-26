@@ -227,3 +227,11 @@ model. A separate approval must define qualified control tests, exception
 decisions, privacy and production authorization. PatchIt aggregate or
 risk acceptance values do not populate either status. See the
 [evidence contract](../compliance/EVIDENCE-SUFFICIENCY.md).
+
+### 2026-11-26 | Routine engineering decision | JR-157–JR-160
+
+Use the complete small synthetic catalog with explicit unmapped rows and
+a fixed result limit. Reject filter parameters and overflow. The dashboard
+route uses the existing CISO and REVIEWER read rule, while the backend
+continues to verify live membership. Keep the board route and export
+outside this preview. See [framework report](../compliance/FRAMEWORK-REPORT.md).
