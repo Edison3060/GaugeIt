@@ -1397,3 +1397,12 @@ Local Maven 3.9.11 with Java 21.0.9 and fresh PostgreSQL 16.16 passed 124/124 an
 - Expected and observed ISO-27001 / 2022 / A.8.8, 3 affected of 10 eligible distinct assets, 2 excluded, UTC interval [2026-01-01, 2026-04-01), cutoff 2026-04-02T00:00:00Z and the original bytes digest. Persisted review kept source and returned unavailable direct evidence and exception status via the assessment.
 - This is synthetic persisted readback. The consumer panel and accessible narrative will be checked in JR-159. Independent and signed evidence remain pending.
 - Next: Assess JR-155 on this branch.
+
+### 2026-11-26T14:10:23Z · Session 16 · JR-155 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `e87b887e49dc92fd9af1aab7ee85b903362592b9`. Direct Builder Lead review. [Draft PR #7](https://github.com/Edison3060/GaugeIt/pull/7).
+- Verified no-change case with `mvn -B -f backend/pom.xml '-Dtest=MappingServiceIntegrationTest#deniedReviewsAndValidationLeaveStateAndAuditFactsUnchanged+databaseRejectsUnsupportedStatesWithoutMutatingCandidate' test`. PostgreSQL 16.16 and Java 21.0.11 passed 2/2, exit 0. A reviewed mapping was denied without direct evidence. Foreign tenants, unapproved roles, revoked membership, wrong tuple and review replay were denied. Database savepoints rejected unsupported VALIDATED and CERTIFIED states while row and audit facts stayed unchanged.
+- Downloaded exact PatchIt Phase 08 draft fixture at `8914caf7`, blob `37af0a149067a5c65d8cfb87b47b88828a28fb3a`. Verified blob hash and passed the bytes to the real `PatchItMetricsParser` in a local Java probe. Expected and observed INVALID_FIELDS, exit 0. No database import was invoked.
+- Disabling the synthetic gates preserves history. UI denial and independent approval remain open at this checkpoint.
+- Next: Assess JR-156 on this branch.
