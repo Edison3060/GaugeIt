@@ -243,3 +243,12 @@ provenance. See the [evidence contract](../compliance/EVIDENCE-SUFFICIENCY.md).
 Both owners must reconcile signed bytes, cutoff, population and version before
 a real one-way offline handoff can support reporting. GaugeIt compliance must
 separately approve direct evidence, exception authority and framework scope.
+
+Local verification at `29d3fd37`: the exact unsigned producer draft fixture at blob
+`37af0a149067a5c65d8cfb87b47b88828a28fb3a` was rejected by GaugeIt's
+`PatchItMetricsParser` with `INVALID_FIELDS`. The accepted GaugeIt Q1 fixture
+`backend/src/test/resources/fixtures/patchit-provisional-valid.json` rendered
+3 of 10 eligible distinct assets, 2 excluded and the original UTC cutoff in a
+real PostgreSQL and Chromium run. The report displayed unavailable evidence
+and exception status. This is local fixture verification. Genuine producer and
+control-assurance reconciliation remains pending.
