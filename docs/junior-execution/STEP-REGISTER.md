@@ -157,7 +157,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-151 | Survey Evidence sufficiency and exceptions | 16 | DONE | Inventory evidence sufficiency · 6/6 source tree checks and 42/42 reference | 2026-11-26T14:06:15Z |
 | JR-152 | Specify Evidence sufficiency and exceptions behavior | 16 | IN REVIEW | Specify advisory evidence boundaries · 42/42 synthetic reference | 2026-11-26T14:07:09Z |
 | JR-153 | Build Evidence sufficiency and exceptions component | 16 | IN REVIEW | Build fail-closed evidence assessment · Java focused 1/1 | 2026-11-26T14:09:02Z |
-| JR-154 | Demonstrate Evidence sufficiency and exceptions expected output | 16 | NOT STARTED | — | — |
+| JR-154 | Demonstrate Evidence sufficiency and exceptions expected output | 16 | IN REVIEW | Verify stored source and explicit evidence gaps · PostgreSQL 1/1 | 2026-11-26T14:09:34Z |
 | JR-155 | Exercise Evidence sufficiency and exceptions failure/abuse | 16 | NOT STARTED | — | — |
 | JR-156 | Survey Framework reporting widgets | 16 | NOT STARTED | — | — |
 | JR-157 | Specify Framework reporting widgets behavior | 16 | NOT STARTED | — | — |

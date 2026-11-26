@@ -13,6 +13,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import io.muzoo.ssc.gaugeit.domain.ControlMapping.ReviewRationale;
 import io.muzoo.ssc.gaugeit.domain.ControlMapping.ReviewState;
 import io.muzoo.ssc.gaugeit.domain.FrameworkVersion;
+import io.muzoo.ssc.gaugeit.service.ControlEvidenceService;
+import io.muzoo.ssc.gaugeit.service.ControlEvidenceService.Availability;
 import io.muzoo.ssc.gaugeit.service.MappingService;
 import io.muzoo.ssc.gaugeit.service.MappingService.MappingException;
 import io.muzoo.ssc.gaugeit.service.MappingService.Rejection;
@@ -106,6 +108,9 @@ class MappingServiceIntegrationTest {
         assertEquals(Instant.parse("2026-04-02T00:00:00Z"), source.cutoffUtc());
         assertEquals("UTC", source.reportingTimezone());
         assertEquals("distinct-eligible-assets-v0", source.populationMethodId());
+        var assessment = ControlEvidenceService.assess(reviewed.reviewState());
+        assertEquals(Availability.UNAVAILABLE, assessment.directEvidence());
+        assertEquals(Availability.UNAVAILABLE, assessment.exceptions());
         assertEquals(3, source.affectedAssets());
         assertEquals(10, source.eligibleAssets());
         assertEquals(2, source.excludedAssets());

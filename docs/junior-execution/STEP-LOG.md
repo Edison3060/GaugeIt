@@ -1388,3 +1388,12 @@ Local Maven 3.9.11 with Java 21.0.9 and fresh PostgreSQL 16.16 passed 124/124 an
 - Maven 3.9.11 with Zulu 21.0.11 and Mockito agent, `mvn -B -f backend/pom.xml -Dtest=ControlEvidenceServiceTest test`, passed 1/1, exit 0. Expected both states to preserve the synthetic category and report both evidence gaps and their correct gate; observed all assertions passed. Initial runtime-only Java lacked javac, Maven's default DNS path failed, and Zulu initially lacked proxy trust. Recovered using a full JDK and the system trust store with the workspace proxy.
 - Qualified evidence and independent reviewer approval remain pending.
 - Next: Assess JR-154 on this branch.
+
+### 2026-11-26T14:09:34Z · Session 16 · JR-154 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `1eff884e589a37dc49d6b7556bd2301c9cfcceba`. Direct Builder Lead review. [Draft PR #7](https://github.com/Edison3060/GaugeIt/pull/7).
+- Extended the known-fixture assertion in `MappingServiceIntegrationTest`. `mvn -B -f backend/pom.xml '-Dtest=MappingServiceIntegrationTest#reviewerRecordsAdvisoryDecisionWithOriginalSourceAndServerAuditFacts' test` passed 1/1, exit 0, on Zulu 21.0.11 and loopback PostgreSQL 16.16 with Flyway V1–V8.
+- Expected and observed ISO-27001 / 2022 / A.8.8, 3 affected of 10 eligible distinct assets, 2 excluded, UTC interval [2026-01-01, 2026-04-01), cutoff 2026-04-02T00:00:00Z and the original bytes digest. Persisted review kept source and returned unavailable direct evidence and exception status via the assessment.
+- This is synthetic persisted readback. The consumer panel and accessible narrative will be checked in JR-159. Independent and signed evidence remain pending.
+- Next: Assess JR-155 on this branch.
