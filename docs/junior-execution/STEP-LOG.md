@@ -1290,3 +1290,10 @@ READY WITH PROVISIONAL INTEGRATION for separately initiated Session 15, JR-141�
 - Paths: Session register, log and handoff.
 - Evidence: Read the Phase 08 roadmap, suite contracts, product spec, current Java/SQL, phase logs and open stacked PR #6 at 3cd8baaa. V1 has free-text framework identifiers and no registry; V6 is the latest migration. The current legacy mapping preview exposes only a tenant-scoped summary. No FrameworkVersion class exists. Current app owns registry metadata; compliance and rights owners must approve exact editions, licensing and applicability. The Node 24 reference demo exited 0 and returned CANDIDATE_MAPPING_ONLY and REVIEWED_MAPPING_ONLY with certification NOT_ASSESSED. PatchIt draft 4e603619 has aggregate counts and an in-period UTC cutoff, with no framework, control test or signed handoff. GaugeIt mock fixture SHA-256 8532e7725c657ca9259e847f8f46e599c70cb61b32a5a8213eb801deed4998ae has 3 of 10 affected assets, 2 excluded and Apr 2 UTC cutoff. No product code changed.
 - Next: Specify the versioned framework registry and explicit unknown-ID behavior in JR-142.
+
+### 2026-11-26T02:08:47Z · JR-142 · Specify exact framework and edition lookup
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW. Builder Lead self-review. Parent `a145771e65f86ee7963f19d7b5cd0140c570eff7`.
+- Paths: `docs/compliance/FRAMEWORK-CATALOG.md`.
+- Evidence: Python 3 contract check exited 0 for the three exact tuples and metadata-only rule. Publisher research checked on 2026-11-26: ISO edition and copyright, AICPA revised 2022 points of focus and CC7.1 reference, PCI SSC edition library and public 6.3.3 reference. PCI primary PDF returned 403 and ISO A.8.8 was corroborated by public statements of applicability. The contract records sources, exact IDs, no fallback and no reproduced standards content. Signed owner approval, licensed review and applicable edition/amendment decisions are open. PatchIt draft 4e603619 supplies no controls or evidence.
+- Next: Build and migrate the exact catalog in JR-143.
