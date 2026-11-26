@@ -162,7 +162,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-156 | Survey Framework reporting widgets | 16 | DONE | Inventory framework report entry points · 8/8 paths and frontend 30/30 | 2026-11-26T14:10:40Z |
 | JR-157 | Specify Framework reporting widgets behavior | 16 | IN REVIEW | Specify complete advisory report contract · 42/42 synthetic reference | 2026-11-26T14:11:14Z |
 | JR-158 | Build Framework reporting widgets component | 16 | IN REVIEW | Build guarded framework report and panel · Java 7/7 and frontend 30/30 | 2026-11-26T14:13:41Z |
-| JR-159 | Demonstrate Framework reporting widgets expected output | 16 | NOT STARTED | — | — |
+| JR-159 | Demonstrate Framework reporting widgets expected output | 16 | IN REVIEW | Demonstrate timestamped advisory report · PostgreSQL HTTP 1/1 and DOM 1/1 | 2026-11-26T14:15:29Z |
 | JR-160 | Exercise Framework reporting widgets failure/abuse | 16 | NOT STARTED | — | — |
 | JR-161 | Survey Dashboard information hierarchy | 17 | NOT STARTED | — | — |
 | JR-162 | Specify Dashboard information hierarchy behavior | 17 | NOT STARTED | — | — |

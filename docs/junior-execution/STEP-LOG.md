@@ -1434,3 +1434,13 @@ Local Maven 3.9.11 with Java 21.0.9 and fresh PostgreSQL 16.16 passed 124/124 an
 - `mvn -B -f backend/pom.xml -Dtest=ControlEvidenceServiceTest,FrameworkRegistryIntegrationTest,MappingServiceIntegrationTest test` passed 7/7, exit 0, with PostgreSQL 16.16 and Flyway V1–V8. Node 24 `npm run typecheck`, `npm test` 30/30, and `npm run build` passed, exit 0. Real report response and DOM cases follow at JR-159 and JR-160.
 - Production policy and independent review remain pending.
 - Next: Assess JR-159 on this branch.
+
+### 2026-11-26T14:15:29Z · Session 16 · JR-159 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `7106dc04459dab8b63b553833e4eb01aa9b9af8f`. Direct Builder Lead review. [Draft PR #7](https://github.com/Edison3060/GaugeIt/pull/7).
+- Added a MockMvc HTTP report regression after real form authentication against PostgreSQL. `mvn -B -f backend/pom.xml '-Dtest=MappingServiceIntegrationTest#authorizedReportShowsBothReviewStatesAndAnUnmappedControl' test` passed 1/1, exit 0, on Java 21.0.11 and PostgreSQL 16.16. Actor identifiers were absent and response was no-store.
+- Expected and observed: ISO-27001 / 2022 / A.8.8 reviewed; PCI-DSS / 4.0.1 / 6.3.3 candidate; SOC-2 / 2017-TSC-2022-POF / CC7.1 unmapped. Q1 source preserved 3 affected of 10 eligible distinct assets, 2 excluded, [2026-01-01T00:00:00Z, 2026-04-01T00:00:00Z), cutoff 2026-04-02T00:00:00Z and original SHA-256. Both mapped controls still lacked direct evidence and control exception status.
+- `npm test -- src/Controls.test.tsx` passed 1/1, exit 0. The DOM case traverses Controls navigation, framework regions, badges, source provenance and explicit gaps. An initial jsdom expectation for native Enter activation did not toggle details. Used click for DOM coverage and reserved keyboard behavior for a real browser check.
+- Signed evidence, production authorization and independent accessibility review remain pending.
+- Next: Assess JR-160 on this branch.

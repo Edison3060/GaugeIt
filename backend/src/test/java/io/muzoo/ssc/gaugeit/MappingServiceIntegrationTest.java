@@ -5,9 +5,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import io.muzoo.ssc.gaugeit.domain.ControlMapping.ReviewRationale;
@@ -50,6 +54,7 @@ import org.springframework.web.server.ResponseStatusException;
 @Transactional
 class MappingServiceIntegrationTest {
     private static final UUID TENANT = UUID.fromString("00000000-0000-4000-8000-000000000001");
+    private static final String REPORT = "/api/v1/tenants/" + TENANT + "/framework-report";
     private static final String SNAPSHOT = "synthetic-q1";
     private static final FrameworkVersion.Key CONTROL = new FrameworkVersion.Key("ISO-27001", "2022", "A.8.8");
     private static final ReviewRationale RATIONALE = ReviewRationale.AGGREGATE_SIGNAL_RELEVANT;
@@ -118,6 +123,44 @@ class MappingServiceIntegrationTest {
         assertEquals(reviewed, mappings.propose(proposer, TENANT, SNAPSHOT, CONTROL));
         assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM synthetic_control_mappings", Integer.class));
         assertEquals(0, jdbc.queryForObject("SELECT count(*) FROM control_mappings", Integer.class));
+    }
+
+    @Test
+    void authorizedReportShowsBothReviewStatesAndAnUnmappedControl() throws Exception {
+        var proposer = member(TENANT, "CISO");
+        var reviewer = member(TENANT, "REVIEWER");
+        importSnapshot(TENANT);
+        var candidate = mappings.propose(proposer, TENANT, SNAPSHOT, CONTROL);
+        var reviewed = mappings.review(reviewer, TENANT, candidate.id(), CONTROL, RATIONALE);
+        var pci = new FrameworkVersion.Key("PCI-DSS", "4.0.1", "6.3.3");
+        mappings.propose(proposer, TENANT, SNAPSHOT, pci);
+
+        mvc.perform(get(REPORT).with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Cache-Control", "no-store"))
+            .andExpect(jsonPath("$.dataStatus").value("SYNTHETIC_ADVISORY"))
+            .andExpect(jsonPath("$.controls.length()").value(3))
+            .andExpect(jsonPath("$.controls[0].key.frameworkId").value("ISO-27001"))
+            .andExpect(jsonPath("$.controls[0].key.edition").value("2022"))
+            .andExpect(jsonPath("$.controls[0].key.controlId").value("A.8.8"))
+            .andExpect(jsonPath("$.controls[0].mappings[0].reviewState").value("REVIEWED"))
+            .andExpect(jsonPath("$.controls[0].mappings[0].reviewedAtUtc").value(reviewed.review().reviewedAtUtc().toString()))
+            .andExpect(jsonPath("$.controls[0].mappings[0].actor").doesNotHaveJsonPath())
+            .andExpect(jsonPath("$.controls[0].mappings[0].evidence.directEvidence").value("UNAVAILABLE"))
+            .andExpect(jsonPath("$.controls[0].mappings[0].evidence.exceptions").value("UNAVAILABLE"))
+            .andExpect(jsonPath("$.controls[0].mappings[0].source.startUtc").value("2026-01-01T00:00:00Z"))
+            .andExpect(jsonPath("$.controls[0].mappings[0].source.endUtc").value("2026-04-01T00:00:00Z"))
+            .andExpect(jsonPath("$.controls[0].mappings[0].source.cutoffUtc").value("2026-04-02T00:00:00Z"))
+            .andExpect(jsonPath("$.controls[0].mappings[0].source.affectedAssets").value(3))
+            .andExpect(jsonPath("$.controls[0].mappings[0].source.eligibleAssets").value(10))
+            .andExpect(jsonPath("$.controls[0].mappings[0].source.excludedAssets").value(2))
+            .andExpect(jsonPath("$.controls[0].mappings[0].source.digest").value(reviewed.source().digest()))
+            .andExpect(jsonPath("$.controls[1].key.frameworkId").value("PCI-DSS"))
+            .andExpect(jsonPath("$.controls[1].mappings[0].reviewState").value("CANDIDATE"))
+            .andExpect(jsonPath("$.controls[1].mappings[0].reviewedAtUtc").hasJsonPath())
+            .andExpect(jsonPath("$.controls[1].mappings[0].reviewedAtUtc").isEmpty())
+            .andExpect(jsonPath("$.controls[2].key.frameworkId").value("SOC-2"))
+            .andExpect(jsonPath("$.controls[2].mappings").isEmpty());
     }
 
     @Test
