@@ -1,0 +1,137 @@
+package io.muzoo.ssc.gaugeit;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import io.muzoo.ssc.gaugeit.domain.ControlMapping.ReviewRationale;
+import io.muzoo.ssc.gaugeit.domain.ControlMapping.ReviewState;
+import io.muzoo.ssc.gaugeit.domain.FrameworkVersion;
+import io.muzoo.ssc.gaugeit.service.MappingService;
+import io.muzoo.ssc.gaugeit.service.SnapshotImportService;
+import java.io.IOException;
+import java.sql.Timestamp;
+import java.time.Instant;
+import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.mock.web.MockHttpSession;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.context.WebApplicationContext;
+
+@SpringBootTest(properties = "gaugeit.synthetic.compliance.enabled=true")
+@ActiveProfiles("synthetic-compliance")
+@Transactional
+class MappingServiceIntegrationTest {
+    private static final UUID TENANT = UUID.fromString("00000000-0000-4000-8000-000000000001");
+    private static final String SNAPSHOT = "synthetic-q1";
+    private static final FrameworkVersion.Key CONTROL = new FrameworkVersion.Key("ISO-27001", "2022", "A.8.8");
+    private static final ReviewRationale RATIONALE = ReviewRationale.AGGREGATE_SIGNAL_RELEVANT;
+    private static final String TEST_PASSWORD = "local-mapping-test";
+
+    @Autowired JdbcTemplate jdbc;
+    @Autowired MappingService mappings;
+    @Autowired SnapshotImportService importer;
+    @Autowired PasswordEncoder passwords;
+    @Autowired WebApplicationContext context;
+    private MockMvc mvc;
+
+    @BeforeEach
+    void setup() {
+        mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
+    }
+
+    @Test
+    void reviewerRecordsAdvisoryDecisionWithOriginalSourceAndServerAuditFacts() throws Exception {
+        var proposer = member(TENANT, "CISO");
+        var reviewer = member(TENANT, "REVIEWER");
+        importSnapshot(TENANT);
+
+        var candidate = mappings.propose(proposer, TENANT, SNAPSHOT, CONTROL);
+        assertEquals(ReviewState.CANDIDATE, candidate.reviewState());
+        assertNull(candidate.review());
+        assertEquals(CONTROL, candidate.reference().key());
+
+        var reviewed = mappings.review(reviewer, TENANT, candidate.id(), CONTROL, RATIONALE);
+        assertEquals(ReviewState.REVIEWED, reviewed.reviewState());
+        assertEquals(candidate.source(), reviewed.source());
+        assertEquals(candidate.createdAtUtc(), reviewed.createdAtUtc());
+        assertEquals(reviewer.getName(), reviewed.review().actor());
+        assertFalse(reviewed.review().reviewedAtUtc().isBefore(reviewed.createdAtUtc()));
+        assertEquals(RATIONALE, reviewed.review().rationale());
+        assertEquals("SYNTHETIC_AGGREGATE_POSTURE", reviewed.evidenceCategory());
+        assertEquals("MAPPING_ONLY_NO_CONTROL_TEST", reviewed.limitations());
+        var audit = jdbc.queryForMap("""
+            SELECT reviewer_ref, reviewed_at, review_rationale, evidence_category
+            FROM synthetic_control_mappings WHERE tenant_id = ? AND mapping_id = ?
+            """, TENANT, candidate.id());
+        assertEquals(reviewer.getName(), audit.get("reviewer_ref"));
+        assertEquals(reviewed.review().reviewedAtUtc(), ((Timestamp) audit.get("reviewed_at")).toInstant());
+        assertEquals(RATIONALE.name(), audit.get("review_rationale"));
+        assertEquals(reviewed.evidenceCategory(), audit.get("evidence_category"));
+
+        var source = reviewed.source();
+        assertEquals(SNAPSHOT, source.snapshotId());
+        assertEquals("PatchIt-mock", source.sourceNamespace());
+        assertEquals("gaugeit.patchit.provisional.0", source.schemaVersion());
+        assertEquals("synthetic-fixture-1", source.producerRevision());
+        assertEquals("8532e7725c657ca9259e847f8f46e599c70cb61b32a5a8213eb801deed4998ae", source.digest());
+        assertEquals(Instant.parse("2026-01-01T00:00:00Z"), source.startUtc());
+        assertEquals(Instant.parse("2026-04-01T00:00:00Z"), source.endUtc());
+        assertEquals(Instant.parse("2026-04-02T00:00:00Z"), source.cutoffUtc());
+        assertEquals("UTC", source.reportingTimezone());
+        assertEquals("distinct-eligible-assets-v0", source.populationMethodId());
+        assertEquals(3, source.affectedAssets());
+        assertEquals(10, source.eligibleAssets());
+        assertEquals(2, source.excludedAssets());
+        assertEquals(reviewed, mappings.read(proposer, TENANT, candidate.id()));
+        assertEquals(reviewed, mappings.propose(proposer, TENANT, SNAPSHOT, CONTROL));
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM synthetic_control_mappings", Integer.class));
+        assertEquals(0, jdbc.queryForObject("SELECT count(*) FROM control_mappings", Integer.class));
+    }
+
+    private void importSnapshot(UUID tenant) throws IOException {
+        try (var bytes = getClass().getResourceAsStream("/fixtures/patchit-provisional-valid.json")) {
+            assertNotNull(bytes);
+            assertEquals(SnapshotImportService.Outcome.IMPORTED,
+                importer.importSynthetic(bytes.readAllBytes(), tenant, "tenant-a").outcome());
+        }
+    }
+
+    private Authentication member(UUID tenant, String role) throws Exception {
+        jdbc.update("INSERT INTO tenant_scopes(tenant_id) VALUES (?) ON CONFLICT DO NOTHING", tenant);
+        String username = "mapping_" + UUID.randomUUID().toString().replace("-", "");
+        jdbc.update("INSERT INTO app_users(username, password_hash, enabled) VALUES (?, ?, TRUE)",
+            username, passwords.encode(TEST_PASSWORD));
+        jdbc.update("INSERT INTO tenant_memberships(username, tenant_id, role) VALUES (?, ?, ?)",
+            username, tenant, role);
+        return signIn(username);
+    }
+
+    private Authentication signIn(String username) throws Exception {
+        var result = mvc.perform(post("/login").with(csrf()).param("username", username)
+                .param("password", TEST_PASSWORD))
+            .andExpect(status().is3xxRedirection()).andReturn();
+        var session = (MockHttpSession) result.getRequest().getSession(false);
+        assertNotNull(session);
+        var security = (SecurityContext) session.getAttribute(
+            HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY);
+        assertNotNull(security);
+        return security.getAuthentication();
+    }
+}

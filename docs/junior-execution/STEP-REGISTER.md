@@ -152,7 +152,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-146 | Survey Candidate mapping lifecycle | 15 | DONE | Identified the existing reference harness and legacy read-only projection | 2026-11-26T02:15:23Z |
 | JR-147 | Specify Candidate mapping lifecycle behavior | 15 | IN REVIEW | Typed gated review contract, decision and integration assumption recorded | 2026-11-26T02:15:42Z |
 | JR-148 | Build Candidate mapping lifecycle component | 15 | IN REVIEW | V8 service and persistence compiled, with existing tenant and migration tests passing | 2026-11-26T02:16:51Z |
-| JR-149 | Demonstrate Candidate mapping lifecycle expected output | 15 | NOT STARTED | — | — |
+| JR-149 | Demonstrate Candidate mapping lifecycle expected output | 15 | IN REVIEW | Persisted reviewer, exact control and immutable source facts matched the known fixture | 2026-11-26T02:17:40Z |
 | JR-150 | Exercise Candidate mapping lifecycle failure/abuse | 15 | NOT STARTED | — | — |
 | JR-151 | Survey Evidence sufficiency and exceptions | 16 | NOT STARTED | — | — |
 | JR-152 | Specify Evidence sufficiency and exceptions behavior | 16 | NOT STARTED | — | — |

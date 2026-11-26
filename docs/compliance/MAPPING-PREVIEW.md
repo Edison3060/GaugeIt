@@ -60,3 +60,16 @@ Privacy and security owners must approve retention and access before wider use.
 PatchIt owns signed aggregate handoffs and their reporting methods. Phase 07's
 draft `4e603619` is unsigned and lacks direct control evidence, so it cannot
 establish applicability, provenance or validation for this workflow.
+
+## Known fixture observation
+
+| Value | Expected and observed in PostgreSQL integration |
+|---|---|
+| Fixture | `patchit-provisional-valid.json`, `PatchIt-mock`, schema `gaugeit.patchit.provisional.0`, revision `synthetic-fixture-1` |
+| Original bytes SHA-256 | `8532e7725c657ca9259e847f8f46e599c70cb61b32a5a8213eb801deed4998ae` |
+| UTC report interval | `[2026-01-01T00:00:00Z, 2026-04-01T00:00:00Z)` |
+| Source cutoff | `2026-04-02T00:00:00Z` |
+| Distinct assets | 3 affected of 10 eligible, with 2 excluded outside the denominator |
+| Reviewed reference | `ISO-27001 / 2022 / A.8.8` |
+| Review | Separate logged-in reviewer, server UTC time, `AGGREGATE_SIGNAL_RELEVANT` |
+| Idempotence | One mapping row after repeating the proposal, with the initial review preserved |
