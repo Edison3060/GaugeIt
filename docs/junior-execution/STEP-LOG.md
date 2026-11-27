@@ -1544,3 +1544,12 @@ Local tests passed 129/129 Java with PostgreSQL 16.16, 38/38 frontend with typec
 - Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/TrendApiIntegrationTest.java`, `frontend/src/Dashboard.test.tsx`, `frontend/src/pages/Dashboard.tsx`, `frontend/src/styles.css`.
 - Java 21.0.11, Maven 3.9.11 and PostgreSQL 16.16 Maven verify passed 130/130, exit 0. Node 24.22.3 typecheck and dashboard DOM tests passed 4/4, exit 0. Live Chromium 158.0.8127.0 with Spring login and isolated PostgreSQL matched Q1 cutoff 2026-04-02T00:00:00Z, 3/10 assets and the selected 2/8 SLA meter/text, then Q2 cutoff 2026-07-02T00:00:00Z and six verified resolutions. At 390px the warning was within two screen heights, provenance opened by keyboard and no horizontal overflow occurred. An initial browser run found a select naming mismatch; explicit labels fixed it. The exact unsigned PatchIt draft was rejected HTTP 400 INVALID_FIELDS. Independent user and accessibility review remain pending.
 - Next: Assess JR-170.
+
+### 2026-11-27T02:10:55Z · Session 17 · JR-170 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `fa984fc7f582cbe688ff8edbca0ac9a3cf510b49`. Direct Builder Lead review.
+- Verify rejected filters and stale responses preserve isolation
+- Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/TrendApiIntegrationTest.java`, `frontend/src/Dashboard.test.tsx`, `docs/dashboard/EXECUTIVE-PREVIEW.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
+- Fresh PostgreSQL 16.16 with Java 21.0.11 and Maven 3.9.11 mvn verify passed 131/131, exit 0. A previous local run against the browser-seeded database failed two baseline row-count assertions; rerun on a fresh database fixed the environment. Node 24.22.3 typecheck, 48/48 DOM tests and bundle build passed, as did 42/42 reference tests. HTTP tests confirmed anonymous 401, foreign or revoked membership 403, invalid/duplicate selectors 400, missing local quarter null even when a foreign tenant has data, and unchanged snapshot and journal counts. DOM tests confirmed an aborted late response and mismatched identity/counter cannot replace current values. Live Chromium tested invalid filters and preserved the valid result. Disable gaugeit.synthetic.preview.enabled to close dashboard server access. Production and independent review remain open.
+- Next: Reconcile exact-head checks and the controller.

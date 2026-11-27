@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 import { Dashboard } from './pages/Dashboard';
@@ -100,4 +100,71 @@ it('displays the server-selected quarterly chart and exact text equivalent', asy
   expect(container.querySelector('meter')?.getAttribute('max')).toBe('8');
   expect(screen.getByText(q1().observation.sourceCutoffUtc)).toBeTruthy();
   expect(screen.getByText('2 / 8 (25%)')).toBeTruthy();
+});
+
+it('discards a late prior-quarter response and keeps the newest result', async () => {
+  let resolveOld: (response: Response) => void = () => { throw new Error('Old request was not created'); };
+  const oldResponse = new Promise<Response>(resolve => { resolveOld = resolve; });
+  const q2 = {
+    ...dashboardQuarter(), quarter: 2, metric: 'VERIFIED_RESOLUTIONS', selectedCount: 6,
+    period: {
+      ...q1(), startUtc: `${year}-04-01T00:00:00Z`, endUtc: `${year}-07-01T00:00:00Z`,
+      observation: { ...q1().observation, snapshotId: 'trend-q2', sourceCutoffUtc: `${year}-07-02T00:00:00Z`,
+        tickets: { ...q1().observation.tickets, verifiedResolvedInWindow: 6 } },
+    },
+    freshness: { ...series().freshness, sourceCutoffUtc: `${year}-07-02T00:00:00Z`, sourceAgeSeconds: 136 * 86400 },
+  };
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json(series()))
+    .mockReturnValueOnce(oldResponse).mockResolvedValueOnce(Response.json(q2));
+  vi.stubGlobal('fetch', fetch);
+  const user = userEvent.setup();
+  render(<Dashboard tenantId={tenantId} />);
+  await screen.findByText('3 / 10 (30%)');
+  await user.selectOptions(screen.getByLabelText('UTC quarter'), '1');
+  await user.selectOptions(screen.getByLabelText('Metric'), 'SLA_BREACHES');
+  const submit = screen.getByRole('button', { name: 'Show quarter' });
+  await user.click(submit);
+  expect(screen.queryByText('3 / 10 (30%)')).toBeNull();
+  await user.selectOptions(screen.getByLabelText('UTC quarter'), '2');
+  await user.selectOptions(screen.getByLabelText('Metric'), 'VERIFIED_RESOLUTIONS');
+  await user.click(submit);
+  expect(await screen.findByText('6 tickets')).toBeTruthy();
+  expect(fetch.mock.calls[1][1].signal.aborted).toBe(true);
+  await act(async () => resolveOld(Response.json(dashboardQuarter())));
+  expect(screen.getByText(`${year}-07-02T00:00:00Z`)).toBeTruthy();
+  expect(screen.queryByText('2 of 8 tickets')).toBeNull();
+});
+
+it.each([
+  ['tenant', { tenantId: '22222222-2222-4222-8222-222222222222' }],
+  ['window', { quarter: 2 }],
+  ['metric', { metric: 'VERIFIED_RESOLUTIONS' }],
+  ['count', { selectedCount: 3 }],
+])('withholds a response with mismatched %s', async (_, mismatch) => {
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json(series()))
+    .mockResolvedValueOnce(Response.json({ ...dashboardQuarter(), ...mismatch }));
+  vi.stubGlobal('fetch', fetch);
+  const user = userEvent.setup();
+  render(<Dashboard tenantId={tenantId} />);
+  await user.selectOptions(screen.getByLabelText('UTC quarter'), '1');
+  await user.selectOptions(screen.getByLabelText('Metric'), 'SLA_BREACHES');
+  await user.click(screen.getByRole('button', { name: 'Show quarter' }));
+  expect((await screen.findByRole('alert')).textContent).toMatch(/could not be loaded/);
+  expect(screen.queryByRole('figure')).toBeNull();
+  expect(screen.queryByText('3 / 10 (30%)')).toBeNull();
+});
+
+it('rejects an invalid year without requesting or showing an older selection', async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json(series()));
+  vi.stubGlobal('fetch', fetch);
+  const user = userEvent.setup();
+  render(<Dashboard tenantId={tenantId} />);
+  await screen.findByText('3 / 10 (30%)');
+  const yearInput = screen.getByLabelText('UTC year');
+  await user.clear(yearInput);
+  await user.type(yearInput, '9999');
+  await user.click(screen.getByRole('button', { name: 'Show quarter' }));
+  expect((await screen.findByRole('alert')).textContent).toContain('1 through 9998');
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(screen.queryByText('3 / 10 (30%)')).toBeNull();
 });

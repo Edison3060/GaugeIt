@@ -12,14 +12,15 @@ Session 17 covers JR-161–JR-170 on `work/gaugeit-phase-09`, stacked on unmerge
 | JR-166 | DONE | [940466ba](https://github.com/Edison3060/GaugeIt/commit/940466ba7d9a665501bbb0c16547a5044a13ffb4) |
 | JR-167 | IN REVIEW | [bc702729](https://github.com/Edison3060/GaugeIt/commit/bc7027290bcb048451392e12d51638e8a4c4fce8) |
 | JR-168 | IN REVIEW | [2f923db1](https://github.com/Edison3060/GaugeIt/commit/2f923db13e0cfbf5117531f8d1d20d0fad3c085b) |
-| JR-169 | IN REVIEW | This commit |
+| JR-169 | IN REVIEW | [fa984fc7](https://github.com/Edison3060/GaugeIt/commit/fa984fc7f582cbe688ff8edbca0ac9a3cf510b49) |
+| JR-170 | IN REVIEW | This commit |
 
 ## Latest evidence
 
-Verify quarterly API and browser agree on exact counts
+Verify rejected filters and stale responses preserve isolation
 
-Java 21.0.11, Maven 3.9.11 and PostgreSQL 16.16 Maven verify passed 130/130, exit 0. Node 24.22.3 typecheck and dashboard DOM tests passed 4/4, exit 0. Live Chromium 158.0.8127.0 with Spring login and isolated PostgreSQL matched Q1 cutoff 2026-04-02T00:00:00Z, 3/10 assets and the selected 2/8 SLA meter/text, then Q2 cutoff 2026-07-02T00:00:00Z and six verified resolutions. At 390px the warning was within two screen heights, provenance opened by keyboard and no horizontal overflow occurred. An initial browser run found a select naming mismatch; explicit labels fixed it. The exact unsigned PatchIt draft was rejected HTTP 400 INVALID_FIELDS. Independent user and accessibility review remain pending.
+Fresh PostgreSQL 16.16 with Java 21.0.11 and Maven 3.9.11 mvn verify passed 131/131, exit 0. A previous local run against the browser-seeded database failed two baseline row-count assertions; rerun on a fresh database fixed the environment. Node 24.22.3 typecheck, 48/48 DOM tests and bundle build passed, as did 42/42 reference tests. HTTP tests confirmed anonymous 401, foreign or revoked membership 403, invalid/duplicate selectors 400, missing local quarter null even when a foreign tenant has data, and unchanged snapshot and journal counts. DOM tests confirmed an aborted late response and mismatched identity/counter cannot replace current values. Live Chromium tested invalid filters and preserved the valid result. Disable gaugeit.synthetic.preview.enabled to close dashboard server access. Production and independent review remain open.
 
 ## Remaining work
 
-Assess JR-170. Signed PatchIt exports, approved source population and cutoff, production authorization and privacy, independent security/accessibility review and accepted upstream phases remain open. The preview is synthetic and gated. No production release is authorized.
+Reconcile exact-head checks and the controller. Signed PatchIt exports, approved source population and cutoff, production authorization and privacy, independent security/accessibility review and accepted upstream phases remain open. The preview is synthetic and gated. No production release is authorized.

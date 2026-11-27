@@ -54,3 +54,11 @@ and selected metric against the observation. Pending and rejected selections
 clear prior results, and abandoned responses are discarded. A missing
 observation or metric stays unavailable. The annual landing summary is the
 latest observed quarter in the current UTC year and is labeled as such.
+
+## Rollback and verification
+
+Disabling `gaugeit.synthetic.preview.enabled` closes the server dashboard
+and trend preview while preserving imported data. No migration, production
+release or role expansion is part of this dashboard. The local regression
+checks cover an invalid range, wrong tenant, stale source evidence, revoked
+membership and late responses after changing the selection.

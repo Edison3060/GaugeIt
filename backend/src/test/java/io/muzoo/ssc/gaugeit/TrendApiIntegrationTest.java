@@ -114,6 +114,53 @@ class TrendApiIntegrationTest {
             .andExpect(jsonPath("$.selectedCount").value(6));
     }
 
+    @Test
+    void dashboardRejectsInvalidSelectorsAndCannotMixTenantOrWindowData() throws Exception {
+        UUID tenant = tenant();
+        UUID foreign = tenant();
+        var reviewer = member(tenant);
+        importer.importSynthetic(fixture(1), tenant, "tenant-a");
+        importer.importSynthetic(fixture(2), foreign, "tenant-a");
+
+        mvc.perform(quarter(tenant, "2026", "1", "AFFECTED_ASSETS")).andExpect(status().isUnauthorized());
+        mvc.perform(quarter(foreign, "2026", "2", "SLA_BREACHES").with(authentication(reviewer)))
+            .andExpect(status().isForbidden());
+        mvc.perform(quarter(tenant, "2026", "5", "SLA_BREACHES").with(authentication(reviewer)))
+            .andExpect(status().isBadRequest());
+        mvc.perform(quarter(tenant, "9999", "1", "SLA_BREACHES").with(authentication(reviewer)))
+            .andExpect(status().isBadRequest());
+        mvc.perform(quarter(tenant, "2026", "1", "OPEN_RISK_SCORE").with(authentication(reviewer)))
+            .andExpect(status().isBadRequest());
+        mvc.perform(quarter(tenant, "2026", "1", "SLA_BREACHES").param("quarter", "2")
+                .with(authentication(reviewer)))
+            .andExpect(status().isBadRequest());
+        mvc.perform(quarter(tenant, "2026", "1", "SLA_BREACHES").param("offset", "1")
+                .with(authentication(reviewer)))
+            .andExpect(status().isBadRequest());
+        mvc.perform(get("/api/v1/tenants/" + tenant + "/dashboard")
+                .param("year", "2026").param("quarter", "1").param("source", "PatchIt")
+                .param("metric", "SLA_BREACHES").with(authentication(reviewer)))
+            .andExpect(status().isBadRequest());
+        mvc.perform(quarter(tenant, "2026", "2", "SLA_BREACHES").with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.period.status").value("MISSING_WINDOW"))
+            .andExpect(jsonPath("$.period.observation").value(nullValue()))
+            .andExpect(jsonPath("$.freshness.status").value("NO_OBSERVATION"))
+            .andExpect(jsonPath("$.selectedCount").value(nullValue()));
+        mvc.perform(quarter(tenant, "2026", "1", "SLA_BREACHES").with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.period.observation.snapshotId").value("trend-q1"))
+            .andExpect(jsonPath("$.selectedCount").value(2));
+
+        assertEquals(1, snapshots.findPage(tenant, 10, 0).size());
+        assertEquals(1, snapshots.findPage(foreign, 10, 0).size());
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM snapshot_import_attempts WHERE tenant_id = ?",
+            Integer.class, tenant));
+        jdbc.update("UPDATE app_users SET enabled = false WHERE username = ?", reviewer.getName());
+        mvc.perform(quarter(tenant, "2026", "1", "SLA_BREACHES").with(authentication(reviewer)))
+            .andExpect(status().isForbidden());
+    }
+
     private static MockHttpServletRequestBuilder quarter(UUID tenant, String year, String quarter, String metric) {
         return get("/api/v1/tenants/" + tenant + "/dashboard")
             .param("year", year).param("quarter", quarter).param("source", "PatchIt-mock").param("metric", metric);

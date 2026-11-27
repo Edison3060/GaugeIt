@@ -262,3 +262,11 @@ The independent CISO risk fixture cannot identify a compatible dashboard
 cohort. Both owners must reconcile signed bytes, scope, cutoff, eligible-asset
 population and evaluated-SLA ticket method before real dashboard use. See
 [preview contract](../dashboard/EXECUTIVE-PREVIEW.md).
+
+Verified locally through Session 17 against Spring HTTP, PostgreSQL 16.16
+and Chromium. PatchIt draft fixture blob
+`37af0a149067a5c65d8cfb87b47b88828a28fb3a` returned HTTP 400
+`INVALID_FIELDS`. The independent GaugeIt v1 fixtures produced Q1 3 affected
+of 10 eligible assets, 2 breached of 8 evaluated tickets, and Q2 six verified
+resolutions with each original cutoff. Real producer interoperability is
+still unverified.
