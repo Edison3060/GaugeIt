@@ -1508,3 +1508,12 @@ Local tests passed 129/129 Java with PostgreSQL 16.16, 38/38 frontend with typec
 - Paths: `frontend/src/Dashboard.test.tsx`.
 - Node 24.22.3 typecheck and npm test -- src/Dashboard.test.tsx passed 3/3, exit 0. A recent import with a historical cutoff kept the explicit text warning ahead of the metrics. A mismatched freshness cutoff withheld figures and displayed a safe alert. No writes. Rollback is to disable the existing server synthetic preview property. Independent review remains open.
 - Next: Assess JR-166.
+
+### 2026-11-27T02:02:58Z · Session 17 · JR-166 · DONE
+
+- Status: NOT STARTED → IN PROGRESS → DONE.
+- Checkpoint parent: `4ad8074f5609faf41353722e5f0b18eba55c3962`. Direct Builder Lead review.
+- Survey server trends query and filter ownership
+- Paths: session evidence only.
+- Reviewed the live Phase 08 baseline 9e2eb470 and current stacked branch source. TrendController uses server-session membership for CISO, reviewer and board roles with a default-off preview; TrendService binds tenant, source, and UTC overlaps without exposing arbitrary pagination. SnapshotRepository retrieves at most 100 candidates for a 99-row evidence budget. Frontend readTrend verifies the calendar and response shape but the existing wire response does not bind the tenant or support explicit quarter and metric selectors. GaugeIt owns query validation and response binding. Producer signing, role/privacy policy and independent approval remain pending. Existing Phase 08 backend CI 45837863843 passed; local reference regression passed 42/42.
+- Next: Assess JR-167.
