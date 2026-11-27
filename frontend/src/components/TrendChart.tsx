@@ -28,20 +28,22 @@ export function TrendChart({ series }: { series: TrendSeries }) {
         <ul className="trend-legend">
           {seriesLabels.map((label, index) => <li key={label} data-series={index}>{label}</li>)}
         </ul>
-        <div className="trend-axis-y">Tickets</div>
-        <div className="trend-plot" style={{ gridTemplateColumns: `minmax(3.5rem, ${String(ceiling).length + 2}ch) repeat(${rows.length}, minmax(0, 1fr))` }}>
-          <div className="trend-scale">
-            {ticks.map(value => <span key={value} style={{ bottom: `${value / ceiling * 100}%` }}>{value}</span>)}
+        <div className="trend-plot-scroll"><div>
+          <div className="trend-axis-y">Tickets</div>
+          <div className="trend-plot" style={{ gridTemplateColumns: `minmax(3.5rem, ${String(ceiling).length + 2}ch) repeat(${rows.length}, minmax(0, 1fr))` }}>
+            <div className="trend-scale">
+              {ticks.map(value => <span key={value} style={{ bottom: `${value / ceiling * 100}%` }}>{value}</span>)}
+            </div>
+            {rows.map(row => <div className="trend-columns" key={row.bucket.startUtc}
+                data-period={row.label} data-state={row.counts === null ? 'gap' : 'observed'}>
+              {row.counts === null ? <span className="trend-gap">—</span> :
+                row.counts.map((value, index) => <span className="trend-bar" key={index}
+                  data-series={index} data-count={value} style={{ height: `${value / ceiling * 100}%` }} />)}
+              <span className="trend-period-label">{row.label}</span>
+            </div>)}
           </div>
-          {rows.map(row => <div className="trend-columns" key={row.bucket.startUtc}
-              data-period={row.label} data-state={row.counts === null ? 'gap' : 'observed'}>
-            {row.counts === null ? <span className="trend-gap">—</span> :
-              row.counts.map((value, index) => <span className="trend-bar" key={index}
-                data-series={index} data-count={value} style={{ height: `${value / ceiling * 100}%` }} />)}
-            <span className="trend-period-label">{row.label}</span>
-          </div>)}
-        </div>
-        <div className="trend-axis-x">UTC reporting period ({series.year})</div>
+          <div className="trend-axis-x">UTC reporting period ({series.year})</div>
+        </div></div>
       </div>
     </figure>}
     <div className="trend-table-region" role="region" aria-label="Trend values" tabIndex={0}>

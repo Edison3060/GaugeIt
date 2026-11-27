@@ -10,8 +10,9 @@
   outline: 3px solid #b46700; outline-offset: 3px;
 }
 .trend-figure { margin: 1.5rem 0; border: 1px solid #ccd5de; border-radius: .5rem;
-  background: white; padding: 1rem; overflow-x: auto; }
-.trend-figure > div { min-width: 29rem; }
+  background: white; padding: 1rem; }
+.trend-plot-scroll { overflow-x: auto; }
+.trend-plot-scroll > div { min-width: 29rem; }
 .trend-legend { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; }
 .trend-legend li::before { content: ""; display: inline-block; width: .8rem; height: .8rem;
   margin-right: .35rem; background: var(--trend-fill); }
@@ -83,3 +84,7 @@
   vertical-align: top;
   overflow-wrap: anywhere;
 }
+
+.quarter-scale meter::-webkit-meter-bar { background: #fff; border: 1px solid #53657a; }
+.quarter-scale meter::-webkit-meter-optimum-value { background: #173b62; }
+.quarter-scale meter::-moz-meter-bar { background: #173b62; }

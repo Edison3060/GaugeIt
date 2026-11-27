@@ -1601,3 +1601,13 @@ Expanded the guarded Dashboard regression to inspect the semantic table and comp
 **Evidence.** Node 24.22.3 npm test -- src/Dashboard.test.tsx passed 10/10. Q1 expected and observed: meter 2 of 8, cell 2 of 8 tickets, Jan 1 (inclusive) to Apr 1 (exclusive), source cutoff Apr 2 at 00:00Z. Source reviewer: Builder Lead. Live Chromium parity is also scheduled in the phase gate.
 
 **Open / next.** JR-175 checks unavailable and zero-denominator inputs and narrow, color-overridden presentation. Independent screen-reader validation remains open.
+
+### 2026-11-27T14:06:18.531Z — JR-175 — Guard chart scales and mobile legend usability
+
+Status: NOT STARTED → IN PROGRESS → IN REVIEW. Base revision `70f849931257334b68756d8edaf114fb9ab3efd8`.
+
+Kept the trend legend outside the horizontally scrollable plot. Preserved patterned marks and the visible trend table. Added an exact zero-denominator test for the executive chart and used a neutral dark ratio mark with a visible outline on the track. The distinct asset heatmap already prints counts inside its cells.
+
+**Evidence.** Node 24.22.3 typecheck, Vitest 49/49 and production bundle compilation passed. Zero evaluated tickets show 0 of 0 and an unavailable rate, with no meter or 0% claim. Existing asset risk and trend regressions passed. Live reflow and forced-colors checks are also part of the phase gate.
+
+**Open / next.** Independent accessibility reviewer acknowledgment remains open. Revert the Phase 09 presentation commits or disable the existing synthetic preview if rollback is required. JR-176 surveys the existing state paths.

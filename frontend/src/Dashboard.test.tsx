@@ -175,3 +175,23 @@ it('rejects an invalid year without requesting or showing an older selection', a
   expect(fetch).toHaveBeenCalledTimes(1);
   expect(screen.queryByText('3 / 10 (30%)')).toBeNull();
 });
+
+it('shows exact zero-population counts without drawing a proportional mark', async () => {
+  const payload = dashboardQuarter();
+  payload.selectedCount = 0;
+  Object.assign(payload.period.observation.tickets, {
+    slaEvaluatedAtCutoff: 0, slaBreachedAtCutoff: 0, slaBreachPercent: null,
+  });
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json(series()))
+    .mockResolvedValueOnce(Response.json(payload)));
+  const user = userEvent.setup();
+  const { container } = render(<Dashboard tenantId={tenantId} />);
+  await user.selectOptions(screen.getByLabelText('UTC quarter'), '1');
+  await user.selectOptions(screen.getByLabelText('Metric'), 'SLA_BREACHES');
+  await user.click(screen.getByRole('button', { name: 'Show quarter' }));
+  const table = await screen.findByRole('table', { name: 'Selected quarter values' });
+  expect(within(table).getByRole('cell', { name: '0 of 0 tickets' })).toBeTruthy();
+  expect(container.querySelector('meter')).toBeNull();
+  expect(screen.getByText('0 / 0 (Unavailable)')).toBeTruthy();
+  expect(screen.queryByText('0%')).toBeNull();
+});
