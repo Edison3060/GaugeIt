@@ -8,12 +8,13 @@ Scope JR-171–JR-180 on `work/gaugeit-phase-09`, stacked on unmerged Phase 08. 
 | JR-172 | IN REVIEW | `8b48e0f829eaabb0ac13984cb2ad4bdfb39d6205` |
 | JR-173 | IN REVIEW | `df6f78ea1b2be01988466ed1d71ec2782156a771` |
 | JR-174 | IN REVIEW | `70f849931257334b68756d8edaf114fb9ab3efd8` |
-| JR-175 | IN REVIEW | This checkpoint |
+| JR-175 | IN REVIEW | `7879fa8f3e028ad50cad36392914a511a12c363b` |
+| JR-176 | DONE | This checkpoint |
 
-Kept the trend legend outside the horizontally scrollable plot. Preserved patterned marks and the visible trend table. Added an exact zero-denominator test for the executive chart and used a neutral dark ratio mark with a visible outline on the track. The distinct asset heatmap already prints counts inside its cells.
+Reviewed Dashboard and its API validation, FreshnessBanner, Trends, Imports, TrendController, TrendService and FreshnessService. The server owns gap codes, cutoffs and access. Dashboard owns empty window and selected metric text. Import review owns rejected export evidence, independently of prior observations. A missing window only covers the requested period. The annual request can also return windows that failed integrity checks.
 
-Node 24.22.3 typecheck, Vitest 49/49 and production bundle compilation passed. Zero evaluated tickets show 0 of 0 and an unavailable rate, with no meter or 0% claim. Existing asset risk and trend regressions passed. Live reflow and forced-colors checks are also part of the phase gate.
+Reused the Q1 fixture and zero-denominator regression. Typecheck, npm test 49/49 and Vite build exited 0. Q1 2/8 remains distinct from 0/0, which has no visual ratio. App survey also verified the closed HTTP status and warning-code mapping in source.
 
-Independent accessibility reviewer acknowledgment remains open. Revert the Phase 09 presentation commits or disable the existing synthetic preview if rollback is required. JR-176 surveys the existing state paths.
+JR-177 specifies actionable states. Approved real-source evidence, production policies and reviewer sign-off are external dependencies.
 
 The controller remains on Session 18 until verified advancement. Read the live controller before resuming. Signed PatchIt evidence, compatible exposure cohorts, reporting policy, production auth/privacy/retention, independent review and upstream acceptance remain open.

@@ -1611,3 +1611,13 @@ Kept the trend legend outside the horizontally scrollable plot. Preserved patter
 **Evidence.** Node 24.22.3 typecheck, Vitest 49/49 and production bundle compilation passed. Zero evaluated tickets show 0 of 0 and an unavailable rate, with no meter or 0% claim. Existing asset risk and trend regressions passed. Live reflow and forced-colors checks are also part of the phase gate.
 
 **Open / next.** Independent accessibility reviewer acknowledgment remains open. Revert the Phase 09 presentation commits or disable the existing synthetic preview if rollback is required. JR-176 surveys the existing state paths.
+
+### 2026-11-27T14:06:29.144Z — JR-176 — Survey source and failure state ownership
+
+Status: NOT STARTED → IN PROGRESS → DONE. Base revision `7879fa8f3e028ad50cad36392914a511a12c363b`.
+
+Reviewed Dashboard and its API validation, FreshnessBanner, Trends, Imports, TrendController, TrendService and FreshnessService. The server owns gap codes, cutoffs and access. Dashboard owns empty window and selected metric text. Import review owns rejected export evidence, independently of prior observations. A missing window only covers the requested period. The annual request can also return windows that failed integrity checks.
+
+**Evidence.** Reused the Q1 fixture and zero-denominator regression. Typecheck, npm test 49/49 and Vite build exited 0. Q1 2/8 remains distinct from 0/0, which has no visual ratio. App survey also verified the closed HTTP status and warning-code mapping in source.
+
+**Open / next.** JR-177 specifies actionable states. Approved real-source evidence, production policies and reviewer sign-off are external dependencies.
