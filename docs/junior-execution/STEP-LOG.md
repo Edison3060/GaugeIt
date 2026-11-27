@@ -1490,3 +1490,12 @@ Local tests passed 129/129 Java with PostgreSQL 16.16, 38/38 frontend with typec
 - Paths: `frontend/src/App.tsx`, `frontend/src/pages/Dashboard.tsx`, `frontend/src/styles.css`.
 - Node 24.22.3 frontend typecheck and build passed and npm test passed 38/38, exit 0. Initial typecheck found findLast was unsupported by the existing TS target, fixed with the existing filter/at style. Dashboard preserves the tenant guard, cutoff and server denominators, reports unavailable cohort evidence, and changes no migrations. Release sign-off remains pending.
 - Next: Assess JR-164.
+
+### 2026-11-27T02:01:49Z · Session 17 · JR-164 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `c0310d52af35500857e45ff1fc629b7764b22456`. Direct Builder Lead review.
+- Verify dashboard displays hand-checked Q1 facts
+- Paths: `frontend/src/Dashboard.test.tsx`.
+- Node 24.22.3 npm test -- src/Dashboard.test.tsx passed 1/1, exit 0. The DOM used the validated simulated HTTP response with the Q1 fixture values and displayed source cutoff before 3/10 (30%), 2/8 (25%), and 3 verified resolutions. Most exposed cohort remained unavailable because its compatible source population is missing. Live production leadership and independent accessibility sign-off remain pending.
+- Next: Assess JR-165.

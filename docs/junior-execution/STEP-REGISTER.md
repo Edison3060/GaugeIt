@@ -167,7 +167,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-161 | Survey Dashboard information hierarchy | 17 | DONE | Survey dashboard hierarchy and evidence sources | 2026-11-27T01:59:14Z |
 | JR-162 | Specify Dashboard information hierarchy behavior | 17 | IN REVIEW | Specify executive preview hierarchy and reporting units | 2026-11-27T01:59:54Z |
 | JR-163 | Build Dashboard information hierarchy component | 17 | IN REVIEW | Build synthetic dashboard with source and coverage first | 2026-11-27T02:00:51Z |
-| JR-164 | Demonstrate Dashboard information hierarchy expected output | 17 | NOT STARTED | — | — |
+| JR-164 | Demonstrate Dashboard information hierarchy expected output | 17 | IN REVIEW | Verify dashboard displays hand-checked Q1 facts | 2026-11-27T02:01:49Z |
 | JR-165 | Exercise Dashboard information hierarchy failure/abuse | 17 | NOT STARTED | — | — |
 | JR-166 | Survey Filters and server-backed queries | 17 | NOT STARTED | — | — |
 | JR-167 | Specify Filters and server-backed queries behavior | 17 | NOT STARTED | — | — |
