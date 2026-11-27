@@ -10,12 +10,13 @@ Scope JR-171–JR-180 on `work/gaugeit-phase-09`, stacked on unmerged Phase 08. 
 | JR-174 | IN REVIEW | `70f849931257334b68756d8edaf114fb9ab3efd8` |
 | JR-175 | IN REVIEW | `7879fa8f3e028ad50cad36392914a511a12c363b` |
 | JR-176 | DONE | `ab069381533f2e781990d365e4d483a616bf8ec1` |
-| JR-177 | IN REVIEW | This checkpoint |
+| JR-177 | IN REVIEW | `3f19fff008bb8c5ff16a53ea68f087661267c1bf` |
+| JR-178 | IN REVIEW | This checkpoint |
 
-Recorded scoped missing import, integrity gap, observed zero, zero evaluated or eligible population, absent ticket fields, stale source, rejected export, access denial and API failure. Kept import outcomes on the import page and retries on the original authorized read.
+Added reusable status and alert presentation. Dashboard distinguishes scoped missing windows and invalid source windows, retains stale cutoff and historical guidance, and separates absent metrics, zero observations and empty populations. Retry sends the same read and superseded responses remain abortable. Import review displays a distinct warning for a verified rejection.
 
-Specification maps existing typed server gap codes, nullable selected count, freshness and allowlisted import warnings. PatchIt Phase 09 dba46e66 draft 37af0a14 is unsigned and uses unsupported version and cutoff semantics. Positive Q1 2/8 and zero-population 0/0 already exercised in frontend 49/49.
+Node 24.22.3 typecheck, Vitest 49/49 and build passed. Initial typecheck found Array.findLast outside the ES2022 target and was corrected with existing supported array operations. Backend Java 21.0.10/Maven 3.9.11 with fresh PostgreSQL 16.16 passed 131/131 and packaged with no backend source changes.
 
-JR-178 implements the presentation. Signed producer fixture, reporting policy and independent review remain pending.
+JR-179 verifies the specific states and safe next actions. Independent reviewer and producer evidence remain open.
 
 The controller remains on Session 18 until verified advancement. Read the live controller before resuming. Signed PatchIt evidence, compatible exposure cohorts, reporting policy, production auth/privacy/retention, independent review and upstream acceptance remain open.

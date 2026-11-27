@@ -1631,3 +1631,13 @@ Recorded scoped missing import, integrity gap, observed zero, zero evaluated or 
 **Evidence.** Specification maps existing typed server gap codes, nullable selected count, freshness and allowlisted import warnings. PatchIt Phase 09 dba46e66 draft 37af0a14 is unsigned and uses unsupported version and cutoff semantics. Positive Q1 2/8 and zero-population 0/0 already exercised in frontend 49/49.
 
 **Open / next.** JR-178 implements the presentation. Signed producer fixture, reporting policy and independent review remain pending.
+
+### 2026-11-27T14:08:15.212Z — JR-178 — Build honest dashboard and import states
+
+Status: NOT STARTED → IN PROGRESS → IN REVIEW. Base revision `3f19fff008bb8c5ff16a53ea68f087661267c1bf`.
+
+Added reusable status and alert presentation. Dashboard distinguishes scoped missing windows and invalid source windows, retains stale cutoff and historical guidance, and separates absent metrics, zero observations and empty populations. Retry sends the same read and superseded responses remain abortable. Import review displays a distinct warning for a verified rejection.
+
+**Evidence.** Node 24.22.3 typecheck, Vitest 49/49 and build passed. Initial typecheck found Array.findLast outside the ES2022 target and was corrected with existing supported array operations. Backend Java 21.0.10/Maven 3.9.11 with fresh PostgreSQL 16.16 passed 131/131 and packaged with no backend source changes.
+
+**Open / next.** JR-179 verifies the specific states and safe next actions. Independent reviewer and producer evidence remain open.

@@ -88,3 +88,12 @@
 .quarter-scale meter::-webkit-meter-bar { background: #fff; border: 1px solid #53657a; }
 .quarter-scale meter::-webkit-meter-optimum-value { background: #173b62; }
 .quarter-scale meter::-moz-meter-bar { background: #173b62; }
+
+.data-state {
+  margin-block: 1rem;
+  padding: .65rem .9rem;
+  border-inline-start: .25rem solid #62798c;
+  background: #eef3f7;
+}
+.data-state p { margin: .2rem 0; }
+.data-state button { margin-block-start: .5rem; }

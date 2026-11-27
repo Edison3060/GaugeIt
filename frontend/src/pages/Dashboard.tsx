@@ -4,6 +4,7 @@ import {
   type DashboardMetric, type DashboardQuery, type TrendBucket, type TrendFreshness,
 } from '../api';
 import { QuarterMetric } from '../components/charts/QuarterMetric';
+import { DataState } from '../components/DataState';
 import { FreshnessBanner } from '../components/FreshnessBanner';
 
 type DashboardResult =
@@ -59,12 +60,19 @@ export function Dashboard({ tenantId }: { tenantId: string }) {
 
 function DashboardData({ tenantId, selection }: { tenantId: string; selection?: DashboardQuery }) {
   const [result, setResult] = useState<DashboardResult>({ kind: 'loading' });
+  const [attempt, setAttempt] = useState(0);
+
+  function retry() {
+    setResult({ kind: 'loading' });
+    setAttempt(previous => previous + 1);
+  }
 
   useEffect(() => {
     const controller = new AbortController();
     const pending = selection ? readDashboardQuarter(tenantId, selection, controller.signal) :
       readTrend(tenantId, new Date().getUTCFullYear(), 'QUARTERLY', controller.signal).then(series => ({
-        period: series.buckets.filter(period => period.status === 'OBSERVED').at(-1),
+        period: series.buckets.filter(period => period.status === 'OBSERVED').at(-1) ??
+          series.buckets.filter(period => period.status !== 'MISSING_WINDOW').at(-1),
         freshness: series.freshness, selectedCount: null,
       }));
     void pending.then(data => {
@@ -76,19 +84,44 @@ function DashboardData({ tenantId, selection }: { tenantId: string; selection?: 
       }
     });
     return () => controller.abort();
-  }, [tenantId, selection]);
+  }, [tenantId, selection, attempt]);
 
   return <>
     {result.kind === 'loading' && <p role="status">Loading synthetic dashboard…</p>}
-    {result.kind === 'forbidden' && <p role="alert">The dashboard preview is unavailable for this session.</p>}
-    {result.kind === 'offline' && <p role="alert">The dashboard preview could not be loaded.</p>}
+    {result.kind === 'forbidden' && <DataState alert
+      message="The dashboard preview is unavailable for this session."
+      guidance="Check your session access with the tenant administrator." />}
+    {result.kind === 'offline' && <DataState alert message="The dashboard preview could not be loaded."
+      guidance="Retry to request the same period.">
+      <button type="button" onClick={retry}>Retry dashboard request</button>
+    </DataState>}
     {result.kind === 'ready' && <>
-      <h2>{selection ? `Q${selection.quarter} ${selection.year} (UTC)` : 'Latest observed quarter this UTC year'}</h2>
+      <h2>{selection ? `Q${selection.quarter} ${selection.year} (UTC)` : result.period?.status === 'OBSERVED'
+        ? 'Latest observed quarter this UTC year' : 'Current UTC year'}</h2>
       <DashboardSummary period={result.period} freshness={result.freshness} />
-      {selection && result.period?.status === 'OBSERVED' && (result.selectedCount === null
-        ? <p>{dashboardMetricLabels[selection.metric]} is unavailable for this quarter.</p>
-        : <QuarterMetric metric={selection.metric} count={result.selectedCount} period={result.period} />)}
+      {selection && result.period?.status === 'OBSERVED' &&
+        <SelectedMetric metric={selection.metric} count={result.selectedCount} period={result.period} />}
     </>}
+  </>;
+}
+
+function SelectedMetric({ metric, count, period }: {
+  metric: DashboardMetric;
+  count: number | null;
+  period: Extract<TrendBucket, { status: 'OBSERVED' }>;
+}) {
+  if (count === null) return <DataState message="The selected metric is unavailable for this quarter."
+    guidance="The snapshot lacks the required evidence. Choose a metric supported by this snapshot." />;
+
+  const observation = period.observation;
+  const emptyPopulation = metric === 'AFFECTED_ASSETS' && observation.eligibleAssets === 0 ||
+    metric === 'SLA_BREACHES' && observation.tickets?.slaEvaluatedAtCutoff === 0;
+  return <>
+    {emptyPopulation ? <DataState message="Rate unavailable for an empty population."
+      guidance="Check the population method in Source provenance." /> : count === 0 &&
+      <DataState message="Observed zero for the selected metric."
+        guidance="Read this count for the stated population and source cutoff." />}
+    <QuarterMetric metric={metric} count={count} period={period} />
   </>;
 }
 
@@ -103,11 +136,17 @@ function DashboardSummary({ period, freshness }: {
   const observation = period?.observation;
   const tickets = observation?.tickets;
   return <>
-    <FreshnessBanner freshness={freshness} />
+    {observation && <FreshnessBanner freshness={freshness} />}
+    {freshness?.status === 'STALE' &&
+      <p>Use these figures as historical evidence. Ask the import reviewer for a newer source cutoff.</p>}
     {period && <p>UTC reporting window (start inclusive, end exclusive) <time dateTime={period.startUtc}>
       {period.startUtc.slice(0, 10)}</time> to <time dateTime={period.endUtc}>{period.endUtc.slice(0, 10)}</time></p>}
-    {!period && <p>No observed quarterly data for this selection.</p>}
-    {period && period.status !== 'OBSERVED' && <p>{trendGapLabels[period.status]}.</p>}
+    {(!period || period.status === 'MISSING_WINDOW') &&
+      <DataState message="No imported snapshot covers the selected period."
+        guidance="Choose another period or ask an authorized import reviewer to check for a matching snapshot." />}
+    {period && period.status !== 'OBSERVED' && period.status !== 'MISSING_WINDOW' &&
+      <DataState message="The source window could not be verified."
+        guidance={`${trendGapLabels[period.status]}. Ask the import reviewer to check the source evidence.`} />}
     {observation && <dl className="dashboard-facts">
       <dt>Affected / eligible distinct assets</dt>
       <dd>{observation.affectedAssets} / {observation.eligibleAssets} ({showPercent(observation.affectedPercent)})</dd>
@@ -117,7 +156,7 @@ function DashboardSummary({ period, freshness }: {
         : 'Unavailable'}</dd>
       <dt>Independently verified resolutions in period</dt><dd>{tickets?.verifiedResolvedInWindow ?? 'Unavailable'}</dd>
     </dl>}
-    <p>Severity distribution and most exposed cohort are unavailable for this source and population.</p>
+    {observation && <p>Severity distribution and most exposed cohort are unavailable for this source and population.</p>}
     {observation && <details>
       <summary>Source provenance</summary>
       <dl>

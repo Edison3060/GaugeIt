@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ApiProblem, submitImport, type ImportReview } from '../api';
+import { DataState } from '../components/DataState';
 
 export function Imports({ tenantId }: { tenantId: string }) {
   const [file, setFile] = useState<File | null>(null);
@@ -47,6 +48,8 @@ export function Imports({ tenantId }: { tenantId: string }) {
     {review && <section aria-labelledby="review-title">
       <h2 id="review-title">Import result</h2>
       <p role="status">Accepted {review.accepted} · Skipped {review.skipped} · Invalid {review.invalid}</p>
+      {review.invalid > 0 && <DataState alert message="The snapshot file was rejected."
+        guidance="Check the reasons below and request a corrected export before trying again." />}
       <ul>{review.warnings.map(warning => <li key={warning}>{warning}</li>)}</ul>
       {snapshot && <dl>
         <dt>Snapshot</dt><dd>{snapshot.snapshotId}</dd>
