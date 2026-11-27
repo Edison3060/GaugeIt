@@ -34,7 +34,7 @@ describe('JR-059 accessible positive synthetic-only auth UX', () => {
   it('shows only approved empty state after server identity; keyboard skip and reports remain safe', async () => {
     mount('/dashboard');
     expect(await screen.findByRole('heading', { name: 'Security posture' })).toBeTruthy();
-    expect(screen.getByRole('status').textContent).toContain('No approved posture data available');
+    expect(screen.getByText(/No approved posture data available/)).toBeTruthy();
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeTruthy();
     const user = userEvent.setup();
     await user.tab();
@@ -55,7 +55,7 @@ describe('JR-059 accessible positive synthetic-only auth UX', () => {
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
     await waitFor(() => expect(api.signIn).toHaveBeenCalledWith('synthetic-ciso', 'local-test-password'));
     expect(await screen.findByRole('heading', { name: 'Security posture' })).toBeTruthy();
-    expect(screen.getByRole('status').textContent).toContain('No approved posture data available');
+    expect(screen.getByText(/No approved posture data available/)).toBeTruthy();
   });
 
   it('signs out with server request, then removes the authenticated user shell', async () => {

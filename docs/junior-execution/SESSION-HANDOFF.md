@@ -10,14 +10,15 @@ Session 17 covers JR-161–JR-170 on `work/gaugeit-phase-09`, stacked on unmerge
 | JR-164 | IN REVIEW | [d359be0f](https://github.com/Edison3060/GaugeIt/commit/d359be0f45d4c23544c3cdb3fe3fc5da0b379b50) |
 | JR-165 | IN REVIEW | [4ad8074f](https://github.com/Edison3060/GaugeIt/commit/4ad8074f5609faf41353722e5f0b18eba55c3962) |
 | JR-166 | DONE | [940466ba](https://github.com/Edison3060/GaugeIt/commit/940466ba7d9a665501bbb0c16547a5044a13ffb4) |
-| JR-167 | IN REVIEW | This commit |
+| JR-167 | IN REVIEW | [bc702729](https://github.com/Edison3060/GaugeIt/commit/bc7027290bcb048451392e12d51638e8a4c4fce8) |
+| JR-168 | IN REVIEW | This commit |
 
 ## Latest evidence
 
-Specify the quarterly filter contract and safe paging
+Build tenant-bound quarterly metric selection
 
-Defined a closed four-selector query, exact tenant/source/year/quarter/metric match, single-quarter response, explicit nulls, and no paging offsets. Documented Q1 values and same-quarter freshness. Full-year candidate scanning remains bounded and preserves chronology. Existing Q1 synthetic counts are local evidence. Producer signatures and production decisions remain pending.
+Reused the live tenant guard, immutable snapshot query and existing UTC projection. Added a bounded one-quarter endpoint with exact selector validation, no-store handling, server metric count and response identity checks. Node 24.22.3 typecheck/build and 41/41 frontend tests passed after correcting tests that assumed one status announcement. The local Java attempt initially lacked a JDK compiler and then used an expired proxy; both were environment failures. Real PostgreSQL tests and exact-head CI are recorded in later session checkpoints.
 
 ## Remaining work
 
-Assess JR-168. Signed PatchIt exports, approved source population and cutoff, production authorization and privacy, independent security/accessibility review and accepted upstream phases remain open. The preview is synthetic and gated. No production release is authorized.
+Assess JR-169. Signed PatchIt exports, approved source population and cutoff, production authorization and privacy, independent security/accessibility review and accepted upstream phases remain open. The preview is synthetic and gated. No production release is authorized.

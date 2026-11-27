@@ -51,7 +51,7 @@ describe('JR-060 expired, forbidden, offline, bad-credential and deep-link denia
     expect(screen.queryByRole('heading', { name: 'Security posture' })).toBeNull();
     await userEvent.setup().click(retry);
     expect(await screen.findByRole('heading', { name: 'Security posture' })).toBeTruthy();
-    expect(screen.getByRole('status').textContent).toContain('No approved posture data');
+    expect(screen.getByText(/No approved posture data available/)).toBeTruthy();
     expect(api.readSession).toHaveBeenCalledTimes(2);
   });
 

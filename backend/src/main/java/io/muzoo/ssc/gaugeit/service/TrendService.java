@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class TrendService {
-    private static final String SOURCE = "PatchIt-mock";
+    public static final String SOURCE = "PatchIt-mock";
     private static final int MAX_CANDIDATES = 99;
 
     public enum Cadence {

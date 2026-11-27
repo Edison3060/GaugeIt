@@ -1,36 +1,106 @@
-import { useEffect, useState } from 'react';
-import { ApiProblem, readTrend, trendGapLabels, type TrendBucket, type TrendFreshness } from '../api';
+import { useEffect, useState, type FormEvent } from 'react';
+import {
+  ApiProblem, dashboardMetricLabels, dashboardSource, readDashboardQuarter, readTrend, trendGapLabels,
+  type DashboardMetric, type DashboardQuery, type TrendBucket, type TrendFreshness,
+} from '../api';
 import { FreshnessBanner } from '../components/FreshnessBanner';
 
 type DashboardResult =
   | { kind: 'loading' | 'forbidden' | 'offline' }
-  | { kind: 'ready'; period: TrendBucket | undefined; freshness: TrendFreshness | null };
+  | { kind: 'ready'; period: TrendBucket | undefined; freshness: TrendFreshness | null; selectedCount: number | null };
 
 export function Dashboard({ tenantId }: { tenantId: string }) {
+  const [year, setYear] = useState(new Date().getUTCFullYear());
+  const [quarter, setQuarter] = useState(Math.floor(new Date().getUTCMonth() / 3) + 1);
+  const [metric, setMetric] = useState<DashboardMetric>('AFFECTED_ASSETS');
+  const [request, setRequest] = useState<{ sequence: number; query: DashboardQuery }>();
+  const [invalid, setInvalid] = useState(false);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!Number.isInteger(year) || year < 1 || year > 9998 || ![1, 2, 3, 4].includes(quarter)) {
+      setInvalid(true);
+      return;
+    }
+    setInvalid(false);
+    setRequest(previous => ({ sequence: (previous?.sequence ?? 0) + 1,
+      query: { year, quarter, source: dashboardSource, metric } }));
+  }
+
+  return <section aria-labelledby="dashboard-title">
+    <h1 id="dashboard-title">Security posture</h1>
+    <p>No approved posture data available. Any figures below are synthetic.</p>
+    <form className="trend-filter" onSubmit={submit} onInvalid={() => setInvalid(true)}>
+      <label>UTC year <input type="number" min="1" max="9998" required
+        value={Number.isNaN(year) ? '' : year} onChange={event => setYear(event.currentTarget.valueAsNumber)} /></label>
+      <label>UTC quarter <select value={quarter} onChange={event => setQuarter(Number(event.currentTarget.value))}>
+        {[1, 2, 3, 4].map(value => <option key={value} value={value}>Q{value}</option>)}
+      </select></label>
+      <label>Metric <select value={metric} onChange={event => setMetric(event.currentTarget.value as DashboardMetric)}>
+        {Object.entries(dashboardMetricLabels).map(([value, label]) =>
+          <option key={value} value={value}>{label}</option>)}
+      </select></label>
+      <p>Source <strong>{dashboardSource}</strong></p>
+      <button type="submit">Show quarter</button>
+    </form>
+    {invalid && <p role="alert">Enter a UTC year from 1 through 9998 and select a quarter.</p>}
+    {!invalid && <DashboardData key={`${tenantId}:${request?.sequence ?? 0}`} tenantId={tenantId}
+      selection={request?.query} />}
+  </section>;
+}
+
+function DashboardData({ tenantId, selection }: { tenantId: string; selection?: DashboardQuery }) {
   const [result, setResult] = useState<DashboardResult>({ kind: 'loading' });
 
   useEffect(() => {
     const controller = new AbortController();
-    void readTrend(tenantId, new Date().getUTCFullYear(), 'QUARTERLY', controller.signal).then(series => {
+    const pending = selection ? readDashboardQuarter(tenantId, selection, controller.signal) :
+      readTrend(tenantId, new Date().getUTCFullYear(), 'QUARTERLY', controller.signal).then(series => ({
+        period: series.buckets.filter(period => period.status === 'OBSERVED').at(-1),
+        freshness: series.freshness, selectedCount: null,
+      }));
+    void pending.then(data => {
       if (controller.signal.aborted) return;
-      setResult({ kind: 'ready', period: series.buckets.filter(period => period.status === 'OBSERVED').at(-1),
-        freshness: series.freshness });
+      setResult({ kind: 'ready', ...data });
     }, error => {
       if (!controller.signal.aborted) {
         setResult({ kind: error instanceof ApiProblem ? error.kind : 'offline' });
       }
     });
     return () => controller.abort();
-  }, [tenantId]);
+  }, [tenantId, selection]);
 
-  return <section aria-labelledby="dashboard-title">
-    <h1 id="dashboard-title">Security posture</h1>
-    <p role="status">No approved posture data available. Any figures below are synthetic.</p>
-    {result.kind === 'loading' && <p>Loading synthetic dashboard…</p>}
+  return <>
+    {result.kind === 'loading' && <p role="status">Loading synthetic dashboard…</p>}
     {result.kind === 'forbidden' && <p role="alert">The dashboard preview is unavailable for this session.</p>}
     {result.kind === 'offline' && <p role="alert">The dashboard preview could not be loaded.</p>}
-    {result.kind === 'ready' && <DashboardSummary period={result.period} freshness={result.freshness} />}
-  </section>;
+    {result.kind === 'ready' && <>
+      <h2>{selection ? `Q${selection.quarter} ${selection.year} (UTC)` : 'Latest observed quarter this UTC year'}</h2>
+      <DashboardSummary period={result.period} freshness={result.freshness} />
+      {selection && <SelectedMetric selection={selection} count={result.selectedCount} period={result.period} />}
+    </>}
+  </>;
+}
+
+function SelectedMetric({ selection, count, period }: {
+  selection: DashboardQuery;
+  count: number | null;
+  period?: TrendBucket;
+}) {
+  const label = dashboardMetricLabels[selection.metric];
+  const tickets = period?.observation?.tickets;
+  const denominator = {
+    AFFECTED_ASSETS: period?.observation?.eligibleAssets,
+    SLA_BREACHES: tickets?.slaEvaluatedAtCutoff,
+    VERIFIED_RESOLUTIONS: undefined,
+  }[selection.metric];
+  return <figure aria-labelledby="dashboard-metric-caption">
+    <figcaption id="dashboard-metric-caption">{label} in the selected quarter</figcaption>
+    {count !== null && denominator !== undefined && denominator > 0 &&
+      <meter aria-hidden="true" min={0} max={denominator} value={count} />}
+    <p>{count === null ? 'Unavailable' : denominator === undefined
+      ? `${count} tickets` : `${count} of ${denominator} ${selection.metric === 'AFFECTED_ASSETS' ? 'assets' : 'tickets'}`}</p>
+  </figure>;
 }
 
 function showPercent(value: number | null): string {

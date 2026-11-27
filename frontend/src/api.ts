@@ -393,3 +393,41 @@ export async function readTrend(tenantId: string, year: number, cadence: TrendCa
   if (freshness !== undefined && !isTrendFreshness(freshness, buckets)) throw new ApiProblem('offline');
   return { year, cadence, buckets, freshness: freshness ?? null };
 }
+
+export const dashboardMetricLabels = {
+  AFFECTED_ASSETS: 'Affected distinct assets',
+  SLA_BREACHES: 'SLA breached tickets',
+  VERIFIED_RESOLUTIONS: 'Independently verified resolutions',
+} as const;
+
+export const dashboardSource = 'PatchIt-mock';
+export type DashboardMetric = keyof typeof dashboardMetricLabels;
+export type DashboardQuery = {
+  year: number;
+  quarter: number;
+  source: typeof dashboardSource;
+  metric: DashboardMetric;
+};
+
+export async function readDashboardQuarter(tenantId: string, selection: DashboardQuery, signal: AbortSignal) {
+  const { year, quarter, source, metric } = selection;
+  const query = new URLSearchParams({ year: String(year), quarter: String(quarter), source, metric });
+  const response = await fetch(`/api/v1/tenants/${encodeURIComponent(tenantId)}/dashboard?${query}`,
+    { ...options, signal });
+  if (response.status === 401 || response.status === 403) throw new ApiProblem('forbidden');
+  if (!response.ok) throw new ApiProblem('offline');
+  const data: unknown = await response.json();
+  if (!isObject(data) || data.tenantId !== tenantId || data.year !== year || data.quarter !== quarter
+    || data.source !== source || data.metric !== metric || data.dataStatus !== 'SYNTHETIC_NOT_APPROVED'
+    || !isTrendBucket(data.period, calendarBoundary(year, (quarter - 1) * 3), calendarBoundary(year, quarter * 3))
+    || !isTrendFreshness(data.freshness, [data.period])) throw new ApiProblem('offline');
+
+  const observation = data.period.observation;
+  const expectedCount = {
+    AFFECTED_ASSETS: observation?.affectedAssets,
+    SLA_BREACHES: observation?.tickets?.slaBreachedAtCutoff,
+    VERIFIED_RESOLUTIONS: observation?.tickets?.verifiedResolvedInWindow,
+  }[metric] ?? null;
+  if (data.selectedCount !== expectedCount) throw new ApiProblem('offline');
+  return { period: data.period, freshness: data.freshness, selectedCount: expectedCount };
+}

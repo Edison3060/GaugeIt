@@ -1526,3 +1526,12 @@ Local tests passed 129/129 Java with PostgreSQL 16.16, 38/38 frontend with typec
 - Paths: `docs/dashboard/EXECUTIVE-PREVIEW.md`, `docs/junior-execution/DECISIONS.md`.
 - Defined a closed four-selector query, exact tenant/source/year/quarter/metric match, single-quarter response, explicit nulls, and no paging offsets. Documented Q1 values and same-quarter freshness. Full-year candidate scanning remains bounded and preserves chronology. Existing Q1 synthetic counts are local evidence. Producer signatures and production decisions remain pending.
 - Next: Assess JR-168.
+
+### 2026-11-27T02:05:28Z · Session 17 · JR-168 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `bc7027290bcb048451392e12d51638e8a4c4fce8`. Direct Builder Lead review.
+- Build tenant-bound quarterly metric selection
+- Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/service/TrendService.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/web/TrendController.java`, `frontend/src/api.ts`, `frontend/src/pages/Dashboard.tsx`, `frontend/src/App.positive.test.tsx`, `frontend/src/App.abuse.test.tsx`.
+- Reused the live tenant guard, immutable snapshot query and existing UTC projection. Added a bounded one-quarter endpoint with exact selector validation, no-store handling, server metric count and response identity checks. Node 24.22.3 typecheck/build and 41/41 frontend tests passed after correcting tests that assumed one status announcement. The local Java attempt initially lacked a JDK compiler and then used an expired proxy; both were environment failures. Real PostgreSQL tests and exact-head CI are recorded in later session checkpoints.
+- Next: Assess JR-169.
