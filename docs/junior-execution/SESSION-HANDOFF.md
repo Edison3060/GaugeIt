@@ -9,12 +9,13 @@ Scope JR-171–JR-180 on `work/gaugeit-phase-09`, stacked on unmerged Phase 08. 
 | JR-173 | IN REVIEW | `df6f78ea1b2be01988466ed1d71ec2782156a771` |
 | JR-174 | IN REVIEW | `70f849931257334b68756d8edaf114fb9ab3efd8` |
 | JR-175 | IN REVIEW | `7879fa8f3e028ad50cad36392914a511a12c363b` |
-| JR-176 | DONE | This checkpoint |
+| JR-176 | DONE | `ab069381533f2e781990d365e4d483a616bf8ec1` |
+| JR-177 | IN REVIEW | This checkpoint |
 
-Reviewed Dashboard and its API validation, FreshnessBanner, Trends, Imports, TrendController, TrendService and FreshnessService. The server owns gap codes, cutoffs and access. Dashboard owns empty window and selected metric text. Import review owns rejected export evidence, independently of prior observations. A missing window only covers the requested period. The annual request can also return windows that failed integrity checks.
+Recorded scoped missing import, integrity gap, observed zero, zero evaluated or eligible population, absent ticket fields, stale source, rejected export, access denial and API failure. Kept import outcomes on the import page and retries on the original authorized read.
 
-Reused the Q1 fixture and zero-denominator regression. Typecheck, npm test 49/49 and Vite build exited 0. Q1 2/8 remains distinct from 0/0, which has no visual ratio. App survey also verified the closed HTTP status and warning-code mapping in source.
+Specification maps existing typed server gap codes, nullable selected count, freshness and allowlisted import warnings. PatchIt Phase 09 dba46e66 draft 37af0a14 is unsigned and uses unsupported version and cutoff semantics. Positive Q1 2/8 and zero-population 0/0 already exercised in frontend 49/49.
 
-JR-177 specifies actionable states. Approved real-source evidence, production policies and reviewer sign-off are external dependencies.
+JR-178 implements the presentation. Signed producer fixture, reporting policy and independent review remain pending.
 
 The controller remains on Session 18 until verified advancement. Read the live controller before resuming. Signed PatchIt evidence, compatible exposure cohorts, reporting policy, production auth/privacy/retention, independent review and upstream acceptance remain open.

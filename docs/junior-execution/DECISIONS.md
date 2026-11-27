@@ -256,3 +256,7 @@ catalog and disclosure policy.
 ### 2026-11-27 | JR-172 | Specify accessible quarterly chart contract
 
 Use native HTML for the one-quarter proportional mark and semantic value table. An additional visualization package would duplicate native behavior and introduce maintenance. Revisit for work requiring accessible multi-series interaction.
+
+### 2026-11-27 | JR-177 | Specify distinct actionable evidence states
+
+Distinguish missing evidence within the requested window from a measured zero. A rejected export stays an import event and does not supersede accepted historical data. Dashboard retry repeats the same read with the existing tenant and filters.

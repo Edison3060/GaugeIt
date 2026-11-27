@@ -1621,3 +1621,13 @@ Reviewed Dashboard and its API validation, FreshnessBanner, Trends, Imports, Tre
 **Evidence.** Reused the Q1 fixture and zero-denominator regression. Typecheck, npm test 49/49 and Vite build exited 0. Q1 2/8 remains distinct from 0/0, which has no visual ratio. App survey also verified the closed HTTP status and warning-code mapping in source.
 
 **Open / next.** JR-177 specifies actionable states. Approved real-source evidence, production policies and reviewer sign-off are external dependencies.
+
+### 2026-11-27T14:06:58.712Z — JR-177 — Specify distinct actionable evidence states
+
+Status: NOT STARTED → IN PROGRESS → IN REVIEW. Base revision `ab069381533f2e781990d365e4d483a616bf8ec1`.
+
+Recorded scoped missing import, integrity gap, observed zero, zero evaluated or eligible population, absent ticket fields, stale source, rejected export, access denial and API failure. Kept import outcomes on the import page and retries on the original authorized read.
+
+**Evidence.** Specification maps existing typed server gap codes, nullable selected count, freshness and allowlisted import warnings. PatchIt Phase 09 dba46e66 draft 37af0a14 is unsigned and uses unsupported version and cutoff semantics. Positive Q1 2/8 and zero-population 0/0 already exercised in frontend 49/49.
+
+**Open / next.** JR-178 implements the presentation. Signed producer fixture, reporting policy and independent review remain pending.

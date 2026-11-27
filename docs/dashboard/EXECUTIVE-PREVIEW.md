@@ -88,3 +88,25 @@ and [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (reviewed 2026-11-27), including
 Use of Color, Non-text Contrast, Reflow and Keyboard. Local browser and
 automated accessibility results are development evidence. Independent
 assistive-technology and accessibility approval remains open.
+
+## Dashboard and import states
+
+The dashboard derives presentation from validated `TrendBucket.status`,
+`TrendFreshness.status`, nullable selected count and the observed denominator.
+The import page uses the verified import response counts and warning codes.
+
+| Case | Meaning | Presentation and next action |
+|---|---|---|
+| No snapshot covers this period | The quarter is missing, or every quarter in the annual preview is missing. | Explain the scope of the gap and offer another period or an authorized import review. |
+| Source window cannot be verified | The server reports alignment, overlap, cutoff or candidate-limit issues. | Show the reason with no observations for that result. Ask the reviewer to inspect the evidence. |
+| Metric unavailable | A valid observation has no fields for the selected metric, for example ticket counts in v0. | Keep the other observed facts and suggest selecting a supported metric. |
+| Observed zero | A supported count is zero with a positive denominator, or a verified-resolution count is zero. | Show the exact measured zero and its scope. Keep cutoff and provenance. |
+| Zero denominator | The observation has zero eligible assets or zero evaluated tickets. | Show exact counts, explicitly withhold the rate and the meter, and direct the reader to the population method. |
+| Stale source | The source cutoff exceeds its age threshold even when imported recently. | Lead with the warning and exact cutoff. Treat the numbers as historical. |
+| Rejected export | Import response verifies one invalid upload and zero accepted snapshots. | Explain that the file was rejected, keep allowlisted reasons and request a corrected export. Dashboard evidence continues to reflect accepted snapshots. |
+| Permission or API failure | 401/403, or a failed, incomplete or invalid dashboard response. | Clear the prior result. Show access guidance or retry only the same validated read. |
+
+A gap does not establish whether some other window, source or tenant has an
+import. A retry does not change the active tenant or accepted snapshots.
+The exact unsigned PatchIt Phase 09 `patchit-posture/0` test fixture is a
+rejection input. An approved signed producer example remains pending.
