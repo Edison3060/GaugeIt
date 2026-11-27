@@ -174,7 +174,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-168 | Build Filters and server-backed queries component | 17 | IN REVIEW | Build tenant-bound quarterly metric selection | 2026-11-27T02:05:28Z |
 | JR-169 | Demonstrate Filters and server-backed queries expected output | 17 | IN REVIEW | Verify quarterly API and browser agree on exact counts | 2026-11-27T02:08:51Z |
 | JR-170 | Exercise Filters and server-backed queries failure/abuse | 17 | IN REVIEW | Verify rejected filters and stale responses preserve isolation | 2026-11-27T02:10:55Z |
-| JR-171 | Survey Accessible visualization library | 18 | NOT STARTED | — | — |
+| JR-171 | Survey Accessible visualization library | 18 | DONE | Baseline Node 24.22.3 typecheck, Vitest 48/48 and Vite build all exit 0; synthetic reference 42/42. Existing Q1 fixture produced 2 breached of 8 evaluated tickets with exact text and meter bounds. Source review by Builder Lead at 329c3ed9. | 2026-11-27T14:00:48.257Z |
 | JR-172 | Specify Accessible visualization library behavior | 18 | NOT STARTED | — | — |
 | JR-173 | Build Accessible visualization library component | 18 | NOT STARTED | — | — |
 | JR-174 | Demonstrate Accessible visualization library expected output | 18 | NOT STARTED | — | — |

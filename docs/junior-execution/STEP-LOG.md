@@ -1561,3 +1561,13 @@ Verified ten consecutive numbered checkpoints from `9e2eb470` through `bb84c0339
 Local Java/PostgreSQL passed 131/131 on a fresh DB, frontend passed 48/48 with typecheck and build, and synthetic reference passed 42/42. Live Chromium reached the real Spring and PostgreSQL preview with two synthetic snapshots. It matched source cutoff, coverage, SLA and verified remediation counts, and checked mobile layout, keyboard provenance and unchanged behavior after invalid and unauthorized requests. The unsigned draft was rejected. [Java/PostgreSQL and isolated Compose](https://github.com/Edison3060/GaugeIt/actions/runs/45926847342), [frontend](https://github.com/Edison3060/GaugeIt/actions/runs/45926847365) and [reference](https://github.com/Edison3060/GaugeIt/actions/runs/45926847418) passed for the technical head.
 
 READY WITH PROVISIONAL INTEGRATION for Session 18 JR-171–JR-180 on the same branch. [Draft PR #8](https://github.com/Edison3060/GaugeIt/pull/8) remains open and stacked on unmerged Phase 08. Scope stopped at JR-170.
+
+### 2026-11-27T14:00:48.257Z — JR-171 — Survey accessible visualization ownership
+
+Status: NOT STARTED → IN PROGRESS → DONE. Base revision `329c3ed93905f594bc6e8e4960354e62fe725dc4`.
+
+Reviewed the Phase 09 Dashboard, native meter, TrendChart, RiskHeatmap, stylesheet and frontend manifest. React owns presentation. TrendChart already couples patterned marks and a semantic table, but uses horizontal space for 12 periods. RiskHeatmap prints counts and retains a distinct tenant-scoped population. Dashboard only offered one prose equivalent for its meter. The product spec requires axes, units and an accessible summary. No charting package is installed.
+
+**Evidence.** Baseline Node 24.22.3 typecheck, Vitest 48/48 and Vite build all exit 0; synthetic reference 42/42. Existing Q1 fixture produced 2 breached of 8 evaluated tickets with exact text and meter bounds. Source review by Builder Lead at 329c3ed9.
+
+**Open / next.** JR-172 specifies a native HTML chart and table with the exact quarter, denominator and UTC cutoff. Independent accessibility approval, producer evidence and source-population compatibility remain open.
