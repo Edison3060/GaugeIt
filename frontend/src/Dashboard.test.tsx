@@ -95,7 +95,14 @@ it('displays the server-selected quarterly chart and exact text equivalent', asy
   const figure = await screen.findByRole('figure', { name: 'SLA breached tickets in the selected quarter' });
   expect(fetch.mock.calls[1][0]).toBe(
     `/api/v1/tenants/${tenantId}/dashboard?year=${year}&quarter=1&source=PatchIt-mock&metric=SLA_BREACHES`);
-  expect(within(figure).getByText('2 of 8 tickets')).toBeTruthy();
+  const table = within(figure).getByRole('table', { name: 'Selected quarter values' });
+  const countRow = within(table).getByRole('rowheader', { name: 'Observed count' }).closest('tr')!;
+  expect(within(countRow).getByRole('cell').textContent).toBe('2 of 8 tickets');
+  const windowRow = within(table).getByRole('rowheader', { name: 'UTC reporting window' }).closest('tr')!;
+  expect(within(windowRow).getByRole('cell').textContent).toBe(
+    `${year}-01-01T00:00:00Z (inclusive) to ${year}-04-01T00:00:00Z (exclusive)`);
+  const cutoffRow = within(table).getByRole('rowheader', { name: 'Source cutoff (UTC)' }).closest('tr')!;
+  expect(within(cutoffRow).getByRole('cell').textContent).toBe(q1().observation.sourceCutoffUtc);
   expect(container.querySelector('meter')?.getAttribute('value')).toBe('2');
   expect(container.querySelector('meter')?.getAttribute('max')).toBe('8');
   expect(within(figure).getByText(q1().observation.sourceCutoffUtc)).toBeTruthy();

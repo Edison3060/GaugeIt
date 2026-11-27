@@ -6,12 +6,13 @@ Scope JR-171–JR-180 on `work/gaugeit-phase-09`, stacked on unmerged Phase 08. 
 |---|---|---|
 | JR-171 | DONE | `448db1f9b66d31d7778c65fab1fd319fb2623019` |
 | JR-172 | IN REVIEW | `8b48e0f829eaabb0ac13984cb2ad4bdfb39d6205` |
-| JR-173 | IN REVIEW | This checkpoint |
+| JR-173 | IN REVIEW | `df6f78ea1b2be01988466ed1d71ec2782156a771` |
+| JR-174 | IN REVIEW | This checkpoint |
 
-Added QuarterMetric and integrated it with the guarded Dashboard. The visual meter and visible semantic table share count, denominator and unit. The table includes exact UTC boundaries and cutoff. Missing metrics have no chart and zero denominators have no meter. No persistence changes.
+Expanded the guarded Dashboard regression to inspect the semantic table and compare its row values with the meter, including exact inclusive/exclusive UTC boundaries and cutoff. Reused the baseline synthetic tenant and period.
 
-Node 24.22.3: npm run typecheck, npm test 48/48 and npm run build passed. Existing selected-Q1 test observes meter 2/8, exact text and source cutoff; selected Q2 count-only continues to show six tickets.
+Node 24.22.3 npm test -- src/Dashboard.test.tsx passed 10/10. Q1 expected and observed: meter 2 of 8, cell 2 of 8 tickets, Jan 1 (inclusive) to Apr 1 (exclusive), source cutoff Apr 2 at 00:00Z. Source reviewer: Builder Lead. Live Chromium parity is also scheduled in the phase gate.
 
-JR-174 verifies the exact semantic table and mobile outputs. Independent accessibility review remains open.
+JR-175 checks unavailable and zero-denominator inputs and narrow, color-overridden presentation. Independent screen-reader validation remains open.
 
 The controller remains on Session 18 until verified advancement. Read the live controller before resuming. Signed PatchIt evidence, compatible exposure cohorts, reporting policy, production auth/privacy/retention, independent review and upstream acceptance remain open.

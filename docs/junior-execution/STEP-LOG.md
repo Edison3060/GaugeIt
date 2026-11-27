@@ -1591,3 +1591,13 @@ Added QuarterMetric and integrated it with the guarded Dashboard. The visual met
 **Evidence.** Node 24.22.3: npm run typecheck, npm test 48/48 and npm run build passed. Existing selected-Q1 test observes meter 2/8, exact text and source cutoff; selected Q2 count-only continues to show six tickets.
 
 **Open / next.** JR-174 verifies the exact semantic table and mobile outputs. Independent accessibility review remains open.
+
+### 2026-11-27T14:05:22.928Z — JR-174 — Verify quarterly chart and semantic table values
+
+Status: NOT STARTED → IN PROGRESS → IN REVIEW. Base revision `df6f78ea1b2be01988466ed1d71ec2782156a771`.
+
+Expanded the guarded Dashboard regression to inspect the semantic table and compare its row values with the meter, including exact inclusive/exclusive UTC boundaries and cutoff. Reused the baseline synthetic tenant and period.
+
+**Evidence.** Node 24.22.3 npm test -- src/Dashboard.test.tsx passed 10/10. Q1 expected and observed: meter 2 of 8, cell 2 of 8 tickets, Jan 1 (inclusive) to Apr 1 (exclusive), source cutoff Apr 2 at 00:00Z. Source reviewer: Builder Lead. Live Chromium parity is also scheduled in the phase gate.
+
+**Open / next.** JR-175 checks unavailable and zero-denominator inputs and narrow, color-overridden presentation. Independent screen-reader validation remains open.
