@@ -26,3 +26,31 @@ tickets and 3 verified resolutions. The producer's draft Phase 08 contract
 (`c441d591`) permits an in-window cutoff and has different severity and
 denominator fields. Signed producer evidence and semantic reconciliation are
 required before enabling real data.
+
+## Dashboard filters
+
+GET `/api/v1/tenants/{tenantId}/dashboard` requires exactly four single-value
+selectors. The session supplies the tenant. The server rechecks active
+membership and binds that tenant in its synthetic-only source query.
+
+| Selector | Accepted values |
+|---|---|
+| year | UTC calendar year 1 through 9998 |
+| quarter | 1 through 4 |
+| source | PatchIt-mock |
+| metric | AFFECTED_ASSETS, SLA_BREACHES, VERIFIED_RESOLUTIONS |
+
+The selection returns one quarter with its fixed boundaries, observation or
+gap, and freshness for that quarter. It echoes its tenant and selectors.
+The selected metric value is a nonnegative integer count or null. The server
+selects that value from its approved projection of the same observation.
+Unknown, duplicate or missing selectors and arbitrary offsets return 400
+for an authorized session. The selector itself is the page key, and no
+request can enlarge the response or scan outside the bounded calendar
+query. The query retains chronology checks across the selected year.
+
+The client validates the echoed selection, quarter boundaries, freshness
+and selected metric against the observation. Pending and rejected selections
+clear prior results, and abandoned responses are discarded. A missing
+observation or metric stays unavailable. The annual landing summary is the
+latest observed quarter in the current UTC year and is labeled as such.

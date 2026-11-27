@@ -243,3 +243,12 @@ semantics. A separate severity/cohort population must stay out of the dashboard
 until its source, window and population are compatible. The existing CISO
 Asset risk view can still be reached through its guarded route. Keep the
 dashboard synthetic and the reporting route subject to its existing gates.
+
+### 2026-11-27 | JR-167 | Bounded quarterly dashboard filters
+
+Use a single quarter as the response page and a closed metric allowlist.
+Retain the existing bounded annual candidate query so a quarter cannot
+hide an earlier cutoff regression. Derive selected values on the server
+and echo the request identity. Drop superseded requests in the client.
+Unbounded arbitrary ranges and source switching require an approved source
+catalog and disclosure policy.

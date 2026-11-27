@@ -9,14 +9,15 @@ Session 17 covers JR-161–JR-170 on `work/gaugeit-phase-09`, stacked on unmerge
 | JR-163 | IN REVIEW | [c0310d52](https://github.com/Edison3060/GaugeIt/commit/c0310d52af35500857e45ff1fc629b7764b22456) |
 | JR-164 | IN REVIEW | [d359be0f](https://github.com/Edison3060/GaugeIt/commit/d359be0f45d4c23544c3cdb3fe3fc5da0b379b50) |
 | JR-165 | IN REVIEW | [4ad8074f](https://github.com/Edison3060/GaugeIt/commit/4ad8074f5609faf41353722e5f0b18eba55c3962) |
-| JR-166 | DONE | This commit |
+| JR-166 | DONE | [940466ba](https://github.com/Edison3060/GaugeIt/commit/940466ba7d9a665501bbb0c16547a5044a13ffb4) |
+| JR-167 | IN REVIEW | This commit |
 
 ## Latest evidence
 
-Survey server trends query and filter ownership
+Specify the quarterly filter contract and safe paging
 
-Reviewed the live Phase 08 baseline 9e2eb470 and current stacked branch source. TrendController uses server-session membership for CISO, reviewer and board roles with a default-off preview; TrendService binds tenant, source, and UTC overlaps without exposing arbitrary pagination. SnapshotRepository retrieves at most 100 candidates for a 99-row evidence budget. Frontend readTrend verifies the calendar and response shape but the existing wire response does not bind the tenant or support explicit quarter and metric selectors. GaugeIt owns query validation and response binding. Producer signing, role/privacy policy and independent approval remain pending. Existing Phase 08 backend CI 45837863843 passed; local reference regression passed 42/42.
+Defined a closed four-selector query, exact tenant/source/year/quarter/metric match, single-quarter response, explicit nulls, and no paging offsets. Documented Q1 values and same-quarter freshness. Full-year candidate scanning remains bounded and preserves chronology. Existing Q1 synthetic counts are local evidence. Producer signatures and production decisions remain pending.
 
 ## Remaining work
 
-Assess JR-167. Signed PatchIt exports, approved source population and cutoff, production authorization and privacy, independent security/accessibility review and accepted upstream phases remain open. The preview is synthetic and gated. No production release is authorized.
+Assess JR-168. Signed PatchIt exports, approved source population and cutoff, production authorization and privacy, independent security/accessibility review and accepted upstream phases remain open. The preview is synthetic and gated. No production release is authorized.

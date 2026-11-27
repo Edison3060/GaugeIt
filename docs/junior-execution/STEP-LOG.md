@@ -1517,3 +1517,12 @@ Local tests passed 129/129 Java with PostgreSQL 16.16, 38/38 frontend with typec
 - Paths: session evidence only.
 - Reviewed the live Phase 08 baseline 9e2eb470 and current stacked branch source. TrendController uses server-session membership for CISO, reviewer and board roles with a default-off preview; TrendService binds tenant, source, and UTC overlaps without exposing arbitrary pagination. SnapshotRepository retrieves at most 100 candidates for a 99-row evidence budget. Frontend readTrend verifies the calendar and response shape but the existing wire response does not bind the tenant or support explicit quarter and metric selectors. GaugeIt owns query validation and response binding. Producer signing, role/privacy policy and independent approval remain pending. Existing Phase 08 backend CI 45837863843 passed; local reference regression passed 42/42.
 - Next: Assess JR-167.
+
+### 2026-11-27T02:03:20Z · Session 17 · JR-167 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `940466ba7d9a665501bbb0c16547a5044a13ffb4`. Direct Builder Lead review.
+- Specify the quarterly filter contract and safe paging
+- Paths: `docs/dashboard/EXECUTIVE-PREVIEW.md`, `docs/junior-execution/DECISIONS.md`.
+- Defined a closed four-selector query, exact tenant/source/year/quarter/metric match, single-quarter response, explicit nulls, and no paging offsets. Documented Q1 values and same-quarter freshness. Full-year candidate scanning remains bounded and preserves chronology. Existing Q1 synthetic counts are local evidence. Producer signatures and production decisions remain pending.
+- Next: Assess JR-168.
