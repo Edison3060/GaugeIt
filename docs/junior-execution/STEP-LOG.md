@@ -1641,3 +1641,13 @@ Added reusable status and alert presentation. Dashboard distinguishes scoped mis
 **Evidence.** Node 24.22.3 typecheck, Vitest 49/49 and build passed. Initial typecheck found Array.findLast outside the ES2022 target and was corrected with existing supported array operations. Backend Java 21.0.10/Maven 3.9.11 with fresh PostgreSQL 16.16 passed 131/131 and packaged with no backend source changes.
 
 **Open / next.** JR-179 verifies the specific states and safe next actions. Independent reviewer and producer evidence remain open.
+
+### 2026-11-27T14:09:36.202Z — JR-179 — Verify distinct dashboard and import states
+
+Status: NOT STARTED → IN PROGRESS → IN REVIEW. Base revision `f43bec6372f44f8016d1302ce6398ea50035a18e`.
+
+Added regressions for annual and quarterly missing evidence, v0 ticket fields absent while the asset observation remains available, stale measured zero in 8 evaluated tickets, a zero denominator, and import rejection guidance. Duplicate upload keeps its distinct skipped status.
+
+**Evidence.** Node 24.22.3 typecheck and full frontend Vitest 52/52 passed. Missing states produced no chart or reassuring value. A v0 observation retained 3/10 assets, measured zero showed 0/8 with cutoff and history, and zero population withheld the rate. Rejected files prompted a corrected export and left posture figures absent in import review.
+
+**Open / next.** JR-180 checks integrity gaps, denied access and retry isolation. Signed producer sample and independent acceptance remain open.

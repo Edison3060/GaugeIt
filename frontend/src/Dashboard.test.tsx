@@ -193,5 +193,70 @@ it('shows exact zero-population counts without drawing a proportional mark', asy
   expect(within(table).getByRole('cell', { name: '0 of 0 tickets' })).toBeTruthy();
   expect(container.querySelector('meter')).toBeNull();
   expect(screen.getByText('0 / 0 (Unavailable)')).toBeTruthy();
+  expect(screen.getByText('Rate unavailable for an empty population.')).toBeTruthy();
   expect(screen.queryByText('0%')).toBeNull();
+});
+
+function noObservation() {
+  return {
+    ...series().freshness, status: 'NO_OBSERVATION', sourceCutoffUtc: null,
+    importedAtUtc: null, sourceAgeSeconds: null, importAgeSeconds: null,
+  };
+}
+
+it('explains the scope of a missing import and gives the reader a safe next action', async () => {
+  const annual = series();
+  const empty = { ...annual, freshness: noObservation(), buckets: annual.buckets.map(period => ({
+    ...period, status: 'MISSING_WINDOW', observation: null,
+  })) };
+  const gap = { ...dashboardQuarter(), selectedCount: null, freshness: noObservation(), period: empty.buckets[0] };
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json(empty))
+    .mockResolvedValueOnce(Response.json(gap)));
+  const user = userEvent.setup();
+  render(<Dashboard tenantId={tenantId} />);
+  expect(await screen.findByText('No imported snapshot covers the selected period.')).toBeTruthy();
+  expect(screen.getByText(/ask an authorized import reviewer/)).toBeTruthy();
+  expect(screen.queryByRole('figure')).toBeNull();
+  await user.selectOptions(screen.getByLabelText('UTC quarter'), '1');
+  await user.selectOptions(screen.getByLabelText('Metric'), 'SLA_BREACHES');
+  await user.click(screen.getByRole('button', { name: 'Show quarter' }));
+  expect(await screen.findByText('No imported snapshot covers the selected period.')).toBeTruthy();
+  expect(screen.queryByRole('table')).toBeNull();
+  expect(screen.queryByText(/0%|observed zero/i)).toBeNull();
+});
+
+it('preserves other observations when a v0 snapshot lacks ticket fields', async () => {
+  const quarter = dashboardQuarter();
+  const period = { ...quarter.period, observation: {
+    ...quarter.period.observation, sourceSchemaVersion: 'gaugeit.patchit.provisional.0', tickets: null,
+  } };
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json(series()))
+    .mockResolvedValueOnce(Response.json({ ...quarter, period, selectedCount: null })));
+  const user = userEvent.setup();
+  render(<Dashboard tenantId={tenantId} />);
+  await user.selectOptions(screen.getByLabelText('UTC quarter'), '1');
+  await user.selectOptions(screen.getByLabelText('Metric'), 'SLA_BREACHES');
+  await user.click(screen.getByRole('button', { name: 'Show quarter' }));
+  expect(await screen.findByText('The selected metric is unavailable for this quarter.')).toBeTruthy();
+  expect(screen.getByText(/Choose a metric supported by this snapshot/)).toBeTruthy();
+  expect(screen.getByText('3 / 10 (30%)')).toBeTruthy();
+  expect(screen.queryByRole('figure')).toBeNull();
+});
+
+it('limits a measured zero to the stated population and historical cutoff', async () => {
+  const payload = dashboardQuarter();
+  payload.selectedCount = 0;
+  Object.assign(payload.period.observation.tickets, { slaBreachedAtCutoff: 0, slaBreachPercent: 0 });
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json(series()))
+    .mockResolvedValueOnce(Response.json(payload)));
+  const user = userEvent.setup();
+  const { container } = render(<Dashboard tenantId={tenantId} />);
+  await user.selectOptions(screen.getByLabelText('UTC quarter'), '1');
+  await user.selectOptions(screen.getByLabelText('Metric'), 'SLA_BREACHES');
+  await user.click(screen.getByRole('button', { name: 'Show quarter' }));
+  expect(await screen.findByText('Observed zero for the selected metric.')).toBeTruthy();
+  expect(screen.getByText(/Use these figures as historical evidence/)).toBeTruthy();
+  expect(screen.getByText('0 of 8 tickets')).toBeTruthy();
+  expect(container.querySelector('meter')?.getAttribute('value')).toBe('0');
+  expect(screen.queryByText(/healthy|compliant|certified/i)).toBeNull();
 });

@@ -11,12 +11,13 @@ Scope JR-171–JR-180 on `work/gaugeit-phase-09`, stacked on unmerged Phase 08. 
 | JR-175 | IN REVIEW | `7879fa8f3e028ad50cad36392914a511a12c363b` |
 | JR-176 | DONE | `ab069381533f2e781990d365e4d483a616bf8ec1` |
 | JR-177 | IN REVIEW | `3f19fff008bb8c5ff16a53ea68f087661267c1bf` |
-| JR-178 | IN REVIEW | This checkpoint |
+| JR-178 | IN REVIEW | `f43bec6372f44f8016d1302ce6398ea50035a18e` |
+| JR-179 | IN REVIEW | This checkpoint |
 
-Added reusable status and alert presentation. Dashboard distinguishes scoped missing windows and invalid source windows, retains stale cutoff and historical guidance, and separates absent metrics, zero observations and empty populations. Retry sends the same read and superseded responses remain abortable. Import review displays a distinct warning for a verified rejection.
+Added regressions for annual and quarterly missing evidence, v0 ticket fields absent while the asset observation remains available, stale measured zero in 8 evaluated tickets, a zero denominator, and import rejection guidance. Duplicate upload keeps its distinct skipped status.
 
-Node 24.22.3 typecheck, Vitest 49/49 and build passed. Initial typecheck found Array.findLast outside the ES2022 target and was corrected with existing supported array operations. Backend Java 21.0.10/Maven 3.9.11 with fresh PostgreSQL 16.16 passed 131/131 and packaged with no backend source changes.
+Node 24.22.3 typecheck and full frontend Vitest 52/52 passed. Missing states produced no chart or reassuring value. A v0 observation retained 3/10 assets, measured zero showed 0/8 with cutoff and history, and zero population withheld the rate. Rejected files prompted a corrected export and left posture figures absent in import review.
 
-JR-179 verifies the specific states and safe next actions. Independent reviewer and producer evidence remain open.
+JR-180 checks integrity gaps, denied access and retry isolation. Signed producer sample and independent acceptance remain open.
 
 The controller remains on Session 18 until verified advancement. Read the live controller before resuming. Signed PatchIt evidence, compatible exposure cohorts, reporting policy, production auth/privacy/retention, independent review and upstream acceptance remain open.

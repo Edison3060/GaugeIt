@@ -73,6 +73,13 @@ it.each([
   await submitFixture();
   expect(await screen.findByText(message)).toBeTruthy();
   expect(screen.getByText(`Accepted 0 · Skipped ${skipped} · Invalid ${1 - skipped}`)).toBeTruthy();
+  const rejection = screen.queryByText('The snapshot file was rejected.');
+  if (skipped) {
+    expect(rejection).toBeNull();
+  } else {
+    expect(rejection).toBeTruthy();
+    expect(screen.getByText(/request a corrected export/)).toBeTruthy();
+  }
   expect(screen.queryByText('Affected percentage')).toBeNull();
   expect(screen.queryByText('30%')).toBeNull();
 });
