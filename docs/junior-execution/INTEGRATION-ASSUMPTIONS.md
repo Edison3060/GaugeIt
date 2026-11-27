@@ -272,3 +272,5 @@ resolutions with each original cutoff. Real producer interoperability is
 still unverified.
 
 ### INT-026 | PROVISIONAL | Session 18 chart and evidence states\n\nGaugeIt derives visualization and presentation from its existing synthetic quarterly contract. PatchIt Phase 09 at `dba46e66541af5414c21f489a5778d83fa2bcb8f` still contains unsigned `patchit-posture/0` fixture `37af0a149067a5c65d8cfb87b47b88828a28fb3a`. Its in-window cutoff and population fields require signed bytes and owner reconciliation of complete-quarter windows, denominators and freshness. No new API, schema or shared database. See [the dashboard contract](../dashboard/EXECUTIVE-PREVIEW.md).
+
+**INT-026 verification, 2026-11-27.** The exact unsigned fixture `37af0a149067a5c65d8cfb87b47b88828a28fb3a` was rejected on the loopback Spring import endpoint with HTTP 400 `INVALID_FIELDS`. GaugeIt-owned synthetic fixtures exercised the quarter visualization and data states in Chromium with PostgreSQL-backed imports. That result leaves genuine producer interoperability unverified.

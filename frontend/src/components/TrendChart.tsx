@@ -21,7 +21,7 @@ export function TrendChart({ series }: { series: TrendSeries }) {
   const ticks = ceiling > 1 ? [ceiling, Math.floor(ceiling / 2), 0] : [1, 0];
 
   return <>
-    <p>Synthetic preview. Source freshness is unassessed.</p>
+    <p>Synthetic preview. Figures reflect each observation’s source cutoff.</p>
     {allCounts.length > 0 && <figure className="trend-figure">
       <figcaption>Ticket counts by UTC reporting period. Exact values are in the table below.</figcaption>
       <div aria-hidden="true">

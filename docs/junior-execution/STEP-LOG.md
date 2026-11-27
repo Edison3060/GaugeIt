@@ -1651,3 +1651,13 @@ Added regressions for annual and quarterly missing evidence, v0 ticket fields ab
 **Evidence.** Node 24.22.3 typecheck and full frontend Vitest 52/52 passed. Missing states produced no chart or reassuring value. A v0 observation retained 3/10 assets, measured zero showed 0/8 with cutoff and history, and zero population withheld the rate. Rejected files prompted a corrected export and left posture figures absent in import review.
 
 **Open / next.** JR-180 checks integrity gaps, denied access and retry isolation. Signed producer sample and independent acceptance remain open.
+
+### 2026-11-27T14:11:38.777Z — JR-180 — Verify fail-closed display and Phase 09 regression
+
+Status: NOT STARTED → IN PROGRESS → IN REVIEW. Base revision `0150323df7e00dce1eb67cfc52e08d5fd75a48c6`.
+
+Tested a source-overlap gap, HTTP 403, and failed HTTP read followed by a retry of the same submitted selection even after editing the form. Suppressed upstream error details and previous observations on failure. Fixed the metric picker’s minimum content width after real Chromium measured a 323px document at a 320px viewport. Corrected the trend caption to refer to each observation’s cutoff.
+
+**Evidence.** Node 24.22.3 typecheck, Vitest 55/55 and build passed. Java 21.0.10/Maven 3.9.11 verify on fresh PostgreSQL 16.16 passed 131/131 and packaged. Node synthetic 42/42. Chromium 158 at 320px on the live authenticated preview matched the selected Q1 2/8, real UTC boundaries/cutoff, keyboard provenance, no horizontal overflow, no axe dashboard violations, visible trend legend and counted heatmap in forced colors. The exact unsigned PatchIt fixture returned HTTP 400 INVALID_FIELDS.
+
+**Open / next.** Phase 09 remains draft pending signed producer evidence, independent accessibility/security review and upstream acceptance. Disable the existing synthetic gates to close preview access or revert the session's presentation commits. Reconcile GitHub checks and record the next assignment only after all ten checkpoints are verified.

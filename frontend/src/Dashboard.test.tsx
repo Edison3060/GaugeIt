@@ -260,3 +260,53 @@ it('limits a measured zero to the stated population and historical cutoff', asyn
   expect(container.querySelector('meter')?.getAttribute('value')).toBe('0');
   expect(screen.queryByText(/healthy|compliant|certified/i)).toBeNull();
 });
+
+it('withholds all claims when an annual source window fails integrity checks', async () => {
+  const annual = series();
+  const rejected = { ...annual, freshness: noObservation(), buckets: [
+    { ...annual.buckets[0], status: 'OVERLAPPING_WINDOWS', observation: null },
+    ...annual.buckets.slice(1),
+  ] };
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json(rejected)));
+  render(<Dashboard tenantId={tenantId} />);
+  expect(await screen.findByText('The source window could not be verified.')).toBeTruthy();
+  expect(screen.getByText(/Overlapping source windows/)).toBeTruthy();
+  expect(screen.queryByText(/No imported snapshot|0%|observed zero|healthy|certified/i)).toBeNull();
+  expect(screen.queryByRole('figure')).toBeNull();
+});
+
+it('clears previous figures after an API failure and retries only the submitted selection', async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json(series()))
+    .mockResolvedValueOnce(new Response('private upstream details', { status: 503 }))
+    .mockResolvedValueOnce(Response.json(dashboardQuarter()));
+  vi.stubGlobal('fetch', fetch);
+  const user = userEvent.setup();
+  render(<Dashboard tenantId={tenantId} />);
+  await screen.findByText('3 / 10 (30%)');
+  await user.selectOptions(screen.getByLabelText('UTC quarter'), '1');
+  await user.selectOptions(screen.getByLabelText('Metric'), 'SLA_BREACHES');
+  await user.click(screen.getByRole('button', { name: 'Show quarter' }));
+  expect((await screen.findByRole('alert')).textContent).toContain('The dashboard preview could not be loaded.');
+  expect(screen.queryByText(/private upstream details|3 \/ 10|0%|observed zero/i)).toBeNull();
+  expect(screen.queryByRole('figure')).toBeNull();
+  await user.selectOptions(screen.getByLabelText('UTC quarter'), '2');
+  await user.click(screen.getByRole('button', { name: 'Retry dashboard request' }));
+  expect(await screen.findByText('2 of 8 tickets')).toBeTruthy();
+  expect(fetch.mock.calls[2][0]).toBe(fetch.mock.calls[1][0]);
+  expect(fetch.mock.calls[2][1]).toMatchObject({ credentials: 'same-origin', cache: 'no-store' });
+  expect(fetch.mock.calls[2][1].method).toBeUndefined();
+});
+
+it('shows access guidance without a retry or retained posture figures after denial', async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json(series()))
+    .mockResolvedValueOnce(new Response(null, { status: 403 }));
+  vi.stubGlobal('fetch', fetch);
+  const user = userEvent.setup();
+  render(<Dashboard tenantId={tenantId} />);
+  await screen.findByText('3 / 10 (30%)');
+  await user.click(screen.getByRole('button', { name: 'Show quarter' }));
+  expect((await screen.findByRole('alert')).textContent).toContain('Check your session access');
+  expect(screen.queryByRole('button', { name: 'Retry dashboard request' })).toBeNull();
+  expect(screen.queryByText('3 / 10 (30%)')).toBeNull();
+  expect(screen.queryByRole('figure')).toBeNull();
+});
