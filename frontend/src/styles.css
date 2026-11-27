@@ -57,3 +57,7 @@
 .framework-mapping dd { margin: 0 0 .5rem; }
 .framework-review-badge { display: inline-block; border-radius: .3rem; padding: .15rem .5rem;
   color: #163b62; background: #e8eff6; }
+
+.dashboard-facts dt { font-weight: 600; }
+.dashboard-facts dd { margin: .15rem 0 1rem; }
+.dashboard-digest { overflow-wrap: anywhere; }

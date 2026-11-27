@@ -1481,3 +1481,12 @@ Local tests passed 129/129 Java with PostgreSQL 16.16, 38/38 frontend with typec
 - Paths: `docs/dashboard/EXECUTIVE-PREVIEW.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
 - Compared the existing Q1 fixture with the TrendController projection. Expected source cutoff 2026-04-02T00:00:00Z, coverage 3/10 distinct assets with 2 excluded, SLA 2/8 tickets and 3 independently verified resolutions. Recorded nullability and UTC boundaries. The PatchIt draft is unsigned and no compatible risk cohort is confirmed. Signed producer and decision acceptance remain open.
 - Next: Assess JR-163.
+
+### 2026-11-27T02:00:51Z · Session 17 · JR-163 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `e0f8d3dca87522b380bb1e09580214301b5d9db9`. Direct Builder Lead review.
+- Build synthetic dashboard with source and coverage first
+- Paths: `frontend/src/App.tsx`, `frontend/src/pages/Dashboard.tsx`, `frontend/src/styles.css`.
+- Node 24.22.3 frontend typecheck and build passed and npm test passed 38/38, exit 0. Initial typecheck found findLast was unsupported by the existing TS target, fixed with the existing filter/at style. Dashboard preserves the tenant guard, cutoff and server denominators, reports unavailable cohort evidence, and changes no migrations. Release sign-off remains pending.
+- Next: Assess JR-164.

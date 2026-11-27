@@ -7,6 +7,7 @@ import { Imports } from './pages/Imports';
 import { Trends } from './pages/Trends';
 import { AssetRiskPage } from './pages/AssetRisk';
 import { Controls } from './pages/Controls';
+import { Dashboard } from './pages/Dashboard';
 
 type AuthState =
   | { kind: 'checking' | 'anonymous' | 'forbidden' | 'offline' }
@@ -66,12 +67,8 @@ export function App() {
     <Route path="/sign-in" element={auth.kind === 'authenticated'
       ? <Navigate to="/dashboard" replace />
       : <Login onLogin={login} />} />
-    <Route path="/dashboard" element={protectedView(<section aria-labelledby="dashboard-title">
-      <h1 id="dashboard-title">Security posture</h1>
-      <p role="status">No approved posture data available.</p>
-      <p>Snapshots require a verified PatchIt export, reviewed reporting method, and tenant privacy approval.</p>
-      <p>No figures or freshness claims are shown until validation is complete.</p>
-    </section>)} />
+    <Route path="/dashboard" element={protectedView(auth.kind === 'authenticated'
+      ? <Dashboard key={auth.session.tenantId} tenantId={auth.session.tenantId} /> : null)} />
     <Route path="/trends" element={protectedView(auth.kind === 'authenticated'
       ? <Trends key={auth.session.tenantId} tenantId={auth.session.tenantId} /> : null)} />
     <Route path="/asset-risk" element={protectedView(auth.kind === 'authenticated' && auth.session.role === 'CISO'

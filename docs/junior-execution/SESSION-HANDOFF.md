@@ -5,14 +5,15 @@ Session 17 covers JR-161–JR-170 on `work/gaugeit-phase-09`, stacked on unmerge
 | JR | Status | Checkpoint |
 |---|---|---|
 | JR-161 | DONE | [12d25355](https://github.com/Edison3060/GaugeIt/commit/12d25355b4065b04efdf57fff7076daecadcfd8d) |
-| JR-162 | IN REVIEW | This commit |
+| JR-162 | IN REVIEW | [e0f8d3dc](https://github.com/Edison3060/GaugeIt/commit/e0f8d3dca87522b380bb1e09580214301b5d9db9) |
+| JR-163 | IN REVIEW | This commit |
 
 ## Latest evidence
 
-Specify executive preview hierarchy and reporting units
+Build synthetic dashboard with source and coverage first
 
-Compared the existing Q1 fixture with the TrendController projection. Expected source cutoff 2026-04-02T00:00:00Z, coverage 3/10 distinct assets with 2 excluded, SLA 2/8 tickets and 3 independently verified resolutions. Recorded nullability and UTC boundaries. The PatchIt draft is unsigned and no compatible risk cohort is confirmed. Signed producer and decision acceptance remain open.
+Node 24.22.3 frontend typecheck and build passed and npm test passed 38/38, exit 0. Initial typecheck found findLast was unsupported by the existing TS target, fixed with the existing filter/at style. Dashboard preserves the tenant guard, cutoff and server denominators, reports unavailable cohort evidence, and changes no migrations. Release sign-off remains pending.
 
 ## Remaining work
 
-Assess JR-163. Signed PatchIt exports, approved source population and cutoff, production authorization and privacy, independent security/accessibility review and accepted upstream phases remain open. The preview is synthetic and gated. No production release is authorized.
+Assess JR-164. Signed PatchIt exports, approved source population and cutoff, production authorization and privacy, independent security/accessibility review and accepted upstream phases remain open. The preview is synthetic and gated. No production release is authorized.
