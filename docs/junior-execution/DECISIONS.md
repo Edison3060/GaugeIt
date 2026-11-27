@@ -252,3 +252,7 @@ hide an earlier cutoff regression. Derive selected values on the server
 and echo the request identity. Drop superseded requests in the client.
 Unbounded arbitrary ranges and source switching require an approved source
 catalog and disclosure policy.
+
+### 2026-11-27 | JR-172 | Specify accessible quarterly chart contract
+
+Use native HTML for the one-quarter proportional mark and semantic value table. An additional visualization package would duplicate native behavior and introduce maintenance. Revisit for work requiring accessible multi-series interaction.

@@ -62,3 +62,29 @@ and trend preview while preserving imported data. No migration, production
 release or role expansion is part of this dashboard. The local regression
 checks cover an invalid range, wrong tenant, stale source evidence, revoked
 membership and late responses after changing the selection.
+
+## Selected-quarter visualization
+
+Use React and native HTML `meter`, `figure`, `table`, and `time` for this
+single-observation view. There is no additional chart dependency. A valid
+ratio uses a labeled zero-to-population scale. The mark is supplemental,
+with exact counts and units available in the same figure as a visible table
+with scoped row headers. A ticket count without a defined denominator has
+no ratio scale. A zero denominator has no meter or percentage. A missing
+observation or metric supplies no chart. The table includes the full UTC
+reporting window, its inclusivity rules and the exact source cutoff. It has
+no pointer or hover dependency.
+
+The selected count comes from the validated dashboard response. The eligible
+distinct-asset or evaluated-ticket denominator comes from the same validated
+observation. The UI draws the ratio implied by those two counts and displays
+the server's percentage in the dashboard summary. The native chart encodes
+no severity bands. A zero count with a positive denominator is an observed
+zero in the measured population. All labels, scale endpoints and table
+values remain visible at narrow widths and with color overridden.
+
+See [WAI Complex Images](https://www.w3.org/WAI/tutorials/images/complex/)
+and [WCAG 2.2](https://www.w3.org/TR/WCAG22/) (reviewed 2026-11-27), including
+Use of Color, Non-text Contrast, Reflow and Keyboard. Local browser and
+automated accessibility results are development evidence. Independent
+assistive-technology and accessibility approval remains open.

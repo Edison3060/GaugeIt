@@ -1571,3 +1571,13 @@ Reviewed the Phase 09 Dashboard, native meter, TrendChart, RiskHeatmap, styleshe
 **Evidence.** Baseline Node 24.22.3 typecheck, Vitest 48/48 and Vite build all exit 0; synthetic reference 42/42. Existing Q1 fixture produced 2 breached of 8 evaluated tickets with exact text and meter bounds. Source review by Builder Lead at 329c3ed9.
 
 **Open / next.** JR-172 specifies a native HTML chart and table with the exact quarter, denominator and UTC cutoff. Independent accessibility approval, producer evidence and source-population compatibility remain open.
+
+### 2026-11-27T14:01:15.046Z — JR-172 — Specify accessible quarterly chart contract
+
+Status: NOT STARTED → IN PROGRESS → IN REVIEW. Base revision `448db1f9b66d31d7778c65fab1fd319fb2623019`.
+
+Documented native React/HTML meter and semantic table, exact numerator and denominator, count-only and unavailable cases, UTC boundaries and cutoffs, and reflow. No client risk or severity computation.
+
+**Evidence.** Existing Q1 fixture confirms 2 of 8 evaluated tickets. WAI Complex Images and WCAG 2.2 reviewed 2026-11-27. Current PatchIt Phase 09 dba46e66 still contains the unsigned patchit-posture/0 fixture 37af0a14 with in-window cutoff; it supplies no approved dashboard sample.
+
+**Open / next.** JR-173 implements the chart. Signed producer and independent accessibility approval remain open.
