@@ -55,3 +55,22 @@ it('leads with the source cutoff and preserves hand-checked Q1 populations', asy
   expect(screen.getByText('Independently verified resolutions in period').nextElementSibling?.textContent).toBe('3');
   expect(screen.getByText(/most exposed cohort are unavailable/)).toBeTruthy();
 });
+
+it('shows stale historical evidence ahead of metrics even after a recent import', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json(series())));
+  render(<Dashboard tenantId={tenantId} />);
+  const warning = await screen.findByText('Source data is stale.');
+  expect(warning.compareDocumentPosition(screen.getByText('3 / 10 (30%)'))
+    & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(screen.getByText('No approved posture data available. Any figures below are synthetic.')).toBeTruthy();
+  expect(screen.queryByText(/compliant|certified|healthy/i)).toBeNull();
+});
+
+it('withholds inconsistent source time instead of showing reassuring figures', async () => {
+  const payload = series();
+  payload.freshness.sourceCutoffUtc = payload.freshness.importedAtUtc;
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json(payload)));
+  render(<Dashboard tenantId={tenantId} />);
+  expect((await screen.findByRole('alert')).textContent).toMatch(/could not be loaded/);
+  expect(screen.queryByText('3 / 10 (30%)')).toBeNull();
+});

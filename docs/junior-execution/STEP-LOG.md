@@ -1499,3 +1499,12 @@ Local tests passed 129/129 Java with PostgreSQL 16.16, 38/38 frontend with typec
 - Paths: `frontend/src/Dashboard.test.tsx`.
 - Node 24.22.3 npm test -- src/Dashboard.test.tsx passed 1/1, exit 0. The DOM used the validated simulated HTTP response with the Q1 fixture values and displayed source cutoff before 3/10 (30%), 2/8 (25%), and 3 verified resolutions. Most exposed cohort remained unavailable because its compatible source population is missing. Live production leadership and independent accessibility sign-off remain pending.
 - Next: Assess JR-165.
+
+### 2026-11-27T02:02:35Z · Session 17 · JR-165 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `d359be0f45d4c23544c3cdb3fe3fc5da0b379b50`. Direct Builder Lead review.
+- Verify stale and inconsistent source states fail safely
+- Paths: `frontend/src/Dashboard.test.tsx`.
+- Node 24.22.3 typecheck and npm test -- src/Dashboard.test.tsx passed 3/3, exit 0. A recent import with a historical cutoff kept the explicit text warning ahead of the metrics. A mismatched freshness cutoff withheld figures and displayed a safe alert. No writes. Rollback is to disable the existing server synthetic preview property. Independent review remains open.
+- Next: Assess JR-166.
