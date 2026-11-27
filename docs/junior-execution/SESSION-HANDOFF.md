@@ -5,12 +5,13 @@ Scope JR-171–JR-180 on `work/gaugeit-phase-09`, stacked on unmerged Phase 08. 
 | Step | Status | Checkpoint |
 |---|---|---|
 | JR-171 | DONE | `448db1f9b66d31d7778c65fab1fd319fb2623019` |
-| JR-172 | IN REVIEW | This checkpoint |
+| JR-172 | IN REVIEW | `8b48e0f829eaabb0ac13984cb2ad4bdfb39d6205` |
+| JR-173 | IN REVIEW | This checkpoint |
 
-Documented native React/HTML meter and semantic table, exact numerator and denominator, count-only and unavailable cases, UTC boundaries and cutoffs, and reflow. No client risk or severity computation.
+Added QuarterMetric and integrated it with the guarded Dashboard. The visual meter and visible semantic table share count, denominator and unit. The table includes exact UTC boundaries and cutoff. Missing metrics have no chart and zero denominators have no meter. No persistence changes.
 
-Existing Q1 fixture confirms 2 of 8 evaluated tickets. WAI Complex Images and WCAG 2.2 reviewed 2026-11-27. Current PatchIt Phase 09 dba46e66 still contains the unsigned patchit-posture/0 fixture 37af0a14 with in-window cutoff; it supplies no approved dashboard sample.
+Node 24.22.3: npm run typecheck, npm test 48/48 and npm run build passed. Existing selected-Q1 test observes meter 2/8, exact text and source cutoff; selected Q2 count-only continues to show six tickets.
 
-JR-173 implements the chart. Signed producer and independent accessibility approval remain open.
+JR-174 verifies the exact semantic table and mobile outputs. Independent accessibility review remains open.
 
 The controller remains on Session 18 until verified advancement. Read the live controller before resuming. Signed PatchIt evidence, compatible exposure cohorts, reporting policy, production auth/privacy/retention, independent review and upstream acceptance remain open.

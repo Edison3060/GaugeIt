@@ -1581,3 +1581,13 @@ Documented native React/HTML meter and semantic table, exact numerator and denom
 **Evidence.** Existing Q1 fixture confirms 2 of 8 evaluated tickets. WAI Complex Images and WCAG 2.2 reviewed 2026-11-27. Current PatchIt Phase 09 dba46e66 still contains the unsigned patchit-posture/0 fixture 37af0a14 with in-window cutoff; it supplies no approved dashboard sample.
 
 **Open / next.** JR-173 implements the chart. Signed producer and independent accessibility approval remain open.
+
+### 2026-11-27T14:02:10.677Z — JR-173 — Build quarterly chart with exact accessibly labeled values
+
+Status: NOT STARTED → IN PROGRESS → IN REVIEW. Base revision `8b48e0f829eaabb0ac13984cb2ad4bdfb39d6205`.
+
+Added QuarterMetric and integrated it with the guarded Dashboard. The visual meter and visible semantic table share count, denominator and unit. The table includes exact UTC boundaries and cutoff. Missing metrics have no chart and zero denominators have no meter. No persistence changes.
+
+**Evidence.** Node 24.22.3: npm run typecheck, npm test 48/48 and npm run build passed. Existing selected-Q1 test observes meter 2/8, exact text and source cutoff; selected Q2 count-only continues to show six tickets.
+
+**Open / next.** JR-174 verifies the exact semantic table and mobile outputs. Independent accessibility review remains open.

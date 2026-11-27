@@ -98,7 +98,7 @@ it('displays the server-selected quarterly chart and exact text equivalent', asy
   expect(within(figure).getByText('2 of 8 tickets')).toBeTruthy();
   expect(container.querySelector('meter')?.getAttribute('value')).toBe('2');
   expect(container.querySelector('meter')?.getAttribute('max')).toBe('8');
-  expect(screen.getByText(q1().observation.sourceCutoffUtc)).toBeTruthy();
+  expect(within(figure).getByText(q1().observation.sourceCutoffUtc)).toBeTruthy();
   expect(screen.getByText('2 / 8 (25%)')).toBeTruthy();
 });
 
@@ -131,7 +131,7 @@ it('discards a late prior-quarter response and keeps the newest result', async (
   expect(await screen.findByText('6 tickets')).toBeTruthy();
   expect(fetch.mock.calls[1][1].signal.aborted).toBe(true);
   await act(async () => resolveOld(Response.json(dashboardQuarter())));
-  expect(screen.getByText(`${year}-07-02T00:00:00Z`)).toBeTruthy();
+  expect(within(screen.getByRole('figure')).getByText(`${year}-07-02T00:00:00Z`)).toBeTruthy();
   expect(screen.queryByText('2 of 8 tickets')).toBeNull();
 });
 

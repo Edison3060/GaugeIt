@@ -3,6 +3,7 @@ import {
   ApiProblem, dashboardMetricLabels, dashboardSource, readDashboardQuarter, readTrend, trendGapLabels,
   type DashboardMetric, type DashboardQuery, type TrendBucket, type TrendFreshness,
 } from '../api';
+import { QuarterMetric } from '../components/charts/QuarterMetric';
 import { FreshnessBanner } from '../components/FreshnessBanner';
 
 type DashboardResult =
@@ -84,30 +85,11 @@ function DashboardData({ tenantId, selection }: { tenantId: string; selection?: 
     {result.kind === 'ready' && <>
       <h2>{selection ? `Q${selection.quarter} ${selection.year} (UTC)` : 'Latest observed quarter this UTC year'}</h2>
       <DashboardSummary period={result.period} freshness={result.freshness} />
-      {selection && <SelectedMetric selection={selection} count={result.selectedCount} period={result.period} />}
+      {selection && result.period?.status === 'OBSERVED' && (result.selectedCount === null
+        ? <p>{dashboardMetricLabels[selection.metric]} is unavailable for this quarter.</p>
+        : <QuarterMetric metric={selection.metric} count={result.selectedCount} period={result.period} />)}
     </>}
   </>;
-}
-
-function SelectedMetric({ selection, count, period }: {
-  selection: DashboardQuery;
-  count: number | null;
-  period?: TrendBucket;
-}) {
-  const label = dashboardMetricLabels[selection.metric];
-  const tickets = period?.observation?.tickets;
-  const denominator = {
-    AFFECTED_ASSETS: period?.observation?.eligibleAssets,
-    SLA_BREACHES: tickets?.slaEvaluatedAtCutoff,
-    VERIFIED_RESOLUTIONS: undefined,
-  }[selection.metric];
-  return <figure aria-labelledby="dashboard-metric-caption">
-    <figcaption id="dashboard-metric-caption">{label} in the selected quarter</figcaption>
-    {count !== null && denominator !== undefined && denominator > 0 &&
-      <meter aria-hidden="true" min={0} max={denominator} value={count} />}
-    <p>{count === null ? 'Unavailable' : denominator === undefined
-      ? `${count} tickets` : `${count} of ${denominator} ${selection.metric === 'AFFECTED_ASSETS' ? 'assets' : 'tickets'}`}</p>
-  </figure>;
 }
 
 function showPercent(value: number | null): string {

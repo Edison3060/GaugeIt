@@ -62,3 +62,24 @@
 .dashboard-facts dd { margin: .15rem 0 1rem; }
 .dashboard-digest { overflow-wrap: anywhere; }
 .dashboard-filter-field { display: grid; gap: .25rem; min-width: 0; max-width: 100%; }
+
+.quarter-metric {
+  margin: 1.25rem 0;
+  padding: .85rem;
+  border: 1px solid #8898aa;
+  border-radius: .5rem;
+  background: #fff;
+}
+.quarter-metric figcaption { font-weight: 700; }
+.quarter-scale { margin-block: .75rem; }
+.quarter-scale meter { width: 100%; height: 1.25rem; }
+.quarter-scale-labels { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+.quarter-metric table { width: 100%; border-collapse: collapse; }
+.quarter-metric caption { text-align: left; font-weight: 650; }
+.quarter-metric th, .quarter-metric td {
+  border-top: 1px solid #ccd5de;
+  padding: .4rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
