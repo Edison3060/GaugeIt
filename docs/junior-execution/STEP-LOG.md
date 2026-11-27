@@ -1535,3 +1535,12 @@ Local tests passed 129/129 Java with PostgreSQL 16.16, 38/38 frontend with typec
 - Paths: `backend/src/main/java/io/muzoo/ssc/gaugeit/service/TrendService.java`, `backend/src/main/java/io/muzoo/ssc/gaugeit/web/TrendController.java`, `frontend/src/api.ts`, `frontend/src/pages/Dashboard.tsx`, `frontend/src/App.positive.test.tsx`, `frontend/src/App.abuse.test.tsx`.
 - Reused the live tenant guard, immutable snapshot query and existing UTC projection. Added a bounded one-quarter endpoint with exact selector validation, no-store handling, server metric count and response identity checks. Node 24.22.3 typecheck/build and 41/41 frontend tests passed after correcting tests that assumed one status announcement. The local Java attempt initially lacked a JDK compiler and then used an expired proxy; both were environment failures. Real PostgreSQL tests and exact-head CI are recorded in later session checkpoints.
 - Next: Assess JR-169.
+
+### 2026-11-27T02:08:51Z · Session 17 · JR-169 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `2f923db13e0cfbf5117531f8d1d20d0fad3c085b`. Direct Builder Lead review.
+- Verify quarterly API and browser agree on exact counts
+- Paths: `backend/src/test/java/io/muzoo/ssc/gaugeit/TrendApiIntegrationTest.java`, `frontend/src/Dashboard.test.tsx`, `frontend/src/pages/Dashboard.tsx`, `frontend/src/styles.css`.
+- Java 21.0.11, Maven 3.9.11 and PostgreSQL 16.16 Maven verify passed 130/130, exit 0. Node 24.22.3 typecheck and dashboard DOM tests passed 4/4, exit 0. Live Chromium 158.0.8127.0 with Spring login and isolated PostgreSQL matched Q1 cutoff 2026-04-02T00:00:00Z, 3/10 assets and the selected 2/8 SLA meter/text, then Q2 cutoff 2026-07-02T00:00:00Z and six verified resolutions. At 390px the warning was within two screen heights, provenance opened by keyboard and no horizontal overflow occurred. An initial browser run found a select naming mismatch; explicit labels fixed it. The exact unsigned PatchIt draft was rejected HTTP 400 INVALID_FIELDS. Independent user and accessibility review remain pending.
+- Next: Assess JR-170.

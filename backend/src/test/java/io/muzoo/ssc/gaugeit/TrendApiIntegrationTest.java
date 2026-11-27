@@ -14,6 +14,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
@@ -76,6 +77,46 @@ class TrendApiIntegrationTest {
             .andExpect(jsonPath("$.buckets[2].observation.affectedPercent").value(nullValue()))
             .andExpect(jsonPath("$.buckets[3].status").value("MISSING_WINDOW"))
             .andExpect(jsonPath("$.buckets[3].observation").value(nullValue()));
+    }
+
+    @Test
+    void returnsOneQuarterWithSourceCutoffAndServerSelectedMetric() throws Exception {
+        UUID tenant = tenant();
+        var reviewer = member(tenant);
+        importer.importSynthetic(fixture(2), tenant, "tenant-a");
+        var first = importer.importSynthetic(fixture(1), tenant, "tenant-a");
+        var persisted = snapshots.findById(tenant, "trend-q1").orElseThrow();
+        assertEquals(first.sourceDigest(), persisted.payloadSha256());
+
+        mvc.perform(quarter(tenant, "2026", "1", "SLA_BREACHES").with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(header().string("Cache-Control", "no-store"))
+            .andExpect(jsonPath("$.tenantId").value(tenant.toString()))
+            .andExpect(jsonPath("$.year").value(2026))
+            .andExpect(jsonPath("$.quarter").value(1))
+            .andExpect(jsonPath("$.source").value("PatchIt-mock"))
+            .andExpect(jsonPath("$.metric").value("SLA_BREACHES"))
+            .andExpect(jsonPath("$.period.startUtc").value("2026-01-01T00:00:00Z"))
+            .andExpect(jsonPath("$.period.endUtc").value("2026-04-01T00:00:00Z"))
+            .andExpect(jsonPath("$.period.observation.sourceCutoffUtc").value("2026-04-02T00:00:00Z"))
+            .andExpect(jsonPath("$.freshness.sourceCutoffUtc").value("2026-04-02T00:00:00Z"))
+            .andExpect(jsonPath("$.period.observation.sourceDigest").value(first.sourceDigest()))
+            .andExpect(jsonPath("$.period.observation.affectedAssets").value(3))
+            .andExpect(jsonPath("$.period.observation.eligibleAssets").value(10))
+            .andExpect(jsonPath("$.period.observation.tickets.slaEvaluatedAtCutoff").value(8))
+            .andExpect(jsonPath("$.period.observation.tickets.slaBreachPercent").value(25))
+            .andExpect(jsonPath("$.selectedCount").value(2));
+
+        mvc.perform(quarter(tenant, "2026", "2", "VERIFIED_RESOLUTIONS").with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.period.observation.snapshotId").value("trend-q2"))
+            .andExpect(jsonPath("$.freshness.sourceCutoffUtc").value("2026-07-02T00:00:00Z"))
+            .andExpect(jsonPath("$.selectedCount").value(6));
+    }
+
+    private static MockHttpServletRequestBuilder quarter(UUID tenant, String year, String quarter, String metric) {
+        return get("/api/v1/tenants/" + tenant + "/dashboard")
+            .param("year", year).param("quarter", quarter).param("source", "PatchIt-mock").param("metric", metric);
     }
 
     @Test

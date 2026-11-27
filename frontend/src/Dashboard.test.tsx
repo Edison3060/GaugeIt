@@ -1,5 +1,6 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import userEvent from '@testing-library/user-event';
 import { Dashboard } from './pages/Dashboard';
 
 const tenantId = '11111111-1111-4111-8111-111111111111';
@@ -73,4 +74,30 @@ it('withholds inconsistent source time instead of showing reassuring figures', a
   render(<Dashboard tenantId={tenantId} />);
   expect((await screen.findByRole('alert')).textContent).toMatch(/could not be loaded/);
   expect(screen.queryByText('3 / 10 (30%)')).toBeNull();
+});
+
+function dashboardQuarter() {
+  return {
+    tenantId, year, quarter: 1, source: 'PatchIt-mock', metric: 'SLA_BREACHES',
+    dataStatus: 'SYNTHETIC_NOT_APPROVED', period: q1(), freshness: series().freshness, selectedCount: 2,
+  };
+}
+
+it('displays the server-selected quarterly chart and exact text equivalent', async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json(series()))
+    .mockResolvedValueOnce(Response.json(dashboardQuarter()));
+  vi.stubGlobal('fetch', fetch);
+  const user = userEvent.setup();
+  const { container } = render(<Dashboard tenantId={tenantId} />);
+  await user.selectOptions(screen.getByLabelText('UTC quarter'), '1');
+  await user.selectOptions(screen.getByLabelText('Metric'), 'SLA_BREACHES');
+  await user.click(screen.getByRole('button', { name: 'Show quarter' }));
+  const figure = await screen.findByRole('figure', { name: 'SLA breached tickets in the selected quarter' });
+  expect(fetch.mock.calls[1][0]).toBe(
+    `/api/v1/tenants/${tenantId}/dashboard?year=${year}&quarter=1&source=PatchIt-mock&metric=SLA_BREACHES`);
+  expect(within(figure).getByText('2 of 8 tickets')).toBeTruthy();
+  expect(container.querySelector('meter')?.getAttribute('value')).toBe('2');
+  expect(container.querySelector('meter')?.getAttribute('max')).toBe('8');
+  expect(screen.getByText(q1().observation.sourceCutoffUtc)).toBeTruthy();
+  expect(screen.getByText('2 / 8 (25%)')).toBeTruthy();
 });

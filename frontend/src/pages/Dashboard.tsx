@@ -33,13 +33,20 @@ export function Dashboard({ tenantId }: { tenantId: string }) {
     <form className="trend-filter" onSubmit={submit} onInvalid={() => setInvalid(true)}>
       <label>UTC year <input type="number" min="1" max="9998" required
         value={Number.isNaN(year) ? '' : year} onChange={event => setYear(event.currentTarget.valueAsNumber)} /></label>
-      <label>UTC quarter <select value={quarter} onChange={event => setQuarter(Number(event.currentTarget.value))}>
-        {[1, 2, 3, 4].map(value => <option key={value} value={value}>Q{value}</option>)}
-      </select></label>
-      <label>Metric <select value={metric} onChange={event => setMetric(event.currentTarget.value as DashboardMetric)}>
-        {Object.entries(dashboardMetricLabels).map(([value, label]) =>
-          <option key={value} value={value}>{label}</option>)}
-      </select></label>
+      <div className="dashboard-filter-field">
+        <label htmlFor="dashboard-quarter">UTC quarter</label>
+        <select id="dashboard-quarter" value={quarter} onChange={event => setQuarter(Number(event.currentTarget.value))}>
+          {[1, 2, 3, 4].map(value => <option key={value} value={value}>Q{value}</option>)}
+        </select>
+      </div>
+      <div className="dashboard-filter-field">
+        <label htmlFor="dashboard-metric">Metric</label>
+        <select id="dashboard-metric" value={metric}
+          onChange={event => setMetric(event.currentTarget.value as DashboardMetric)}>
+          {Object.entries(dashboardMetricLabels).map(([value, label]) =>
+            <option key={value} value={value}>{label}</option>)}
+        </select>
+      </div>
       <p>Source <strong>{dashboardSource}</strong></p>
       <button type="submit">Show quarter</button>
     </form>

@@ -172,7 +172,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-166 | Survey Filters and server-backed queries | 17 | DONE | Survey server trends query and filter ownership | 2026-11-27T02:02:58Z |
 | JR-167 | Specify Filters and server-backed queries behavior | 17 | IN REVIEW | Specify the quarterly filter contract and safe paging | 2026-11-27T02:03:20Z |
 | JR-168 | Build Filters and server-backed queries component | 17 | IN REVIEW | Build tenant-bound quarterly metric selection | 2026-11-27T02:05:28Z |
-| JR-169 | Demonstrate Filters and server-backed queries expected output | 17 | NOT STARTED | — | — |
+| JR-169 | Demonstrate Filters and server-backed queries expected output | 17 | IN REVIEW | Verify quarterly API and browser agree on exact counts | 2026-11-27T02:08:51Z |
 | JR-170 | Exercise Filters and server-backed queries failure/abuse | 17 | NOT STARTED | — | — |
 | JR-171 | Survey Accessible visualization library | 18 | NOT STARTED | — | — |
 | JR-172 | Specify Accessible visualization library behavior | 18 | NOT STARTED | — | — |
