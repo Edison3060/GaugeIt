@@ -1463,3 +1463,12 @@ Ten numbered checkpoints through `29d3fd37179bd79e9ff07a7f2997df5a16be958a` form
 Local tests passed 129/129 Java with PostgreSQL 16.16, 38/38 frontend with typecheck and build, and 42/42 synthetic reference. Live Chromium confirmed both advisory states, the unmapped reference, 3/10 distinct assets, the historical cutoff, mobile layout, keyboard provenance and unchanged output after two HTTP 400 denials. Synthetic evidence only. Exact-head PR CI passed [backend with DB readiness, fail-closed startup and isolated Compose](https://github.com/Edison3060/GaugeIt/actions/runs/45837863843), [frontend](https://github.com/Edison3060/GaugeIt/actions/runs/45837863876) and [reference](https://github.com/Edison3060/GaugeIt/actions/runs/45837863861).
 
 [PR #7](https://github.com/Edison3060/GaugeIt/pull/7) remains open, draft and stacked on Phase 07. Phase 08 acceptance is blocked pending signed producer and population/cutoff approval, framework applicability and rights, direct evidence qualification, production authorization/privacy and independent security/accessibility review. Detailed GitHub ruleset/protection reads returned 403. **READY WITH PROVISIONAL INTEGRATION** for Session 17, JR-161–JR-170, on future Phase 09 stacked on Phase 08. Session 16 performed no Phase 09 implementation or release action.
+
+### 2026-11-27T01:59:14Z · Session 17 · JR-161 · DONE
+
+- Status: NOT STARTED → IN PROGRESS → DONE.
+- Checkpoint parent: `9e2eb470dbad0609ab6a3f48c3d2680656769a1e`. Direct Builder Lead review.
+- Survey dashboard hierarchy and evidence sources
+- Paths: session evidence only.
+- Verified Phase 08 head 9e2eb470. App.tsx has a safe empty dashboard and the real TrendController serves guarded period observations with source freshness, distinct-asset coverage, SLA and verified remediation. The separate CISO heatmap covers a different aggregate population. PatchIt Phase 08 c441d591 has an unsigned draft adapter and source cutoff inside its window. Ownership remains GaugeIt product and engineering; producer sign-off, coverage/cutoff policy, cohort compatibility, and independent accessibility review remain pending. Reviewed the Q1–Q3 fixtures and the prior successful Java/PostgreSQL, frontend and reference CI runs 45837863843, 45837863876 and 45837863861.
+- Next: Assess JR-162.
