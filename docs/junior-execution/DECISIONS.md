@@ -235,3 +235,11 @@ a fixed result limit. Reject filter parameters and overflow. The dashboard
 route uses the existing CISO and REVIEWER read rule, while the backend
 continues to verify live membership. Keep the board route and export
 outside this preview. See [framework report](../compliance/FRAMEWORK-REPORT.md).
+
+### 2026-11-27 | JR-162 | Executive dashboard source and ownership
+
+Reuse authenticated snapshots, freshness and existing server-calculated metric
+semantics. A separate severity/cohort population must stay out of the dashboard
+until its source, window and population are compatible. The existing CISO
+Asset risk view can still be reached through its guarded route. Keep the
+dashboard synthetic and the reporting route subject to its existing gates.

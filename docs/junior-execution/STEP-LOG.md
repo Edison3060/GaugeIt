@@ -1472,3 +1472,12 @@ Local tests passed 129/129 Java with PostgreSQL 16.16, 38/38 frontend with typec
 - Paths: session evidence only.
 - Verified Phase 08 head 9e2eb470. App.tsx has a safe empty dashboard and the real TrendController serves guarded period observations with source freshness, distinct-asset coverage, SLA and verified remediation. The separate CISO heatmap covers a different aggregate population. PatchIt Phase 08 c441d591 has an unsigned draft adapter and source cutoff inside its window. Ownership remains GaugeIt product and engineering; producer sign-off, coverage/cutoff policy, cohort compatibility, and independent accessibility review remain pending. Reviewed the Q1–Q3 fixtures and the prior successful Java/PostgreSQL, frontend and reference CI runs 45837863843, 45837863876 and 45837863861.
 - Next: Assess JR-162.
+
+### 2026-11-27T01:59:54Z · Session 17 · JR-162 · IN REVIEW
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Checkpoint parent: `12d25355b4065b04efdf57fff7076daecadcfd8d`. Direct Builder Lead review.
+- Specify executive preview hierarchy and reporting units
+- Paths: `docs/dashboard/EXECUTIVE-PREVIEW.md`, `docs/junior-execution/DECISIONS.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
+- Compared the existing Q1 fixture with the TrendController projection. Expected source cutoff 2026-04-02T00:00:00Z, coverage 3/10 distinct assets with 2 excluded, SLA 2/8 tickets and 3 independently verified resolutions. Recorded nullability and UTC boundaries. The PatchIt draft is unsigned and no compatible risk cohort is confirmed. Signed producer and decision acceptance remain open.
+- Next: Assess JR-163.

@@ -252,3 +252,13 @@ Local verification at `29d3fd37`: the exact unsigned producer draft fixture at b
 real PostgreSQL and Chromium run. The report displayed unavailable evidence
 and exception status. This is local fixture verification. Genuine producer and
 control-assurance reconciliation remains pending.
+
+### INT-025 | PROVISIONAL | Session 17 dashboard preview
+
+PatchIt Phase 08 `c441d591` still exposes unsigned `patchit-posture/0`. The
+adapter accepts an in-window cutoff and owns producer-side open severity
+counts. GaugeIt uses only existing synthetic complete-window trend fixtures.
+The independent CISO risk fixture cannot identify a compatible dashboard
+cohort. Both owners must reconcile signed bytes, scope, cutoff, eligible-asset
+population and evaluated-SLA ticket method before real dashboard use. See
+[preview contract](../dashboard/EXECUTIVE-PREVIEW.md).

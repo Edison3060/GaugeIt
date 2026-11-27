@@ -4,14 +4,15 @@ Session 17 covers JR-161–JR-170 on `work/gaugeit-phase-09`, stacked on unmerge
 
 | JR | Status | Checkpoint |
 |---|---|---|
-| JR-161 | DONE | This commit |
+| JR-161 | DONE | [12d25355](https://github.com/Edison3060/GaugeIt/commit/12d25355b4065b04efdf57fff7076daecadcfd8d) |
+| JR-162 | IN REVIEW | This commit |
 
 ## Latest evidence
 
-Survey dashboard hierarchy and evidence sources
+Specify executive preview hierarchy and reporting units
 
-Verified Phase 08 head 9e2eb470. App.tsx has a safe empty dashboard and the real TrendController serves guarded period observations with source freshness, distinct-asset coverage, SLA and verified remediation. The separate CISO heatmap covers a different aggregate population. PatchIt Phase 08 c441d591 has an unsigned draft adapter and source cutoff inside its window. Ownership remains GaugeIt product and engineering; producer sign-off, coverage/cutoff policy, cohort compatibility, and independent accessibility review remain pending. Reviewed the Q1–Q3 fixtures and the prior successful Java/PostgreSQL, frontend and reference CI runs 45837863843, 45837863876 and 45837863861.
+Compared the existing Q1 fixture with the TrendController projection. Expected source cutoff 2026-04-02T00:00:00Z, coverage 3/10 distinct assets with 2 excluded, SLA 2/8 tickets and 3 independently verified resolutions. Recorded nullability and UTC boundaries. The PatchIt draft is unsigned and no compatible risk cohort is confirmed. Signed producer and decision acceptance remain open.
 
 ## Remaining work
 
-Assess JR-162. Signed PatchIt exports, approved source population and cutoff, production authorization and privacy, independent security/accessibility review and accepted upstream phases remain open. The preview is synthetic and gated. No production release is authorized.
+Assess JR-163. Signed PatchIt exports, approved source population and cutoff, production authorization and privacy, independent security/accessibility review and accepted upstream phases remain open. The preview is synthetic and gated. No production release is authorized.

@@ -165,7 +165,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-159 | Demonstrate Framework reporting widgets expected output | 16 | IN REVIEW | Demonstrate timestamped advisory report · PostgreSQL HTTP 1/1 and DOM 1/1 | 2026-11-26T14:15:29Z |
 | JR-160 | Exercise Framework reporting widgets failure/abuse | 16 | IN REVIEW | Verify report denials and fix wire shape · Java 129/129, DOM 38/38, reference 42/42 | 2026-11-26T14:19:24Z |
 | JR-161 | Survey Dashboard information hierarchy | 17 | DONE | Survey dashboard hierarchy and evidence sources | 2026-11-27T01:59:14Z |
-| JR-162 | Specify Dashboard information hierarchy behavior | 17 | NOT STARTED | — | — |
+| JR-162 | Specify Dashboard information hierarchy behavior | 17 | IN REVIEW | Specify executive preview hierarchy and reporting units | 2026-11-27T01:59:54Z |
 | JR-163 | Build Dashboard information hierarchy component | 17 | NOT STARTED | — | — |
 | JR-164 | Demonstrate Dashboard information hierarchy expected output | 17 | NOT STARTED | — | — |
 | JR-165 | Exercise Dashboard information hierarchy failure/abuse | 17 | NOT STARTED | — | — |
