@@ -77,6 +77,51 @@ class ExecutiveReportDraftIntegrationTest {
         assertEquals(1, importAttempts(tenant));
     }
 
+    @Test
+    void keepsMissingSourceAndZeroDenominatorsInTheDraftWithExplicitLimits() throws Exception {
+        UUID tenant = tenant();
+        var ciso = member(tenant, "CISO");
+        importer.importSynthetic(TrendApiIntegrationTest.fixture(3), tenant, "tenant-a");
+
+        mvc.perform(report(tenant, 1).with(authentication(ciso)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("DRAFT"))
+            .andExpect(jsonPath("$.windowStatus").value("MISSING_WINDOW"))
+            .andExpect(jsonPath("$.source").value(nullValue()))
+            .andExpect(jsonPath("$.coverage").value(nullValue()))
+            .andExpect(jsonPath("$.limitations", hasItems("SOURCE_UNAVAILABLE", "HUMAN_REVIEW_REQUIRED")));
+        mvc.perform(report(tenant, 3).with(authentication(ciso)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("DRAFT"))
+            .andExpect(jsonPath("$.coverage.eligibleAssets").value(0))
+            .andExpect(jsonPath("$.coverage.affectedPercent").value(nullValue()))
+            .andExpect(jsonPath("$.tickets.slaEvaluated").value(0))
+            .andExpect(jsonPath("$.tickets.slaBreachPercent").value(nullValue()))
+            .andExpect(jsonPath("$.limitations", hasItems("EMPTY_ASSET_POPULATION", "EMPTY_SLA_POPULATION")));
+        assertEquals(1, snapshots.findPage(tenant, 10, 0).size());
+        assertEquals(1, importAttempts(tenant));
+    }
+
+    @Test
+    void requiresActiveTenantMembershipAndExactPeriodSelectors() throws Exception {
+        UUID tenant = tenant();
+        UUID foreign = tenant();
+        var reviewer = member(tenant, "REVIEWER");
+        var board = member(tenant, "BOARD_VIEWER");
+
+        mvc.perform(report(tenant, 1)).andExpect(status().isUnauthorized());
+        mvc.perform(report(tenant, 1).with(authentication(board))).andExpect(status().isForbidden());
+        mvc.perform(report(foreign, 1).with(authentication(reviewer))).andExpect(status().isForbidden());
+        mvc.perform(report(tenant, 1).param("quarter", "2").with(authentication(reviewer)))
+            .andExpect(status().isBadRequest());
+        mvc.perform(report(tenant, 5).with(authentication(reviewer))).andExpect(status().isBadRequest());
+
+        jdbc.update("UPDATE app_users SET enabled = false WHERE username = ?", reviewer.getName());
+        mvc.perform(report(tenant, 1).with(authentication(reviewer))).andExpect(status().isForbidden());
+        assertEquals(0, importAttempts(tenant));
+        assertEquals(0, importAttempts(foreign));
+    }
+
     private static MockHttpServletRequestBuilder report(UUID tenant, int quarter) {
         return get("/api/v1/tenants/" + tenant + "/executive-report-draft")
             .param("year", "2026").param("quarter", Integer.toString(quarter));

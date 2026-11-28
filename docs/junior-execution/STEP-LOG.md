@@ -1697,3 +1697,9 @@ Status IN REVIEW. Prior checkpoint `6672e8602b6e6c6a9668ac594fb561758d3bbbdf`. C
 The PostgreSQL-backed Spring MVC report test imported `trend-provisional-q1.json` and matched 3/10 affected assets, 2 excluded, 30%, 2/8 SLA breaches, 25% and 3 verified resolutions. The window was 2026-01-01T00:00:00Z inclusive to 2026-04-01T00:00:00Z exclusive. The API returned the persisted import timestamp, revision, digest and the 2026-04-02T00:00:00Z cutoff. The template revision was 1, reviewer null and status DRAFT. The stored snapshot and attempt count stayed unchanged after the read. Java targeted run exited 0. Independent reviewer verification remains open. JR-185 checks gaps and authorization.
 
 Status IN REVIEW. Prior checkpoint `57d95b5582c24f5be4577da5c4218de5886cebb4`. Checkpoint message `JR-184 Demonstrate report counts and provenance`.
+
+### 2026-11-28T02:05:58.015Z | JR-185 | Verify missing evidence and draft access
+
+The 3/3 targeted tests included missing Q1 source, zero eligible Q3 assets and zero SLA evaluation counts. Both Q3 percentages were null and the response retained explicit limits. The API rejected anonymous, board-role, foreign-tenant, revoked-membership, duplicate-quarter and out-of-range quarter requests with 401, 403 or 400 as applicable. No snapshot or import attempt was added by a read. Disabling the preview property closes the endpoint and preserves history. Independent security review remains open. JR-186 surveys the narrative owners.
+
+Status IN REVIEW. Prior checkpoint `97b148169ab14a4dad83f133ff069ed1001dcf81`. Checkpoint message `JR-185 Verify missing evidence and draft access`.
