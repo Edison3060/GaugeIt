@@ -264,3 +264,7 @@ Distinguish missing evidence within the requested window from a measured zero. A
 ### 2026-11-28 | JR-182 | Executive draft ownership
 
 Reuse the existing quarterly evidence query and active tenant guard for a default-off, CISO/reviewer-only read. Keep report approval and distribution outside the preview. A versioned in-memory template avoids a premature retention model. Owner approval remains open for the reporting population, scope and disclosure rules.
+
+### 2026-11-28 | JR-187 | Evidence-backed narrative
+
+Generate deterministic count statements and reuse the existing MTTR comparison. A bounded historical statement can be reviewed against the matching snapshot digest and source cutoff. Free-form report claims and a broader posture judgment lack the evidence the owner must approve.

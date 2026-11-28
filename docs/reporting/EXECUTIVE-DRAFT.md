@@ -23,3 +23,31 @@ zero with a positive denominator remains a bounded measurement. The
 preview always requires human review. The guard and read-only design
 apply on the server. The existing board report page remains gated.
 Disabling `gaugeit.synthetic.preview.enabled` closes the endpoint.
+
+## Narrative and measured change
+
+The executive summary is a list of server-generated claims. Each gives a
+metric code, text, and the selected snapshot ID. Affected assets and SLA
+breaches require positive denominators. Verified resolutions use a window
+count. Source-timing errors suppress the summary. Stale evidence remains
+usable only as a historical observation bounded by the displayed cutoff.
+
+Risk change is nullable. It shows only a comparison of mean verified
+remediation time for adjacent observed quarters within the selected calendar
+year, with valid source times and matching method, cohort and policy. The
+baseline reference exposes its own period, cutoff, schema, digest and source
+revision. Each mean includes total seconds and the resolved-ticket count.
+An absolute change is in seconds. The percentage is null at a zero baseline.
+A missing or incompatible baseline is named in limitations.
+
+The request accepts no claim text, approval, business impact, compliance
+assurance, or financial inputs. A lower measured duration describes the
+observed cohort. An ROI statement requires approved cost and benefit
+evidence and methodology. Independent business review remains required.
+
+The Q1 and Q2 synthetic MTTR fixtures yield 5,400 seconds over 3 tickets
+and 8,100 seconds over 6 tickets, respectively. The means are 1,800 and
+1,350 seconds. The change is -450 seconds and -25%, with cutoffs at
+2026-04-02T00:00:00Z and 2026-07-02T00:00:00Z. GaugeIt owns the derivation.
+The unsigned upstream `patchit-posture/0` fixture at blob `37af0a14` remains
+outside the accepted contract.

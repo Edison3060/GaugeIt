@@ -1709,3 +1709,9 @@ Status IN REVIEW. Prior checkpoint `97b148169ab14a4dad83f133ff069ed1001dcf81`. C
 Read `TrendComparisonService`, `MttrMetrics`, `TicketTrendMetrics`, `FreshnessService`, the Phase 10 roadmap, and the report and dashboard specifications. The existing comparison already requires adjacent same-tenant, same-source windows and compatible methods, cohorts and policies. The two synthetic v2 fixtures expose 5,400 seconds / 3 verified tickets and 8,100 seconds / 6. Governance dependencies are signed producer cohort equivalence, approved business context and a cost/benefit methodology for ROI. Control assurance also needs independently reviewed evidence. The Lead checked the source inventory and existing synthetic reference tests passed 42/42. JR-187 scopes supported claims.
 
 Status DONE. Prior checkpoint `07fe1fb2cab7142d68f940683edbcfa337777dfb`. Checkpoint message `JR-186 Survey narrative and risk interpretation`.
+
+### 2026-11-28T02:06:07.669Z | JR-187 | Specify bounded report narrative
+
+Documented structured count claims and nullable remediation change from adjacent compatible UTC quarters. Zero denominators suppress ratio claims, stale evidence is bounded to its historical date, and invalid timing suppresses claims. An absolute change is seconds and a zero baseline has no percentage. Request parameters accept no narrative, compliance, business impact or ROI assertions. Signed producer evidence and owner approval are pending. JR-188 implements the service.
+
+Status IN REVIEW. Prior checkpoint `7c0399861c13160b6eecb738bf1c8ff3a1221b99`. Checkpoint message `JR-187 Specify bounded report narrative`.
