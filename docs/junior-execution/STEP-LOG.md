@@ -1750,3 +1750,9 @@ The ten numbered checkpoints end at [065cd932](https://github.com/Edison3060/Gau
 Surveyed the source draft, quarterly query, PDF/print requirement and missing download route at 009a4ee0. ExecutiveReportDraftController and ExecutiveReportTemplate own the server projection. The Reports route shows a gate only. TenantGuard owns live membership, SecurityConfig owns CSRF, and AnalyticsBudgetFilter applies bounded reads. There was no report renderer, stored report or audit of report downloads. Reviewed original Phase 10 and GaugeIt product and suite contracts. Node 24.22.3 reference tests passed 42/42 (exit 0). Signed PatchIt evidence, human wording, disclosure and distribution approval remain open. Next JR-192 specifies the attachment and its exact review boundary.
 
 Status DONE. Parent checkpoint `009a4ee0e3fc80b0093af1bb16f0eed0ceaae974`. Commit subject `JR-191 Inventory executive report generation and download`.
+
+### 2026-11-28T14:05:04Z | JR-192 | Specify bounded print-safe report artifacts
+
+Specified UTC periods, exact source and denominators, attachment SHA-256 and filename, strict parameters, live tenant access, and synthetic-only status. Chose dependency-free HTML so the same bytes can be reviewed, downloaded and printed. Reviewed MDN Content-Disposition on 2026-11-28. The local specification does not establish signed producer compatibility or approval of disclosure. Next JR-193 implements the renderer only.
+
+Status IN REVIEW. Parent checkpoint `df604b3c7aef5993280718a6b19146618f308794`. Commit subject `JR-192 Specify bounded print-safe report artifacts`.

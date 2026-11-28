@@ -268,3 +268,7 @@ Reuse the existing quarterly evidence query and active tenant guard for a defaul
 ### 2026-11-28 | JR-187 | Evidence-backed narrative
 
 Generate deterministic count statements and reuse the existing MTTR comparison. A bounded historical statement can be reviewed against the matching snapshot digest and source cutoff. Free-form report claims and a broader posture judgment lack the evidence the owner must approve.
+
+### 2026-11-28 | JR-192 | Print-safe report artifact
+
+Use an offline, semantic HTML attachment with a fixed filename and a closed resource policy. Reuse the quarterly projection and preserve its scope, counts and source cutoffs. Preserve the exact bytes so review and download can be compared by SHA-256. PDF would add a renderer and separate accessibility acceptance. Production disclosure and human business-context review remain open.
