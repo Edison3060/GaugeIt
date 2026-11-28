@@ -1762,3 +1762,9 @@ Status IN REVIEW. Parent checkpoint `df604b3c7aef5993280718a6b19146618f308794`. 
 Added the UTF-8 HTML renderer for the existing server-owned draft, using the original source counts and optional compatible remediation comparison. No rendering library, write path, or migration in this checkpoint. Java 21 test-compile passed. The first renderer test compile exposed a missing interval in the test constructor. After correction, ExecutiveReportHtmlTest passed 3/3 (exit 0). Next JR-194 demonstrates the exact expected artifact.
 
 Status IN REVIEW. Parent checkpoint `9d59029f1b69e69f8afcb7751e76e3a21a76641e`. Commit subject `JR-193 Build the deterministic executive report renderer`.
+
+### 2026-11-28T14:11:09Z | JR-194 | Verify exact report values and artifact bytes
+
+Java 21/PostgreSQL 16.16 rendered Q1 with 3/10 affected eligible assets, 2/8 SLA breaches, and cutoff 2026-04-02T00:00:00Z. The authorized synthetic board download after review matched the preview SHA-256 and bytes. Q2 rendered 1800 = 5400/3 and 1350 = 8100/6 seconds using both source cutoffs. The initial local integration assertion expected decimal padding; the renderer uses exact integers for these values, and the corrected archive integration suite passed 5/5. JR-198 persists the stage/review/download code and JR-199 preserves the regression. Independent acceptance remains open. Next JR-195 assesses the bounded output and protected reads.
+
+Status IN REVIEW. Parent checkpoint `f6fd07604c68b2452744f953fba138132faff8dd`. Commit subject `JR-194 Verify exact report values and artifact bytes`.
