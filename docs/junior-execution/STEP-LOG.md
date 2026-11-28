@@ -1780,3 +1780,9 @@ Status IN REVIEW. Parent checkpoint `08c822000add95bfa84ffd7cc577301d0ae27450`. 
 Surveyed V1 through V8, TenantGuard, the report draft/template, and the Reports route on Phase 10 at 009a4ee0. The database guards imported snapshots against updates and deletes. The advisory mapping review is separate and cannot approve board reports. No saved report revision, archived bytes or report approval/retention workflow was present. Reporting owns artifact composition; GaugeIt database owns archive persistence; an independent reviewer must own synthetic approval, with owner/security decisions pending on production roles, disclosure, actor retention, expiry and deletion. Local archive integration confirmed the chosen V9 slot and the original V1–V8 Flyway prefix. Next JR-197 specifies append-only records.
 
 Status DONE. Parent checkpoint `80a3dd23768b7e2efceee006e03c3c550031c356`. Commit subject `JR-196 Inventory approval revision and retention ownership`.
+
+### 2026-11-28T14:11:51Z | JR-197 | Specify append-only report and review records
+
+Specified immutable UTF-8 bytes and digest, versioned source references scoped by tenant, staging and reviewer identity, UTC timestamps, idempotent repeat review, and separate board access. A tenant can retain up to 100 synthetic revisions. The flag can close access without deleting records. No automatic erasure or production retention is approved. PatchIt Phase 10 at 00ef43e9 exposes unsigned patchit-posture-export/0 with distinct methodology and counts. Next JR-198 implements the isolated database and HTTP/UI workflows.
+
+Status IN REVIEW. Parent checkpoint `d75c38f4e1b16755355085d4946af77eade944d4`. Commit subject `JR-197 Specify append-only report and review records`.
