@@ -1792,3 +1792,9 @@ Status IN REVIEW. Parent checkpoint `d75c38f4e1b16755355085d4946af77eade944d4`. 
 Implemented V9, scoped stage/list/preview/review/download, and the Reports page. Existing quarterly selection now has one shared parser. Enabled archive access requires both default-off preview flags, live tenant roles and CSRF for writes. The database binds reviewer, actor and digest by revision, protects history with immutable triggers, and retains references to the selected snapshot and baseline. Java 21/PostgreSQL verify passed 146/146 and packaged Spring Boot. Node 24 typecheck and build passed with 58 tests in the proposed final checkout. JR-199 records the end-to-end regression. Production review, disclosure and retention remain pending.
 
 Status IN REVIEW. Parent checkpoint `60b9ca18195504b82dccccd305bc9d6987bbafb7`. Commit subject `JR-198 Build immutable reviewed report archive`.
+
+### 2026-11-28T14:13:43Z | JR-199 | Verify reviewed archive after repeat imports
+
+Added ReportArchiveIntegrationTest and Reports DOM verification. Local Java 21/PostgreSQL 16.16 passed 146/146, frontend passed 58/58 plus typecheck/build. Packaged Spring took real login and CSRF, staged Q1 and approved exact SHA-256 edfa103f04ea6de9e906224012565cbc3aacf3e013b439732d53c27343a871fe. After the Q1 replay and Q2 import, the board download matched preview bytes, with exact 3/10 assets, 2/8 tickets, source SHA and April 2 cutoff. The append-only review kept the internal reviewer and baseline reference while the list omitted reviewer identity. Both upstream unsigned files returned HTTP 400 INVALID_FIELDS. Human acceptance remains pending. JR-200 verifies the immutability and refusal paths.
+
+Status IN REVIEW. Parent checkpoint `9c9e43d17e506aa4c12abcf367676c13fdcbd17f`. Commit subject `JR-199 Verify reviewed archive after repeat imports`.
