@@ -122,6 +122,52 @@ class ExecutiveReportDraftIntegrationTest {
         assertEquals(0, importAttempts(foreign));
     }
 
+
+    @Test
+    void tiesEachClaimAndMeasuredChangeToExactStoredSourceWindows() throws Exception {
+        UUID tenant = tenant();
+        var reviewer = member(tenant, "REVIEWER");
+        var baseline = importer.importSynthetic(mttr(1), tenant, "tenant-a");
+        var selected = importer.importSynthetic(mttr(2), tenant, "tenant-a");
+
+        mvc.perform(report(tenant, 1).with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.executiveSummary[0].snapshotId").value("mttr-q1"))
+            .andExpect(jsonPath("$.executiveSummary[0].text")
+                .value("3 of 10 eligible distinct assets were affected at the source cutoff."))
+            .andExpect(jsonPath("$.executiveSummary[1].text")
+                .value("2 of 8 evaluated tickets breached SLA at the source cutoff."))
+            .andExpect(jsonPath("$.riskChange").value(nullValue()));
+
+        mvc.perform(report(tenant, 2).with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.executiveSummary[2].snapshotId").value("mttr-q2"))
+            .andExpect(jsonPath("$.executiveSummary[2].text")
+                .value("6 ticket resolutions were independently verified during the selected window."))
+            .andExpect(jsonPath("$.source.cutoffUtc").value("2026-07-02T00:00:00Z"))
+            .andExpect(jsonPath("$.source.digest").value(selected.sourceDigest()))
+            .andExpect(jsonPath("$.riskChange.baselineSource.cutoffUtc").value("2026-04-02T00:00:00Z"))
+            .andExpect(jsonPath("$.riskChange.baselineSource.digest").value(baseline.sourceDigest()))
+            .andExpect(jsonPath("$.riskChange.observation.baseline.totalSeconds").value(5400))
+            .andExpect(jsonPath("$.riskChange.observation.baseline.resolvedTickets").value(3))
+            .andExpect(jsonPath("$.riskChange.observation.baseline.meanSeconds").value(1800))
+            .andExpect(jsonPath("$.riskChange.observation.selected.totalSeconds").value(8100))
+            .andExpect(jsonPath("$.riskChange.observation.selected.resolvedTickets").value(6))
+            .andExpect(jsonPath("$.riskChange.observation.selected.meanSeconds").value(1350))
+            .andExpect(jsonPath("$.riskChange.observation.changeSeconds").value(-450))
+            .andExpect(jsonPath("$.riskChange.observation.percentChange").value(-25))
+            .andExpect(jsonPath("$.riskChange.observation.text")
+                .value("Mean verified remediation time decreased between the two measured quarters."));
+        assertEquals(2, importAttempts(tenant));
+    }
+
+    private static byte[] mttr(int quarter) throws Exception {
+        try (var source = ExecutiveReportDraftIntegrationTest.class.getResourceAsStream(
+                "/fixtures/mttr-provisional-q" + quarter + ".json")) {
+            return source.readAllBytes();
+        }
+    }
+
     private static MockHttpServletRequestBuilder report(UUID tenant, int quarter) {
         return get("/api/v1/tenants/" + tenant + "/executive-report-draft")
             .param("year", "2026").param("quarter", Integer.toString(quarter));

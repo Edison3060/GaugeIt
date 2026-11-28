@@ -1721,3 +1721,9 @@ Status IN REVIEW. Prior checkpoint `7c0399861c13160b6eecb738bf1c8ff3a1221b99`. C
 Added `service/ReportNarrativeService.java` and integrated it into the existing read-only report template. It emits only scoped, generated count statements with snapshot IDs and measured remediation change with both source references. Missing or inconsistent timestamps suppress claims. Existing comparison math and compatible-cohort rules remain the source of change values. The Java 21.0.13.1 / PostgreSQL 16.16 targeted run passed 7/7 with exit 0. There is no schema migration. JR-189 compares both quarters to hand calculations.
 
 Status IN REVIEW. Prior checkpoint `693562050493822076ca48e831e8b110e3d5ad65`. Checkpoint message `JR-188 Build evidence-backed report narrative`.
+
+### 2026-11-28T02:07:41.120Z | JR-189 | Verify narrative against the source series
+
+The Q1 and Q2 PostgreSQL fixtures reported exact means of 1,800 = 5,400/3 and 1,350 = 8,100/6 seconds. The selected report returned -450 seconds and -25%, with both persisted source digests and the Q1 and Q2 cutoffs 2026-04-02T00:00:00Z and 2026-07-02T00:00:00Z. Count statements matched 3/10 assets, 2/8 SLA breaches and six Q2 verified resolutions. The targeted Java run exited 0 with 7/7. Human interpretation remains pending. JR-190 verifies rejected and incompatible evidence.
+
+Status IN REVIEW. Prior checkpoint `c18618dde424bc1c833a3b3f008dc2568e0f8854`. Checkpoint message `JR-189 Verify narrative against the source series`.
