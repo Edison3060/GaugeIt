@@ -107,3 +107,5 @@
 }
 .data-state p { margin: .2rem 0; }
 .data-state button { margin-block-start: .5rem; }
+
+.report-digest { overflow-wrap: anywhere; }

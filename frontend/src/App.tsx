@@ -8,6 +8,7 @@ import { Trends } from './pages/Trends';
 import { AssetRiskPage } from './pages/AssetRisk';
 import { Controls } from './pages/Controls';
 import { Dashboard } from './pages/Dashboard';
+import { Reports } from './pages/Reports';
 
 type AuthState =
   | { kind: 'checking' | 'anonymous' | 'forbidden' | 'offline' }
@@ -80,11 +81,8 @@ export function App() {
     <Route path="/controls" element={protectedView(auth.kind === 'authenticated' && auth.session.role !== 'BOARD_VIEWER'
       ? <Controls key={auth.session.tenantId} tenantId={auth.session.tenantId} />
       : <p role="alert">The framework preview requires CISO or reviewer access.</p>)} />
-    <Route path="/reports" element={protectedView(<section>
-      <h1>Executive reports</h1>
-      <p role="status">Reports are unavailable pending human review and authorization.</p>
-      <p>A reviewed control mapping is not evidence of certification.</p>
-    </section>)} />
+    <Route path="/reports" element={protectedView(auth.kind === 'authenticated'
+      ? <Reports key={auth.session.tenantId} session={auth.session} /> : null)} />
     <Route path="*" element={<main id="main"><h1>Page not found</h1>
       <p>This route is not available.</p><Link to="/sign-in">Go to sign in</Link></main>} />
   </Routes>;

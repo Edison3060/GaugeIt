@@ -1786,3 +1786,9 @@ Status DONE. Parent checkpoint `80a3dd23768b7e2efceee006e03c3c550031c356`. Commi
 Specified immutable UTF-8 bytes and digest, versioned source references scoped by tenant, staging and reviewer identity, UTC timestamps, idempotent repeat review, and separate board access. A tenant can retain up to 100 synthetic revisions. The flag can close access without deleting records. No automatic erasure or production retention is approved. PatchIt Phase 10 at 00ef43e9 exposes unsigned patchit-posture-export/0 with distinct methodology and counts. Next JR-198 implements the isolated database and HTTP/UI workflows.
 
 Status IN REVIEW. Parent checkpoint `d75c38f4e1b16755355085d4946af77eade944d4`. Commit subject `JR-197 Specify append-only report and review records`.
+
+### 2026-11-28T14:13:17Z | JR-198 | Build immutable reviewed report archive
+
+Implemented V9, scoped stage/list/preview/review/download, and the Reports page. Existing quarterly selection now has one shared parser. Enabled archive access requires both default-off preview flags, live tenant roles and CSRF for writes. The database binds reviewer, actor and digest by revision, protects history with immutable triggers, and retains references to the selected snapshot and baseline. Java 21/PostgreSQL verify passed 146/146 and packaged Spring Boot. Node 24 typecheck and build passed with 58 tests in the proposed final checkout. JR-199 records the end-to-end regression. Production review, disclosure and retention remain pending.
+
+Status IN REVIEW. Parent checkpoint `60b9ca18195504b82dccccd305bc9d6987bbafb7`. Commit subject `JR-198 Build immutable reviewed report archive`.

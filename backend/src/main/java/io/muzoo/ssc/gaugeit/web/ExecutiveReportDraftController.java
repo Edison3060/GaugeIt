@@ -1,8 +1,8 @@
 package io.muzoo.ssc.gaugeit.web;
 
 import io.muzoo.ssc.gaugeit.report.ExecutiveReportTemplate;
+import io.muzoo.ssc.gaugeit.report.ReportQuarter;
 import io.muzoo.ssc.gaugeit.security.TenantGuard;
-import java.util.Set;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -33,15 +33,7 @@ public class ExecutiveReportDraftController {
             @RequestParam MultiValueMap<String, String> selectors, Authentication authentication) {
         var principal = guard.requireTenant(authentication, tenantId, "CISO", "REVIEWER");
         if (!enabled) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
-        if (!selectors.keySet().equals(Set.of("year", "quarter"))
-                || selectors.values().stream().anyMatch(values -> values.size() != 1)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
-        }
-        String year = selectors.getFirst("year");
-        String quarter = selectors.getFirst("quarter");
-        if (!year.matches("[1-9][0-9]{0,3}") || "9999".equals(year) || !quarter.matches("[1-4]")) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
-        }
-        return template.draft(principal.tenantId(), Integer.parseInt(year), Integer.parseInt(quarter));
+        var period = ReportQuarter.parse(selectors);
+        return template.draft(principal.tenantId(), period.year(), period.quarter());
     }
 }

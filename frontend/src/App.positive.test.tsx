@@ -8,7 +8,7 @@ import type { SessionView } from './api';
 
 vi.mock('./api', async () => {
   const original = await vi.importActual<typeof import('./api')>('./api');
-  return { ...original, readSession: vi.fn(), signIn: vi.fn(), signOut: vi.fn() };
+  return { ...original, readSession: vi.fn(), signIn: vi.fn(), signOut: vi.fn(), readReportRevisions: vi.fn() };
 });
 
 const fixture: SessionView = {
@@ -41,7 +41,9 @@ describe('JR-059 accessible positive synthetic-only auth UX', () => {
     expect(document.activeElement?.textContent).toBe('Skip to main content');
     await user.click(screen.getByRole('link', { name: 'Reports' }));
     expect(await screen.findByRole('heading', { name: 'Executive reports' })).toBeTruthy();
-    expect(screen.getByRole('status').textContent).toContain('Reports are unavailable');
+    vi.mocked(api.readReportRevisions).mockRejectedValueOnce(new api.ApiProblem('forbidden'));
+    await user.click(screen.getByRole('button', { name: 'Load revisions' }));
+    expect(await screen.findByText('Reports are unavailable for this session.')).toBeTruthy();
     expect(screen.queryByRole('link', { name: /download/i })).toBeNull();
     expect(vi.mocked(api.readSession)).toHaveBeenCalled();
   });

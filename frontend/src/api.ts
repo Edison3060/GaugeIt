@@ -431,3 +431,49 @@ export async function readDashboardQuarter(tenantId: string, selection: Dashboar
   if (data.selectedCount !== expectedCount) throw new ApiProblem('offline');
   return { period: data.period, freshness: data.freshness, selectedCount: expectedCount };
 }
+
+export type ReportRevision = {
+  revisionId: string;
+  templateRevision: number;
+  sha256: string;
+  createdAt: string;
+  reviewedAt: string | null;
+};
+
+export function reportArchivePath(tenantId: string) {
+  return `/api/v1/tenants/${encodeURIComponent(tenantId)}/executive-report-revisions`;
+}
+
+function isReportRevision(value: unknown): value is ReportRevision {
+  const instant = (v: unknown) => typeof v === 'string' && v.endsWith('Z') && Number.isFinite(Date.parse(v));
+  return isObject(value)
+    && typeof value.revisionId === 'string'
+    && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(value.revisionId)
+    && typeof value.sha256 === 'string' && /^[a-f0-9]{64}$/.test(value.sha256)
+    && typeof value.templateRevision === 'number' && Number.isInteger(value.templateRevision)
+    && value.templateRevision > 0 && instant(value.createdAt)
+    && (value.reviewedAt === null || instant(value.reviewedAt));
+}
+
+export async function readReportRevisions(tenantId: string, period: URLSearchParams, signal: AbortSignal) {
+  const response = await fetch(`${reportArchivePath(tenantId)}?${period}`, { ...options, signal });
+  if (response.status === 401 || response.status === 403) throw new ApiProblem('forbidden');
+  if (!response.ok) throw new ApiProblem('offline');
+  const data: unknown = await response.json();
+  if (!Array.isArray(data) || data.length > 100 || !data.every(isReportRevision)) {
+    throw new ApiProblem('offline');
+  }
+  return data;
+}
+
+export async function writeReportRevision(tenantId: string, period: URLSearchParams, revision?: ReportRevision) {
+  const csrf = await csrfToken();
+  const url = revision
+    ? `${reportArchivePath(tenantId)}/${revision.revisionId}/review?sha256=${revision.sha256}`
+    : `${reportArchivePath(tenantId)}?${period}`;
+  const response = await fetch(url, { ...options, method: 'POST', headers: { [csrf.headerName]: csrf.token } });
+  if (response.status === 401 || response.status === 403) throw new ApiProblem('forbidden');
+  if (response.status === 422) throw new Error('No report can be staged from the selected evidence.');
+  if (response.status === 409) throw new Error('The archive could not accept this action. Reload the quarter.');
+  if (!response.ok) throw new ApiProblem('offline');
+}
