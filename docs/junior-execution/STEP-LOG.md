@@ -1685,3 +1685,9 @@ Status DONE. Prior checkpoint `f58cae1666e00bd78252fd2d1d68eed1fe28d92b`. Checkp
 Defined the typed draft sections, server tenant and role checks, exclusive end, snapshot audit fields, denominators, nulls, exception boundaries and required limitations in `docs/reporting/EXECUTIVE-DRAFT.md`. Chose a read-only projection so a request cannot create a review or mutate an imported snapshot. The historical Q1 synthetic expectation is 3/10 affected assets, 2 excluded and 2/8 SLA breaches at 2026-04-02T00:00:00Z. Signed producer samples and reporting-policy approval are pending. JR-183 implements the documented projection.
 
 Status IN REVIEW. Prior checkpoint `1337b1465cf7e0a9962e0899d9fd5984d21d5916`. Checkpoint message `JR-182 Specify report sections and provenance`.
+
+### 2026-11-28T02:05:49.952Z | JR-183 | Build the executive draft projection
+
+Added `report/ExecutiveReportTemplate.java` and `web/ExecutiveReportDraftController.java`. Active CISO or reviewer membership precedes bounded parameter validation. The default-off synthetic path uses the existing annual query and returns one calendar quarter. Every response is DRAFT with no reviewer attribution. All eight existing Flyway migrations applied without changes. OpenJDK 21.0.13.1, Maven 3.9.11 and PostgreSQL 16.16 ran `-Dtest=ExecutiveReportDraftIntegrationTest test` with exit 0 and 3/3. Early workspace runs exposed a missing JDK compiler, Unix-socket restriction and stale proxy configuration. A complete JDK, a TCP-only local database and per-command Maven proxy configuration resolved those setup failures. JR-184 records the exact positive fixture.
+
+Status IN REVIEW. Prior checkpoint `6672e8602b6e6c6a9668ac594fb561758d3bbbdf`. Checkpoint message `JR-183 Build the executive draft projection`.
