@@ -1715,3 +1715,9 @@ Status DONE. Prior checkpoint `07fe1fb2cab7142d68f940683edbcfa337777dfb`. Checkp
 Documented structured count claims and nullable remediation change from adjacent compatible UTC quarters. Zero denominators suppress ratio claims, stale evidence is bounded to its historical date, and invalid timing suppresses claims. An absolute change is seconds and a zero baseline has no percentage. Request parameters accept no narrative, compliance, business impact or ROI assertions. Signed producer evidence and owner approval are pending. JR-188 implements the service.
 
 Status IN REVIEW. Prior checkpoint `7c0399861c13160b6eecb738bf1c8ff3a1221b99`. Checkpoint message `JR-187 Specify bounded report narrative`.
+
+### 2026-11-28T02:07:36.819Z | JR-188 | Build evidence-backed report narrative
+
+Added `service/ReportNarrativeService.java` and integrated it into the existing read-only report template. It emits only scoped, generated count statements with snapshot IDs and measured remediation change with both source references. Missing or inconsistent timestamps suppress claims. Existing comparison math and compatible-cohort rules remain the source of change values. The Java 21.0.13.1 / PostgreSQL 16.16 targeted run passed 7/7 with exit 0. There is no schema migration. JR-189 compares both quarters to hand calculations.
+
+Status IN REVIEW. Prior checkpoint `693562050493822076ca48e831e8b110e3d5ad65`. Checkpoint message `JR-188 Build evidence-backed report narrative`.

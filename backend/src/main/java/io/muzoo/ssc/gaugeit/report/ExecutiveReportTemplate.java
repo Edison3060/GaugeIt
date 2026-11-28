@@ -3,6 +3,7 @@ package io.muzoo.ssc.gaugeit.report;
 import io.muzoo.ssc.gaugeit.domain.PostureSnapshot;
 import io.muzoo.ssc.gaugeit.domain.TicketTrendMetrics;
 import io.muzoo.ssc.gaugeit.service.FreshnessService;
+import io.muzoo.ssc.gaugeit.service.ReportNarrativeService;
 import io.muzoo.ssc.gaugeit.service.TrendService;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -22,19 +23,25 @@ public class ExecutiveReportTemplate {
                           long verifiedResolved) {}
     public enum Limitation {
         SYNTHETIC_EVIDENCE, HUMAN_REVIEW_REQUIRED, SOURCE_UNAVAILABLE, EMPTY_ASSET_POPULATION,
-        TICKET_METRICS_UNAVAILABLE, EMPTY_SLA_POPULATION, STALE_SOURCE, SOURCE_TIMING_UNVERIFIED
+        TICKET_METRICS_UNAVAILABLE, EMPTY_SLA_POPULATION, STALE_SOURCE, SOURCE_TIMING_UNVERIFIED,
+        COMPARABLE_REMEDIATION_EVIDENCE_UNAVAILABLE
     }
+    public record Change(Source baselineSource, ReportNarrativeService.RiskChange observation) {}
     public record Draft(int templateRevision, String status, String reviewer, UUID tenantId, int year, int quarter,
                         Interval interval, TrendService.Status windowStatus, Source source,
                         FreshnessService.Assessment freshness, Coverage coverage, Tickets tickets,
-                        String exceptionsStatus, List<Limitation> limitations, List<String> recommendations) {}
+                        String exceptionsStatus, List<Limitation> limitations, List<String> recommendations,
+                        List<ReportNarrativeService.Claim> executiveSummary, Change riskChange) {}
 
     private final TrendService trends;
     private final FreshnessService freshness;
+    private final ReportNarrativeService narrative;
 
-    public ExecutiveReportTemplate(TrendService trends, FreshnessService freshness) {
+    public ExecutiveReportTemplate(TrendService trends, FreshnessService freshness,
+                                   ReportNarrativeService narrative) {
         this.trends = trends;
         this.freshness = freshness;
+        this.narrative = narrative;
     }
 
     public Draft draft(UUID tenantId, int year, int quarter) {
@@ -44,14 +51,25 @@ public class ExecutiveReportTemplate {
         var assessment = freshness.assess(snapshot);
         var coverage = coverage(snapshot);
         var tickets = tickets(snapshot);
-        var limitations = limitations(coverage, tickets, assessment.status());
+        var previous = quarter > 1 ? buckets.get(quarter - 2).snapshot() : null;
+        boolean timingVerified = verifiedTiming(assessment.status());
+        List<ReportNarrativeService.Claim> summary = timingVerified ? narrative.summarize(snapshot) : List.of();
+        var comparison = timingVerified && previous != null && verifiedTiming(freshness.assess(previous).status())
+            ? narrative.compare(previous, snapshot) : null;
+        var change = comparison == null ? null : new Change(source(previous), comparison);
+        var limitations = limitations(coverage, tickets, assessment.status(), change);
         return new Draft(1, "DRAFT", null, tenantId, year, quarter,
             new Interval(bucket.startUtc(), bucket.endUtc(), "UTC"), bucket.status(), source(snapshot),
             assessment, coverage, tickets, "UNVERIFIED", limitations,
-            List.of("Verify the reporting scope and source evidence before sharing this draft."));
+            List.of("Verify the reporting scope and source evidence before sharing this draft."), summary, change);
     }
 
-    private static List<Limitation> limitations(Coverage coverage, Tickets tickets, FreshnessService.Status timing) {
+    private static boolean verifiedTiming(FreshnessService.Status timing) {
+        return timing == FreshnessService.Status.WITHIN_THRESHOLD || timing == FreshnessService.Status.STALE;
+    }
+
+    private static List<Limitation> limitations(Coverage coverage, Tickets tickets,
+                                                FreshnessService.Status timing, Change change) {
         var limits = new ArrayList<>(List.of(Limitation.SYNTHETIC_EVIDENCE, Limitation.HUMAN_REVIEW_REQUIRED));
         if (coverage == null) {
             limits.add(Limitation.SOURCE_UNAVAILABLE);
@@ -65,10 +83,11 @@ public class ExecutiveReportTemplate {
                 default -> { }
             }
         }
+        if (change == null) limits.add(Limitation.COMPARABLE_REMEDIATION_EVIDENCE_UNAVAILABLE);
         return List.copyOf(limits);
     }
 
-    static Source source(PostureSnapshot snapshot) {
+    private static Source source(PostureSnapshot snapshot) {
         if (snapshot == null) return null;
         return new Source(snapshot.snapshotId(), snapshot.sourceNamespace(), snapshot.sourceSchemaVersion(),
             snapshot.producerRevision(), snapshot.payloadSha256(),
