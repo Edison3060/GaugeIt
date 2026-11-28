@@ -1774,3 +1774,9 @@ Status IN REVIEW. Parent checkpoint `f6fd07604c68b2452744f953fba138132faff8dd`. 
 ExecutiveReportHtmlTest passed 3/3 and verified escaped source values, zero-denominator display, and rejection beyond 32 KiB. The local archive integration suite passed 5/5. It observed HTTP 403 for mismatched path tenant and board draft preview, 404 for a foreign revision under the caller's tenant, 400 for unexpected title/body, and 413 for a body beyond the existing global byte limit. No new revision was created. Rollback is leaving the preview disabled. JR-198 and JR-200 persist the implementation and regression checks. Independent acceptance remains pending. Next JR-196 surveys approval and retention ownership.
 
 Status IN REVIEW. Parent checkpoint `08c822000add95bfa84ffd7cc577301d0ae27450`. Commit subject `JR-195 Verify report size and download boundaries`.
+
+### 2026-11-28T14:11:15Z | JR-196 | Inventory approval revision and retention ownership
+
+Surveyed V1 through V8, TenantGuard, the report draft/template, and the Reports route on Phase 10 at 009a4ee0. The database guards imported snapshots against updates and deletes. The advisory mapping review is separate and cannot approve board reports. No saved report revision, archived bytes or report approval/retention workflow was present. Reporting owns artifact composition; GaugeIt database owns archive persistence; an independent reviewer must own synthetic approval, with owner/security decisions pending on production roles, disclosure, actor retention, expiry and deletion. Local archive integration confirmed the chosen V9 slot and the original V1–V8 Flyway prefix. Next JR-197 specifies append-only records.
+
+Status DONE. Parent checkpoint `80a3dd23768b7e2efceee006e03c3c550031c356`. Commit subject `JR-196 Inventory approval revision and retention ownership`.
