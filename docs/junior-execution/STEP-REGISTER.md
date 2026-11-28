@@ -187,7 +187,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-181 | Survey Report sections and provenance | 19 | DONE | Survey report sections and provenance. See STEP-LOG. | 2026-11-28T02:02:13.828Z |
 | JR-182 | Specify Report sections and provenance behavior | 19 | IN REVIEW | Specify report sections and provenance. See STEP-LOG. | 2026-11-28T02:02:29.262Z |
 | JR-183 | Build Report sections and provenance component | 19 | IN REVIEW | Build the executive draft projection. See STEP-LOG. | 2026-11-28T02:05:49.952Z |
-| JR-184 | Demonstrate Report sections and provenance expected output | 19 | NOT STARTED | — | — |
+| JR-184 | Demonstrate Report sections and provenance expected output | 19 | IN REVIEW | Demonstrate report counts and provenance. See STEP-LOG. | 2026-11-28T02:05:54.358Z |
 | JR-185 | Exercise Report sections and provenance failure/abuse | 19 | NOT STARTED | — | — |
 | JR-186 | Survey Narrative and risk interpretation | 19 | NOT STARTED | — | — |
 | JR-187 | Specify Narrative and risk interpretation behavior | 19 | NOT STARTED | — | — |

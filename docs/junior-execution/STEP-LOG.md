@@ -1691,3 +1691,9 @@ Status IN REVIEW. Prior checkpoint `1337b1465cf7e0a9962e0899d9fd5984d21d5916`. C
 Added `report/ExecutiveReportTemplate.java` and `web/ExecutiveReportDraftController.java`. Active CISO or reviewer membership precedes bounded parameter validation. The default-off synthetic path uses the existing annual query and returns one calendar quarter. Every response is DRAFT with no reviewer attribution. All eight existing Flyway migrations applied without changes. OpenJDK 21.0.13.1, Maven 3.9.11 and PostgreSQL 16.16 ran `-Dtest=ExecutiveReportDraftIntegrationTest test` with exit 0 and 3/3. Early workspace runs exposed a missing JDK compiler, Unix-socket restriction and stale proxy configuration. A complete JDK, a TCP-only local database and per-command Maven proxy configuration resolved those setup failures. JR-184 records the exact positive fixture.
 
 Status IN REVIEW. Prior checkpoint `6672e8602b6e6c6a9668ac594fb561758d3bbbdf`. Checkpoint message `JR-183 Build the executive draft projection`.
+
+### 2026-11-28T02:05:54.358Z | JR-184 | Demonstrate report counts and provenance
+
+The PostgreSQL-backed Spring MVC report test imported `trend-provisional-q1.json` and matched 3/10 affected assets, 2 excluded, 30%, 2/8 SLA breaches, 25% and 3 verified resolutions. The window was 2026-01-01T00:00:00Z inclusive to 2026-04-01T00:00:00Z exclusive. The API returned the persisted import timestamp, revision, digest and the 2026-04-02T00:00:00Z cutoff. The template revision was 1, reviewer null and status DRAFT. The stored snapshot and attempt count stayed unchanged after the read. Java targeted run exited 0. Independent reviewer verification remains open. JR-185 checks gaps and authorization.
+
+Status IN REVIEW. Prior checkpoint `57d95b5582c24f5be4577da5c4218de5886cebb4`. Checkpoint message `JR-184 Demonstrate report counts and provenance`.
