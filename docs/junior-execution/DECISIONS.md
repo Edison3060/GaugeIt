@@ -260,3 +260,7 @@ Use native HTML for the one-quarter proportional mark and semantic value table. 
 ### 2026-11-27 | JR-177 | Specify distinct actionable evidence states
 
 Distinguish missing evidence within the requested window from a measured zero. A rejected export stays an import event and does not supersede accepted historical data. Dashboard retry repeats the same read with the existing tenant and filters.
+
+### 2026-11-28 | JR-182 | Executive draft ownership
+
+Reuse the existing quarterly evidence query and active tenant guard for a default-off, CISO/reviewer-only read. Keep report approval and distribution outside the preview. A versioned in-memory template avoids a premature retention model. Owner approval remains open for the reporting population, scope and disclosure rules.
