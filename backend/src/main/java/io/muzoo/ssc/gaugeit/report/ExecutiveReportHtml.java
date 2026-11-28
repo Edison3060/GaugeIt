@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
 import java.util.HexFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
@@ -11,7 +12,16 @@ import org.springframework.web.util.HtmlUtils;
 
 public final class ExecutiveReportHtml {
     public static final int MAX_BYTES = 32 * 1024;
-    public static final String CONTENT_POLICY = "default-src 'none'; base-uri 'none'; form-action 'none'";
+    private static final String STYLES = """
+        body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 1rem auto; padding: 0 1rem; }
+        dd, li { overflow-wrap: anywhere; }
+        @media print {
+            body { margin: 0; padding: 0; }
+            h2, dt { break-after: avoid; }
+        }
+        """;
+    public static final String CONTENT_POLICY = "default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-"
+        + Base64.getEncoder().encodeToString(sha256(STYLES.getBytes(StandardCharsets.UTF_8))) + "'";
 
     private ExecutiveReportHtml() {}
 
@@ -21,14 +31,16 @@ public final class ExecutiveReportHtml {
             <html lang="en">
             <head>
             <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
             <meta http-equiv="Content-Security-Policy" content="%s">
             <title>GaugeIt executive posture report</title>
+            <style>%s</style>
             </head>
             <body><main>
             <h1>Executive posture report</h1>
             <p>Synthetic evidence for review. Certification and production distribution are outside this report's scope.</p>
             <h2>Reporting period</h2><dl>
-            """.formatted(CONTENT_POLICY));
+            """.formatted(CONTENT_POLICY, STYLES));
         item(html, "Quarter", draft.year() + " Q" + draft.quarter());
         interval(html, draft.interval());
         item(html, "Template revision", draft.templateRevision());
@@ -89,8 +101,12 @@ public final class ExecutiveReportHtml {
     }
 
     public static String digest(byte[] bytes) {
+        return HexFormat.of().formatHex(sha256(bytes));
+    }
+
+    private static byte[] sha256(byte[] bytes) {
         try {
-            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+            return MessageDigest.getInstance("SHA-256").digest(bytes);
         } catch (NoSuchAlgorithmException impossible) {
             throw new IllegalStateException(impossible);
         }

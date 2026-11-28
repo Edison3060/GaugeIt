@@ -40,7 +40,8 @@ retain both source references and use seconds with exact numerator and
 denominator. A zero denominator leaves the percentage unavailable. The
 artifact shows historical scope and synthetic limitations. It uses semantic
 headings and lists, plain UTF-8 HTML with no scripts or external resources,
-and may be printed by the browser.
+and may be printed by the browser. A hash in the content policy allows only
+the fixed inline stylesheet for reflow and printing.
 
 A revision and its optional review are append-only. One composite tenant
 foreign key protects each snapshot reference. Review binds the staged actor,
@@ -55,4 +56,6 @@ Synthetic fixtures do not supply signed PatchIt bytes or human approval of
 real business reporting. See [the draft contract](EXECUTIVE-DRAFT.md) for
 the source contract. For the attachment header, see
 [MDN Content-Disposition](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition)
+(accessed November 28, 2026).
+The stylesheet hash follows [MDN style-src guidance](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/style-src)
 (accessed November 28, 2026).

@@ -8,9 +8,6 @@ type Results = { kind: 'loading' | 'forbidden' | 'failed' }
 
 export function Reports({ session }: { session: SessionView }) {
   const today = new Date();
-  const [selection, setSelection] = useState<Selection>({
-    year: String(today.getUTCFullYear()), quarter: String(Math.floor(today.getUTCMonth() / 3) + 1),
-  });
   const [period, setPeriod] = useState<Selection | null>(null);
   const [results, setResults] = useState<Results>({ kind: 'loading' });
   const [busy, setBusy] = useState(false);
@@ -60,13 +57,16 @@ export function Reports({ session }: { session: SessionView }) {
   return <section>
     <h1>Executive reports</h1>
     <p>Synthetic reports require review before board download.</p>
-    <form onSubmit={event => { event.preventDefault(); load(selection); }}>
+    <form onSubmit={event => {
+      event.preventDefault();
+      const fields = new FormData(event.currentTarget);
+      load({ year: String(fields.get('year')), quarter: String(fields.get('quarter')) });
+    }}>
       <fieldset disabled={busy}>
         <legend>UTC reporting period</legend>
-        <label>Year <input type="number" min="1" max="9998" required value={selection.year}
-          onChange={event => setSelection({ ...selection, year: event.target.value })} /></label>
-        <label>Quarter <select value={selection.quarter}
-          onChange={event => setSelection({ ...selection, quarter: event.target.value })}>
+        <label>Year <input name="year" type="number" min="1" max="9998" required
+          defaultValue={today.getUTCFullYear()} /></label>
+        <label>Quarter <select name="quarter" defaultValue={Math.floor(today.getUTCMonth() / 3) + 1}>
           {[1, 2, 3, 4].map(value => <option key={value} value={value}>Q{value}</option>)}
         </select></label>
         <button type="submit">Load revisions</button>

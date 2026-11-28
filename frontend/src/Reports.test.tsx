@@ -33,6 +33,8 @@ afterEach(() => {
 async function open(role: SessionView['role']) {
   render(<Reports session={{ role, username: 'session-test', tenantId: tenant, source: 'SERVER_SESSION' }} />);
   const user = userEvent.setup();
+  await user.clear(screen.getByRole('spinbutton', { name: 'Year' }));
+  await user.type(screen.getByRole('spinbutton', { name: 'Year' }), '2026');
   await user.selectOptions(screen.getByLabelText('Quarter'), '1');
   await user.click(screen.getByRole('button', { name: 'Load revisions' }));
   return user;
@@ -43,6 +45,7 @@ it('shows the board viewer only reviewed attachments', async () => {
   await open('BOARD_VIEWER');
   const link = await screen.findByRole('link', { name: 'Download reviewed report' });
   expect(link.getAttribute('href')).toBe(`${base}/${reviewed.revisionId}/download`);
+  expect(fetcher).toHaveBeenCalledWith(`${base}?year=2026&quarter=1`, expect.anything());
   expect(screen.queryByText(/Awaiting review/)).toBeNull();
   expect(screen.queryByRole('link', { name: 'Open report artifact' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Stage current evidence' })).toBeNull();

@@ -90,6 +90,10 @@ class HttpSafetyPositiveIntegrationTest {
             .andExpect(jsonPath("$[0].sourceCutoffUtc").value("2026-04-02T00:00:00Z"))
             .andExpect(jsonPath("$[0].dataStatus").value("SYNTHETIC_NOT_APPROVED"));
 
+        mvc.perform(get("/api/v1/tenants/" + tenant + "/executive-report-revisions")
+                .param("year", "2026").param("quarter", "1").session(authenticated))
+            .andExpect(status().isForbidden());
+
         // Authentication rotates CSRF state; a current token is required to revoke it.
         var fresh = mvc.perform(get("/api/v1/auth/csrf").session(authenticated))
             .andExpect(status().isOk()).andReturn();
