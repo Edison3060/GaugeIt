@@ -1,8 +1,10 @@
 package io.muzoo.ssc.gaugeit;
 
+import io.muzoo.ssc.gaugeit.ingest.PatchItMetricsParser;
 import io.muzoo.ssc.gaugeit.repository.SnapshotRepository;
 import io.muzoo.ssc.gaugeit.security.TenantPrincipal;
 import io.muzoo.ssc.gaugeit.service.SnapshotImportService;
+import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,6 +21,7 @@ import org.springframework.web.context.WebApplicationContext;
 import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.nullValue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -31,6 +34,7 @@ class ExecutiveReportDraftIntegrationTest {
     @Autowired JdbcTemplate jdbc;
     @Autowired SnapshotRepository snapshots;
     @Autowired SnapshotImportService importer;
+    @Autowired PatchItMetricsParser parser;
     MockMvc mvc;
 
     @BeforeEach void setup() {
@@ -89,6 +93,7 @@ class ExecutiveReportDraftIntegrationTest {
             .andExpect(jsonPath("$.windowStatus").value("MISSING_WINDOW"))
             .andExpect(jsonPath("$.source").value(nullValue()))
             .andExpect(jsonPath("$.coverage").value(nullValue()))
+            .andExpect(jsonPath("$.executiveSummary").isEmpty())
             .andExpect(jsonPath("$.limitations", hasItems("SOURCE_UNAVAILABLE", "HUMAN_REVIEW_REQUIRED")));
         mvc.perform(report(tenant, 3).with(authentication(ciso)))
             .andExpect(status().isOk())
@@ -97,6 +102,8 @@ class ExecutiveReportDraftIntegrationTest {
             .andExpect(jsonPath("$.coverage.affectedPercent").value(nullValue()))
             .andExpect(jsonPath("$.tickets.slaEvaluated").value(0))
             .andExpect(jsonPath("$.tickets.slaBreachPercent").value(nullValue()))
+            .andExpect(jsonPath("$.executiveSummary.length()").value(1))
+            .andExpect(jsonPath("$.executiveSummary[0].metric").value("VERIFIED_RESOLUTIONS"))
             .andExpect(jsonPath("$.limitations", hasItems("EMPTY_ASSET_POPULATION", "EMPTY_SLA_POPULATION")));
         assertEquals(1, snapshots.findPage(tenant, 10, 0).size());
         assertEquals(1, importAttempts(tenant));
@@ -159,6 +166,60 @@ class ExecutiveReportDraftIntegrationTest {
             .andExpect(jsonPath("$.riskChange.observation.text")
                 .value("Mean verified remediation time decreased between the two measured quarters."));
         assertEquals(2, importAttempts(tenant));
+    }
+
+
+    @Test
+    void withholdsIncompatibleComparisonsAndRejectsCallerSuppliedClaims() throws Exception {
+        UUID tenant = tenant();
+        var reviewer = member(tenant, "REVIEWER");
+        importer.importSynthetic(mttr(1), tenant, "tenant-a");
+        var differentPolicy = new String(mttr(2), StandardCharsets.UTF_8)
+            .replace("synthetic-policy-v1", "synthetic-policy-v2");
+        var accepted = importer.importSynthetic(differentPolicy.getBytes(StandardCharsets.UTF_8), tenant, "tenant-a");
+        for (String claim : new String[]{"improvement", "compliance", "roi", "reviewer", "status"}) {
+            mvc.perform(report(tenant, 2).param(claim, "unverified").with(authentication(reviewer)))
+                .andExpect(status().isBadRequest());
+        }
+
+        mvc.perform(report(tenant, 2).with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.status").value("DRAFT"))
+            .andExpect(jsonPath("$.riskChange").value(nullValue()))
+            .andExpect(jsonPath("$.source.digest").value(accepted.sourceDigest()))
+            .andExpect(jsonPath("$.limitations", hasItems("COMPARABLE_REMEDIATION_EVIDENCE_UNAVAILABLE")));
+        assertEquals(2, snapshots.findPage(tenant, 10, 0).size());
+        assertEquals(2, importAttempts(tenant));
+    }
+
+    @Test
+    void withholdsPercentageWhenTheComparableBaselineIsZero() throws Exception {
+        UUID tenant = tenant();
+        var reviewer = member(tenant, "REVIEWER");
+        var zeroBaseline = new String(mttr(1), StandardCharsets.UTF_8).replace("5400", "0");
+        importer.importSynthetic(zeroBaseline.getBytes(StandardCharsets.UTF_8), tenant, "tenant-a");
+        importer.importSynthetic(mttr(2), tenant, "tenant-a");
+
+        mvc.perform(report(tenant, 2).with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.riskChange.observation.baseline.meanSeconds").value(0))
+            .andExpect(jsonPath("$.riskChange.observation.changeSeconds").value(1350))
+            .andExpect(jsonPath("$.riskChange.observation.percentChange").value(nullValue()));
+    }
+
+    @Test
+    void rejectsTheUnsignedPatchItDraftWithoutAReportObservation() throws Exception {
+        UUID tenant = tenant();
+        var reviewer = member(tenant, "REVIEWER");
+        try (var source = getClass().getResourceAsStream("/fixtures/patchit-unsigned-v0.json")) {
+            assertEquals("INVALID_FIELDS", assertThrows(IllegalArgumentException.class,
+                () -> parser.parse(source.readAllBytes(), tenant, "tenant-a")).getMessage());
+        }
+        mvc.perform(report(tenant, 4).with(authentication(reviewer)))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.source").value(nullValue()))
+            .andExpect(jsonPath("$.executiveSummary").isEmpty());
+        assertEquals(0, importAttempts(tenant));
     }
 
     private static byte[] mttr(int quarter) throws Exception {

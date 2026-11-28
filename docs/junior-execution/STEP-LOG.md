@@ -1727,3 +1727,9 @@ Status IN REVIEW. Prior checkpoint `693562050493822076ca48e831e8b110e3d5ad65`. C
 The Q1 and Q2 PostgreSQL fixtures reported exact means of 1,800 = 5,400/3 and 1,350 = 8,100/6 seconds. The selected report returned -450 seconds and -25%, with both persisted source digests and the Q1 and Q2 cutoffs 2026-04-02T00:00:00Z and 2026-07-02T00:00:00Z. Count statements matched 3/10 assets, 2/8 SLA breaches and six Q2 verified resolutions. The targeted Java run exited 0 with 7/7. Human interpretation remains pending. JR-190 verifies rejected and incompatible evidence.
 
 Status IN REVIEW. Prior checkpoint `c18618dde424bc1c833a3b3f008dc2568e0f8854`. Checkpoint message `JR-189 Verify narrative against the source series`.
+
+### 2026-11-28T02:07:45.679Z | JR-190 | Verify unsupported claims stay out of the draft
+
+With a changed MTTR policy the API withheld the comparison. A measured zero baseline retained a 1,350-second absolute difference and no percentage. Improvement, compliance, ROI, reviewer and status request parameters returned HTTP 400. Missing windows and empty denominators produced no unsupported ratio narrative. The exact unsigned PatchIt fixture (blob `37af0a149067a5c65d8cfb87b47b88828a28fb3a`) returned `INVALID_FIELDS` from the parser, produced no report observation and created no import record. Java targeted suite exited 0 with 7/7. Rollback is disabling the synthetic preview or reverting these view commits. Independent wording/security review is pending. The next activity is evidence reconciliation and controller readiness assessment.
+
+Status IN REVIEW. Prior checkpoint `439a0e6e0691bfa8267a220622cce696e856ec90`. Checkpoint message `JR-190 Verify unsupported claims stay out of the draft`.

@@ -193,7 +193,7 @@ All 240 tasks start NOT STARTED. Update the exact row for each attempted task an
 | JR-187 | Specify Narrative and risk interpretation behavior | 19 | IN REVIEW | Specify bounded report narrative. See STEP-LOG. | 2026-11-28T02:06:07.669Z |
 | JR-188 | Build Narrative and risk interpretation component | 19 | IN REVIEW | Build evidence-backed report narrative. See STEP-LOG. | 2026-11-28T02:07:36.819Z |
 | JR-189 | Demonstrate Narrative and risk interpretation expected output | 19 | IN REVIEW | Verify narrative against the source series. See STEP-LOG. | 2026-11-28T02:07:41.120Z |
-| JR-190 | Exercise Narrative and risk interpretation failure/abuse | 19 | NOT STARTED | — | — |
+| JR-190 | Exercise Narrative and risk interpretation failure/abuse | 19 | IN REVIEW | Verify unsupported claims stay out of the draft. See STEP-LOG. | 2026-11-28T02:07:45.679Z |
 | JR-191 | Survey Report generation and download | 20 | NOT STARTED | — | — |
 | JR-192 | Specify Report generation and download behavior | 20 | NOT STARTED | — | — |
 | JR-193 | Build Report generation and download component | 20 | NOT STARTED | — | — |

@@ -2,8 +2,8 @@
 
 Session 19 owns JR-181–JR-190 on `work/gaugeit-phase-10`, stacked on unmerged Phase 09 at `f58cae1666e00bd78252fd2d1d68eed1fe28d92b`.
 
-Latest assessed step is JR-189 (IN REVIEW). The numbered commit containing this handoff is the checkpoint. Resume at JR-190.
+Latest assessed step is JR-190 (IN REVIEW). The numbered commit containing this handoff is the checkpoint. Reconcile GitHub checks and controller readiness before any separate Session 20 work.
 
-The Q1 and Q2 PostgreSQL fixtures reported exact means of 1,800 = 5,400/3 and 1,350 = 8,100/6 seconds. The selected report returned -450 seconds and -25%, with both persisted source digests and the Q1 and Q2 cutoffs 2026-04-02T00:00:00Z and 2026-07-02T00:00:00Z. Count statements matched 3/10 assets, 2/8 SLA breaches and six Q2 verified resolutions. The targeted Java run exited 0 with 7/7. Human interpretation remains pending. JR-190 verifies rejected and incompatible evidence.
+With a changed MTTR policy the API withheld the comparison. A measured zero baseline retained a 1,350-second absolute difference and no percentage. Improvement, compliance, ROI, reviewer and status request parameters returned HTTP 400. Missing windows and empty denominators produced no unsupported ratio narrative. The exact unsigned PatchIt fixture (blob `37af0a149067a5c65d8cfb87b47b88828a28fb3a`) returned `INVALID_FIELDS` from the parser, produced no report observation and created no import record. Java targeted suite exited 0 with 7/7. Rollback is disabling the synthetic preview or reverting these view commits. Independent wording/security review is pending. The next activity is evidence reconciliation and controller readiness assessment.
 
 Signed producer evidence, reporting scope, human review, independent security and release acceptance remain open. The executive report endpoint is a default-off, tenant-scoped synthetic draft. No saved approval or distribution is in this increment.
