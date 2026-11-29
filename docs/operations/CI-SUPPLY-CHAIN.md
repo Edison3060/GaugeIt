@@ -53,3 +53,21 @@ The checks used workspace temporary directories after the first runs could
 not create temporary files. Docker Compose 5.8.1 rendered cleanly and both
 published ports resolved to 127.0.0.1. The scratch runtime has no Docker
 daemon, so the resulting image and full Compose runtime still need CI.
+
+### Refusal evidence
+
+Using a private temporary directory outside the project, run Semgrep with
+the committed rules against an isolated application.properties fixture
+containing `spring.flyway.clean-disabled=false`. It reported
+`flyway-clean-enabled` and exited 1. A missing rules file exited 7. Neither
+fixture was committed or used to start the backend. Run `trivy fs` against
+the frontend with an empty temporary cache and `--skip-db-update`. It
+reported that the first run needs its database and exited 1. The workflow
+does not request a database skip or ignore these errors.
+
+Docker Compose 5.8.1 returned nonzero for each of the three missing values
+`POSTGRES_DB`, `POSTGRES_USER` and `POSTGRES_PASSWORD` using
+`--env-file /dev/null --profile app config --quiet`. The same command
+succeeded with all three disposable values present. This check only
+renders configuration. The full CI Compose job additionally attempts
+a conflict on an occupied loopback port and checks the live database.
