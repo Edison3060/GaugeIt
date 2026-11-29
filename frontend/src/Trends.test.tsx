@@ -1,4 +1,5 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { afterEach, expect, it, vi } from 'vitest';
 import { App } from './App';
@@ -234,4 +235,34 @@ it('fails closed when a reported fresh status contradicts source age', async () 
   openTrends(Response.json({ ...series, freshness: { ...series.freshness, status: 'WITHIN_THRESHOLD' } }));
   expect((await screen.findByRole('alert')).textContent).toBe('Trend periods could not be loaded.');
   expect(screen.queryByRole('table')).toBeNull();
+});
+
+it('allows keyboard users to reach the trend table and return to the period controls', async () => {
+  const user = userEvent.setup();
+  openTrends(Response.json(knownSeries()));
+  await screen.findByRole('table', { name: `Posture observations for ${year} (UTC)` });
+
+  screen.getByRole('spinbutton', { name: 'UTC year' }).focus();
+  await user.tab();
+  expect(document.activeElement).toBe(screen.getByRole('combobox', { name: 'Reporting period' }));
+  await user.tab();
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Show periods' }));
+  await user.tab();
+  expect(document.activeElement).toBe(screen.getByRole('region', { name: 'Trend values' }));
+  await user.tab({ shift: true });
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Show periods' }));
+});
+
+it('renders candidate overflow as unavailable without chart values or provenance', async () => {
+  const series = knownSeries();
+  const view = openTrends(Response.json({
+    ...series, buckets: series.buckets.map(bucket => ({
+      ...bucket, status: 'CANDIDATE_LIMIT', observation: null,
+    })),
+  }));
+
+  await screen.findByRole('table', { name: `Posture observations for ${year} (UTC)` });
+  expect(screen.getAllByText('Too many source windows to verify')).toHaveLength(4);
+  expect(view.container.querySelector('[data-count]')).toBeNull();
+  expect(screen.queryByText('Provenance')).toBeNull();
 });

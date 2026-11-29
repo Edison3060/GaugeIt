@@ -23,6 +23,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class SnapshotRepository {
     private static final int MAX_PAGE_SIZE = 100;
+    private static final int TREND_QUERY_TIMEOUT_SECONDS = 2;
     private static final int MAX_OFFSET = 10_000;
     private final JdbcTemplate jdbc;
     private final RowMapper<PostureSnapshot> mapper = (rs, rowNum) -> fromRow(rs);
@@ -133,7 +134,16 @@ public class SnapshotRepository {
               AND reporting_start_utc < ? AND reporting_end_utc > ?
             ORDER BY reporting_start_utc, reporting_end_utc, source_cutoff_utc, snapshot_id
             LIMIT ?
-            """, mapper, tenantId, sourceNamespace, Timestamp.from(end), Timestamp.from(start), limit));
+            """, statement -> {
+                statement.setObject(1, tenantId);
+                statement.setString(2, sourceNamespace);
+                statement.setTimestamp(3, Timestamp.from(end));
+                statement.setTimestamp(4, Timestamp.from(start));
+                statement.setInt(5, limit);
+                int existingTimeout = statement.getQueryTimeout();
+                statement.setQueryTimeout(existingTimeout > 0
+                    ? Math.min(existingTimeout, TREND_QUERY_TIMEOUT_SECONDS) : TREND_QUERY_TIMEOUT_SECONDS);
+            }, mapper));
     }
 
     public static void validatePage(int limit, int offset) {
