@@ -66,6 +66,10 @@ app_pid=$!
 ready=false
 for (( attempt=0; attempt<45; attempt++ )); do
     if ! kill -0 "$app_pid" 2>/dev/null; then break; fi
+    if [[ ! -r "$sandbox/app.log" ]]; then
+        sleep 1
+        continue
+    fi
     app_port=$(sed -n 's/.*Tomcat started on port \([0-9]*\).*/\1/p' "$sandbox/app.log" | tail -1)
     if [[ "$app_port" =~ ^[0-9]+$ ]] && curl -fsS --noproxy '*' --max-time 2 \
         "http://127.0.0.1:$app_port/actuator/health/readiness" | grep -q '"status":"UP"'; then

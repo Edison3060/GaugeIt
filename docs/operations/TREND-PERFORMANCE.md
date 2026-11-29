@@ -35,3 +35,37 @@ privacy and independent accessibility and security acceptance remain open.
 References checked 2026-11-29 include
 [PostgreSQL JDBC statement timeout](https://jdbc.postgresql.org/documentation/publicapi/org/postgresql/jdbc/PgStatement.html)
 and [Micrometer tag cardinality guidance](https://docs.micrometer.io/micrometer/reference/concepts/high-cardinality-tags-detector.html).
+
+## Reproduce the historical read
+
+With a packaged backend, PostgreSQL 16 client/server commands on PATH
+and the synthetic fixture runner available, execute from the repository root.
+
+```bash
+bash backend/scripts/with-synthetic-postgres.sh python3 backend/scripts/verify-synthetic-http.py trends
+```
+
+The drill creates 2,400 monthly rows before 2026 in a disposable database,
+then imports one Q1 v2 fixture over the CISO HTTP session. Ten sequential
+reviewer requests must return four quarterly buckets with the original
+Q1 and three missing periods. The 2026-11-29 run against Java 21.0.13.1
+compiled classes and PostgreSQL 16.16 returned 1,704 bytes, with median
+4.8 ms and maximum 24.8 ms on the local loopback. The one import-journal
+row and 2,401 snapshots remained unchanged across reads.
+
+| Q1 evidence | Expected and observed |
+|---|---|
+| Reporting window | 2026-01-01T00:00:00Z through 2026-04-01T00:00:00Z, end exclusive |
+| Source cutoff | 2026-04-02T00:00:00Z |
+| Affected assets | 3 / 10, 2 excluded, 30% |
+| SLA breaches | 2 / 8, 25% |
+| Mean time to remediation | 5,400 seconds / 3 resolutions = 1,800 seconds |
+| Input SHA-256 | `9a3b245fa65f6ee92e022b2b93b3fce7d20722dc8c74680970c6214e29700f78` |
+
+A local Chromium run used the built frontend proxied to that same running
+Spring application. At a 320 px viewport, the document width stayed
+at 320 px. The table matched the Q1 counts and cutoff and showed three
+missing periods. The chart displayed counts 5, 3 and 2. Using Tab from the
+period control reached the table and provenance summary. Enter opened
+provenance and Shift+Tab returned to the table region. The elapsed time
+observed on this machine provides synthetic evidence for this dataset.

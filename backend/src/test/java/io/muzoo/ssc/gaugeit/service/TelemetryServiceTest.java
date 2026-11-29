@@ -12,7 +12,8 @@ import org.junit.jupiter.api.Test;
 class TelemetryServiceTest {
     @Test
     void registersOnlyFixedOutcomeTagsAndRecordsEachDuration() {
-        try (var registry = new SimpleMeterRegistry()) {
+        var registry = new SimpleMeterRegistry();
+        try {
             var telemetry = new TelemetryService(registry);
             for (var outcome : TelemetryService.Outcome.values()) {
                 telemetry.finishTrendRead(telemetry.startTrendRead(), outcome);
@@ -26,6 +27,8 @@ class TelemetryServiceTest {
             }).collect(Collectors.toSet());
             assertEquals(Set.of("ok", "candidate_limit", "timeout", "failed"), outcomes);
             timers.forEach(timer -> assertEquals(1L, timer.count()));
+        } finally {
+            registry.close();
         }
     }
 }

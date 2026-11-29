@@ -3,8 +3,10 @@ import http.client
 import json
 import os
 from pathlib import Path
+from statistics import median
 import subprocess
 import sys
+from time import perf_counter
 from urllib.parse import urlencode
 
 PORT = int(os.environ["GAUGEIT_FIXTURE_HTTP_PORT"])
@@ -149,10 +151,68 @@ def refusals():
           "429 principal budget. One snapshot and one import-journal row retained exact source SHA-256.")
 
 
+def trends():
+    history_count = lookup(f"""
+        WITH history AS (
+            INSERT INTO imported_snapshots (
+                tenant_id, snapshot_id, source_namespace, source_schema_version, producer_revision,
+                payload_sha256, reporting_start_utc, reporting_end_utc, source_cutoff_utc,
+                population_method_id, eligible_assets, affected_assets, excluded_assets
+            )
+            SELECT '{TENANT}', 'history-' || to_char(month, 'YYYY-MM'), 'PatchIt-mock',
+                   'gaugeit.patchit.provisional.0', 'synthetic-history', repeat('a', 64),
+                   month AT TIME ZONE 'UTC', (month + interval '1 month') AT TIME ZONE 'UTC',
+                   (month + interval '1 month 1 day') AT TIME ZONE 'UTC',
+                   'distinct-eligible-assets-v0', 10, 3, 2
+            FROM generate_series(timestamp '1826-01-01', timestamp '2025-12-01', interval '1 month') AS series(month)
+            RETURNING snapshot_id
+        )
+        SELECT count(*) FROM history
+    """)
+    assert history_count == "2400"
+    ciso = Session().login("fixture_ciso")
+    reviewer = Session().login("fixture_reviewer")
+    _, raw = ciso.request("POST", ROOT + "/imports", 200, SOURCE,
+                         ciso.csrf() | {"Content-Type": "application/json"})
+    assert json.loads(raw)["outcome"] == "IMPORTED"
+    assert stored_imports() == f"2401|1|{min(SOURCE_SHA, 'a' * 64)}"
+
+    path = ROOT + "/trends?year=2026&cadence=QUARTERLY"
+    durations = []
+    for _ in range(10):
+        started = perf_counter()
+        headers, raw = reviewer.request("GET", path, 200)
+        durations.append((perf_counter() - started) * 1000)
+        assert "no-store" in headers["Cache-Control"]
+        assert len(raw) < 8192
+        result = json.loads(raw)
+        assert result["dataStatus"] == "SYNTHETIC_NOT_APPROVED"
+        first, *gaps = result["buckets"]
+        assert first["status"] == "OBSERVED"
+        assert (first["startUtc"], first["endUtc"]) == ("2026-01-01T00:00:00Z", "2026-04-01T00:00:00Z")
+        assert all(row["status"] == "MISSING_WINDOW" and row["observation"] is None for row in gaps)
+        observation = first["observation"]
+        assert (observation["affectedAssets"], observation["eligibleAssets"], observation["excludedAssets"],
+                observation["affectedPercent"]) == (3, 10, 2, 30)
+        assert observation["sourceCutoffUtc"] == "2026-04-02T00:00:00Z"
+        assert observation["sourceDigest"] == SOURCE_SHA
+        tickets = observation["tickets"]
+        assert (tickets["slaBreachedAtCutoff"], tickets["slaEvaluatedAtCutoff"],
+                tickets["slaBreachPercent"]) == (2, 8, 25)
+        duration = observation["mttr"]
+        assert (duration["totalResolutionSeconds"], duration["resolvedTickets"], duration["meanSeconds"]) == (5400, 3, 1800)
+    assert len(gaps) == 3
+    assert stored_imports() == f"2401|1|{min(SOURCE_SHA, 'a' * 64)}"
+    print(f"Trend HTTP 200 with {history_count} historical windows, 4 buckets, {len(raw)} bytes, "
+          f"10 sequential reads median {median(durations):.1f} ms and maximum {max(durations):.1f} ms. "
+          f"Selected Q1 3/10 assets, 2/8 SLA breaches, 5400/3 = 1800 seconds, "
+          f"cutoff 2026-04-02T00:00:00Z, SHA-256 {SOURCE_SHA}.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         sys.exit("Enable Python assertions for this verification.")
-    scenarios = {"positive": positive, "refusals": refusals}
+    scenarios = {"positive": positive, "refusals": refusals, "trends": trends}
     if len(sys.argv) != 2 or sys.argv[1] not in scenarios:
-        sys.exit("Specify positive or refusals.")
+        sys.exit("Specify positive, refusals or trends.")
     scenarios[sys.argv[1]]()
