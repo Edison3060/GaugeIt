@@ -296,3 +296,13 @@ errors as failed checks. Exact-source comparisons and a disposable Compose
 credential refusal provide evidence for the gate. The repository owner still
 controls branch rules and required check selection. See the
 [CI gate specification](../operations/CI-SUPPLY-CHAIN.md).
+
+### 2026-11-29 | JR-217 | Bound one synthetic historical read
+
+Apply a two-second limit to the existing tenant-scoped trend statement and
+retain the 100-row guard and existing window ordering. This keeps the
+budget local and avoids changing report and import queries. Record only
+fixed outcome and elapsed time, with a fixed availability error on DB
+failure. A wider application timeout or production collector would need
+a separate latency, privacy and operational policy. See
+[the trend performance specification](../operations/TREND-PERFORMANCE.md).
