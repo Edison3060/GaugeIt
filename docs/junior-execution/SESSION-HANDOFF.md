@@ -11,12 +11,12 @@ Session 21 covers JR-201–JR-210 on `work/gaugeit-phase-11`, stacked on Phase 1
 | JR-205 | IN REVIEW | The packaged loopback refusals scenario exited 0 on Java 21/PostgreSQL 16.16. Missing CSRF and wrong-tenant requests returned 403, anonymous read 401, foreign object 404, nesting and unsigned producer input 400, declared 8193-byte and chunked cap 413, over-1-MiB request 413 and the 61st counted request 429 with Retry-After 60. SQL verified exactly one snapshot and journal row with unchanged source digest. Checked PatchIt Phase 11 at 0544daf1 and verified copied unsigned blob d2fbebbe53b3060412bff93cdd3722249042e930 byte-for-byte. Full Maven verify passed 147/147 on a fresh database after correcting an initial sandbox-local DB lifetime failure. Frontend 58/58 plus typecheck/build and reference 42/42 passed. Rollback is disabling the opt-in synthetic import profile and flags. Independent reviewer acknowledgment pending. |
 | JR-206 | DONE | Read V1 through V9, application Flyway configuration, local and disabled production Compose, PostgreSQL constraints and Phase 10 archive evidence. Identified exact snapshot/journal, V8 mapping, V9 approved HTML and review attribution stores, and established that original signed source bytes are owned by PatchIt. No restore verification entry point was present on Phase 10. Owner decisions remain open for recovery point/time, protected storage, permission and promotion. |
 | JR-207 | IN REVIEW | Documented typed evidence, exact timezone, windows and counts, expected source and report hashes, V1–V9 checksum history, reviewing identities, restore denial and source preservation. Verified PostgreSQL 16 official pg_dump and pg_restore guidance on 2026-11-29. The verified source is synthetic. Signed PatchIt and owner decisions on production custody, RPO/RTO and promotion are still open. |
-| JR-208 | NOT STARTED | — |
+| JR-208 | IN REVIEW | Implemented a private PostgreSQL 16 custom backup and transactional restore with exact evidence verification. Source data comes from the app's real Flyway startup, HTTP import and independently reviewed report. The reviewed mapping is a documented V8 SQL fixture. Read-only verification checks source, artifact and migration digests, timestamps, counts, reviewer separation and enabled protections. Bash syntax, Python syntax and a real positive rehearsal passed. A direct invocation outside the disposable launcher refused exit 2. No production data, migration or promotion path was added. Independent review remains pending. |
 | JR-209 | NOT STARTED | — |
 | JR-210 | NOT STARTED | — |
 
-Latest checkpoint is the commit containing this file, `JR-207 Specify isolated recovery verification`. Its parent is `4873c7e160933bb744e8392bd8d729f9a02a5d76`.
+Latest checkpoint is the commit containing this file, `JR-208 Build disposable PostgreSQL recovery and evidence gate`. Its parent is `4113387aa3a1062edc7ce74808ff9a2c33e24144`.
 
-JR-208 implements the disposable restore and read-only evidence gate.
+JR-209 records the restored values and approval audit against the source.
 
 Signed PatchIt evidence, approved production policy and independent acceptance remain open.

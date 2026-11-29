@@ -2,6 +2,7 @@
 set -euo pipefail
 umask 077
 
+(( $# > 0 )) || { echo 'Specify a synthetic verification command.' >&2; exit 2; }
 backend=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 jar="$backend/target/gaugeit-0.1.0-SNAPSHOT.jar"
 test -f "$jar" || { echo 'Package the GaugeIt backend before running this drill.' >&2; exit 1; }

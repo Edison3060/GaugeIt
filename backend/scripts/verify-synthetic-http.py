@@ -93,6 +93,8 @@ def positive():
     assert "no-store" in headers["Cache-Control"]
     for fragment in ("3 / 10", "2 / 8", "2026-04-02T00:00:00Z", SOURCE_SHA):
         assert f"<dd>{fragment}</dd>".encode() in download
+    (Path(os.environ["GAUGEIT_FIXTURE_WORK"]) / "report-evidence").write_text(
+        f"{revision['revisionId']} {SOURCE_SHA} {report_sha}\n", encoding="ascii")
     print(f"HTTP 200 import and reviewed attachment, 3/10 assets, 2/8 evaluated tickets, "
           f"UTC cutoff 2026-04-02T00:00:00Z, source SHA-256 {SOURCE_SHA}, report SHA-256 {report_sha}")
 
@@ -148,6 +150,8 @@ def refusals():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        sys.exit("Enable Python assertions for this verification.")
     scenarios = {"positive": positive, "refusals": refusals}
     if len(sys.argv) != 2 or sys.argv[1] not in scenarios:
         sys.exit("Specify positive or refusals.")
