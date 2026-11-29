@@ -31,7 +31,7 @@ jobs:
           "$RUNNER_TEMP/trivy" --version
       - name: Scan locked source dependencies and packaged runtime
         run: |
-          "$RUNNER_TEMP/trivy" fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --timeout 5m frontend
+          "$RUNNER_TEMP/trivy" fs --include-dev-deps --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --timeout 5m frontend
           docker build --tag gaugeit-ci-scan --file backend/Dockerfile backend
           "$RUNNER_TEMP/trivy" image --image-src docker --scanners vuln \
             --severity HIGH,CRITICAL --exit-code 1 --timeout 5m gaugeit-ci-scan

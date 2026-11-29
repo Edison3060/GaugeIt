@@ -31,3 +31,25 @@ Sources verified 2026-11-29. [GitHub Actions secure use](https://docs.github.com
 [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci),
 [Semgrep CLI](https://semgrep.dev/docs/cli-reference),
 [Trivy CLI](https://trivy.dev/docs/latest/guide/configuration/others/).
+
+## Session 22 exercised check results
+
+JR-213 GitHub runners reported failure before exposing any job steps for
+[backend and Compose](https://github.com/Edison3060/GaugeIt/actions/runs/46270913645),
+[frontend](https://github.com/Edison3060/GaugeIt/actions/runs/46270913638),
+[reference](https://github.com/Edison3060/GaugeIt/actions/runs/46270913669), and
+[scanner](https://github.com/Edison3060/GaugeIt/actions/runs/46270913642).
+The scanner retry showed the same outcome. Job log downloads returned
+BlobNotFound. The same pattern already occurred on the earlier docs-only
+JR-211 revision, including [the unchanged backend workflow](https://github.com/Edison3060/GaugeIt/actions/runs/46270624891).
+The cause is unconfirmed and these conclusions block phase acceptance.
+
+Locally, Node 24.22.3 and npm 11.19.1 installed from the lockfile and passed
+typecheck, 58 DOM tests and build. Node also passed 42 reference tests.
+Semgrep 1.187.0 passed three local rules across 87 scanned inputs.
+Trivy 0.76.2 loaded its vulnerability database and found zero HIGH or
+CRITICAL issues in the npm lockfile with development dependencies included.
+The checks used workspace temporary directories after the first runs could
+not create temporary files. Docker Compose 5.8.1 rendered cleanly and both
+published ports resolved to 127.0.0.1. The scratch runtime has no Docker
+daemon, so the resulting image and full Compose runtime still need CI.
