@@ -284,3 +284,15 @@ Set the parser ceiling to four JSON containers because the deepest existing v2 s
 ### 2026-11-29 | JR-207 | Isolate recovery and compare evidence before approval
 
 Use PostgreSQL 16 custom archives and transactional restores into fresh disposable databases. Verify Flyway version/checksum history, source and artifact hashes, counts, cutoffs and review attribution with a read-only gate. This exercises the database and ownership boundary with fewer moving parts than a hosted restore. Separate owner and security approval remains necessary for production RPO/RTO, protected archive custody, grants and promotion.
+
+### 2026-11-29 | JR-212 | Require reproducible provisional CI
+
+Keep the existing backend, frontend and reference checks and add a separate
+blocking supply-chain workflow. Use publisher Action commit SHAs, Docker
+manifest digests and npm ci. Use the Semgrep and Trivy CLIs in read-only CI
+without a scanner service credential. Track Semgrep rules in the repository.
+Keep Trivy's vulnerability database current and treat findings and infrastructure
+errors as failed checks. Exact-source comparisons and a disposable Compose
+credential refusal provide evidence for the gate. The repository owner still
+controls branch rules and required check selection. See the
+[CI gate specification](../operations/CI-SUPPLY-CHAIN.md).

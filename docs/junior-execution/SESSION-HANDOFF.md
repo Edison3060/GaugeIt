@@ -4,14 +4,15 @@ Phase 11 branch `work/gaugeit-phase-11` stacks on unaccepted Phase 10. [Draft PR
 
 | Step | Status | Pushed checkpoint |
 |---|---|---|
-| JR-211 | DONE | Current commit |
+| JR-211 | DONE | 7fad3e7f6e0b2b2b1b416c92f73b29bc5cbf18a3 |
+| JR-212 | IN REVIEW | Current commit |
 
 ## Latest evidence
 
-Inspected Phase 11 at 7c226a9962a26150d823f1c9bdd6e76900230fc2 on 2026-11-29. Existing PR workflows for Java/PostgreSQL and Compose (46215148184), frontend (46215148143), and reference (46215148098) concluded success. Workflows use mutable action tags, backend Dockerfile and PostgreSQL use mutable image tags, and frontend uses npm install without a tracked lockfile. Active V1–V9 migrations already validate on startup and ignore no future revisions. No active Semgrep or Trivy gate was found. GaugeIt owns CI and schema migration, PatchIt owns signed source evidence, and repository/security owners own required-check enforcement and independent acceptance. Phase 10 is unaccepted.
+Specified same-event-revision tests, immutable Action and image references, npm ci, fail-closed Semgrep and Trivy, required disposable database settings, V1–V9 validation and reviewer ownership. Verified publisher Action refs and Docker manifest digests for amd64 and arm64. GitHub secure-use and official scanner guidance consulted on 2026-11-29. npm install --package-lock-only followed by npm ci exited 0 with 108 dependencies installed locally. Signed PatchIt evidence and independent repository security acceptance remain pending.
 
 ## Continuation
 
-JR-212 specifies an exact-source gate and refusal criteria.
+JR-213 implements the checks and immutable inputs.
 
 Signed PatchIt, independent security review, production controls and Phase 10/11 acceptance remain open. 
