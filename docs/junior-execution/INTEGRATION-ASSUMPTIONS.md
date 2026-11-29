@@ -290,3 +290,5 @@ PatchIt Phase 10 `00ef43e93fde71d9cd4bf465fb89dd3803ad2936` adds an offline `pat
 ### INT-029 | PROVISIONAL | Session 21 transport and recovery
 
 The GaugeIt-owned v0–v2 synthetic contract and app-owned database remain the only inputs to the HTTP and PostgreSQL verification. INT-028's unsigned export is a rejection fixture. Before real use, reconcile signed bytes, tenant mapping, reporting cutoff, population and cohort with PatchIt. GaugeIt operations and security own production recovery access, encrypted storage, RPO, RTO and promotion approval.
+
+**INT-029 transport verification, 2026-11-29.** PatchIt Phase 11 `0544daf148519ae68bed24e9303012af80ae2990` still encodes `UNSIGNED_PREVIEW` with its own eligible-ticket and observed-breach semantics. Its exact export preview blob `d2fbebbe53b3060412bff93cdd3722249042e930` returned HTTP 400 `INVALID_FIELDS` on the packaged loopback service. An isolated PostgreSQL query confirmed the rejected input left the accepted synthetic snapshot, provenance hash and single import journal record intact.

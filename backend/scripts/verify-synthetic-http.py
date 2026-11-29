@@ -97,7 +97,58 @@ def positive():
           f"UTC cutoff 2026-04-02T00:00:00Z, source SHA-256 {SOURCE_SHA}, report SHA-256 {report_sha}")
 
 
+def stored_imports():
+    return lookup("""
+        SELECT (SELECT count(*) FROM imported_snapshots),
+               (SELECT count(*) FROM snapshot_import_attempts),
+               (SELECT coalesce(min(payload_sha256), '') FROM imported_snapshots)
+    """)
+
+
+def refusals():
+    ciso = Session().login("fixture_ciso")
+    other = Session().login("fixture_other")
+    path = ROOT + "/imports"
+    content_type = {"Content-Type": "application/json"}
+    headers = ciso.csrf() | content_type
+    ciso.request("POST", path, 200, SOURCE, headers)
+    before = stored_imports()
+    assert before == f"1|1|{SOURCE_SHA}"
+
+    ciso.request("POST", path, 403, SOURCE, content_type)
+    other.request("POST", path, 403, SOURCE, other.csrf() | content_type)
+    Session().request("GET", ROOT + "/snapshots/mttr-q1", 401)
+    other.request("GET", ROOT + "/snapshots/mttr-q1", 403)
+    other_root = f"/api/v1/tenants/{OTHER}"
+    other.request("GET", other_root + "/snapshots/mttr-q1", 404)
+    _, oversized = ciso.request("POST", path, 413, b" " * 1_048_577, headers)
+    assert json.loads(oversized)["error"]["code"] == "REQUEST_TOO_LARGE"
+
+    for payload, status, warning, chunked in (
+        (b"[[[[[]]]]]", 400, "INVALID_JSON", False),
+        (b" " * 8193, 413, "INVALID_SIZE", False),
+        (iter((b" " * 4096, b" " * 4097)), 413, "INVALID_SIZE", True),
+        ((FIXTURES / "patchit-unsigned-export-v0.json").read_bytes(), 400, "INVALID_FIELDS", False),
+    ):
+        response_headers, raw = ciso.request("POST", path, status, payload, headers, chunked)
+        result = json.loads(raw)
+        assert "no-store" in response_headers["Cache-Control"]
+        assert result == {"outcome": "INVALID", "accepted": 0, "skipped": 0,
+                          "invalid": 1, "warnings": [warning], "snapshot": None}
+
+    for _ in range(55):
+        ciso.request("GET", ROOT + "/snapshots?limit=1", 200)
+    rate_headers, raw = ciso.request("GET", ROOT + "/snapshots?limit=1", 429)
+    assert rate_headers["Retry-After"] == "60"
+    assert json.loads(raw)["error"]["code"] == "RATE_LIMITED"
+    assert len(raw) < 256
+    assert stored_imports() == before
+    print("HTTP 401/403/404 isolation, 400 nesting/unsigned input, 413 declared and chunked limit, "
+          "429 principal budget. One snapshot and one import-journal row retained exact source SHA-256.")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] != "positive":
-        sys.exit("Specify positive.")
-    positive()
+    scenarios = {"positive": positive, "refusals": refusals}
+    if len(sys.argv) != 2 or sys.argv[1] not in scenarios:
+        sys.exit("Specify positive or refusals.")
+    scenarios[sys.argv[1]]()
