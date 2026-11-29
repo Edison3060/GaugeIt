@@ -209,10 +209,79 @@ def trends():
           f"cutoff 2026-04-02T00:00:00Z, SHA-256 {SOURCE_SHA}.")
 
 
+def trend_refusals():
+    ciso = Session().login("fixture_ciso")
+    reviewer = Session().login("fixture_reviewer")
+    _, raw = ciso.request("POST", ROOT + "/imports", 200, SOURCE,
+                         ciso.csrf() | {"Content-Type": "application/json"})
+    assert json.loads(raw)["outcome"] == "IMPORTED"
+    before = stored_imports()
+
+    path = ROOT + "/trends?year=2026&cadence=QUARTERLY"
+    with subprocess.Popen(
+        ["psql", "-XqAt", "-v", "ON_ERROR_STOP=1", "-c", "BEGIN",
+         "-c", "LOCK TABLE imported_snapshots IN ACCESS EXCLUSIVE MODE",
+         "-c", "SELECT 'trend-lock-ready'", "-c", "SELECT pg_sleep(8)", "-c", "ROLLBACK"],
+        stdout=subprocess.PIPE, text=True,
+    ) as lock:
+        assert lock.stdout.readline().strip() == "trend-lock-ready"
+        started = perf_counter()
+        headers, raw = reviewer.request("GET", path, 503)
+        elapsed_seconds = perf_counter() - started
+        assert lock.poll() is None
+        assert 1 <= elapsed_seconds < 7
+        assert "no-store" in headers["Cache-Control"]
+        assert json.loads(raw) == {"error": {"code": "TREND_UNAVAILABLE",
+                                           "message": "Trend periods could not be loaded"}}
+        assert lock.wait(timeout=10) == 0
+
+    assert stored_imports() == before
+    _, restored = reviewer.request("GET", path, 200)
+    assert json.loads(restored)["buckets"][0]["observation"]["sourceDigest"] == SOURCE_SHA
+    reader_log = (Path(os.environ["GAUGEIT_FIXTURE_WORK"]) / "app.log").read_text(encoding="utf-8")
+    messages = [line.split("Trend read unavailable", 1)[1].strip()
+                for line in reader_log.splitlines() if "Trend read unavailable" in line]
+    assert messages == ["(TIMEOUT)"]
+    assert TENANT not in reader_log and SOURCE_SHA not in reader_log
+
+    overflow_count = lookup(f"""
+        WITH overflow AS (
+            INSERT INTO imported_snapshots (
+                tenant_id, snapshot_id, source_namespace, source_schema_version, producer_revision,
+                payload_sha256, reporting_start_utc, reporting_end_utc, source_cutoff_utc,
+                population_method_id, eligible_assets, affected_assets, excluded_assets
+            )
+            SELECT '{TENANT}', 'overflow-' || n, 'PatchIt-mock', 'gaugeit.patchit.provisional.0',
+                   'synthetic-overflow', repeat('b', 64), '2026-01-01T00:00:00Z',
+                   '2026-04-01T00:00:00Z', '2026-04-02T00:00:00Z', 'distinct-eligible-assets-v0', 10, 3, 2
+            FROM generate_series(1, 99) AS rows(n)
+            RETURNING snapshot_id
+        )
+        SELECT count(*) FROM overflow
+    """)
+    assert overflow_count == "99"
+    after_seed = stored_imports()
+    assert after_seed == f"100|1|{min(SOURCE_SHA, 'b' * 64)}"
+    _, raw = reviewer.request("GET", path, 200)
+    overflow = json.loads(raw)
+    assert len(overflow["buckets"]) == 4
+    assert all(row["status"] == "CANDIDATE_LIMIT" and row["observation"] is None
+               for row in overflow["buckets"])
+    assert overflow["freshness"]["status"] == "NO_OBSERVATION"
+    assert stored_imports() == after_seed
+    print(f"Trend lock refused in {elapsed_seconds:.2f} seconds with fixed HTTP 503 and redacted warning, "
+          "then the original source returned after release. 100 candidates yielded four null observations "
+          "with CANDIDATE_LIMIT. Both reads preserved the snapshot and journal state.")
+
 if __name__ == "__main__":
     if not __debug__:
         sys.exit("Enable Python assertions for this verification.")
-    scenarios = {"positive": positive, "refusals": refusals, "trends": trends}
+    scenarios = {
+        "positive": positive,
+        "refusals": refusals,
+        "trends": trends,
+        "trend-refusals": trend_refusals,
+    }
     if len(sys.argv) != 2 or sys.argv[1] not in scenarios:
-        sys.exit("Specify positive, refusals or trends.")
+        sys.exit("Specify positive, refusals, trends or trend-refusals.")
     scenarios[sys.argv[1]]()

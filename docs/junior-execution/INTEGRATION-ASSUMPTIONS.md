@@ -294,3 +294,15 @@ The GaugeIt-owned v0–v2 synthetic contract and app-owned database remain the o
 **INT-029 transport verification, 2026-11-29.** PatchIt Phase 11 `0544daf148519ae68bed24e9303012af80ae2990` still encodes `UNSIGNED_PREVIEW` with its own eligible-ticket and observed-breach semantics. Its exact export preview blob `d2fbebbe53b3060412bff93cdd3722249042e930` returned HTTP 400 `INVALID_FIELDS` on the packaged loopback service. An isolated PostgreSQL query confirmed the rejected input left the accepted synthetic snapshot, provenance hash and single import journal record intact.
 
 **INT-029 recovery verification, 2026-11-29.** A PostgreSQL 16.16 round trip on an app-owned disposable cluster preserved the Q1 aggregate, exact source digest, reviewed mapping and exact approved HTML and review attribution. Missing report data and the wrong Flyway revision failed the read-only gate. The source fixture is GaugeIt-owned. No real producer bytes, durable backup policy or production recoverability were approved.
+
+### INT-030 | Session 22 synthetic history and telemetry
+
+The large-history drill uses 2,400 generated historical aggregate windows
+and the existing provisional v2 Q1 fixture. It exercises GaugeIt's own
+database and private timing meter. The other app owns the authentic signed
+export. No producer format, application transport or database ownership
+changed. Reconcile signed source provenance and the production load shape,
+query SLO, metric and warning retention, allowed collectors and access
+policy with PatchIt and the security/operations owners. The reference
+counts and timing are reproducible only for the documented synthetic run.
+See [trend performance](../operations/TREND-PERFORMANCE.md).

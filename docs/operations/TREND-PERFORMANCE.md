@@ -69,3 +69,23 @@ missing periods. The chart displayed counts 5, 3 and 2. Using Tab from the
 period control reached the table and provenance summary. Enter opened
 provenance and Shift+Tab returned to the table region. The elapsed time
 observed on this machine provides synthetic evidence for this dataset.
+
+## Reproduce the timeout and overflow refusals
+
+```bash
+bash backend/scripts/with-synthetic-postgres.sh python3 backend/scripts/verify-synthetic-http.py trend-refusals
+```
+
+On 2026-11-29, a PostgreSQL table lock held in a separate test connection
+made the runtime return fixed HTTP 503 in 2.09 seconds. The only trend
+warning text was `Trend read unavailable (TIMEOUT)`, with no tenant,
+digest, SQL or cause. A subsequent read after release returned the original
+source digest. Seeding 99 extra overlapping rows reached the 100-candidate
+guard and returned four `CANDIDATE_LIMIT` buckets with null observations.
+The read preserved the snapshot and import-journal counts. The frontend
+regression confirms that this state supplies no chart values or provenance.
+
+The runner destroys the test cluster after each scenario. The held lock
+releases with its test transaction. There is no production load or memory
+qualification from these tests. Production concurrency, pool sizing,
+network deadlines and independent accessibility review remain open.
