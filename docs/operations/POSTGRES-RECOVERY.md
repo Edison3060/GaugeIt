@@ -32,3 +32,24 @@ PostgreSQL 16 references, accessed 2026-11-29.
 
 - [Consistent database archive and scope](https://www.postgresql.org/docs/16/app-pgdump.html)
 - [Transactional restore and trusted source guidance](https://www.postgresql.org/docs/16/app-pgrestore.html)
+
+## Reproduce and compare the restored evidence
+
+Use a non-root shell with Java 21, Maven, Python 3, curl and PostgreSQL 16 tools. Set `PG_BINDIR` if the PostgreSQL tools are outside `PATH`. Set `TMPDIR` to a writable private workspace when the default temporary directory is unavailable. From the repository root run:
+
+```bash
+mvn -B -f backend/pom.xml -DskipTests package
+bash backend/scripts/with-synthetic-postgres.sh bash backend/scripts/verify-synthetic-recovery.sh positive
+```
+
+Expected positive result is exit 0 with `gaugeit_restored SYNTHETIC_RECOVERY_VERIFIED`. The 2026-11-29 Java 21.0.13.1/PostgreSQL 16.16 run verified the following against the real restore.
+
+| Evidence | Expected and observed |
+|---|---|
+| Source | SHA-256 `9a3b245fa65f6ee92e022b2b93b3fce7d20722dc8c74680970c6214e29700f78`, Q1 UTC cutoff 2026-04-02T00:00:00Z. |
+| Counts | 3 affected / 10 eligible assets, 2 excluded assets, and 2 breaches / 8 evaluated tickets. Duration was 5,400 total seconds over 3 resolved tickets. |
+| Mapping | Reviewed ISO-27001 2022 A.8.8 mapping retained its distinct proposer and reviewer, reason and UTC review time. |
+| Report | Restored HTML matched SHA-256 `cb9ff73d5b490c95a4e7ee4cdfcdc30433099522db336b727c55709ac9187c47` from that run's downloaded artifact. The independent reviewer and original review instant matched the source audit record. |
+| Schema | V1–V9 checksums and snapshot, journal and archive trigger state matched the gate. |
+
+Report digests are per-run evidence because the report includes the ingestion time. Every run computes a new expected artifact digest from the downloaded bytes before restoring.
