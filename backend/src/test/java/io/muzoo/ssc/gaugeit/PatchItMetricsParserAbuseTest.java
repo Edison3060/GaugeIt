@@ -40,6 +40,10 @@ class PatchItMetricsParserAbuseTest {
         rejected(original().replace("\"snapshotId\": \"synthetic-q1\",",
             "\"snapshotId\": \"synthetic-q1\", \"snapshotId\": \"injected\","), "INVALID_JSON");
     }
+    @Test void inputOverTheContainerDepthLimitReturnsStableValidationCode() {
+        rejected("[[[[[]]]]]", "INVALID_JSON");
+        rejected("[[[[]]]]", "INVALID_FIELDS");
+    }
     @Test void overflowingSafeJsonIntegerRejected() throws Exception {
         rejected(original().replace("\"eligibleAssets\": 10", "\"eligibleAssets\": 9007199254740992"), "INVALID_COUNTS");
     }
