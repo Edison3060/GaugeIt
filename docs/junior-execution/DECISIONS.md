@@ -280,3 +280,7 @@ Use an immutable revision plus a separate append-only review bound to the exact 
 ### 2026-11-29 | JR-202 | Scope the JSON depth limit to the synthetic import adapter
 
 Set the parser ceiling to four JSON containers because the deepest existing v2 shape uses three. Preserve the existing byte limits and HTTP error contract. A global mapper setting would also affect unrelated APIs. The signed producer contract and production gateway budget need independent approval.
+
+### 2026-11-29 | JR-207 | Isolate recovery and compare evidence before approval
+
+Use PostgreSQL 16 custom archives and transactional restores into fresh disposable databases. Verify Flyway version/checksum history, source and artifact hashes, counts, cutoffs and review attribution with a read-only gate. This exercises the database and ownership boundary with fewer moving parts than a hosted restore. Separate owner and security approval remains necessary for production RPO/RTO, protected archive custody, grants and promotion.

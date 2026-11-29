@@ -10,13 +10,13 @@ Session 21 covers JR-201–JR-210 on `work/gaugeit-phase-11`, stacked on Phase 1
 | JR-204 | IN REVIEW | Packaged Spring Boot 4.1.2 and PostgreSQL 16.16 loopback drill exited 0 with bash backend/scripts/with-synthetic-postgres.sh python3 backend/scripts/verify-synthetic-http.py positive from the checkout. CISO imported Q1 and staged the report, reviewer read mappings and approved exact bytes, board got 404 before approval then the unchanged attachment, and mapping read/attempted self-review returned 403 for disallowed roles. Observed 3/10 assets, 2/8 evaluated tickets and cutoff 2026-04-02T00:00:00Z. Raw and stored source SHA-256 9a3b245fa65f6ee92e022b2b93b3fce7d20722dc8c74680970c6214e29700f78 matched. Verified report SHA-256 9931de9e867bc5468fed7de5334dafe8ca80e4802bfc8bf25c26b72f9ba452d5. Human and production gates pending. |
 | JR-205 | IN REVIEW | The packaged loopback refusals scenario exited 0 on Java 21/PostgreSQL 16.16. Missing CSRF and wrong-tenant requests returned 403, anonymous read 401, foreign object 404, nesting and unsigned producer input 400, declared 8193-byte and chunked cap 413, over-1-MiB request 413 and the 61st counted request 429 with Retry-After 60. SQL verified exactly one snapshot and journal row with unchanged source digest. Checked PatchIt Phase 11 at 0544daf1 and verified copied unsigned blob d2fbebbe53b3060412bff93cdd3722249042e930 byte-for-byte. Full Maven verify passed 147/147 on a fresh database after correcting an initial sandbox-local DB lifetime failure. Frontend 58/58 plus typecheck/build and reference 42/42 passed. Rollback is disabling the opt-in synthetic import profile and flags. Independent reviewer acknowledgment pending. |
 | JR-206 | DONE | Read V1 through V9, application Flyway configuration, local and disabled production Compose, PostgreSQL constraints and Phase 10 archive evidence. Identified exact snapshot/journal, V8 mapping, V9 approved HTML and review attribution stores, and established that original signed source bytes are owned by PatchIt. No restore verification entry point was present on Phase 10. Owner decisions remain open for recovery point/time, protected storage, permission and promotion. |
-| JR-207 | NOT STARTED | — |
+| JR-207 | IN REVIEW | Documented typed evidence, exact timezone, windows and counts, expected source and report hashes, V1–V9 checksum history, reviewing identities, restore denial and source preservation. Verified PostgreSQL 16 official pg_dump and pg_restore guidance on 2026-11-29. The verified source is synthetic. Signed PatchIt and owner decisions on production custody, RPO/RTO and promotion are still open. |
 | JR-208 | NOT STARTED | — |
 | JR-209 | NOT STARTED | — |
 | JR-210 | NOT STARTED | — |
 
-Latest checkpoint is the commit containing this file, `JR-206 Inventory recovery evidence and ownership`. Its parent is `36d525a036b2c40c10df4170b4cd9804e88ecb66`.
+Latest checkpoint is the commit containing this file, `JR-207 Specify isolated recovery verification`. Its parent is `4873c7e160933bb744e8392bd8d729f9a02a5d76`.
 
-JR-207 specifies the synthetic verification gate and rollback.
+JR-208 implements the disposable restore and read-only evidence gate.
 
 Signed PatchIt evidence, approved production policy and independent acceptance remain open.

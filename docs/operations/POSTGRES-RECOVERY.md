@@ -11,3 +11,24 @@
 | Schema | GaugeIt owns Flyway V1–V9 and uses validation on startup. The runtime rejects unexpected applied versions. |
 
 Phase 10 uses a per-app PostgreSQL volume and loopback Compose. Its production Compose is intentionally disabled. The branch has tests for database constraints, startup and report immutability. It has no isolated archive restore and evidence comparison in the test path. The recovery owner must approve credentials, encrypted storage, retention, recovery point and recovery time objectives, target permissions and promotion. Independent security review and signed PatchIt input remain pending.
+
+## Rehearsal contract
+
+The drill owns a disposable GaugeIt PostgreSQL cluster on 127.0.0.1. The packaged backend initializes the source with its real Flyway migrations. The source contains a known synthetic quarter, a reviewed mapping fixture and a report staged and independently reviewed through HTTP. The archive uses PostgreSQL custom format. Restore targets are freshly created from `template0` and restored in one transaction with error-stop enabled. Ownership and grants use the disposable cluster's local role. Only archives created by this rehearsal from its own trusted database are used.
+
+| Required evidence | Type and acceptance |
+|---|---|
+| Flyway history | Exactly successful V1–V9 in installation order with non-null migration checksums. The SHA-256 of the ordered version/checksum text matches the source. |
+| Source snapshot and journal | Exact non-null tenant UUID, snapshot ID, source schema, producer revision, lowercase source SHA-256 and UTC start/end/cutoff. Q1 requires 3/10 affected/eligible assets plus 2 excluded, 2/8 breached/evaluated tickets and 5,400 total seconds over 3 resolved tickets. |
+| Mapping review | Exact tenant/snapshot and framework edition, role-attributed independent reviewer, UTC instant and bounded review reason. The mapping retains its advisory semantics. |
+| Approved report | UUID and tenant/snapshot references, exact year/quarter/template, null baseline for first quarter, exact HTML SHA-256 independently calculated from the HTTP download, staging actor, distinct reviewer and original reviewed-at instant. |
+| Immutable records | The four original snapshot, journal, report-revision and report-review mutation triggers are enabled. |
+
+A read-only verifier returns a success status only if all evidence matches. A wrong Flyway revision, missing reviewed artifact, corrupt evidence or unsuccessful restore denies the candidate. The script keeps the source and all restore targets isolated and disposes of their files at exit. There is no traffic switch in the drill. Keep the source service selected if a future production candidate fails and apply the approved incident and retention policy.
+
+Database roles and cluster configuration, continuous archiving, key management, retention, timed RPO/RTO targets and production promotion require separate approval. The local drill uses synthetic v2 data. Signed PatchIt source evidence and its durable storage remain open.
+
+PostgreSQL 16 references, accessed 2026-11-29.
+
+- [Consistent database archive and scope](https://www.postgresql.org/docs/16/app-pgdump.html)
+- [Transactional restore and trusted source guidance](https://www.postgresql.org/docs/16/app-pgrestore.html)

@@ -1848,3 +1848,9 @@ Status IN REVIEW. Parent checkpoint `c4518954a241eec6906b322013780183e4fb8604`. 
 Read V1 through V9, application Flyway configuration, local and disabled production Compose, PostgreSQL constraints and Phase 10 archive evidence. Identified exact snapshot/journal, V8 mapping, V9 approved HTML and review attribution stores, and established that original signed source bytes are owned by PatchIt. No restore verification entry point was present on Phase 10. Owner decisions remain open for recovery point/time, protected storage, permission and promotion.
 
 Status DONE. Parent checkpoint `36d525a036b2c40c10df4170b4cd9804e88ecb66`. Commit subject `JR-206 Inventory recovery evidence and ownership`. Changed paths docs/operations/POSTGRES-RECOVERY.md, docs/junior-execution/STEP-REGISTER.md, docs/junior-execution/STEP-LOG.md, docs/junior-execution/SESSION-HANDOFF.md. JR-207 specifies the synthetic verification gate and rollback.
+
+### 2026-11-29T02:12:47Z | JR-207 | Specify isolated recovery verification
+
+Documented typed evidence, exact timezone, windows and counts, expected source and report hashes, V1–V9 checksum history, reviewing identities, restore denial and source preservation. Verified PostgreSQL 16 official pg_dump and pg_restore guidance on 2026-11-29. The verified source is synthetic. Signed PatchIt and owner decisions on production custody, RPO/RTO and promotion are still open.
+
+Status IN REVIEW. Parent checkpoint `4873c7e160933bb744e8392bd8d729f9a02a5d76`. Commit subject `JR-207 Specify isolated recovery verification`. Changed paths docs/operations/POSTGRES-RECOVERY.md, docs/junior-execution/DECISIONS.md, docs/junior-execution/STEP-REGISTER.md, docs/junior-execution/STEP-LOG.md, docs/junior-execution/SESSION-HANDOFF.md. JR-208 implements the disposable restore and read-only evidence gate.
