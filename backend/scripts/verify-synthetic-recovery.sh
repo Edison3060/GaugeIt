@@ -2,8 +2,8 @@
 set -euo pipefail
 
 case "${1:-}" in
-    positive) ;;
-    *) echo 'Specify positive.' >&2; exit 2 ;;
+    positive|refusals) scenario=$1 ;;
+    *) echo 'Specify positive or refusals.' >&2; exit 2 ;;
 esac
 if [[ ${PGHOST:-} != 127.0.0.1 || ${PGDATABASE:-} != gaugeit_source || ${PGUSER:-} != gaugeit_fixture ||
       ! -f ${GAUGEIT_FIXTURE_WORK:-}/db/PG_VERSION || ! ${PGPORT:-} =~ ^[0-9]+$ ]]; then
@@ -50,3 +50,36 @@ verify() {
 restore gaugeit_restored "$backup"
 verify gaugeit_restored
 printf 'Restored V1–V9, Q1 UTC cutoff 2026-04-02T00:00:00Z, 3/10 assets, 2/8 evaluated tickets, 5400 total seconds over 3 resolved tickets, and both review attributions.\n'
+
+if [[ "$scenario" == refusals ]]; then
+    expect_refusal() {
+        local target=$1 expected=$2 observed
+        if observed=$(verify "$target"); then
+            echo 'Recovery gate unexpectedly accepted an invalid candidate.' >&2
+            return 1
+        fi
+        [[ "$observed" == "$target $expected" ]] || {
+            printf 'Recovery gate expected %s and returned %s.\n' "$expected" "$observed" >&2
+            return 1
+        }
+        printf '%s\n' "$observed"
+    }
+
+    incomplete="$work/incomplete.dump"
+    pg_dump --format=custom --file="$incomplete" \
+        --exclude-table-data=public.synthetic_report_reviews \
+        --exclude-table-data=public.synthetic_report_revisions
+    restore gaugeit_missing_report "$incomplete"
+    expect_refusal gaugeit_missing_report REVIEWED_REPORT_MISMATCH
+
+    restore gaugeit_schema_fixture "$backup"
+    psql -Xq --dbname=gaugeit_schema_fixture -v ON_ERROR_STOP=1 \
+        -c "UPDATE flyway_schema_history SET version = '99' WHERE version = '9'"
+    wrong_schema="$work/wrong-schema.dump"
+    pg_dump --format=custom --dbname=gaugeit_schema_fixture --file="$wrong_schema"
+    restore gaugeit_wrong_schema "$wrong_schema"
+    expect_refusal gaugeit_wrong_schema SCHEMA_MISMATCH
+
+    verify gaugeit_source
+    verify gaugeit_restored
+fi

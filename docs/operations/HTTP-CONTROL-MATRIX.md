@@ -28,3 +28,14 @@ Inspect the actual transport and persistent records in addition to the existing 
 Snapshot counts are nonnegative integers in assets or tickets. Duration amounts use seconds. Source and ingest times are separate UTC instants. Producer report time can be null. The display percentage can be null for a zero eligible denominator. Rejected imports have a null snapshot and redacted codes. Tenant identity comes from live membership plus the configured fixture tenant/source alias. GaugeIt owns the stored result and derived percentages.
 
 The contract is provisional. A genuine signed PatchIt sample and owner-approved production roles, gateway budgets and disclosure remain pending. The copied unsigned PatchIt preview remains a rejection fixture.
+
+## Reproduce
+
+Package the backend and use the disposable PostgreSQL launcher described in [the recovery runbook](POSTGRES-RECOVERY.md). From the repository root run both scenarios on fresh clusters.
+
+```bash
+bash backend/scripts/with-synthetic-postgres.sh python3 backend/scripts/verify-synthetic-http.py positive
+bash backend/scripts/with-synthetic-postgres.sh python3 backend/scripts/verify-synthetic-http.py refusals
+```
+
+Both scenarios passed on 2026-11-29 with packaged Spring Boot 4.1.2 and PostgreSQL 16.16. The refusal scenario exercised a declared and chunked over-limit import and checked the unchanged snapshot and journal directly in PostgreSQL. The unsigned PatchIt sample was rejected.

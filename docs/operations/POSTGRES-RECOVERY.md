@@ -53,3 +53,11 @@ Expected positive result is exit 0 with `gaugeit_restored SYNTHETIC_RECOVERY_VER
 | Schema | V1–V9 checksums and snapshot, journal and archive trigger state matched the gate. |
 
 Report digests are per-run evidence because the report includes the ingestion time. Every run computes a new expected artifact digest from the downloaded bytes before restoring.
+
+## Refused recovery candidates
+
+```bash
+bash backend/scripts/with-synthetic-postgres.sh bash backend/scripts/verify-synthetic-recovery.sh refusals
+```
+
+On 2026-11-29 the drill restored two disposable archive variants. The archive missing reviewed report rows returned `REVIEWED_REPORT_MISMATCH`. The archive containing Flyway V99 in place of V9 returned `SCHEMA_MISMATCH`. Each individual gate exited with failure. The overall rehearsal exited 0 after it observed both refusals and rechecked the source and known-good restore. Both good copies preserved the exact recorded evidence. The rehearsal has no traffic or database promotion command.
