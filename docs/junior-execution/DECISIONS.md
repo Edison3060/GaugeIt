@@ -276,3 +276,7 @@ Use an offline, semantic HTML attachment with a fixed filename and a closed reso
 ### 2026-11-28 | JR-197 | Independent review and archive retention
 
 Use an immutable revision plus a separate append-only review bound to the exact digest and staging actor. Keep roles server-verified. A review records attribution inside GaugeIt and exposes only review time to the board. Limit synthetic storage to 100 revisions per tenant. Keep all archive activity default-off until isolated verification. Production identity retention, expiration and deletion require owner and security decisions.
+
+### 2026-11-29 | JR-202 | Scope the JSON depth limit to the synthetic import adapter
+
+Set the parser ceiling to four JSON containers because the deepest existing v2 shape uses three. Preserve the existing byte limits and HTTP error contract. A global mapper setting would also affect unrelated APIs. The signed producer contract and production gateway budget need independent approval.
