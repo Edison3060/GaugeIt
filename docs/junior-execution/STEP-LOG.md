@@ -1969,3 +1969,10 @@ READY WITH PROVISIONAL INTEGRATION for independent Session 23 JR-221–JR-230 wo
 - Evidence: Extended the packaged loopback import drill to check the existing adapter's typed version, source namespace, producer revision, population method, absent producer report timestamp, UTC and explicit synthetic warnings against the PostgreSQL row and exact source digest. No schema or migration change. Python syntax and the positive Spring/PostgreSQL 17.12 drill exited 0. Real producer acceptance remains pending signed bytes and approved equivalence.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/scripts/verify-synthetic-http.py.
 - Reviewed by the Builder Lead against parent `c76475dc48fbbe4c143165dab4e6230c3fe127fc`. Source and independent acceptance gates remain open.
+
+### 2026-11-30T18:04:50Z | JR-224 | Demonstrate the synthetic import and reviewed attachment
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Evidence: Ran the updated `with-synthetic-postgres.sh python3 backend/scripts/verify-synthetic-http.py positive` using the packaged Spring Boot 4.1.2 application, Java 21.0.13.1 and PostgreSQL 17.12. Exit 0. Q1 was 3 of 10 distinct assets with 2 excluded, 2 of 8 SLA-evaluated tickets, UTC window [2026-01-01, 2026-04-01) and cutoff 2026-04-02T00:00:00Z. Raw source SHA-256 `9a3b245fa65f6ee92e022b2b93b3fce7d20722dc8c74680970c6214e29700f78` matched PostgreSQL and the reviewed HTML. Stage actor review was forbidden, board download was withheld until the reviewer approved the exact bytes, and the downloaded SHA-256 was `529e90dc5b68074ca9ad1751d17ab09749e5176f8b5e5c73aac02c41a074ec95`. Input was GaugeIt synthetic v2. Real producer and reviewer evidence remain pending.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md.
+- Reviewed by the Builder Lead against parent `c52980d3bad13e4807a4b4e9f4e9043ecfe3dcfe`. Source and independent acceptance gates remain open.
