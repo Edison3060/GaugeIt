@@ -1990,3 +1990,10 @@ READY WITH PROVISIONAL INTEGRATION for independent Session 23 JR-221–JR-230 wo
 - Evidence: Read TrendController, FreshnessService, ExecutiveReportTemplate and ExecutiveReportHtml, FrameworkReport and ControlEvidenceService, frontend TrendChart and Trends/Reports tests, and the synthetic Q1/Q2 and zero Q3 fixtures at `37af39d6`. `mvn -B -ntp -f backend/pom.xml verify` on disposable PostgreSQL 17.12 passed 148 with zero skips; Node 24 frontend passed all 60 DOM tests, typecheck and build, and Node reference passed 42. The source owns count and duration calculations, the frontend presents server values, and the archive owns exact approved HTML bytes. Signed PatchIt evidence, independent mapping and accessibility review, primary PostgreSQL 16 CI and release approvals remain open. Next, verify the same input pair across the live API, browser and reviewed attachment.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md.
 - Reviewed by the Builder Lead against parent `855d33878d8ee8ccfa9e310efa3d5595f93da82e`. Source and independent acceptance gates remain open.
+
+### 2026-11-30T18:06:26Z | JR-227 | Specify cross-surface reporting reconciliation
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Evidence: Specified one provenance-bound scenario. Q1/Q2 half-open UTC quarters carry 3/10 and 0/12 affected assets, 2/8 and 0/5 evaluated-ticket breaches, and 5400/3 = 1800 s and 8100/6 = 1350 s. The comparable change is -450 s (-25%). Chart points are ticket counts, the table exposes denominators and exact cutoffs, and the reviewed HTML must retain both source hashes and the limitations. An empty denominator yields null rates, stale age uses source cutoff, and a candidate mapping supplies no direct control evidence. Browser-printed PDF serves as a local verification of the approved HTML bytes. Signed producer and report-policy approval remain pending.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, docs/junior-execution/DECISIONS.md.
+- Reviewed by the Builder Lead against parent `a3d10df9885632cf938d53924a130c3be65141a3`. Source and independent acceptance gates remain open.
