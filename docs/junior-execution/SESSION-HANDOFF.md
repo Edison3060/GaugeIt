@@ -10,10 +10,11 @@ Phase 12 branch `work/gaugeit-phase-12` stacks on unmerged Phase 11 at `37af39d6
 | JR-224 | IN REVIEW | `1b3b9dda13cf8d661885f99971cacef21f6a5339` |
 | JR-225 | IN REVIEW | `855d33878d8ee8ccfa9e310efa3d5595f93da82e` |
 | JR-226 | DONE | `a3d10df9885632cf938d53924a130c3be65141a3` |
-| JR-227 | IN REVIEW | Current checkpoint |
+| JR-227 | IN REVIEW | `2c46ab5cf37c485ede8c34b1bc814f1658fbab3e` |
+| JR-228 | IN REVIEW | Current checkpoint |
 
-Latest evidence for JR-227. Specified one provenance-bound scenario. Q1/Q2 half-open UTC quarters carry 3/10 and 0/12 affected assets, 2/8 and 0/5 evaluated-ticket breaches, and 5400/3 = 1800 s and 8100/6 = 1350 s. The comparable change is -450 s (-25%). Chart points are ticket counts, the table exposes denominators and exact cutoffs, and the reviewed HTML must retain both source hashes and the limitations. An empty denominator yields null rates, stale age uses source cutoff, and a candidate mapping supplies no direct control evidence. Browser-printed PDF serves as a local verification of the approved HTML bytes. Signed producer and report-policy approval remain pending.
+Latest evidence for JR-228. Extended the existing packaged HTTP drill with a two-quarter trend/draft/archive comparison and a stale zero-denominator refusal scenario. Reused the exact-byte archive review flow and tested the existing route and template, with no migration. `python3 -m py_compile` and both `report-truth` and `report-refusals` modes exited 0 on Spring Boot 4.1.2 and PostgreSQL 17.12. The report draft and trend rates agree, and the reviewed attachment preserves both cutoffs, source hashes, duration and comparison values. Next, compare the real rendered chart and printed output.
 
-Resume at JR-228 on this branch after checking the live controller and register.
+Resume at JR-229 on this branch after checking the live controller and register.
 
 Signed PatchIt data and metric equivalence, independent review, prior phase acceptance, successful required CI and production approvals remain open.

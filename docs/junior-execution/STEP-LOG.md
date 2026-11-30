@@ -1997,3 +1997,10 @@ READY WITH PROVISIONAL INTEGRATION for independent Session 23 JR-221–JR-230 wo
 - Evidence: Specified one provenance-bound scenario. Q1/Q2 half-open UTC quarters carry 3/10 and 0/12 affected assets, 2/8 and 0/5 evaluated-ticket breaches, and 5400/3 = 1800 s and 8100/6 = 1350 s. The comparable change is -450 s (-25%). Chart points are ticket counts, the table exposes denominators and exact cutoffs, and the reviewed HTML must retain both source hashes and the limitations. An empty denominator yields null rates, stale age uses source cutoff, and a candidate mapping supplies no direct control evidence. Browser-printed PDF serves as a local verification of the approved HTML bytes. Signed producer and report-policy approval remain pending.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, docs/junior-execution/DECISIONS.md.
 - Reviewed by the Builder Lead against parent `a3d10df9885632cf938d53924a130c3be65141a3`. Source and independent acceptance gates remain open.
+
+### 2026-11-30T18:07:36Z | JR-228 | Add cross-surface reporting regressions
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Evidence: Extended the existing packaged HTTP drill with a two-quarter trend/draft/archive comparison and a stale zero-denominator refusal scenario. Reused the exact-byte archive review flow and tested the existing route and template, with no migration. `python3 -m py_compile` and both `report-truth` and `report-refusals` modes exited 0 on Spring Boot 4.1.2 and PostgreSQL 17.12. The report draft and trend rates agree, and the reviewed attachment preserves both cutoffs, source hashes, duration and comparison values. Next, compare the real rendered chart and printed output.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/scripts/verify-synthetic-http.py.
+- Reviewed by the Builder Lead against parent `2c46ab5cf37c485ede8c34b1bc814f1658fbab3e`. Source and independent acceptance gates remain open.

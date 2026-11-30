@@ -93,7 +93,17 @@ def positive():
 
     reviewer.request("GET", ROOT + "/mappings", 200)
     board.request("GET", ROOT + "/mappings", 403)
-    _, raw = ciso.request("POST", ARCHIVE + "?year=2026&quarter=1", 200, b"", ciso.csrf())
+    revision, report_sha, download = reviewed_attachment(ciso, reviewer, board, 1)
+    for fragment in ("3 / 10", "2 / 8", "2026-04-02T00:00:00Z", SOURCE_SHA):
+        assert f"<dd>{fragment}</dd>".encode() in download
+    (Path(os.environ["GAUGEIT_FIXTURE_WORK"]) / "report-evidence").write_text(
+        f"{revision['revisionId']} {SOURCE_SHA} {report_sha}\n", encoding="ascii")
+    print(f"HTTP 200 import and reviewed attachment, 3/10 assets, 2/8 evaluated tickets, "
+          f"UTC cutoff 2026-04-02T00:00:00Z, source SHA-256 {SOURCE_SHA}, report SHA-256 {report_sha}")
+
+
+def reviewed_attachment(ciso, reviewer, board, quarter):
+    _, raw = ciso.request("POST", f"{ARCHIVE}?year=2026&quarter={quarter}", 200, b"", ciso.csrf())
     revision = json.loads(raw)
     report_path = ARCHIVE + "/" + revision["revisionId"]
     board.request("GET", report_path + "/download", 404)
@@ -107,12 +117,90 @@ def positive():
     assert headers["X-Report-SHA256"] == report_sha
     assert headers["Content-Disposition"].startswith("attachment;")
     assert "no-store" in headers["Cache-Control"]
-    for fragment in ("3 / 10", "2 / 8", "2026-04-02T00:00:00Z", SOURCE_SHA):
+    return revision, report_sha, download
+
+
+def report_truth():
+    ciso = Session().login("fixture_ciso")
+    reviewer = Session().login("fixture_reviewer")
+    board = Session().login("fixture_board")
+    q2 = (FIXTURES / "mttr-provisional-q2.json").read_bytes()
+    q2_sha = hashlib.sha256(q2).hexdigest()
+    headers = ciso.csrf() | {"Content-Type": "application/json"}
+    for payload in (SOURCE, q2):
+        _, raw = ciso.request("POST", ROOT + "/imports", 200, payload, headers)
+        assert json.loads(raw)["outcome"] == "IMPORTED"
+
+    _, raw = reviewer.request("GET", ROOT + "/trends?year=2026&cadence=QUARTERLY", 200)
+    first, second, *gaps = json.loads(raw)["buckets"]
+    assert len(gaps) == 2 and all(row["observation"] is None for row in gaps)
+    expected = (
+        (first, 1, SOURCE_SHA, "2026-04-02T00:00:00Z", (3, 10, 30), (2, 8, 25), (5400, 3, 1800)),
+        (second, 2, q2_sha, "2026-07-02T00:00:00Z", (0, 12, 0), (0, 5, 0), (8100, 6, 1350)),
+    )
+    for bucket, quarter, digest, cutoff, assets, sla, mttr in expected:
+        assert bucket["status"] == "OBSERVED"
+        observation = bucket["observation"]
+        _, raw = reviewer.request("GET", f"{ROOT}/executive-report-draft?year=2026&quarter={quarter}", 200)
+        draft = json.loads(raw)
+        assert draft["status"] == "DRAFT" and draft["exceptionsStatus"] == "UNVERIFIED"
+        assert draft["interval"] == {"startUtc": bucket["startUtc"], "endUtc": bucket["endUtc"], "timezone": "UTC"}
+        assert (draft["source"]["digest"], draft["source"]["cutoffUtc"]) == (digest, cutoff)
+        assert (observation["sourceDigest"], observation["sourceCutoffUtc"]) == (digest, cutoff)
+        fields = ("affectedAssets", "eligibleAssets", "affectedPercent")
+        assert tuple(observation[field] for field in fields) == tuple(draft["coverage"][field] for field in fields) == assets
+        tickets = observation["tickets"]
+        assert (tickets["slaBreachedAtCutoff"], tickets["slaEvaluatedAtCutoff"], tickets["slaBreachPercent"]) == sla
+        report_tickets = draft["tickets"]
+        assert (report_tickets["slaBreached"], report_tickets["slaEvaluated"], report_tickets["slaBreachPercent"]) == sla
+        duration = observation["mttr"]
+        assert (duration["totalResolutionSeconds"], duration["resolvedTickets"], duration["meanSeconds"]) == mttr
+
+    change = draft["riskChange"]
+    assert change["baselineSource"]["digest"] == SOURCE_SHA
+    assert change["baselineSource"]["cutoffUtc"] == "2026-04-02T00:00:00Z"
+    assert (change["observation"]["changeSeconds"], change["observation"]["percentChange"]) == (-450, -25)
+    comparison = second["mttrComparison"]
+    assert (comparison["absoluteChangeSeconds"], comparison["percentChange"]) == (-450, -25)
+    assert stored_imports() == f"2|2|{min(SOURCE_SHA, q2_sha)}"
+
+    _, report_sha, download = reviewed_attachment(ciso, reviewer, board, 2)
+    for fragment in ("0 / 12", "0 / 5", "2026-04-02T00:00:00Z", "2026-07-02T00:00:00Z",
+                     SOURCE_SHA, q2_sha, "1800 seconds (5400 total seconds / 3 resolved tickets)",
+                     "1350 seconds (8100 total seconds / 6 resolved tickets)", "-450", "-25%"):
         assert f"<dd>{fragment}</dd>".encode() in download
-    (Path(os.environ["GAUGEIT_FIXTURE_WORK"]) / "report-evidence").write_text(
-        f"{revision['revisionId']} {SOURCE_SHA} {report_sha}\n", encoding="ascii")
-    print(f"HTTP 200 import and reviewed attachment, 3/10 assets, 2/8 evaluated tickets, "
-          f"UTC cutoff 2026-04-02T00:00:00Z, source SHA-256 {SOURCE_SHA}, report SHA-256 {report_sha}")
+    assert b"Risk acceptance and control exceptions are unverified." in download
+    assert stored_imports() == f"2|2|{min(SOURCE_SHA, q2_sha)}"
+    (Path(os.environ["GAUGEIT_FIXTURE_WORK"]) / "reviewed-report.html").write_bytes(download)
+    print(f"Q1 3/10 assets, 2/8 SLA, 1800 s; Q2 0/12 assets, 0/5 SLA, 1350 s; "
+          f"change -450 s (-25%). Both cutoffs and digests match the reviewed HTML SHA-256 {report_sha}.")
+
+
+def report_refusals():
+    ciso = Session().login("fixture_ciso")
+    reviewer = Session().login("fixture_reviewer")
+    zero = (FIXTURES / "trend-provisional-q3.json").read_bytes().replace(b"2026-", b"2006-")
+    headers = ciso.csrf() | {"Content-Type": "application/json"}
+    _, raw = ciso.request("POST", ROOT + "/imports", 200, zero, headers)
+    assert json.loads(raw)["outcome"] == "IMPORTED"
+    before = stored_imports()
+    _, raw = reviewer.request("GET", ROOT + "/trends?year=2006&cadence=QUARTERLY", 200)
+    series = json.loads(raw)
+    assert series["freshness"]["status"] == "STALE"
+    assert series["freshness"]["sourceCutoffUtc"] == "2006-10-02T00:00:00Z"
+    observation = series["buckets"][2]["observation"]
+    assert observation["eligibleAssets"] == 0 and observation["affectedPercent"] is None
+    assert observation["tickets"]["slaEvaluatedAtCutoff"] == 0
+    assert observation["tickets"]["slaBreachPercent"] is None
+    _, raw = reviewer.request("GET", ROOT + "/executive-report-draft?year=2006&quarter=3", 200)
+    draft = json.loads(raw)
+    assert draft["coverage"]["affectedPercent"] is None and draft["tickets"]["slaBreachPercent"] is None
+    assert draft["freshness"]["status"] == "STALE" and draft["exceptionsStatus"] == "UNVERIFIED"
+    assert {"STALE_SOURCE", "EMPTY_ASSET_POPULATION", "EMPTY_SLA_POPULATION", "HUMAN_REVIEW_REQUIRED"} <= set(draft["limitations"])
+    assert [claim["metric"] for claim in draft["executiveSummary"]] == ["VERIFIED_RESOLUTIONS"]
+    assert draft["riskChange"] is None and stored_imports() == before
+    print("2006 Q3 remained stale after import, both zero-denominator rates remained null, "
+          "and the draft withheld unsupported rates, a comparative claim and any verified exception status.")
 
 
 def stored_imports():
@@ -311,7 +399,9 @@ if __name__ == "__main__":
         "refusals": refusals,
         "trends": trends,
         "trend-refusals": trend_refusals,
+        "report-truth": report_truth,
+        "report-refusals": report_refusals,
     }
     if len(sys.argv) != 2 or sys.argv[1] not in scenarios:
-        sys.exit("Specify positive, refusals, trends or trend-refusals.")
+        sys.exit("Specify one of: " + ", ".join(scenarios))
     scenarios[sys.argv[1]]()
