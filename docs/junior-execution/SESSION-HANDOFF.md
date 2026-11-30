@@ -12,10 +12,11 @@ Phase 12 branch `work/gaugeit-phase-12` stacks on unmerged Phase 11 at `37af39d6
 | JR-226 | DONE | `a3d10df9885632cf938d53924a130c3be65141a3` |
 | JR-227 | IN REVIEW | `2c46ab5cf37c485ede8c34b1bc814f1658fbab3e` |
 | JR-228 | IN REVIEW | `336f79b7ad3438d3eee8bcbbc57e841a1dcd794c` |
-| JR-229 | IN REVIEW | Current checkpoint |
+| JR-229 | IN REVIEW | `7b28eb50e4a1c0326208d568402005e7c1818b02` |
+| JR-230 | IN REVIEW | Current checkpoint |
 
-Latest evidence for JR-229. Ran `with-synthetic-postgres.sh` with `verify-synthetic-http.py report-truth` and a loopback Playwright Chromium 158.0.8127.0 browser check, exit 0 on PostgreSQL 17.12. At 320 px the built frontend chart showed Q1 5 open, 3 verified resolutions and 2 SLA breaches and Q2 4, 6 and 0. The table retained 3/10 and 0/12 assets, 2/8 and 0/5 evaluated SLA and the exact cutoffs. The MTTR table showed 1,800 s, 1,350 s and -450 s (-25%). A board session downloaded the same reviewed HTML SHA-256 `9f61a86ad16a0cf0049acbd6583632cc92d67a6599439a86056c186ae34acd5b`. Chromium PDF print and Poppler pdftotext 25.03 verified both cutoffs, count denominators, MTTR and the unverified-control caveat. Initial print assertion treated Poppler's extracted `0/5` spacing as a mismatch. Verified the labeled count and normalized slash spacing in the local assertion. Producer and independent report acceptance remain pending.
+Latest evidence for JR-230. Packaged Spring/PostgreSQL 17.12 `report-refusals` exited 0 using the synthetic zero-denominator Q3 shifted to 2006. Recent import left the source explicitly STALE at 2006-10-02T00:00:00Z. Affected-asset and evaluated-SLA rates stayed null, the draft retained the historical verified-resolution count with caveats, and snapshot/digest/journal evidence was unchanged by reads. MappingServiceIntegrationTest passed all seven cases in Maven verify, including candidate review requirement, rejection of unsupported states without mutation, and lack of direct control evidence. Rollback is disposal of the isolated PostgreSQL cluster and local print artifact. Draft PR #11 stacks on unaccepted Phase 11. Exact technical head `336f79b7` had four failed PR workflows with zero recorded steps across five jobs. Independent review and required hosted checks remain open.
 
-Resume at JR-230 on this branch after checking the live controller and register.
+Reconcile the ten pushed checkpoints and exact-source required checks before advancing the controller. The next assignment, once saved, is Session 24 JR-231–JR-240 on this branch.
 
 Signed PatchIt data and metric equivalence, independent review, prior phase acceptance, successful required CI and production approvals remain open.
