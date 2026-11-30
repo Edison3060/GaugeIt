@@ -130,8 +130,14 @@ def refusals():
     content_type = {"Content-Type": "application/json"}
     headers = ciso.csrf() | content_type
     ciso.request("POST", path, 200, SOURCE, headers)
+    _, raw = ciso.request("POST", path, 200, SOURCE, headers)
+    assert json.loads(raw) == {"outcome": "DUPLICATE", "accepted": 0, "skipped": 1,
+                               "invalid": 0, "warnings": ["DUPLICATE"], "snapshot": None}
     before = stored_imports()
-    assert before == f"1|1|{SOURCE_SHA}"
+    assert before == f"1|2|{SOURCE_SHA}"
+    assert lookup("""
+        SELECT string_agg(outcome, ',' ORDER BY outcome) FROM snapshot_import_attempts
+    """) == "DUPLICATE,IMPORTED"
 
     ciso.request("POST", path, 403, SOURCE, content_type)
     other.request("POST", path, 403, SOURCE, other.csrf() | content_type)
@@ -142,11 +148,19 @@ def refusals():
     _, oversized = ciso.request("POST", path, 413, b" " * 1_048_577, headers)
     assert json.loads(oversized)["error"]["code"] == "REQUEST_TOO_LARGE"
 
+    unsigned = (FIXTURES / "patchit-unsigned-export-v0.json").read_bytes()
+    blob_digest = hashlib.sha1(f"blob {len(unsigned)}\0".encode("ascii") + unsigned).hexdigest()
+    assert blob_digest == "d2fbebbe53b3060412bff93cdd3722249042e930"
+    incompatible = (FIXTURES / "patchit-provisional-valid.json").read_bytes().replace(
+        b"gaugeit.patchit.provisional.0", b"unapproved.contract.9")
     for payload, status, warning, chunked in (
         (b"[[[[[]]]]]", 400, "INVALID_JSON", False),
         (b" " * 8193, 413, "INVALID_SIZE", False),
         (iter((b" " * 4096, b" " * 4097)), 413, "INVALID_SIZE", True),
-        ((FIXTURES / "patchit-unsigned-export-v0.json").read_bytes(), 400, "INVALID_FIELDS", False),
+        (unsigned, 400, "INVALID_FIELDS", False),
+        (SOURCE.replace(b'"mttr-q1"', b'"overlap-q1"'), 400, "OVERLAPPING_WINDOW", False),
+        (incompatible, 400, "UNKNOWN_VERSION", False),
+        (SOURCE.replace(b'"tenant-a"', b'"foreign-tenant"'), 400, "TENANT_MISMATCH", False),
     ):
         response_headers, raw = ciso.request("POST", path, status, payload, headers, chunked)
         result = json.loads(raw)
@@ -154,15 +168,17 @@ def refusals():
         assert result == {"outcome": "INVALID", "accepted": 0, "skipped": 0,
                           "invalid": 1, "warnings": [warning], "snapshot": None}
 
-    for _ in range(55):
-        ciso.request("GET", ROOT + "/snapshots?limit=1", 200)
-    rate_headers, raw = ciso.request("GET", ROOT + "/snapshots?limit=1", 429)
+    reviewer = Session().login("fixture_reviewer")
+    for _ in range(60):
+        reviewer.request("GET", ROOT + "/snapshots?limit=1", 200)
+    rate_headers, raw = reviewer.request("GET", ROOT + "/snapshots?limit=1", 429)
     assert rate_headers["Retry-After"] == "60"
     assert json.loads(raw)["error"]["code"] == "RATE_LIMITED"
     assert len(raw) < 256
     assert stored_imports() == before
-    print("HTTP 401/403/404 isolation, 400 nesting/unsigned input, 413 declared and chunked limit, "
-          "429 principal budget. One snapshot and one import-journal row retained exact source SHA-256.")
+    print("HTTP 200 replay skipped, 401/403/404 isolation, 400 nesting/unsigned/overlap/version/tenant input, "
+          "413 declared and chunked limit, 429 principal budget. One snapshot retained the exact source SHA-256 "
+          "and two journal rows recorded only import and duplicate.")
 
 
 def trends():
