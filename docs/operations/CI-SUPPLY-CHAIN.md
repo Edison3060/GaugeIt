@@ -71,3 +71,9 @@ Docker Compose 5.8.1 returned nonzero for each of the three missing values
 succeeded with all three disposable values present. This check only
 renders configuration. The full CI Compose job additionally attempts
 a conflict on an occupied loopback port and checks the live database.
+
+## Final source recheck on 2026-11-30
+
+Each of the four GitHub PR workflows on source `5106ae0ddb15c93dc206e3fefaffa09db36ed752` failed again on attempt 2 with zero recorded job steps and an empty runner name. The retried scanner log returned HTTP 404 BlobNotFound. The cause remains unconfirmed. Runs are [backend and Compose](https://github.com/Edison3060/GaugeIt/actions/runs/46272400055), [frontend](https://github.com/Edison3060/GaugeIt/actions/runs/46272400011), [reference](https://github.com/Edison3060/GaugeIt/actions/runs/46272399954), and [supply-chain](https://github.com/Edison3060/GaugeIt/actions/runs/46272399951). JR-214 stays BLOCKED, and the Phase 11 merge gate stays closed.
+
+Maven 3.9.11 and Java 21.0.13.1 ran `mvn -B -ntp -f backend/pom.xml verify` with disposable PostgreSQL 16.16. Exit 0, 148 tests, zero failures, errors, or skips, including Flyway V1–V9 and the telemetry test. A first attempt used a JRE without the full Java 21 compiler files. The completed run used a full JDK without repository changes. Node 24.22.3 and npm 11.19.1 ran `npm ci`, typecheck, 60 DOM tests, build and the 42 reference tests with exit 0. Semgrep 1.187.0 ran 3 rules on 88 targets with zero findings, and Trivy 0.76.2 reported zero HIGH/CRITICAL npm lockfile findings including dev dependencies. Missing Semgrep rules returned 7 and an empty Trivy database with updates disabled returned 1. Compose 5.8.1 rendered both publications at 127.0.0.1 with exit 0. Removing each required database setting independently returned exit 1. A Docker daemon is needed for the remaining image scan and live Compose jobs.
