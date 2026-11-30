@@ -1962,3 +1962,10 @@ READY WITH PROVISIONAL INTEGRATION for independent Session 23 JR-221–JR-230 wo
 - Evidence: Specified a provisional offline comparison. PatchIt owns content-addressed ID, source tenant UUID, UTC half-open calendar month, source cutoff, aggregation version, asset and eligible-ticket counts, and nullable mean seconds. GaugeIt accepts only synthetic v0–v2 with a configured tenant alias, raw-byte digest, source version and complete inputs for SLA-evaluated and MTTR cohorts. The upstream preview does not carry an evaluated-ticket denominator or an agreed MTTR total and count. Zero and null are distinct. Unknown version, foreign tenant, overlapping windows and unsigned evidence fail closed. Signed bytes, the tenant mapping and equivalence rules need approval before enabling a real reader.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, docs/junior-execution/DECISIONS.md, docs/junior-execution/INTEGRATION-ASSUMPTIONS.md.
 - Reviewed by the Builder Lead against parent `63e0d2da5588c6506aecf7888d90a48d9e2bbab2`. Source and independent acceptance gates remain open.
+
+### 2026-11-30T18:04:47Z | JR-223 | Verify immutable synthetic import provenance
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Evidence: Extended the packaged loopback import drill to check the existing adapter's typed version, source namespace, producer revision, population method, absent producer report timestamp, UTC and explicit synthetic warnings against the PostgreSQL row and exact source digest. No schema or migration change. Python syntax and the positive Spring/PostgreSQL 17.12 drill exited 0. Real producer acceptance remains pending signed bytes and approved equivalence.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, backend/scripts/verify-synthetic-http.py.
+- Reviewed by the Builder Lead against parent `c76475dc48fbbe4c143165dab4e6230c3fe127fc`. Source and independent acceptance gates remain open.

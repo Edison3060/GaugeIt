@@ -68,14 +68,28 @@ def positive():
     result = json.loads(raw)
     assert "no-store" in response_headers["Cache-Control"]
     assert (result["outcome"], result["accepted"], result["skipped"], result["invalid"]) == ("IMPORTED", 1, 0, 0)
+    assert set(result["warnings"]) == {"SYNTHETIC_ONLY", "REPORT_TIME_UNAVAILABLE", "FRESHNESS_UNASSESSED"}
     snapshot = result["snapshot"]
+    assert snapshot["snapshotId"] == "mttr-q1"
+    assert snapshot["sourceNamespace"] == "PatchIt-mock"
+    assert snapshot["sourceSchemaVersion"] == "gaugeit.patchit.provisional.2"
+    assert snapshot["producerRevision"] == "synthetic-trend-v1"
+    assert snapshot["populationMethodId"] == "distinct-eligible-assets-v0"
+    assert snapshot["producerReportAtUtc"] is None
+    assert snapshot["reportingTimezone"] == "UTC"
+    assert snapshot["freshness"] == "UNASSESSED"
     assert (snapshot["affectedAssets"], snapshot["eligibleAssets"], snapshot["excludedAssets"],
             snapshot["affectedPercent"]) == (3, 10, 2, 30)
     assert snapshot["reportingStartUtc"] == "2026-01-01T00:00:00Z"
     assert snapshot["reportingEndUtc"] == "2026-04-01T00:00:00Z"
     assert snapshot["sourceCutoffUtc"] == "2026-04-02T00:00:00Z"
     assert snapshot["sourceDigest"] == SOURCE_SHA
-    assert lookup("SELECT payload_sha256 FROM imported_snapshots") == SOURCE_SHA
+    assert lookup("""
+        SELECT tenant_id, snapshot_id, source_namespace, source_schema_version, producer_revision,
+               payload_sha256, population_method_id, affected_assets, eligible_assets, excluded_assets
+        FROM imported_snapshots
+    """) == (f"{TENANT}|mttr-q1|PatchIt-mock|gaugeit.patchit.provisional.2|synthetic-trend-v1|"
+             f"{SOURCE_SHA}|distinct-eligible-assets-v0|3|10|2")
 
     reviewer.request("GET", ROOT + "/mappings", 200)
     board.request("GET", ROOT + "/mappings", 403)
