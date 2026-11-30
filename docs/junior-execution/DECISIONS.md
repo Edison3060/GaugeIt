@@ -306,3 +306,7 @@ fixed outcome and elapsed time, with a fixed availability error on DB
 failure. A wider application timeout or production collector would need
 a separate latency, privacy and operational policy. See
 [the trend performance specification](../operations/TREND-PERFORMANCE.md).
+
+### 2026-11-30 | JR-222 | Keep the producer preview outside trusted reporting
+
+Use the existing versioned offline synthetic adapter to exercise import and report behavior. Keep the upstream unsigned preview as a byte-exact refusal fixture. Accepting its asset or eligible-ticket values into the existing series would imply unapproved population and cohort equivalence. Both app owners must agree to the signed schema, tenant binding, identity and metric semantics before a durable adapter is approved.

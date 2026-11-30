@@ -1955,3 +1955,10 @@ READY WITH PROVISIONAL INTEGRATION for independent Session 23 JR-221–JR-230 wo
 - Evidence: Inventoried PatchIt Phase 11 revision `5d59428e633f25f176236962cdd96a5c040e7584`, its default-off PostureExportController, PostureExportService, schema and fixture, and GaugeIt PatchItMetricsParser, SnapshotImportService and tests at `37af39d6`. The producer fixture declares UNSIGNED_PREVIEW and SOURCE_UNVERIFIED. The upstream Git blob and GaugeIt fixture both equal `d2fbebbe53b3060412bff93cdd3722249042e930` (`git hash-object`, exit 0). PatchIt owns exporter and signing evidence, both app owners own tenant and metric equivalence, and GaugeIt handles import custody and independent review. Next, record the typed compatibility gaps before runtime verification.
 - Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md.
 - Reviewed by the Builder Lead against parent `37af39d6327781c61f8b3330402f8fdabe551dab`. Source and independent acceptance gates remain open.
+
+### 2026-11-30T18:03:30Z | JR-222 | Specify offline contract boundaries
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Evidence: Specified a provisional offline comparison. PatchIt owns content-addressed ID, source tenant UUID, UTC half-open calendar month, source cutoff, aggregation version, asset and eligible-ticket counts, and nullable mean seconds. GaugeIt accepts only synthetic v0–v2 with a configured tenant alias, raw-byte digest, source version and complete inputs for SLA-evaluated and MTTR cohorts. The upstream preview does not carry an evaluated-ticket denominator or an agreed MTTR total and count. Zero and null are distinct. Unknown version, foreign tenant, overlapping windows and unsigned evidence fail closed. Signed bytes, the tenant mapping and equivalence rules need approval before enabling a real reader.
+- Changed paths: STEP-REGISTER.md, STEP-LOG.md, SESSION-HANDOFF.md, docs/junior-execution/DECISIONS.md, docs/junior-execution/INTEGRATION-ASSUMPTIONS.md.
+- Reviewed by the Builder Lead against parent `63e0d2da5588c6506aecf7888d90a48d9e2bbab2`. Source and independent acceptance gates remain open.

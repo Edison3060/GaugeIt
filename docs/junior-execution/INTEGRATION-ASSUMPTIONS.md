@@ -306,3 +306,9 @@ query SLO, metric and warning retention, allowed collectors and access
 policy with PatchIt and the security/operations owners. The reference
 counts and timing are reproducible only for the documented synthetic run.
 See [trend performance](../operations/TREND-PERFORMANCE.md).
+
+### INT-031 | PROVISIONAL | Session 23 producer and consumer
+
+PatchIt Phase 11 `5d59428e633f25f176236962cdd96a5c040e7584` owns `patchit-posture-export/0`. It assigns a canonical content ID to a tenant UUID, half-open calendar month, UTC cutoff, methodology, eligible assets and tickets, exclusions and summary counts. The nullable remediation mean is in seconds. The source declares `UNSIGNED_PREVIEW` and `SOURCE_UNVERIFIED`. The exact fixture is blob `d2fbebbe53b3060412bff93cdd3722249042e930`.
+
+GaugeIt v0–v2 uses an out-of-band synthetic tenant alias, exact byte digest and immutable app-owned PostgreSQL storage. An observed-period breach count cannot be divided by eligible tickets to reproduce GaugeIt's evaluated-at-cutoff rate. A nullable source mean cannot reconstruct its method, resolution total and verified cohort size. PatchIt and GaugeIt owners must reconcile signed bytes, trust roots and tenant identity, count semantics, time alignment and replay. See JR-221–225 for local evidence.
