@@ -2038,3 +2038,10 @@ READY WITH PROVISIONAL INTEGRATION for independent Session 23 JR-221–JR-230 wo
 - Evidence: Specified strict v1 metadata for observed Git SHA, UTC observation time, result, scope and sanitized locator, with ten independently owned evidence gates. The specification records PatchIt tenant, denominators, exclusions and remission units and distinguishes merge-revision CI from the candidate checkout. Reviewed GitHub's pull_request event and required status check documentation on 2026-12-01. Signed producer fixture and owner approval remain pending.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/operations/PRIVATE-RELEASE-EVIDENCE.md`, `docs/junior-execution/DECISIONS.md`.
 - Reviewed by the Builder Lead against parent `a476efbf959377f4b30b316568307bf1fe50e6ba`. Continue with JR-233.
+
+### 2026-12-01T06:02:36.409Z | JR-233 | Build offline private release evidence checker
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Evidence: Added a read-only Python validator and CLI regression suite in backend/scripts, with no runtime dependency, network, CI permissions, application schema or deployment change. Python 3.12.14 py_compile and eight CLI tests exited 0. The tests verified structural review-only output for complete metadata, blockers for incomplete evidence and fixed refusal with unchanged input for malformed metadata. Independent review, signed producer and operations acceptance remain pending.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `backend/scripts/check-private-release-evidence.py`, `backend/scripts/test-private-release-evidence.py`, `docs/operations/PRIVATE-RELEASE-EVIDENCE.md`.
+- Reviewed by the Builder Lead against parent `a09c9fa1826cf298b5a60ab5786a42a88f51b5e9`. Continue with JR-234.

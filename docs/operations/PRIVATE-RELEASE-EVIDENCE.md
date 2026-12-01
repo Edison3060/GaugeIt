@@ -26,3 +26,9 @@ Supply UTF-8 JSON with one object containing `schemaVersion` (integer 1), `candi
 Missing, failed, synthetic-only or revision-mismatched evidence leaves the candidate blocked. Invalid JSON, unknown checks, duplicate keys and malformed fields are rejected. Complete metadata goes to independent review. The checker trusts no supplied reference as proof and grants no release authority.
 
 PR association and the revision actually tested are distinct. For PR checks record the test merge revision when the workflow checks out the merge ref. Record the independently verified candidate revision for launch, and reconcile the GitHub checks required by the PR before merge. [GitHub pull request events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request) and [required checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks), accessed 2026-12-01.
+
+## Local verification
+
+From the repository root, run `python3 backend/scripts/test-private-release-evidence.py -v`. The test suite generates fictional records and checks that the CLI leaves the input bytes unchanged.
+
+To read an actual metadata record, run `python3 backend/scripts/check-private-release-evidence.py <independently-verified-candidate-sha> <local-record.json>`. Keep the file at or below 32,768 bytes. Exit 1 prints `RELEASE_BLOCKED` and fixed reasons. Exit 2 prints `INVALID_RELEASE_EVIDENCE`. Exit 0 prints `INDEPENDENT_REVIEW_REQUIRED` and only means the metadata has no structural gaps. Keep the exact GitHub job, restore and private-environment evidence available to reviewers. Leave the prior environment selected if candidate evidence or rollback is unresolved.
