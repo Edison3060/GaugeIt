@@ -2052,3 +2052,10 @@ READY WITH PROVISIONAL INTEGRATION for independent Session 23 JR-221–JR-230 wo
 - Evidence: A live private candidate, tested TLS/proxy, and rollback record were required. No approved candidate environment or deployment authority was supplied; production Compose declares zero services. The local complete-metadata test reported INDEPENDENT_REVIEW_REQUIRED (exit 0). The exact baseline reference demo reported 6/12 distinct eligible assets (50%), half-open 2026-01-01 through 2026-04-01 UTC, cutoff 2026-04-02T00:00:00Z and no risk or compliance conclusion, as expected. The frontend lockfile install, typecheck, 60 DOM tests and production build passed under Node 24.22.3/npm 11.19.1. Evidence at 4776882e3ef57bc06d8c69f6e2f5ad596047ecb9 is limited to local tests; it supplies no private endpoint or rollback verification.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Reviewed by the Builder Lead against parent `21de6fa5548315186a3605155051a08bc0925d60`. Continue with JR-235.
+
+### 2026-12-01T06:03:30.262Z | JR-235 | Verify fail-closed release evidence handling
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Evidence: Ran Python 3.12.14 CLI regression suite. All eight tests passed with exit 0. In the combined refusal case the subprocess exited 1 and separately reported failed scanners, synthetic-only restore, stale TLS revision and missing signed PatchIt and privacy/mapping. Invalid version, duplicate JSON keys and malformed fields exited 2. All input bytes stayed unchanged; output contained only fixed gate names and reasons. The rehearsal created no deployment state to roll back. For a future private candidate keep the previously approved revision active until Operations verifies an authorized rollback. Independent reviewer acknowledgment remains pending.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Reviewed by the Builder Lead against parent `fe30aff661c253e3fe83b3fa864e6f9977a73dc9`. Continue with JR-236.
