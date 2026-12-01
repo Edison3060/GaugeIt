@@ -13,7 +13,7 @@ Supply UTF-8 JSON with one object containing `schemaVersion` (integer 1), `candi
 | Key | Evidence to verify independently | Owner |
 |---|---|---|
 | `backend` | Java 21 Maven verification and supported disposable PostgreSQL, including Flyway and readiness | GaugeIt engineering |
-| `frontend` | npm lockfile install, lint, typecheck, DOM tests and build. Typecheck alone leaves lint evidence open. | GaugeIt engineering |
+| `frontend` | npm lockfile install, lint, typecheck, DOM tests and build. Use the checked-in npm lint task, which fails on ESLint warnings and errors. | GaugeIt engineering |
 | `http_security` | Same candidate HTTP authorization, tenant isolation, CSRF and bounded input checks | Security |
 | `compose` | Isolated Compose startup and loopback verification on the candidate | GaugeIt engineering |
 | `scanners` | Source, lockfile and packaged image scan logs for the candidate | Security |
@@ -23,7 +23,7 @@ Supply UTF-8 JSON with one object containing `schemaVersion` (integer 1), `candi
 | `privacy_and_mapping` | Independent privacy review for the intended audience plus traceable human review of published mapping claims and caveats | Privacy and Compliance |
 | `release_approval` | Approved phase gates, named independent reviewers and change authority for this candidate | Repository owner and Operations |
 
-Missing, failed, synthetic-only or revision-mismatched evidence leaves the candidate blocked. Invalid JSON, unknown checks, duplicate keys and malformed fields are rejected. Complete metadata goes to independent review. The checker trusts no supplied reference as proof and grants no release authority.
+Missing, failed, synthetic-only or revision-mismatched evidence leaves the candidate blocked. A check can record candidate scope when it verifies the actual candidate and fulfills that check's criteria. A reference fixture or rehearsal alone has synthetic scope for producer, privacy, private TLS and operational approval. Invalid JSON, unknown checks, duplicate keys and malformed fields are rejected. Complete metadata goes to independent review. The checker trusts no supplied reference as proof and grants no release authority.
 
 PR association and the revision actually tested are distinct. For PR checks record the test merge revision when the workflow checks out the merge ref. Record the independently verified candidate revision for launch, and reconcile the GitHub checks required by the PR before merge. [GitHub pull request events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request) and [required checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks), accessed 2026-12-01.
 

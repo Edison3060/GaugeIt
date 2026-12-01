@@ -25,6 +25,8 @@ jobs:
       - name: Synthetic regression and security cases
         run: |
           node --test session-01-reference/test.mjs session-02-reference/test.mjs
+      - name: Verify offline release evidence handling
+        run: python3 backend/scripts/test-private-release-evidence.py -v
       - name: Known-value output demo
         run: node session-02-reference/demo.mjs
       - name: Synthetic compliance review demo (no certification)

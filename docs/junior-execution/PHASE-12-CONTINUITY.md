@@ -22,7 +22,7 @@ Use a disposable local PostgreSQL 16 database, Java 21, Maven, Node 24 and the r
 
 ```bash
 mvn -B -ntp -f backend/pom.xml verify
-(cd frontend && npm ci --no-audit --no-fund && npm run typecheck && npm test && npm run build)
+(cd frontend && npm ci --no-audit --no-fund && npm run lint && npm run typecheck && npm test && npm run build)
 node --test session-01-reference/test.mjs session-02-reference/test.mjs
 python3 backend/scripts/test-private-release-evidence.py -v
 bash backend/scripts/with-synthetic-postgres.sh python3 backend/scripts/verify-synthetic-http.py report-truth
@@ -31,7 +31,7 @@ bash backend/scripts/with-synthetic-postgres.sh bash backend/scripts/verify-synt
 bash backend/scripts/with-synthetic-postgres.sh bash backend/scripts/verify-synthetic-recovery.sh refusals
 ```
 
-In the report truth fixture, compare Q1 and Q2. Q1 has 3/10 affected assets and 2/8 SLA breaches, with cutoff 2026-04-02T00:00:00Z. Q2 has 0/12 affected assets and 0/5 SLA breaches, with cutoff 2026-07-02T00:00:00Z. Mean remediation changes from 1,800 to 1,350 seconds. The reviewed download retains both source hashes and its own exact bytes. Keep this check synthetic. The distinct Session 02 reference demonstration uses 6/12 eligible assets for its own fixture.
+In the report truth fixture, compare Q1 and Q2. Q1 has 3/10 affected assets and 2/8 SLA breaches, with cutoff 2026-04-02T00:00:00Z. Q2 has 0/12 affected assets and 0/5 SLA breaches, with cutoff 2026-07-02T00:00:00Z. Mean remediation changes from 1,800 to 1,350 seconds. The reviewed download retains both source hashes and its own exact bytes. In the browser, sign in as the provisioned synthetic reviewer, open Trends and select 2026 quarterly data. At 320 px, Q1 shows 5 open, 3 verified resolved and 2 SLA breached. Q2 shows 4 open, 6 verified resolved and 0 SLA breached. Compare the tables and print the reviewed HTML through Chromium. Keep this check synthetic. The distinct Session 02 reference demonstration uses 6/12 eligible assets for its own fixture.
 
 ## Open acceptance work
 
