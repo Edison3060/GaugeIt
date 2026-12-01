@@ -314,3 +314,7 @@ Use the existing versioned offline synthetic adapter to exercise import and repo
 ### 2026-11-30 | JR-227 | Reconcile the same source through approved report bytes
 
 Use the existing trusted synthetic import and report routes for a two-quarter verification. Compare count and duration semantics at the trend and executive endpoints and inspect the exact reviewed HTML in Chromium print output. This keeps file custody and disclosure tied to the existing archive review path. No new export format or attestation policy is introduced.
+
+### 2026-12-01 | JR-232 | Keep candidate evidence local and revision-bound
+
+Use a read-only offline metadata checklist. Reuse the existing Maven, frontend, HTTP, scan and restore commands as sources of evidence. Running a deployment workflow would require reviewed private infrastructure and change authority. Hold candidate evidence for independent review even when every record is populated. Release and signed producer decisions remain with their owners.
