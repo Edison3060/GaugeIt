@@ -41,3 +41,9 @@ In the report truth fixture, compare Q1 and Q2. Q1 has 3/10 affected assets and 
 4. Operations and the owner need an approved private target and evidence of TLS, readiness, restore/rollback and change authorization. The synthetic restore procedure cannot authorize traffic changes. Keep previous approved service state in place if release verification is incomplete.
 
 Read the live controller before any new work. Completing these acceptance gates is separate from the final numbered roadmap assessment.
+
+## Final numbered assessment, 2026-12-01
+
+The 240-step register has 48 DONE, 190 IN REVIEW and 2 BLOCKED. JR-214 retains its prior Phase 11 status. JR-234 requires approved private candidate TLS, verified live output and rollback evidence. JR-231 and JR-236 completed their surveys. See the [current handoff](SESSION-HANDOFF.md) for all ten final dispositions and commit references.
+
+The final technical revision is `5c58fd01db1f52d68586fd5338bd0df5adbccaa7`. Draft PR #11 ran against test merge revision `1eb97036ed93632915a61e62f2cae19d21b1766d`, with Phase 11 still the base. All four workflows and five jobs passed: [backend and live Compose](https://github.com/Edison3060/GaugeIt/actions/runs/46588843471), [frontend lint, tests and build](https://github.com/Edison3060/GaugeIt/actions/runs/46588843536), [reference and evidence-checker tests](https://github.com/Edison3060/GaugeIt/actions/runs/46588843544) and [source and runtime image scanning](https://github.com/Edison3060/GaugeIt/actions/runs/46588843451). These are the Phase 12 technical results. Release acceptance still requires signed PatchIt evidence, independent review and an approved private environment. Await those gates before pursuing phase acceptance or a launch.
