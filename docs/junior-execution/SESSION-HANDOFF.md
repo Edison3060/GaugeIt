@@ -8,14 +8,15 @@ Phase branch `work/gaugeit-phase-12` at [draft PR #11](https://github.com/Edison
 | JR-232 | IN REVIEW | `a09c9fa1826cf298b5a60ab5786a42a88f51b5e9` |
 | JR-233 | IN REVIEW | `21de6fa5548315186a3605155051a08bc0925d60` |
 | JR-234 | BLOCKED | `fe30aff661c253e3fe83b3fa864e6f9977a73dc9` |
-| JR-235 | IN REVIEW | This commit |
+| JR-235 | IN REVIEW | `29f38a85b4afda19ff5ff32ba6f21d6d719abb22` |
+| JR-236 | DONE | This commit |
 
 ## Latest evidence
 
-Ran Python 3.12.14 CLI regression suite. All eight tests passed with exit 0. In the combined refusal case the subprocess exited 1 and separately reported failed scanners, synthetic-only restore, stale TLS revision and missing signed PatchIt and privacy/mapping. Invalid version, duplicate JSON keys and malformed fields exited 2. All input bytes stayed unchanged; output contained only fixed gate names and reasons. The rehearsal created no deployment state to roll back. For a future private candidate keep the previously approved revision active until Operations verifies an authorized rollback. Independent reviewer acknowledgment remains pending.
+Read the mirrored Product Spec, HANDOFF.md and PROGRESS-TRACKER.md, and the live branch's register, append-only log, handoff, decisions and assumptions at 4776882e3ef57bc06d8c69f6e2f5ad596047ecb9. Expected 240 unique numbered rows and evidence headings for earlier assessed steps. Observed 240 unique rows and a log heading for every JR-001 through JR-230. Baseline counts were 46 DONE, 183 IN REVIEW, one BLOCKED (JR-214) and ten NOT STARTED. The mirrored handoff and tracker are historical snapshots with stale starter statuses. The authoritative continuation references are the phase-branch records and control/session-state. Builder Lead owns those records; repository, security, privacy, compliance, both application owners and Operations own their respective acceptance gates.
 
 ## Continuation
 
-Resume JR-236 from the [original Phase 12 roadmap](../../planning/RES-application-plan/GaugeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/12-PRODUCER-CONSUMER-VALIDATION-AND-PRIVATE-LAUNCH.md).
+Resume JR-237 from the [original Phase 12 roadmap](../../planning/RES-application-plan/GaugeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/12-PRODUCER-CONSUMER-VALIDATION-AND-PRIVATE-LAUNCH.md).
 
 Signed PatchIt, tenant and population approval, working required CI, independent reviews and release authority remain open unless evidenced in the register. The Phase 12 PR stays draft. Use only approved disposable local environments for rehearsals.
