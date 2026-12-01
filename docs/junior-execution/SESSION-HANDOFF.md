@@ -10,14 +10,17 @@ Phase branch `work/gaugeit-phase-12` at [draft PR #11](https://github.com/Edison
 | JR-234 | BLOCKED | `fe30aff661c253e3fe83b3fa864e6f9977a73dc9` |
 | JR-235 | IN REVIEW | `29f38a85b4afda19ff5ff32ba6f21d6d719abb22` |
 | JR-236 | DONE | `396978e733b56b44219f503519ba73b331531a45` |
-| JR-237 | IN REVIEW | This commit |
+| JR-237 | IN REVIEW | `03bccb751e581c6d50a5f792e5bdabc2ff8b4a62` |
+| JR-238 | IN REVIEW | This commit |
+
+[Continuity and reproduction](PHASE-12-CONTINUITY.md) and [private release evidence](../operations/PRIVATE-RELEASE-EVIDENCE.md).
 
 ## Latest evidence
 
-Specified continuity fields for exact accepted JR IDs and status semantics, source/candidate/evidence revisions, upstream version and signature, tenant and denominator/UTC evidence, reviewer, policy, access, tested rollback and next work. Historical templates retain their original meaning. Missing signed evidence and independent policy approval keep this specification IN REVIEW.
+Added a branch-owned continuity and reproduction record and updated the root status pointer. The record uses the live step register and log, identifies the stacked candidate and unsigned producer revision, and names owners, release blockers, rollback, access and exact verification commands. The planning mirror remains historical. No endpoint, reporting calculation or migration changed. Local tests exercise the listed synthetic paths; independent handoff and release acceptance remain open.
 
 ## Continuation
 
-Resume JR-238 from the [original Phase 12 roadmap](../../planning/RES-application-plan/GaugeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/12-PRODUCER-CONSUMER-VALIDATION-AND-PRIVATE-LAUNCH.md).
+Resume JR-239 from the [original Phase 12 roadmap](../../planning/RES-application-plan/GaugeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/12-PRODUCER-CONSUMER-VALIDATION-AND-PRIVATE-LAUNCH.md).
 
 Signed PatchIt, tenant and population approval, working required CI, independent reviews and release authority remain open unless evidenced in the register. The Phase 12 PR stays draft. Use only approved disposable local environments for rehearsals.

@@ -15,3 +15,29 @@ Read the [live session controller](https://github.com/Edison3060/GaugeIt/blob/co
 | Continuation | Next unfulfilled gate, owner and evidence needed. The final numbered session has no successor. |
 
 Never promote a status using stale SHAs, unsigned exports, synthetic review, absent access approval or a planning-template assertion. Missing privacy evidence or an unreviewed mapping blocks release acceptance.
+
+## Reproduce the known-value route
+
+Use a disposable local PostgreSQL 16 database, Java 21, Maven, Node 24 and the repository at the selected revision. Do not reuse production credentials. Run these from the repository root with the local backend connection variables configured for that disposable database.
+
+```bash
+mvn -B -ntp -f backend/pom.xml verify
+(cd frontend && npm ci --no-audit --no-fund && npm run typecheck && npm test && npm run build)
+node --test session-01-reference/test.mjs session-02-reference/test.mjs
+python3 backend/scripts/test-private-release-evidence.py -v
+bash backend/scripts/with-synthetic-postgres.sh python3 backend/scripts/verify-synthetic-http.py report-truth
+bash backend/scripts/with-synthetic-postgres.sh python3 backend/scripts/verify-synthetic-http.py report-refusals
+bash backend/scripts/with-synthetic-postgres.sh bash backend/scripts/verify-synthetic-recovery.sh positive
+bash backend/scripts/with-synthetic-postgres.sh bash backend/scripts/verify-synthetic-recovery.sh refusals
+```
+
+In the report truth fixture, compare Q1 and Q2. Q1 has 3/10 affected assets and 2/8 SLA breaches, with cutoff 2026-04-02T00:00:00Z. Q2 has 0/12 affected assets and 0/5 SLA breaches, with cutoff 2026-07-02T00:00:00Z. Mean remediation changes from 1,800 to 1,350 seconds. The reviewed download retains both source hashes and its own exact bytes. Keep this check synthetic. The distinct Session 02 reference demonstration uses 6/12 eligible assets for its own fixture.
+
+## Open acceptance work
+
+1. Repository maintainers need the five hosted jobs to execute and provide the PR and exact candidate evidence described in the [private release checklist](../operations/PRIVATE-RELEASE-EVIDENCE.md). Resolve JR-214 and inherited stacked phase acceptance in order.
+2. PatchIt and GaugeIt owners need signed original export bytes and approval of tenant binding, source version, cutoff, eligible populations and matching methods. PatchIt Phase 12 at `326dd2a14aa3ecdb3075d7635e1985fff5a4e19e` retains the unsigned `patchit-posture-export/0` fixture. See [INT-031 and INT-032](INTEGRATION-ASSUMPTIONS.md).
+3. Security, privacy, compliance and accessibility reviewers need exact source and report evidence. Candidate advisory mappings lack independent control-testing evidence.
+4. Operations and the owner need an approved private target and evidence of TLS, readiness, restore/rollback and change authorization. The synthetic restore procedure cannot authorize traffic changes. Keep previous approved service state in place if release verification is incomplete.
+
+Read the live controller before any new work. Completing these acceptance gates is separate from the final numbered roadmap assessment.

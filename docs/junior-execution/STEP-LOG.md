@@ -2073,3 +2073,10 @@ READY WITH PROVISIONAL INTEGRATION for independent Session 23 JR-221–JR-230 wo
 - Evidence: Specified continuity fields for exact accepted JR IDs and status semantics, source/candidate/evidence revisions, upstream version and signature, tenant and denominator/UTC evidence, reviewer, policy, access, tested rollback and next work. Historical templates retain their original meaning. Missing signed evidence and independent policy approval keep this specification IN REVIEW.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/PHASE-12-CONTINUITY.md`.
 - Reviewed by the Builder Lead against parent `396978e733b56b44219f503519ba73b331531a45`. Continue with JR-238.
+
+### 2026-12-01T06:05:47.793Z | JR-238 | Build Phase 12 repository continuity record
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Evidence: Added a branch-owned continuity and reproduction record and updated the root status pointer. The record uses the live step register and log, identifies the stacked candidate and unsigned producer revision, and names owners, release blockers, rollback, access and exact verification commands. The planning mirror remains historical. No endpoint, reporting calculation or migration changed. Local tests exercise the listed synthetic paths; independent handoff and release acceptance remain open.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/PHASE-12-CONTINUITY.md`, `README.md`, `docs/junior-execution/INTEGRATION-ASSUMPTIONS.md`.
+- Reviewed by the Builder Lead against parent `03bccb751e581c6d50a5f792e5bdabc2ff8b4a62`. Continue with JR-239.
