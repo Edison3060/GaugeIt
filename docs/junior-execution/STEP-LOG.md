@@ -2045,3 +2045,10 @@ READY WITH PROVISIONAL INTEGRATION for independent Session 23 JR-221–JR-230 wo
 - Evidence: Added a read-only Python validator and CLI regression suite in backend/scripts, with no runtime dependency, network, CI permissions, application schema or deployment change. Python 3.12.14 py_compile and eight CLI tests exited 0. The tests verified structural review-only output for complete metadata, blockers for incomplete evidence and fixed refusal with unchanged input for malformed metadata. Independent review, signed producer and operations acceptance remain pending.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `backend/scripts/check-private-release-evidence.py`, `backend/scripts/test-private-release-evidence.py`, `docs/operations/PRIVATE-RELEASE-EVIDENCE.md`.
 - Reviewed by the Builder Lead against parent `a09c9fa1826cf298b5a60ab5786a42a88f51b5e9`. Continue with JR-234.
+
+### 2026-12-01T06:03:25.819Z | JR-234 | Rehearse evidence output and record the live release blocker
+
+- Status: NOT STARTED → IN PROGRESS → BLOCKED.
+- Evidence: A live private candidate, tested TLS/proxy, and rollback record were required. No approved candidate environment or deployment authority was supplied; production Compose declares zero services. The local complete-metadata test reported INDEPENDENT_REVIEW_REQUIRED (exit 0). The exact baseline reference demo reported 6/12 distinct eligible assets (50%), half-open 2026-01-01 through 2026-04-01 UTC, cutoff 2026-04-02T00:00:00Z and no risk or compliance conclusion, as expected. The frontend lockfile install, typecheck, 60 DOM tests and production build passed under Node 24.22.3/npm 11.19.1. Evidence at 4776882e3ef57bc06d8c69f6e2f5ad596047ecb9 is limited to local tests; it supplies no private endpoint or rollback verification.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
+- Reviewed by the Builder Lead against parent `21de6fa5548315186a3605155051a08bc0925d60`. Continue with JR-235.
