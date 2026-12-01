@@ -2066,3 +2066,10 @@ READY WITH PROVISIONAL INTEGRATION for independent Session 23 JR-221–JR-230 wo
 - Evidence: Read the mirrored Product Spec, HANDOFF.md and PROGRESS-TRACKER.md, and the live branch's register, append-only log, handoff, decisions and assumptions at 4776882e3ef57bc06d8c69f6e2f5ad596047ecb9. Expected 240 unique numbered rows and evidence headings for earlier assessed steps. Observed 240 unique rows and a log heading for every JR-001 through JR-230. Baseline counts were 46 DONE, 183 IN REVIEW, one BLOCKED (JR-214) and ten NOT STARTED. The mirrored handoff and tracker are historical snapshots with stale starter statuses. The authoritative continuation references are the phase-branch records and control/session-state. Builder Lead owns those records; repository, security, privacy, compliance, both application owners and Operations own their respective acceptance gates.
 - Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`.
 - Reviewed by the Builder Lead against parent `29f38a85b4afda19ff5ff32ba6f21d6d719abb22`. Continue with JR-237.
+
+### 2026-12-01T06:04:43.692Z | JR-237 | Specify continuity and sign-off evidence
+
+- Status: NOT STARTED → IN PROGRESS → IN REVIEW.
+- Evidence: Specified continuity fields for exact accepted JR IDs and status semantics, source/candidate/evidence revisions, upstream version and signature, tenant and denominator/UTC evidence, reviewer, policy, access, tested rollback and next work. Historical templates retain their original meaning. Missing signed evidence and independent policy approval keep this specification IN REVIEW.
+- Changed paths: `docs/junior-execution/STEP-REGISTER.md`, `docs/junior-execution/STEP-LOG.md`, `docs/junior-execution/SESSION-HANDOFF.md`, `docs/junior-execution/PHASE-12-CONTINUITY.md`.
+- Reviewed by the Builder Lead against parent `396978e733b56b44219f503519ba73b331531a45`. Continue with JR-238.
