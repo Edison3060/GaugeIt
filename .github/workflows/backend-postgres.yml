@@ -3,6 +3,7 @@ on:
   push:
     branches: [work/gaugeit-phase-02, work/gaugeit-phase-03, work/gaugeit-phase-04]
   pull_request:
+    branches: ['work/gaugeit-phase-*']
 permissions:
   contents: read
 jobs:

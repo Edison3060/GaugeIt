@@ -1,5 +1,36 @@
-# Production Compose intentionally disabled during provisional development.
-# The old template referenced a missing frontend and could expose unauthenticated APIs.
-# Do not deploy this or combine it with a public ingress. Separate owner approval,
-# security/auth/privacy tests, signed PatchIt schema and phase acceptance are required.
-services: {}
+name: gaugeit
+
+services:
+  db:
+    restart: unless-stopped
+    ports: !override []
+    volumes: !override
+      - gaugeit_pgdata:/var/lib/postgresql/data
+    mem_limit: 192m
+
+  backend:
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:?POSTGRES_DB required}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:?POSTGRES_USER required}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD required}
+      GAUGEIT_BIND_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8080
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=65.0 -Xms64m -Xmx384m"
+    ports: !override
+      - "127.0.0.1:8093:8080"
+    mem_limit: 512m
+
+  frontend:
+    profiles: ["app"]
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8084:8080"
+    mem_limit: 64m
+
+volumes:
+  gaugeit_pgdata: {}

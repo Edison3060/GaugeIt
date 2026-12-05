@@ -1,6 +1,7 @@
 name: GaugeIt supply chain (synthetic, no deploy)
 on:
   pull_request:
+    branches: ['work/gaugeit-phase-*']
   push:
     branches: [work/gaugeit-phase-11, work/gaugeit-phase-12]
 permissions:
