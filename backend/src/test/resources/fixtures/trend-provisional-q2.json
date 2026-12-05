@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "gaugeit.patchit.provisional.1",
+  "sourceApp": "PatchIt-mock",
+  "synthetic": true,
+  "snapshotId": "trend-q2",
+  "tenantId": "tenant-a",
+  "periodStartUtc": "2026-04-01T00:00:00Z",
+  "periodEndUtc": "2026-07-01T00:00:00Z",
+  "sourceCutoffUtc": "2026-07-02T00:00:00Z",
+  "population": {
+    "methodId": "distinct-eligible-assets-v0",
+    "eligibleAssets": 12,
+    "affectedAssets": 0,
+    "excludedAssets": 1
+  },
+  "provenance": {
+    "producerRevision": "synthetic-trend-v1"
+  },
+  "tickets": {
+    "methodId": "synthetic-distinct-ticket-window-v1",
+    "populationAtCutoff": 10,
+    "openAtCutoff": 4,
+    "verifiedResolvedInWindow": 6,
+    "slaEvaluatedAtCutoff": 5,
+    "slaBreachedAtCutoff": 0
+  }
+}

@@ -1,65 +1,39 @@
-# ============================================================
-# GaugeIt - local development stack.
-#
-#   docker compose up -d db          # start ONLY Postgres (use this from day one)
-#   docker compose --profile app up --build   # full stack, once backend/ and frontend/
-#                                              # have Dockerfiles (Slice 1 / Slice 2)
-#
-# The `db` service runs immediately. `backend` and `frontend` are under the
-# "app" profile, so a plain `docker compose up` does not try to build code
-# that does not exist yet.
-# ============================================================
-
+# GaugeIt local synthetic-only development stack. NOT production deployment.
+# Copy .env.example to ignored .env and set a unique, nonempty local password.
+# Docker host ports are loopback-only, never publicly bound.
+name: gaugeit-local
 services:
   db:
-    image: postgres:16-alpine
-    container_name: gaugeit-db
-    restart: unless-stopped
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB required}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD required}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-15432}:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - gaugeit_local_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 12
 
   backend:
     profiles: ["app"]
-    build: ./backend                 # needs backend/Dockerfile (Slice 1)
-    container_name: gaugeit-backend
-    restart: unless-stopped
+    build:
+      context: ./backend
     environment:
-      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
-      # In-container DB host is `db`, not localhost:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
-      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
-      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
-      APP_SESSION_SECRET: ${APP_SESSION_SECRET}
-      APP_CORS_ORIGINS: ${APP_CORS_ORIGINS}
-      SEED_USER_EMAIL: ${SEED_USER_EMAIL}
-      SEED_USER_PASSWORD: ${SEED_USER_PASSWORD}
-      SEED_USER_NAME: ${SEED_USER_NAME}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:?POSTGRES_DB required}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:?POSTGRES_USER required}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD required}
+      GAUGEIT_BIND_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8080
     depends_on:
       db:
         condition: service_healthy
     ports:
-      - "8080:8080"
-
-  frontend:
-    profiles: ["app"]
-    build: ./frontend                # needs frontend/Dockerfile (Slice 2)
-    container_name: gaugeit-frontend
-    restart: unless-stopped
-    depends_on:
-      - backend
-    ports:
-      - "5173:80"                    # static build served by nginx on :80
+      - "127.0.0.1:${GAUGEIT_HOST_PORT:-8080}:8080"
 
 volumes:
-  pgdata:
+  gaugeit_local_pgdata:

@@ -1,0 +1,21 @@
+rules:
+  - id: backend-process-execution
+    message: Keep application code independent of operating-system command execution.
+    languages: [java]
+    severity: ERROR
+    pattern-either:
+      - pattern: Runtime.getRuntime().exec(...)
+      - pattern: new ProcessBuilder(...)
+  - id: frontend-raw-html
+    message: Render posture data through React text nodes and typed components.
+    languages: [typescript, javascript]
+    severity: ERROR
+    pattern: <$TAG ... dangerouslySetInnerHTML={...} ... />
+  - id: flyway-clean-enabled
+    message: Keep destructive Flyway clean disabled.
+    languages: [generic]
+    severity: ERROR
+    paths:
+      include:
+        - "**/application*.properties"
+    pattern-regex: '(?mi)^\s*spring\.flyway\.clean-disabled\s*[=:]\s*false\s*$'

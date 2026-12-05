@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "gaugeit.asset-risk.fixture.1",
+  "synthetic": true,
+  "tenantId": "00000000-0000-4000-8000-000000000001",
+  "periodStartUtc": "2026-01-01T00:00:00Z",
+  "periodEndUtc": "2026-04-01T00:00:00Z",
+  "sourceCutoffUtc": "2026-04-02T00:00:00Z",
+  "producerRevision": "rev-000000000003",
+  "populationMethod": "fixture-complete-distinct-assets-v1",
+  "eligibleAssetCount": 6,
+  "assets": [
+    {
+      "stableKey": "asset-000000000001",
+      "selectedAlias": "alias-000000000001",
+      "group": "EDGE",
+      "openAssignments": {
+        "total": 3,
+        "critical": 2,
+        "high": 1,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 0
+      },
+      "businessExposure": "CUSTOMER_FACING",
+      "assetCriticality": "HIGH",
+      "maxOpenFindingEpss": "0.3700"
+    },
+    {
+      "stableKey": "asset-000000000002",
+      "selectedAlias": "alias-000000000002",
+      "group": "EDGE",
+      "openAssignments": {
+        "total": 3,
+        "critical": 1,
+        "high": 0,
+        "medium": 1,
+        "low": 0,
+        "info": 0,
+        "unknown": 1
+      },
+      "businessExposure": null,
+      "assetCriticality": null,
+      "maxOpenFindingEpss": null
+    },
+    {
+      "stableKey": "asset-000000000003",
+      "selectedAlias": "alias-000000000003",
+      "group": "INTERNAL",
+      "openAssignments": {
+        "total": 3,
+        "critical": 1,
+        "high": 2,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 0
+      },
+      "businessExposure": "INTERNAL_ONLY",
+      "assetCriticality": "STANDARD",
+      "maxOpenFindingEpss": null
+    },
+    {
+      "stableKey": "asset-000000000004",
+      "selectedAlias": "alias-000000000004",
+      "group": "INTERNAL",
+      "openAssignments": {
+        "total": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 0
+      },
+      "businessExposure": null,
+      "assetCriticality": null,
+      "maxOpenFindingEpss": null
+    },
+    {
+      "stableKey": "asset-000000000005",
+      "selectedAlias": "alias-000000000005",
+      "group": "EDGE",
+      "openAssignments": {
+        "total": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 0
+      },
+      "businessExposure": null,
+      "assetCriticality": null,
+      "maxOpenFindingEpss": null
+    },
+    {
+      "stableKey": "asset-000000000006",
+      "selectedAlias": "alias-000000000006",
+      "group": "INTERNAL",
+      "openAssignments": {
+        "total": 0,
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "unknown": 0
+      },
+      "businessExposure": null,
+      "assetCriticality": null,
+      "maxOpenFindingEpss": null
+    }
+  ],
+  "epssAsOfDateUtc": "2026-04-02"
+}

@@ -1,48 +1,36 @@
-# ============================================================
-# GaugeIt - PRODUCTION override (server + domain + TLS).
-#
-# Run the full stack on a server. Requires APP_DOMAIN and ACME_EMAIL in .env
-# and a reverse proxy in front (Caddy template included, or your own Nginx).
-#
-#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app up -d --build
-#
-# The backend and frontend ports bind to loopback only, so they are not
-# reachable on a public interface. A reverse proxy on the host terminates
-# TLS and forwards /api to the backend and everything else to the frontend.
-# ============================================================
+name: gaugeit
 
 services:
   db:
-    ports: []                        # do not expose Postgres on the public host
+    restart: unless-stopped
+    ports: !override []
+    volumes: !override
+      - gaugeit_pgdata:/var/lib/postgresql/data
+    mem_limit: 192m
 
   backend:
+    restart: unless-stopped
     environment:
-      SPRING_PROFILES_ACTIVE: prod
-    ports:
-      - "127.0.0.1:8090:8080"        # only reachable via loopback
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:?POSTGRES_DB required}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:?POSTGRES_USER required}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD required}
+      GAUGEIT_BIND_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8080
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=65.0 -Xms64m -Xmx384m"
+    ports: !override
+      - "127.0.0.1:8093:8080"
+    mem_limit: 512m
 
   frontend:
-    ports:
-      - "127.0.0.1:8081:80"          # only reachable via loopback
-
-  caddy:
-    image: caddy:2-alpine
-    container_name: gaugeit-caddy
+    profiles: ["app"]
+    build: ./frontend
     restart: unless-stopped
     depends_on:
       - backend
-      - frontend
-    environment:
-      APP_DOMAIN: ${APP_DOMAIN}
-      ACME_EMAIL: ${ACME_EMAIL}
     ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
+      - "127.0.0.1:8084:8080"
+    mem_limit: 64m
 
 volumes:
-  caddy_data:
-  caddy_config:
+  gaugeit_pgdata: {}
