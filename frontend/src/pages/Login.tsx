@@ -1,11 +1,19 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
+import { applyTheme, getInitialTheme, type ThemeMode } from '../theme';
 
 export function Login({ onLogin }: { onLogin: (username: string, password: string) => Promise<void> }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme());
+
+  function handleToggleTheme() {
+    const next: ThemeMode = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    applyTheme(next);
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -23,26 +31,46 @@ export function Login({ onLogin }: { onLogin: (username: string, password: strin
   }
 
   return (
-    <main id="main" className="min-h-screen flex flex-col items-center justify-center p-6 bg-bg-app text-text-default">
+    <main id="main" className="min-h-screen flex flex-col items-center justify-center p-6 bg-bg-app text-text-default relative">
       <a className="skip" href="#login-form">Skip to sign-in form</a>
-      <div className="w-full max-w-md">
+      <button
+        type="button"
+        onClick={handleToggleTheme}
+        aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+        className="fixed top-4 right-4 w-9 h-9 rounded-full border border-border-default bg-bg-surface text-text-muted hover:text-text-strong flex items-center justify-center shadow-sm transition-colors"
+      >
+        {theme === 'dark' ? (
+          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+        ) : (
+          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        )}
+      </button>
+
+      <div className="w-full max-w-[400px]">
         <header className="mb-6 text-center">
-          <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary text-white font-bold text-lg mb-2">
-            GI
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-primary text-white shadow-sm mb-3">
+            <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
           </div>
-          <div className="text-xl font-bold text-text-strong">GaugeIt</div>
-          <p className="text-sm text-text-muted mt-1">Executive Security Posture &amp; Governance</p>
+          <h1 id="signin-title" className="text-2xl font-bold text-text-strong tracking-tight">Sign in to GaugeIt</h1>
+          <p className="text-sm text-text-muted mt-1">Sign in to your executive posture workspace</p>
         </header>
+
         <section className="panel" aria-labelledby="signin-title">
-          <p className="eyebrow">SIGN IN</p>
-          <h1 id="signin-title" className="text-lg font-semibold text-text-strong mb-1">Sign in to GaugeIt</h1>
-          <p className="text-sm text-text-muted mb-5">Access your executive posture snapshots and compliance reports.</p>
           <form id="login-form" onSubmit={(event) => void submit(event)} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="username" className="text-xs font-medium text-text-strong">Username</label>
+              <label htmlFor="username" className="text-xs font-medium text-text-strong">Email</label>
               <input
                 id="username"
                 name="username"
+                aria-label="Username"
                 autoComplete="username"
                 placeholder="ciso@company.com"
                 value={username}
@@ -58,6 +86,7 @@ export function Login({ onLogin }: { onLogin: (username: string, password: strin
                 name="password"
                 type="password"
                 autoComplete="current-password"
+                placeholder="••••••••"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 required
@@ -77,20 +106,14 @@ export function Login({ onLogin }: { onLogin: (username: string, password: strin
               {busy ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
-          <div className="mt-5 flex flex-col gap-2 text-center text-xs text-text-muted">
-            <p className="m-0">
-              Need a workspace?{' '}
-              <Link to="/register" className="text-primary font-medium hover:underline">
-                Create an account
-              </Link>
-            </p>
-            <p className="m-0">
-              <Link to="/dashboard" className="text-text-muted hover:text-text-strong">
-                Return to dashboard
-              </Link>
-            </p>
-          </div>
         </section>
+
+        <p className="mt-5 text-center text-xs text-text-muted">
+          No account?{' '}
+          <Link to="/register" className="text-primary font-medium hover:underline">
+            Register
+          </Link>
+        </p>
       </div>
     </main>
   );

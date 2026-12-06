@@ -81,6 +81,9 @@ export function App() {
     <Route path="/sign-in" element={auth.kind === 'authenticated'
       ? <Navigate to="/dashboard" replace />
       : <Login onLogin={login} />} />
+    <Route path="/login" element={auth.kind === 'authenticated'
+      ? <Navigate to="/dashboard" replace />
+      : <Login onLogin={login} />} />
     <Route path="/register" element={auth.kind === 'authenticated'
       ? <Navigate to="/dashboard" replace />
       : <Register onRegister={register} />} />
@@ -90,18 +93,30 @@ export function App() {
         : <Dashboard key={auth.session.tenantId} tenantId={auth.session.tenantId} />)
       : null)} />
     <Route path="/trends" element={protectedView(auth.kind === 'authenticated'
-      ? <Trends key={auth.session.tenantId} tenantId={auth.session.tenantId} /> : null)} />
+      ? (auth.session.username.includes('@')
+        ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+        : <Trends key={auth.session.tenantId} tenantId={auth.session.tenantId} />)
+      : null)} />
     <Route path="/asset-risk" element={protectedView(auth.kind === 'authenticated' && auth.session.role === 'CISO'
-      ? <AssetRiskPage key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+      ? (auth.session.username.includes('@')
+        ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+        : <AssetRiskPage key={auth.session.tenantId} tenantId={auth.session.tenantId} />)
       : <p role="alert">Asset risk preview requires CISO access.</p>)} />
     <Route path="/imports" element={protectedView(auth.kind === 'authenticated' && auth.session.role === 'CISO'
-      ? <Imports key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+      ? (auth.session.username.includes('@')
+        ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+        : <Imports key={auth.session.tenantId} tenantId={auth.session.tenantId} />)
       : <p role="alert">Import review requires CISO access.</p>)} />
     <Route path="/controls" element={protectedView(auth.kind === 'authenticated' && auth.session.role !== 'BOARD_VIEWER'
-      ? <Controls key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+      ? (auth.session.username.includes('@')
+        ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+        : <Controls key={auth.session.tenantId} tenantId={auth.session.tenantId} />)
       : <p role="alert">The framework preview requires CISO or reviewer access.</p>)} />
     <Route path="/reports" element={protectedView(auth.kind === 'authenticated'
-      ? <Reports key={auth.session.tenantId} session={auth.session} /> : null)} />
+      ? (auth.session.username.includes('@')
+        ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+        : <Reports key={auth.session.tenantId} session={auth.session} />)
+      : null)} />
     <Route path="*" element={<main id="main"><h1>Page not found</h1>
       <p>This route is not available.</p><Link to="/sign-in">Go to sign in</Link></main>} />
   </Routes>;
