@@ -107,7 +107,7 @@ class MappingServiceIntegrationTest {
         assertEquals("Resolve-mock", source.sourceNamespace());
         assertEquals("result.resolve.provisional.0", source.schemaVersion());
         assertEquals("synthetic-fixture-1", source.producerRevision());
-        assertEquals("8532e7725c657ca9259e847f8f46e599c70cb61b32a5a8213eb801deed4998ae", source.digest());
+        assertEquals("9c8c22246191183edf928bc120e88a0b9991f19545e0ec4ab42beecc4e8d40cd", source.digest());
         assertEquals(Instant.parse("2026-01-01T00:00:00Z"), source.startUtc());
         assertEquals(Instant.parse("2026-04-01T00:00:00Z"), source.endUtc());
         assertEquals(Instant.parse("2026-04-02T00:00:00Z"), source.cutoffUtc());

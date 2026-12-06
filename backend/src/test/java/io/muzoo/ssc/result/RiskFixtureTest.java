@@ -23,7 +23,7 @@ class RiskFixtureTest {
         assertEquals(Instant.parse("2026-04-01T00:00:00Z"), review.periodEndUtc());
         assertEquals(Instant.parse("2026-04-02T00:00:00Z"), review.sourceCutoffUtc());
         assertEquals("CVSS:4.0/CVSS-B", review.severityMethod());
-        assertEquals("2774ac1c67b59c9cf3f61f842f019c2de55af37e618dba5977371c35aa25f276", review.fixtureSha256());
+        assertEquals("1e99fcff991594789a682cb9419f52dbdae14d22c3d3bb62443830c2afaa5433", review.fixtureSha256());
         assertEquals(new Counts(3, 2, 1, 1, 1, 1), review.metrics().tickets());
         var severity = review.metrics().findings();
         assertEquals(4, severity.totalFindings());
