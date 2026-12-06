@@ -49,4 +49,28 @@ public class SnapshotImportService {
             candidate.payloadSha256(), outcome.name());
         return new Result(outcome, candidate.snapshotId(), candidate.payloadSha256());
     }
+
+    @Transactional
+    public Result importPatchItExport(byte[] originalBytes, UUID localTenantId) {
+        var parsed = parser.parsePatchItExport(originalBytes, localTenantId);
+        var candidate = parsed.snapshot();
+        journal.lockTenant(localTenantId);
+        var previous = snapshots.findById(localTenantId, candidate.snapshotId());
+        final Outcome outcome;
+        if (previous.isPresent()) {
+            var existing = previous.orElseThrow();
+            outcome = existing.sourceNamespace().equals(candidate.sourceNamespace())
+                && existing.payloadSha256().equals(candidate.payloadSha256())
+                ? Outcome.DUPLICATE : Outcome.CONFLICT;
+        } else {
+            var sev = parsed.severity();
+            snapshots.insertPatchItExport(candidate,
+                sev.critical(), sev.high(), sev.medium(), sev.low(), sev.info(),
+                parsed.riskAccepted(), parsed.reopenedInPeriod());
+            outcome = Outcome.IMPORTED;
+        }
+        journal.record(localTenantId, candidate.sourceNamespace(), candidate.snapshotId(),
+            candidate.payloadSha256(), outcome.name());
+        return new Result(outcome, candidate.snapshotId(), candidate.payloadSha256());
+    }
 }

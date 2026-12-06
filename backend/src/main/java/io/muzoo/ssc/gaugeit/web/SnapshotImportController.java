@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
-@Profile("synthetic-import")
+@Profile({"synthetic-import", "prod", "dev"})
 @ConditionalOnProperty(name = "gaugeit.synthetic.import.enabled", havingValue = "true")
 public class SnapshotImportController {
     private static final Set<String> VALIDATION_CODES = Set.of(
@@ -35,18 +35,22 @@ public class SnapshotImportController {
         "INVALID_SOURCE", "NON_SYNTHETIC_SOURCE", "INVALID_ID", "TENANT_MISMATCH",
         "INVALID_UTC", "INVALID_WINDOW", "INVALID_CUTOFF", "UNKNOWN_METHOD", "INVALID_COUNTS",
         "INVALID_PROVENANCE", "INCOMPLETE_CUTOFF", "OVERLAPPING_WINDOW", "CUTOFF_REGRESSION");
+    private static final UUID ANY_AUTHENTICATED_TENANT = UUID.fromString("00000000-0000-0000-0000-000000000000");
     private final TenantGuard guard;
     private final SnapshotImportService importer;
     private final SnapshotRepository snapshots;
+    private final PatchItMetricsParser parser;
     private final UUID fixtureTenant;
     private final String sourceAlias;
 
     public SnapshotImportController(TenantGuard guard, SnapshotImportService importer,
-        SnapshotRepository snapshots, @Value("${gaugeit.synthetic.import.tenant-id}") UUID fixtureTenant,
+        SnapshotRepository snapshots, PatchItMetricsParser parser,
+        @Value("${gaugeit.synthetic.import.tenant-id}") UUID fixtureTenant,
         @Value("${gaugeit.synthetic.import.source-alias}") String sourceAlias) {
         this.guard = guard;
         this.importer = importer;
         this.snapshots = snapshots;
+        this.parser = parser;
         this.fixtureTenant = fixtureTenant;
         this.sourceAlias = sourceAlias;
     }
@@ -75,18 +79,25 @@ public class SnapshotImportController {
     public ResponseEntity<Review> review(@PathVariable UUID tenantId, HttpServletRequest request,
                                         Authentication authentication) throws IOException {
         guard.requireTenant(authentication, tenantId, "CISO");
-        if (!fixtureTenant.equals(tenantId)) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        boolean prodMultiTenant = ANY_AUTHENTICATED_TENANT.equals(fixtureTenant);
+        if (!prodMultiTenant && !fixtureTenant.equals(tenantId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
 
-        if (request.getContentLengthLong() > PatchItMetricsParser.MAX_BYTES) {
+        int maxBytes = prodMultiTenant ? PatchItMetricsParser.MAX_EXPORT_BYTES : PatchItMetricsParser.MAX_BYTES;
+        if (request.getContentLengthLong() > maxBytes) {
             return rejected(HttpStatus.valueOf(413), "INVALID", "INVALID_SIZE");
         }
-        byte[] bytes = request.getInputStream().readNBytes(PatchItMetricsParser.MAX_BYTES + 1);
-        if (bytes.length > PatchItMetricsParser.MAX_BYTES) {
+        byte[] bytes = request.getInputStream().readNBytes(maxBytes + 1);
+        if (bytes.length > maxBytes) {
             return rejected(HttpStatus.valueOf(413), "INVALID", "INVALID_SIZE");
         }
+        boolean isRealPatchIt = parser.isPatchItExport(bytes);
         SnapshotImportService.Result result;
         try {
-            result = importer.importSynthetic(bytes, tenantId, sourceAlias);
+            result = isRealPatchIt
+                ? importer.importPatchItExport(bytes, tenantId)
+                : importer.importSynthetic(bytes, tenantId, sourceAlias);
         } catch (IllegalArgumentException invalid) {
             String code = invalid.getMessage();
             if (code == null || !VALIDATION_CODES.contains(code)) throw invalid;
@@ -99,8 +110,9 @@ public class SnapshotImportController {
             case CONFLICT -> rejected(HttpStatus.CONFLICT, "CONFLICT", "CONFLICT");
             case IMPORTED -> {
                 var snapshot = snapshots.findById(tenantId, result.snapshotId()).orElseThrow();
-                var warnings = new ArrayList<>(List.of("SYNTHETIC_ONLY", "REPORT_TIME_UNAVAILABLE",
-                    "FRESHNESS_UNASSESSED"));
+                var warnings = isRealPatchIt
+                    ? new ArrayList<String>()
+                    : new ArrayList<>(List.of("SYNTHETIC_ONLY", "REPORT_TIME_UNAVAILABLE", "FRESHNESS_UNASSESSED"));
                 var denominator = DenominatorService.fromImported(snapshot.metrics());
                 if (denominator.status() == DenominatorService.Status.ZERO_DENOMINATOR) {
                     warnings.add(denominator.status().name());

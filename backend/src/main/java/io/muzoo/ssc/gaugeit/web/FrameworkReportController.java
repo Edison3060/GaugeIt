@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
-@Profile("synthetic-compliance")
+@Profile({"synthetic-compliance", "prod", "dev"})
 @ConditionalOnProperty(name = "gaugeit.synthetic.compliance.enabled", havingValue = "true")
 public class FrameworkReportController {
     private final MappingService mappings;
