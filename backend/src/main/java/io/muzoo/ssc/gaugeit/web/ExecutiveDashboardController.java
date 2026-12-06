@@ -82,7 +82,7 @@ public class ExecutiveDashboardController {
             String limitations,
             boolean reviewed) {}
 
-    @GetMapping(path = "/api/v1/tenants/{tenantId}/dashboard", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(path = "/api/v1/tenants/{tenantId}/executive-dashboard", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Map<String, Object>> dashboard(
             @PathVariable UUID tenantId, Authentication authentication) {
         guard.requireTenant(authentication, tenantId, "CISO", "REVIEWER", "BOARD_VIEWER");

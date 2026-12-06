@@ -193,7 +193,7 @@ export type ControlMappingItem = {
 };
 
 export async function loadExecutiveDashboard(tenantId: string): Promise<ExecutiveDashboardData> {
-  const response = await fetch(`/api/v1/tenants/${encodeURIComponent(tenantId)}/dashboard`, options);
+  const response = await fetch(`/api/v1/tenants/${encodeURIComponent(tenantId)}/executive-dashboard`, options);
   if (response.status === 401 || response.status === 403) throw new ApiProblem('forbidden');
   if (!response.ok) throw new ApiProblem('offline');
   return (await response.json()) as ExecutiveDashboardData;
