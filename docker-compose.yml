@@ -1,7 +1,7 @@
-# GaugeIt local synthetic-only development stack. NOT production deployment.
+# Result local synthetic-only development stack. NOT production deployment.
 # Copy .env.example to ignored .env and set a unique, nonempty local password.
 # Docker host ports are loopback-only, never publicly bound.
-name: gaugeit-local
+name: result-local
 services:
   db:
     image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
@@ -12,7 +12,7 @@ services:
     ports:
       - "127.0.0.1:${POSTGRES_HOST_PORT:-15432}:5432"
     volumes:
-      - gaugeit_local_pgdata:/var/lib/postgresql/data
+      - result_local_pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 5s
@@ -27,13 +27,13 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:?POSTGRES_DB required}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:?POSTGRES_USER required}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD required}
-      GAUGEIT_BIND_ADDRESS: 0.0.0.0
+      RESULT_BIND_ADDRESS: 0.0.0.0
       SERVER_PORT: 8080
     depends_on:
       db:
         condition: service_healthy
     ports:
-      - "127.0.0.1:${GAUGEIT_HOST_PORT:-8080}:8080"
+      - "127.0.0.1:${RESULT_HOST_PORT:-8080}:8080"
 
 volumes:
-  gaugeit_local_pgdata:
+  result_local_pgdata:

@@ -1,4 +1,4 @@
-name: GaugeIt CI/CD
+name: Result CI/CD
 
 on:
   push:
@@ -26,19 +26,19 @@ jobs:
       postgres:
         image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
         env:
-          POSTGRES_DB: gaugeit_ci
-          POSTGRES_USER: gaugeit_ci
+          POSTGRES_DB: result_ci
+          POSTGRES_USER: result_ci
           POSTGRES_PASSWORD: ci-ephemeral-only
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U gaugeit_ci -d gaugeit_ci"
+          --health-cmd "pg_isready -U result_ci -d result_ci"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/gaugeit_ci
-      SPRING_DATASOURCE_USERNAME: gaugeit_ci
+      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/result_ci
+      SPRING_DATASOURCE_USERNAME: result_ci
       SPRING_DATASOURCE_PASSWORD: ci-ephemeral-only
       SEMGREP_SEND_METRICS: "off"
     steps:
@@ -87,13 +87,13 @@ jobs:
         run: |
           set -euo pipefail
           mvn -B -f backend/pom.xml verify
-          java -jar backend/target/gaugeit-0.1.0-SNAPSHOT.jar > /tmp/gaugeit-ci.log 2>&1 &
+          java -jar backend/target/result-0.1.0-SNAPSHOT.jar > /tmp/result-ci.log 2>&1 &
           app_pid=$!
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           ready=0
           for try in {1..40}; do
             if ! kill -0 "$app_pid" 2>/dev/null; then
-              cat /tmp/gaugeit-ci.log
+              cat /tmp/result-ci.log
               exit 1
             fi
             if curl -fsS http://127.0.0.1:8080/actuator/health/readiness | grep -q '"status":"UP"'; then
@@ -107,19 +107,19 @@ jobs:
           ! curl --fail --silent http://127.0.0.1:8080/actuator/env
           ! curl --fail --silent http://127.0.0.1:8080/api/snapshots
           bash backend/scripts/verify-fail-closed.sh
-          POSTGRES_DB=gaugeit POSTGRES_USER=gaugeit POSTGRES_PASSWORD=ci-ephemeral-only \
+          POSTGRES_DB=result POSTGRES_USER=result POSTGRES_PASSWORD=ci-ephemeral-only \
             docker compose --profile app config --quiet
-          POSTGRES_DB=gaugeit POSTGRES_USER=gaugeit POSTGRES_PASSWORD=ci-ephemeral-only \
+          POSTGRES_DB=result POSTGRES_USER=result POSTGRES_PASSWORD=ci-ephemeral-only \
             docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app config --quiet
       - name: Container image scans (main only)
         if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         run: |
-          docker build --tag gaugeit-backend:ci --file backend/Dockerfile backend
+          docker build --tag result-backend:ci --file backend/Dockerfile backend
           "$RUNNER_TEMP/trivy" image --image-src docker --scanners vuln \
-            --severity HIGH,CRITICAL --exit-code 1 --timeout 5m gaugeit-backend:ci
-          docker build --tag gaugeit-frontend:ci --file frontend/Dockerfile frontend
+            --severity HIGH,CRITICAL --exit-code 1 --timeout 5m result-backend:ci
+          docker build --tag result-frontend:ci --file frontend/Dockerfile frontend
           "$RUNNER_TEMP/trivy" image --image-src docker --scanners vuln,misconfig \
-            --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed --timeout 5m gaugeit-frontend:ci
+            --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed --timeout 5m result-frontend:ci
       - name: Check whether production deploy is needed
         id: deploy_check
         if: github.ref == 'refs/heads/main'
@@ -161,7 +161,7 @@ jobs:
           envs: DEPLOY_SHA
           script: |
             set -eu
-            cd ~/gaugeit/Repo
+            cd ~/result/Repo
             git fetch --no-tags origin main
             git checkout --detach "$DEPLOY_SHA"
             docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app up -d --build

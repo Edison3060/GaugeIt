@@ -11,8 +11,8 @@ const digest = '8532e7725c657ca9259e847f8f46e599c70cb61b32a5a8213eb801deed4998ae
 function report() {
   const source = {
     snapshotId: 'synthetic-q1',
-    sourceNamespace: 'PatchIt-mock',
-    schemaVersion: 'gaugeit.patchit.provisional.0',
+    sourceNamespace: 'Resolve-mock',
+    schemaVersion: 'result.resolve.provisional.0',
     producerRevision: 'synthetic-fixture-1',
     digest,
     startUtc: '2026-01-01T00:00:00Z',

@@ -10,8 +10,8 @@ const session = {
 };
 const postUrl = `/api/v1/tenants/${session.tenantId}/imports`;
 const facts = {
-  snapshotId: 'synthetic-q1', sourceNamespace: 'PatchIt-mock',
-  sourceSchemaVersion: 'gaugeit.patchit.provisional.0', producerRevision: 'synthetic-fixture-1',
+  snapshotId: 'synthetic-q1', sourceNamespace: 'Resolve-mock',
+  sourceSchemaVersion: 'result.resolve.provisional.0', producerRevision: 'synthetic-fixture-1',
   sourceDigest: 'a'.repeat(64), reportingStartUtc: '2026-01-01T00:00:00Z',
   reportingEndUtc: '2026-04-01T00:00:00Z', sourceCutoffUtc: '2026-04-02T00:00:00Z',
   producerReportAtUtc: null, ingestedAt: '2026-11-22T09:00:00Z', reportingTimezone: 'UTC',

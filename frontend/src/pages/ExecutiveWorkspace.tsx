@@ -20,7 +20,7 @@ export function ExecutiveWorkspace({ tenantId }: { tenantId: string }) {
   const [frameworkId, setFrameworkId] = useState('NIST-CSF');
   const [frameworkVersion, setFrameworkVersion] = useState('2.0');
   const [controlId, setControlId] = useState('ID.RA-01');
-  const [limitations, setLimitations] = useState('Derived from PatchIt point-in-time posture snapshot.');
+  const [limitations, setLimitations] = useState('Derived from Resolve point-in-time posture snapshot.');
   const [reviewed, setReviewed] = useState(true);
 
   const refresh = useCallback(async () => {
@@ -53,7 +53,7 @@ export function ExecutiveWorkspace({ tenantId }: { tenantId: string }) {
     try {
       const review = await submitImport(tenantId, file);
       if (review.accepted === 1) {
-        setNotice(`Imported posture snapshot ${review.snapshot?.snapshotId.slice(0, 18) ?? ''} from PatchIt.`);
+        setNotice(`Imported posture snapshot ${review.snapshot?.snapshotId.slice(0, 18) ?? ''} from Resolve.`);
         await refresh();
       } else if (review.skipped === 1) {
         setNotice('Snapshot was already imported (idempotent replay).');
@@ -100,18 +100,18 @@ export function ExecutiveWorkspace({ tenantId }: { tenantId: string }) {
       <section className="panel">
         <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
           <div>
-            <p className="eyebrow">PATCHIT → GAUGEIT EXECUTIVE POSTURE</p>
+            <p className="eyebrow">RESOLVE → RESULT EXECUTIVE POSTURE</p>
             <h1 className="text-xl font-bold text-text-strong m-0">
               {dashboard?.organizationName ?? 'Executive Posture Dashboard'}
             </h1>
             <p className="text-sm text-text-muted mt-1 mb-0">
-              Upload a <code className="font-mono text-xs bg-bg-inset px-1.5 py-0.5 rounded">patchit-posture-export/0</code>{' '}
-              JSON snapshot from PatchIt to populate live executive metrics, compliance controls, and board briefs.
+              Upload a <code className="font-mono text-xs bg-bg-inset px-1.5 py-0.5 rounded">resolve-posture-export/0</code>{' '}
+              JSON snapshot from Resolve to populate live executive metrics, compliance controls, and board briefs.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <label className="px-4 py-2 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-primary-hover cursor-pointer transition-colors">
-              {busy ? 'Importing…' : '+ Import PatchIt JSON'}
+              {busy ? 'Importing…' : '+ Import Resolve JSON'}
               <input
                 type="file"
                 accept=".json,application/json"
@@ -123,7 +123,7 @@ export function ExecutiveWorkspace({ tenantId }: { tenantId: string }) {
             {latest && (
               <a
                 href={executiveBriefUrl(tenantId)}
-                download="gaugeit-executive-brief.html"
+                download="result-executive-brief.html"
                 className="px-4 py-2 rounded-lg text-xs font-semibold border border-border-default bg-bg-canvas text-text-strong hover:bg-bg-inset transition-colors"
               >
                 Download Executive Brief
@@ -149,7 +149,7 @@ export function ExecutiveWorkspace({ tenantId }: { tenantId: string }) {
           <div className="rounded-xl border border-dashed border-border-default p-8 text-center">
             <p className="text-sm font-semibold text-text-strong mb-1">No posture snapshots imported yet</p>
             <p className="text-xs text-text-muted m-0">
-              Export a monthly posture JSON from PatchIt and click &ldquo;+ Import PatchIt JSON&rdquo; above.
+              Export a monthly posture JSON from Resolve and click &ldquo;+ Import Resolve JSON&rdquo; above.
             </p>
           </div>
         ) : (

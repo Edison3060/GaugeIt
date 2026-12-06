@@ -49,13 +49,13 @@ export function Register({
           <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary text-white font-bold text-lg mb-2">
             GI
           </div>
-          <div className="text-xl font-bold text-text-strong">GaugeIt</div>
+          <div className="text-xl font-bold text-text-strong">Result</div>
           <p className="text-sm text-text-muted mt-1">Executive Security Posture &amp; Governance</p>
         </header>
         <section className="panel" aria-labelledby="register-title">
           <p className="eyebrow">GET STARTED</p>
           <h1 id="register-title" className="text-lg font-semibold text-text-strong mb-1">
-            Create your GaugeIt account
+            Create your Result account
           </h1>
           <p className="text-sm text-text-muted mb-5">
             Automatically provisions your executive tenant with CISO access.

@@ -11,8 +11,8 @@ WITH migration AS (
     SELECT *
     FROM imported_snapshots
     WHERE tenant_id = :'tenant'::uuid AND snapshot_id = 'mttr-q1' AND synthetic
-      AND source_namespace = 'PatchIt-mock'
-      AND source_schema_version = 'gaugeit.patchit.provisional.2'
+      AND source_namespace = 'Resolve-mock'
+      AND source_schema_version = 'result.resolve.provisional.2'
       AND producer_revision = 'synthetic-trend-v1'
       AND payload_sha256 = :'source_sha'
       AND reporting_timezone = 'UTC'

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "gaugeit.remediation.fixture.1",
+  "schemaVersion": "result.remediation.fixture.1",
   "synthetic": true,
   "tenantId": "2136d631-c40b-4a81-8c58-21c23c617f03",
   "periodStartUtc": "2026-01-01T00:00:00Z",

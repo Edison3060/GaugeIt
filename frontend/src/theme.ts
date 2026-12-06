@@ -1,6 +1,6 @@
 export type ThemeMode = 'light' | 'dark';
 
-const STORAGE_KEY = 'gaugeit-theme';
+const STORAGE_KEY = 'result-theme';
 
 export function getInitialTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'light';

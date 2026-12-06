@@ -12,7 +12,7 @@ SHA = "a" * 40
 OTHER_SHA = "b" * 40
 CHECKS = (
     "backend", "frontend", "http_security", "compose", "scanners",
-    "restore_rollback", "tls_health", "signed_patchit", "privacy_and_mapping", "release_approval",
+    "restore_rollback", "tls_health", "signed_resolve", "privacy_and_mapping", "release_approval",
 )
 
 
@@ -46,14 +46,14 @@ class ReleaseEvidenceTest(unittest.TestCase):
 
     def test_missing_failed_stale_and_synthetic_evidence_block(self):
         checks = self.record["checks"]
-        del checks["signed_patchit"]
+        del checks["signed_resolve"]
         del checks["privacy_and_mapping"]
         checks["scanners"]["result"] = "FAIL"
         checks["tls_health"]["commitSha"] = OTHER_SHA
         checks["restore_rollback"]["scope"] = "synthetic"
         self.assertEqual(
             (1, ["RELEASE_BLOCKED", "scanners: FAILED", "restore_rollback: SYNTHETIC_ONLY",
-                 "tls_health: REVISION_MISMATCH", "signed_patchit: MISSING", "privacy_and_mapping: MISSING"]),
+                 "tls_health: REVISION_MISMATCH", "signed_resolve: MISSING", "privacy_and_mapping: MISSING"]),
             self.invoke(self.record),
         )
 

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "result.resolve.provisional.0",
+  "sourceApp": "Resolve-mock",
+  "synthetic": true,
+  "snapshotId": "synthetic-q2",
+  "tenantId": "tenant-a",
+  "periodStartUtc": "2026-04-01T00:00:00Z",
+  "periodEndUtc": "2026-07-01T00:00:00Z",
+  "sourceCutoffUtc": "2026-07-02T00:00:00Z",
+  "population": {
+    "methodId": "distinct-eligible-assets-v0",
+    "eligibleAssets": 20,
+    "affectedAssets": 6,
+    "excludedAssets": 4
+  },
+  "provenance": {
+    "producerRevision": "synthetic-fixture-1"
+  }
+}

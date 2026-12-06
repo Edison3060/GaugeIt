@@ -20,7 +20,7 @@ function knownSeries() {
     buckets: dates.slice(0, 4).map((date, i) => ({
       startUtc: utc(date), endUtc: utc(dates[i + 1]), status: i < 3 ? 'OBSERVED' : 'MISSING_WINDOW',
       observation: i < 3 ? {
-        snapshotId: `trend-q${i + 1}`, sourceSchemaVersion: 'gaugeit.patchit.provisional.1',
+        snapshotId: `trend-q${i + 1}`, sourceSchemaVersion: 'result.resolve.provisional.1',
         producerRevision: 'synthetic-trend-v1', sourceDigest: 'a'.repeat(64),
         sourceCutoffUtc: utc(dates[i + 1].replace(/01$/, '02')),
         populationMethodId: 'distinct-eligible-assets-v0',
@@ -75,7 +75,7 @@ it('renders three exact ticket count sets, labeled axes and the accessible sourc
 it('shows missing and legacy periods as gaps while preserving a measured zero', async () => {
   const series = knownSeries();
   const legacy = series.buckets[0].observation!;
-  legacy.sourceSchemaVersion = 'gaugeit.patchit.provisional.0';
+  legacy.sourceSchemaVersion = 'result.resolve.provisional.0';
   const view = openTrends(Response.json({
     ...series,
     buckets: series.buckets.map((bucket, i) => i === 0
@@ -125,7 +125,7 @@ function mttrSeries() {
       ...bucket,
       observation: {
         ...bucket.observation!,
-        sourceSchemaVersion: 'gaugeit.patchit.provisional.2',
+        sourceSchemaVersion: 'result.resolve.provisional.2',
         mttr: {
           methodId: 'synthetic-import-to-verified-v1', cohortId: 'synthetic-all-verified-v1',
           policyRevision: 'synthetic-policy-v1', totalResolutionSeconds: i === 0 ? 5400 : 8100,

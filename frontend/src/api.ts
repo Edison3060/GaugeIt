@@ -271,7 +271,7 @@ function isSnapshotFacts(value: unknown): value is SnapshotFacts {
     'sourceDigest', 'reportingStartUtc', 'reportingEndUtc', 'sourceCutoffUtc', 'ingestedAt',
     'populationMethodId'];
   return fields.every(field => typeof value[field] === 'string' && value[field].length > 0)
-    && (value.sourceNamespace === 'PatchIt-mock' || value.sourceNamespace === 'PatchIt')
+    && (value.sourceNamespace === 'Resolve-mock' || value.sourceNamespace === 'Resolve')
     && value.reportingTimezone === 'UTC'
     && value.freshness === 'UNASSESSED' && value.producerReportAtUtc === null
     && isAssetCount(value.affectedAssets) && isAssetCount(value.eligibleAssets)
@@ -449,9 +449,9 @@ function isTrendObservation(value: unknown, endUtc: string): value is TrendObser
     && populationMethodId === 'distinct-eligible-assets-v0'
     && isAssetCount(eligibleAssets) && isAssetCount(affectedAssets) && isAssetCount(excludedAssets)
     && affectedAssets <= eligibleAssets && isPercent(affectedPercent, eligibleAssets)
-    && (sourceSchemaVersion === 'gaugeit.patchit.provisional.0' && tickets === null && mttr == null
-      || sourceSchemaVersion === 'gaugeit.patchit.provisional.1' && isTrendTickets(tickets) && mttr == null
-      || sourceSchemaVersion === 'gaugeit.patchit.provisional.2' && isTrendTickets(tickets)
+    && (sourceSchemaVersion === 'result.resolve.provisional.0' && tickets === null && mttr == null
+      || sourceSchemaVersion === 'result.resolve.provisional.1' && isTrendTickets(tickets) && mttr == null
+      || sourceSchemaVersion === 'result.resolve.provisional.2' && isTrendTickets(tickets)
         && isTrendMttr(mttr, tickets.verifiedResolvedInWindow));
 }
 
@@ -522,7 +522,7 @@ export const dashboardMetricLabels = {
   VERIFIED_RESOLUTIONS: 'Independently verified resolutions',
 } as const;
 
-export const dashboardSource = 'PatchIt-mock';
+export const dashboardSource = 'Resolve-mock';
 export type DashboardMetric = keyof typeof dashboardMetricLabels;
 export type DashboardQuery = {
   year: number;

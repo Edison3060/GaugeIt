@@ -4,8 +4,8 @@ type ReviewState = 'CANDIDATE' | 'REVIEWED';
 
 type MappingSource = {
   snapshotId: string;
-  sourceNamespace: 'PatchIt-mock';
-  schemaVersion: 'gaugeit.patchit.provisional.0';
+  sourceNamespace: 'Resolve-mock';
+  schemaVersion: 'result.resolve.provisional.0';
   producerRevision: string;
   digest: string;
   startUtc: string;
@@ -71,7 +71,7 @@ function isSource(value: unknown): value is MappingSource {
     'affectedAssets', 'eligibleAssets', 'excludedAssets')) return false;
   const { startUtc, endUtc, cutoffUtc, affectedAssets, eligibleAssets, excludedAssets } = value;
   return isSourceId(value.snapshotId) && isSourceId(value.producerRevision)
-    && value.sourceNamespace === 'PatchIt-mock' && value.schemaVersion === 'gaugeit.patchit.provisional.0'
+    && value.sourceNamespace === 'Resolve-mock' && value.schemaVersion === 'result.resolve.provisional.0'
     && typeof value.digest === 'string' && /^[a-f0-9]{64}$/.test(value.digest)
     && value.reportingTimezone === 'UTC' && value.populationMethodId === 'distinct-eligible-assets-v0'
     && isUtcInstant(startUtc) && isUtcInstant(endUtc) && isUtcInstant(cutoffUtc)

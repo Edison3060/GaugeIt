@@ -10,8 +10,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('ExecutiveWorkspace live PatchIt posture view', () => {
-  it('renders live PatchIt posture KPIs, severity counts, and Executive Brief download for email accounts', async () => {
+describe('ExecutiveWorkspace live Resolve posture view', () => {
+  it('renders live Resolve posture KPIs, severity counts, and Executive Brief download for email accounts', async () => {
     const fetchMock = vi.fn().mockImplementation(async (url: string) => {
       if (url === '/api/v1/auth/session') {
         return {
@@ -35,8 +35,8 @@ describe('ExecutiveWorkspace live PatchIt posture view', () => {
             snapshots: [
               {
                 snapshotId: 'sha256-abcdef1234567890',
-                sourceNamespace: 'PatchIt',
-                sourceSchemaVersion: 'patchit-posture-export/0',
+                sourceNamespace: 'Resolve',
+                sourceSchemaVersion: 'resolve-posture-export/0',
                 synthetic: false,
                 reportingStartUtc: '2026-12-01T00:00:00Z',
                 reportingEndUtc: '2027-01-01T00:00:00Z',

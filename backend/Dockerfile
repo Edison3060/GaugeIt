@@ -7,7 +7,7 @@ RUN mvn -B -DskipTests package
 
 FROM eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
 WORKDIR /app
-COPY --from=builder /src/target/gaugeit-0.1.0-SNAPSHOT.jar /app/gaugeit.jar
+COPY --from=builder /src/target/result-0.1.0-SNAPSHOT.jar /app/result.jar
 USER 10001:10001
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "/app/gaugeit.jar"]
+ENTRYPOINT ["java", "-jar", "/app/result.jar"]

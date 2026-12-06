@@ -12,7 +12,7 @@ function q1() {
     endUtc: `${year}-04-01T00:00:00Z`,
     status: 'OBSERVED',
     observation: {
-      snapshotId: 'trend-q1', sourceSchemaVersion: 'gaugeit.patchit.provisional.1',
+      snapshotId: 'trend-q1', sourceSchemaVersion: 'result.resolve.provisional.1',
       producerRevision: 'synthetic-trend-v1', sourceDigest: 'a'.repeat(64),
       sourceCutoffUtc: `${year}-04-02T00:00:00Z`,
       populationMethodId: 'distinct-eligible-assets-v0',
@@ -78,7 +78,7 @@ it('withholds inconsistent source time instead of showing reassuring figures', a
 
 function dashboardQuarter() {
   return {
-    tenantId, year, quarter: 1, source: 'PatchIt-mock', metric: 'SLA_BREACHES',
+    tenantId, year, quarter: 1, source: 'Resolve-mock', metric: 'SLA_BREACHES',
     dataStatus: 'SYNTHETIC_NOT_APPROVED', period: q1(), freshness: series().freshness, selectedCount: 2,
   };
 }
@@ -94,7 +94,7 @@ it('displays the server-selected quarterly chart and exact text equivalent', asy
   await user.click(screen.getByRole('button', { name: 'Show quarter' }));
   const figure = await screen.findByRole('figure', { name: 'SLA breached tickets in the selected quarter' });
   expect(fetch.mock.calls[1][0]).toBe(
-    `/api/v1/tenants/${tenantId}/dashboard?year=${year}&quarter=1&source=PatchIt-mock&metric=SLA_BREACHES`);
+    `/api/v1/tenants/${tenantId}/dashboard?year=${year}&quarter=1&source=Resolve-mock&metric=SLA_BREACHES`);
   const table = within(figure).getByRole('table', { name: 'Selected quarter values' });
   const countRow = within(table).getByRole('rowheader', { name: 'Observed count' }).closest('tr')!;
   expect(within(countRow).getByRole('cell').textContent).toBe('2 of 8 tickets');
@@ -228,7 +228,7 @@ it('explains the scope of a missing import and gives the reader a safe next acti
 it('preserves other observations when a v0 snapshot lacks ticket fields', async () => {
   const quarter = dashboardQuarter();
   const period = { ...quarter.period, observation: {
-    ...quarter.period.observation, sourceSchemaVersion: 'gaugeit.patchit.provisional.0', tickets: null,
+    ...quarter.period.observation, sourceSchemaVersion: 'result.resolve.provisional.0', tickets: null,
   } };
   vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json(series()))
     .mockResolvedValueOnce(Response.json({ ...quarter, period, selectedCount: null })));

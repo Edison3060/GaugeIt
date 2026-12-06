@@ -7,10 +7,10 @@ ALTER TABLE imported_snapshots
     DROP CONSTRAINT versioned_synthetic_ticket_counts,
     ADD CONSTRAINT versioned_synthetic_ticket_counts CHECK (
         CASE
-            WHEN source_schema_version = 'gaugeit.patchit.provisional.0' THEN
+            WHEN source_schema_version = 'result.resolve.provisional.0' THEN
                 num_nonnulls(ticket_population, tickets_open, tickets_verified_resolved,
                     tickets_sla_evaluated, tickets_sla_breached) = 0
-            WHEN source_schema_version IN ('gaugeit.patchit.provisional.1', 'gaugeit.patchit.provisional.2') THEN
+            WHEN source_schema_version IN ('result.resolve.provisional.1', 'result.resolve.provisional.2') THEN
                 num_nonnulls(ticket_population, tickets_open, tickets_verified_resolved,
                     tickets_sla_evaluated, tickets_sla_breached) = 5
                 AND ticket_population BETWEEN 0 AND 9007199254740991
@@ -22,7 +22,7 @@ ALTER TABLE imported_snapshots
         END
     ),
     ADD CONSTRAINT versioned_synthetic_mttr CHECK (
-        CASE WHEN source_schema_version = 'gaugeit.patchit.provisional.2' THEN
+        CASE WHEN source_schema_version = 'result.resolve.provisional.2' THEN
             num_nonnulls(mttr_method, mttr_cohort, mttr_policy, mttr_total_seconds, mttr_resolved) = 5
             AND mttr_method IN ('synthetic-import-to-verified-v1', 'synthetic-triage-to-verified-v1')
             AND mttr_cohort IN ('synthetic-all-verified-v1', 'synthetic-standard-verified-v1')

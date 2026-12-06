@@ -9,12 +9,12 @@ import sys
 from time import perf_counter
 from urllib.parse import urlencode
 
-PORT = int(os.environ["GAUGEIT_FIXTURE_HTTP_PORT"])
-TENANT = os.environ["GAUGEIT_FIXTURE_TENANT"]
-OTHER = os.environ["GAUGEIT_FIXTURE_OTHER"]
+PORT = int(os.environ["RESULT_FIXTURE_HTTP_PORT"])
+TENANT = os.environ["RESULT_FIXTURE_TENANT"]
+OTHER = os.environ["RESULT_FIXTURE_OTHER"]
 ROOT = f"/api/v1/tenants/{TENANT}"
 ARCHIVE = ROOT + "/executive-report-revisions"
-FIXTURES = Path(os.environ["GAUGEIT_FIXTURE_BACKEND"]) / "src/test/resources/fixtures"
+FIXTURES = Path(os.environ["RESULT_FIXTURE_BACKEND"]) / "src/test/resources/fixtures"
 SOURCE = (FIXTURES / "mttr-provisional-q1.json").read_bytes()
 SOURCE_SHA = hashlib.sha256(SOURCE).hexdigest()
 
@@ -48,7 +48,7 @@ class Session:
 
     def login(self, username):
         self.request("POST", "/login", 302, urlencode({
-            "username": username, "password": "gaugeit-http-fixture-only"
+            "username": username, "password": "result-http-fixture-only"
         }), self.csrf() | {"Content-Type": "application/x-www-form-urlencoded"})
         self.request("GET", "/api/v1/auth/session", 200)
         return self
@@ -71,8 +71,8 @@ def positive():
     assert set(result["warnings"]) == {"SYNTHETIC_ONLY", "REPORT_TIME_UNAVAILABLE", "FRESHNESS_UNASSESSED"}
     snapshot = result["snapshot"]
     assert snapshot["snapshotId"] == "mttr-q1"
-    assert snapshot["sourceNamespace"] == "PatchIt-mock"
-    assert snapshot["sourceSchemaVersion"] == "gaugeit.patchit.provisional.2"
+    assert snapshot["sourceNamespace"] == "Resolve-mock"
+    assert snapshot["sourceSchemaVersion"] == "result.resolve.provisional.2"
     assert snapshot["producerRevision"] == "synthetic-trend-v1"
     assert snapshot["populationMethodId"] == "distinct-eligible-assets-v0"
     assert snapshot["producerReportAtUtc"] is None
@@ -88,7 +88,7 @@ def positive():
         SELECT tenant_id, snapshot_id, source_namespace, source_schema_version, producer_revision,
                payload_sha256, population_method_id, affected_assets, eligible_assets, excluded_assets
         FROM imported_snapshots
-    """) == (f"{TENANT}|mttr-q1|PatchIt-mock|gaugeit.patchit.provisional.2|synthetic-trend-v1|"
+    """) == (f"{TENANT}|mttr-q1|Resolve-mock|result.resolve.provisional.2|synthetic-trend-v1|"
              f"{SOURCE_SHA}|distinct-eligible-assets-v0|3|10|2")
 
     reviewer.request("GET", ROOT + "/mappings", 200)
@@ -96,7 +96,7 @@ def positive():
     revision, report_sha, download = reviewed_attachment(ciso, reviewer, board, 1)
     for fragment in ("3 / 10", "2 / 8", "2026-04-02T00:00:00Z", SOURCE_SHA):
         assert f"<dd>{fragment}</dd>".encode() in download
-    (Path(os.environ["GAUGEIT_FIXTURE_WORK"]) / "report-evidence").write_text(
+    (Path(os.environ["RESULT_FIXTURE_WORK"]) / "report-evidence").write_text(
         f"{revision['revisionId']} {SOURCE_SHA} {report_sha}\n", encoding="ascii")
     print(f"HTTP 200 import and reviewed attachment, 3/10 assets, 2/8 evaluated tickets, "
           f"UTC cutoff 2026-04-02T00:00:00Z, source SHA-256 {SOURCE_SHA}, report SHA-256 {report_sha}")
@@ -171,7 +171,7 @@ def report_truth():
         assert f"<dd>{fragment}</dd>".encode() in download
     assert b"Risk acceptance and control exceptions are unverified." in download
     assert stored_imports() == f"2|2|{min(SOURCE_SHA, q2_sha)}"
-    (Path(os.environ["GAUGEIT_FIXTURE_WORK"]) / "reviewed-report.html").write_bytes(download)
+    (Path(os.environ["RESULT_FIXTURE_WORK"]) / "reviewed-report.html").write_bytes(download)
     print(f"Q1 3/10 assets, 2/8 SLA, 1800 s; Q2 0/12 assets, 0/5 SLA, 1350 s; "
           f"change -450 s (-25%). Both cutoffs and digests match the reviewed HTML SHA-256 {report_sha}.")
 
@@ -236,11 +236,11 @@ def refusals():
     _, oversized = ciso.request("POST", path, 413, b" " * 1_048_577, headers)
     assert json.loads(oversized)["error"]["code"] == "REQUEST_TOO_LARGE"
 
-    unsigned = (FIXTURES / "patchit-unsigned-export-v0.json").read_bytes()
+    unsigned = (FIXTURES / "resolve-unsigned-export-v0.json").read_bytes()
     blob_digest = hashlib.sha1(f"blob {len(unsigned)}\0".encode("ascii") + unsigned).hexdigest()
     assert blob_digest == "d2fbebbe53b3060412bff93cdd3722249042e930"
-    incompatible = (FIXTURES / "patchit-provisional-valid.json").read_bytes().replace(
-        b"gaugeit.patchit.provisional.0", b"unapproved.contract.9")
+    incompatible = (FIXTURES / "resolve-provisional-valid.json").read_bytes().replace(
+        b"result.resolve.provisional.0", b"unapproved.contract.9")
     for payload, status, warning, chunked in (
         (b"[[[[[]]]]]", 400, "INVALID_JSON", False),
         (b" " * 8193, 413, "INVALID_SIZE", False),
@@ -277,8 +277,8 @@ def trends():
                 payload_sha256, reporting_start_utc, reporting_end_utc, source_cutoff_utc,
                 population_method_id, eligible_assets, affected_assets, excluded_assets
             )
-            SELECT '{TENANT}', 'history-' || to_char(month, 'YYYY-MM'), 'PatchIt-mock',
-                   'gaugeit.patchit.provisional.0', 'synthetic-history', repeat('a', 64),
+            SELECT '{TENANT}', 'history-' || to_char(month, 'YYYY-MM'), 'Resolve-mock',
+                   'result.resolve.provisional.0', 'synthetic-history', repeat('a', 64),
                    month AT TIME ZONE 'UTC', (month + interval '1 month') AT TIME ZONE 'UTC',
                    (month + interval '1 month 1 day') AT TIME ZONE 'UTC',
                    'distinct-eligible-assets-v0', 10, 3, 2
@@ -356,7 +356,7 @@ def trend_refusals():
     assert stored_imports() == before
     _, restored = reviewer.request("GET", path, 200)
     assert json.loads(restored)["buckets"][0]["observation"]["sourceDigest"] == SOURCE_SHA
-    reader_log = (Path(os.environ["GAUGEIT_FIXTURE_WORK"]) / "app.log").read_text(encoding="utf-8")
+    reader_log = (Path(os.environ["RESULT_FIXTURE_WORK"]) / "app.log").read_text(encoding="utf-8")
     messages = [line.split("Trend read unavailable", 1)[1].strip()
                 for line in reader_log.splitlines() if "Trend read unavailable" in line]
     assert messages == ["(TIMEOUT)"]
@@ -369,7 +369,7 @@ def trend_refusals():
                 payload_sha256, reporting_start_utc, reporting_end_utc, source_cutoff_utc,
                 population_method_id, eligible_assets, affected_assets, excluded_assets
             )
-            SELECT '{TENANT}', 'overflow-' || n, 'PatchIt-mock', 'gaugeit.patchit.provisional.0',
+            SELECT '{TENANT}', 'overflow-' || n, 'Resolve-mock', 'result.resolve.provisional.0',
                    'synthetic-overflow', repeat('b', 64), '2026-01-01T00:00:00Z',
                    '2026-04-01T00:00:00Z', '2026-04-02T00:00:00Z', 'distinct-eligible-assets-v0', 10, 3, 2
             FROM generate_series(1, 99) AS rows(n)

@@ -13,7 +13,7 @@ CHECKS = (
     "scanners",
     "restore_rollback",
     "tls_health",
-    "signed_patchit",
+    "signed_resolve",
     "privacy_and_mapping",
     "release_approval",
 )

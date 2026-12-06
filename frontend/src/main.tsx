@@ -8,5 +8,5 @@ import './styles.css';
 initTheme();
 
 const root = document.getElementById('root');
-if (!root) throw new Error('GaugeIt root element is missing');
+if (!root) throw new Error('Result root element is missing');
 createRoot(root).render(<StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>);

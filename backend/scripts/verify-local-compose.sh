@@ -42,7 +42,7 @@ PY
 blocker=$!
 sleep 1
 kill -0 "$blocker"
-if docker compose --profile app up -d db >/tmp/gaugeit-port-conflict.log 2>&1; then
+if docker compose --profile app up -d db >/tmp/result-port-conflict.log 2>&1; then
   echo 'FAIL: database started despite occupied loopback host port' >&2
   exit 1
 fi
@@ -55,7 +55,7 @@ echo 'PASS occupied database host port fails rather than exposing/falling back'
 docker compose --profile app up --build -d db backend
 ready=0
 for try in $(seq 1 75); do
-  if curl -fsS "http://127.0.0.1:${GAUGEIT_HOST_PORT:-18080}/actuator/health/readiness" \
+  if curl -fsS "http://127.0.0.1:${RESULT_HOST_PORT:-18080}/actuator/health/readiness" \
       | jq -e '.status == "UP"' >/dev/null 2>&1; then
     ready=1
     break
@@ -68,9 +68,9 @@ if [ "$ready" -ne 1 ]; then
 fi
 echo 'PASS real local backend + PostgreSQL16 readiness UP'
 
-url="http://127.0.0.1:${GAUGEIT_HOST_PORT:-18080}"
+url="http://127.0.0.1:${RESULT_HOST_PORT:-18080}"
 curl -fsS "$url/api/v1/contract?limit=10&offset=3" | jq -e '
-  .schemaVersion == "gaugeit.local.contract.v0" and
+  .schemaVersion == "result.local.contract.v0" and
   .snapshotAccess == "AUTH_REQUIRED" and
   .sourceIntegration == "PROVISIONAL_SYNTHETIC_ONLY" and
   .pagination.limit == 10 and .pagination.offset == 3 and
@@ -78,16 +78,16 @@ curl -fsS "$url/api/v1/contract?limit=10&offset=3" | jq -e '
 ' >/dev/null
 echo 'PASS 200 metadata contract, bounded pagination, no snapshot metrics'
 
-status=$(curl -sS -o /tmp/gaugeit-denied.json -w '%{http_code}' "$url/api/v1/snapshots")
+status=$(curl -sS -o /tmp/result-denied.json -w '%{http_code}' "$url/api/v1/snapshots")
 test "$status" = 403
-jq -e '.error.code == "AUTH_REQUIRED" and .error.message == "Snapshot access is not enabled"' /tmp/gaugeit-denied.json >/dev/null
+jq -e '.error.code == "AUTH_REQUIRED" and .error.message == "Snapshot access is not enabled"' /tmp/result-denied.json >/dev/null
 echo 'PASS 403 no data access before authentication'
 
 for value in 'limit=0' 'limit=101' 'limit=abc' 'limit=2147483647' 'limit=999999999999999999999' 'offset=-1' 'offset=10001'; do
-  status=$(curl -sS -o /tmp/gaugeit-invalid.json -w '%{http_code}' "$url/api/v1/contract?$value")
+  status=$(curl -sS -o /tmp/result-invalid.json -w '%{http_code}' "$url/api/v1/contract?$value")
   test "$status" = 400
-  jq -e '.error.code == "INVALID_PAGE" and .error.message == "Invalid pagination parameters"' /tmp/gaugeit-invalid.json >/dev/null
-  test "$(wc -c </tmp/gaugeit-invalid.json)" -le 256
+  jq -e '.error.code == "INVALID_PAGE" and .error.message == "Invalid pagination parameters"' /tmp/result-invalid.json >/dev/null
+  test "$(wc -c </tmp/result-invalid.json)" -le 256
 done
 echo 'PASS seven 400 invalid/oversized pagination cases; response <=256 bytes, no internals echoed'
 

@@ -1,5 +1,5 @@
 -- V3: disabled-by-default offline-provisioned identities. No public registration or seeded user.
--- One member belongs to exactly one GaugeIt-local tenant during provisional v0.
+-- One member belongs to exactly one Result-local tenant during provisional v0.
 CREATE TABLE app_users (
     username VARCHAR(100) PRIMARY KEY,
     password_hash VARCHAR(100) NOT NULL,

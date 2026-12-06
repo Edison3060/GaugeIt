@@ -59,7 +59,7 @@ export function Login({ onLogin }: { onLogin: (username: string, password: strin
               <path d="M9 12l2 2 4-4" />
             </svg>
           </div>
-          <h1 id="signin-title" className="text-2xl font-bold text-text-strong tracking-tight">Sign in to GaugeIt</h1>
+          <h1 id="signin-title" className="text-2xl font-bold text-text-strong tracking-tight">Sign in to Result</h1>
           <p className="text-sm text-text-muted mt-1">Sign in to your executive posture workspace</p>
         </header>
 

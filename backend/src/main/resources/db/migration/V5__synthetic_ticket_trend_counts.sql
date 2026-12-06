@@ -7,10 +7,10 @@ ALTER TABLE imported_snapshots
     DROP CONSTRAINT only_provisional_source_version,
     ADD CONSTRAINT versioned_synthetic_ticket_counts CHECK (
         CASE source_schema_version
-            WHEN 'gaugeit.patchit.provisional.0' THEN
+            WHEN 'result.resolve.provisional.0' THEN
                 num_nonnulls(ticket_population, tickets_open, tickets_verified_resolved,
                     tickets_sla_evaluated, tickets_sla_breached) = 0
-            WHEN 'gaugeit.patchit.provisional.1' THEN
+            WHEN 'result.resolve.provisional.1' THEN
                 num_nonnulls(ticket_population, tickets_open, tickets_verified_resolved,
                     tickets_sla_evaluated, tickets_sla_breached) = 5
                 AND ticket_population BETWEEN 0 AND 9007199254740991

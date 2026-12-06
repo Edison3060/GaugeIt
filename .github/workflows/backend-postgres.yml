@@ -1,9 +1,9 @@
-name: GaugeIt backend Java and PostgreSQL (provisional, no deploy)
+name: Result backend Java and PostgreSQL (provisional, no deploy)
 on:
   push:
-    branches: [work/gaugeit-phase-02, work/gaugeit-phase-03, work/gaugeit-phase-04]
+    branches: [work/result-phase-02, work/result-phase-03, work/result-phase-04]
   pull_request:
-    branches: ['work/gaugeit-phase-*']
+    branches: ['work/result-phase-*']
 permissions:
   contents: read
 jobs:
@@ -14,19 +14,19 @@ jobs:
       postgres:
         image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
         env:
-          POSTGRES_DB: gaugeit_ci
-          POSTGRES_USER: gaugeit_ci
+          POSTGRES_DB: result_ci
+          POSTGRES_USER: result_ci
           POSTGRES_PASSWORD: ci-ephemeral-only
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U gaugeit_ci -d gaugeit_ci"
+          --health-cmd "pg_isready -U result_ci -d result_ci"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/gaugeit_ci
-      SPRING_DATASOURCE_USERNAME: gaugeit_ci
+      SPRING_DATASOURCE_URL: jdbc:postgresql://127.0.0.1:5432/result_ci
+      SPRING_DATASOURCE_USERNAME: result_ci
       SPRING_DATASOURCE_PASSWORD: ci-ephemeral-only
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -44,13 +44,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          java -jar backend/target/gaugeit-0.1.0-SNAPSHOT.jar > /tmp/gaugeit-ci.log 2>&1 &
+          java -jar backend/target/result-0.1.0-SNAPSHOT.jar > /tmp/result-ci.log 2>&1 &
           app_pid=$!
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           ready=0
           for try in {1..40}; do
             if ! kill -0 "$app_pid" 2>/dev/null; then
-              cat /tmp/gaugeit-ci.log
+              cat /tmp/result-ci.log
               exit 1
             fi
             if curl -fsS http://127.0.0.1:8080/actuator/health/readiness | grep -q '"status":"UP"'; then
@@ -72,11 +72,11 @@ jobs:
     timeout-minutes: 20
     env:
       CI: "true"
-      POSTGRES_DB: gaugeit_compose_ci
-      POSTGRES_USER: gaugeit_compose_ci
+      POSTGRES_DB: result_compose_ci
+      POSTGRES_USER: result_compose_ci
       POSTGRES_PASSWORD: ci-ephemeral-only
       POSTGRES_HOST_PORT: "15432"
-      GAUGEIT_HOST_PORT: "18080"
+      RESULT_HOST_PORT: "18080"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

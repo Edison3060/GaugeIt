@@ -33,7 +33,7 @@ export function AppShell({ session, onLogout, children }: {
               GI
             </div>
             <div className="min-w-0">
-              <div className="font-semibold text-sm tracking-tight text-white truncate">GaugeIt</div>
+              <div className="font-semibold text-sm tracking-tight text-white truncate">Result</div>
               <div className="text-[11px] text-white/55 truncate">Executive Posture</div>
             </div>
           </Link>
@@ -60,31 +60,31 @@ export function AppShell({ session, onLogout, children }: {
           <p className="px-3 text-[10px] uppercase tracking-wider text-white/45 mb-1.5">Security Suite</p>
           <div className="grid grid-cols-2 gap-1.5">
             <a
-              href="https://plogit.weilong.dev"
+              href="https://research.weilong.dev"
               rel="noopener noreferrer"
               className="px-2.5 py-1.5 rounded-md text-xs text-white/70 hover:text-white hover:bg-white/10 border border-white/10 transition-colors truncate"
             >
-              PLogIt
+              Research
             </a>
             <a
-              href="https://judgeit.weilong.dev"
+              href="https://rescore.weilong.dev"
               rel="noopener noreferrer"
               className="px-2.5 py-1.5 rounded-md text-xs text-white/70 hover:text-white hover:bg-white/10 border border-white/10 transition-colors truncate"
             >
-              JudgeIt
+              Rescore
             </a>
             <a
-              href="https://patchit.weilong.dev"
+              href="https://resolve.weilong.dev"
               rel="noopener noreferrer"
               className="px-2.5 py-1.5 rounded-md text-xs text-white/70 hover:text-white hover:bg-white/10 border border-white/10 transition-colors truncate"
             >
-              PatchIt
+              Resolve
             </a>
             <span
               aria-current="location"
               className="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-primary/20 text-white border border-primary/40 truncate"
             >
-              GaugeIt
+              Result
             </span>
           </div>
         </div>

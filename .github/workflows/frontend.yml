@@ -1,9 +1,9 @@
-name: GaugeIt provisional frontend Node24 (no deploy)
+name: Result provisional frontend Node24 (no deploy)
 on:
   push:
-    branches: [work/gaugeit-phase-03]
+    branches: [work/result-phase-03]
   pull_request:
-    branches: ['work/gaugeit-phase-*']
+    branches: ['work/result-phase-*']
 permissions:
   contents: read
 jobs:

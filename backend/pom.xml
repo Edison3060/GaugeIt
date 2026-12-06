@@ -10,10 +10,10 @@
     <relativePath/>
   </parent>
   <groupId>io.muzoo.ssc</groupId>
-  <artifactId>gaugeit</artifactId>
+  <artifactId>result</artifactId>
   <version>0.1.0-SNAPSHOT</version>
-  <name>GaugeIt</name>
-  <description>GaugeIt offline security posture reporting backend (provisional)</description>
+  <name>Result</name>
+  <description>Result offline security posture reporting backend (provisional)</description>
   <properties>
     <java.version>21</java.version>
   </properties>

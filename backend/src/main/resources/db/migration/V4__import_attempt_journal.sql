@@ -1,5 +1,5 @@
 -- V4: additive synthetic-only immutable import attempt metadata. Never store source JSON bytes.
--- PostgreSQL 16, local GaugeIt tenant only; no real PatchIt schema is accepted.
+-- PostgreSQL 16, local Result tenant only; no real Resolve schema is accepted.
 CREATE TABLE snapshot_import_attempts (
     attempt_id UUID PRIMARY KEY,
     tenant_id UUID NOT NULL,
@@ -11,7 +11,7 @@ CREATE TABLE snapshot_import_attempts (
     synthetic BOOLEAN NOT NULL DEFAULT TRUE,
     CONSTRAINT attempt_snapshot_fk FOREIGN KEY (tenant_id, snapshot_id)
         REFERENCES imported_snapshots (tenant_id, snapshot_id),
-    CONSTRAINT attempt_source_only_provisional CHECK (source_namespace = 'PatchIt-mock'),
+    CONSTRAINT attempt_source_only_provisional CHECK (source_namespace = 'Resolve-mock'),
     CONSTRAINT attempt_sha256_lowerhex CHECK (payload_sha256 ~ '^[0-9a-f]{64}$'),
     CONSTRAINT attempt_known_outcome CHECK (outcome IN ('IMPORTED', 'DUPLICATE', 'CONFLICT')),
     CONSTRAINT attempt_synthetic_only CHECK (synthetic IS TRUE),

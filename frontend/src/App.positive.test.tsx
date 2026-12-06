@@ -65,7 +65,7 @@ describe('JR-059 accessible positive synthetic-only auth UX', () => {
     const user = userEvent.setup();
     await user.click(await screen.findByRole('button', { name: 'Sign out' }));
     await waitFor(() => expect(api.signOut).toHaveBeenCalledOnce());
-    expect(await screen.findByRole('heading', { name: 'Sign in to GaugeIt' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Sign in to Result' })).toBeTruthy();
     expect(screen.queryByText(/Signed in as/)).toBeNull();
   });
 });

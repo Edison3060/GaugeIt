@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "gaugeit.patchit.provisional.2",
-  "sourceApp": "PatchIt-mock",
+  "schemaVersion": "result.resolve.provisional.2",
+  "sourceApp": "Resolve-mock",
   "synthetic": true,
   "snapshotId": "mttr-q2",
   "tenantId": "tenant-a",

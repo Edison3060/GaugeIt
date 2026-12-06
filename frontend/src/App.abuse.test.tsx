@@ -24,7 +24,7 @@ afterEach(() => cleanup());
 describe('JR-060 expired, forbidden, offline, bad-credential and deep-link denial', () => {
   it('denies expired session on deep-linked dashboard without displaying tenant data', async () => {
     view('/dashboard');
-    expect(await screen.findByRole('heading', { name: 'Sign in to GaugeIt' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Sign in to Result' })).toBeTruthy();
     expect(api.readSession).toHaveBeenCalledOnce();
     expect(screen.queryByRole('heading', { name: 'Security posture' })).toBeNull();
     expect(screen.queryByText(/Signed in as/)).toBeNull();
