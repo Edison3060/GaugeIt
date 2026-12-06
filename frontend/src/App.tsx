@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, Route, Routes, useNavigate } from 'react-router';
-import { ApiProblem, readSession, signIn, signOut, type SessionView } from './api';
+import { ApiProblem, readSession, signIn, signOut, signUp, type SessionView } from './api';
 import { AppShell } from './components/AppShell';
 import { Login } from './pages/Login';
+import { Register } from './pages/Register';
 import { Imports } from './pages/Imports';
 import { Trends } from './pages/Trends';
 import { AssetRiskPage } from './pages/AssetRisk';
 import { Controls } from './pages/Controls';
 import { Dashboard } from './pages/Dashboard';
+import { ExecutiveWorkspace } from './pages/ExecutiveWorkspace';
 import { Reports } from './pages/Reports';
 
 type AuthState =
@@ -33,6 +35,17 @@ export function App() {
 
   async function login(username: string, password: string): Promise<void> {
     const session = await signIn(username, password);
+    setAuth({ kind: 'authenticated', session });
+    navigate('/dashboard', { replace: true });
+  }
+
+  async function register(payload: {
+    email: string;
+    password: string;
+    displayName?: string;
+    organizationName?: string;
+  }): Promise<void> {
+    const session = await signUp(payload);
     setAuth({ kind: 'authenticated', session });
     navigate('/dashboard', { replace: true });
   }
@@ -68,8 +81,14 @@ export function App() {
     <Route path="/sign-in" element={auth.kind === 'authenticated'
       ? <Navigate to="/dashboard" replace />
       : <Login onLogin={login} />} />
+    <Route path="/register" element={auth.kind === 'authenticated'
+      ? <Navigate to="/dashboard" replace />
+      : <Register onRegister={register} />} />
     <Route path="/dashboard" element={protectedView(auth.kind === 'authenticated'
-      ? <Dashboard key={auth.session.tenantId} tenantId={auth.session.tenantId} /> : null)} />
+      ? (auth.session.username.includes('@')
+        ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+        : <Dashboard key={auth.session.tenantId} tenantId={auth.session.tenantId} />)
+      : null)} />
     <Route path="/trends" element={protectedView(auth.kind === 'authenticated'
       ? <Trends key={auth.session.tenantId} tenantId={auth.session.tenantId} /> : null)} />
     <Route path="/asset-risk" element={protectedView(auth.kind === 'authenticated' && auth.session.role === 'CISO'
