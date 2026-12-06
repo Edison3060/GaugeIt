@@ -2,7 +2,7 @@
 
 An executive security posture and compliance governance web application for CISOs and security leadership. It ingests closed-period monthly posture snapshots from **PatchIt**, tracks exposed assets, open findings by severity, verified remediation throughput, and SLA breaches, maps evidence to **NIST CSF 2.0** and **ISO 27001** controls, and exports board-ready HTML executive briefs.
 
-GaugeIt is Stage 4 of a four-application security operations suite:
+GaugeIt is stage 4 of a four-application security operations suite:
 
 ```mermaid
 flowchart LR
@@ -11,7 +11,7 @@ flowchart LR
     C -->|"patchit-posture-export/0"| D["4. GaugeIt (Executive Posture)\nKPIs, compliance controls,\nboard briefs"]
 ```
 
-- **Live Suite**: [PLogIt](https://plogit.weilong.dev) · [JudgeIt](https://judgeit.weilong.dev) · [PatchIt](https://patchit.weilong.dev) · [GaugeIt](https://gaugeit.weilong.dev)
+- **Live suite**: [PLogIt](https://plogit.weilong.dev) | [JudgeIt](https://judgeit.weilong.dev) | [PatchIt](https://patchit.weilong.dev) | [GaugeIt](https://gaugeit.weilong.dev)
 
 GaugeIt never alters raw remediation data: every KPI, percentage, and control mapping is derived deterministically from immutable, SHA-256-verified snapshots with explicit eligible denominators and documented scope limitations.
 
@@ -23,15 +23,15 @@ GaugeIt never alters raw remediation data: every KPI, percentage, and control ma
 
 ### 1. Executive security posture dashboard
 
-CISOs upload `patchit-posture-export/0` JSON snapshots exported from **PatchIt**. GaugeIt validates the schema, cutoff timestamps, and counts, detects duplicate or conflicting snapshot IDs, and immediately updates the executive dashboard with exposed asset ratio, open ticket counts, verified closures, risk-accepted exceptions, SLA breaches, and a severity breakdown (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `INFO`).
+CISOs upload `patchit-posture-export/0` JSON snapshots exported from **PatchIt**. GaugeIt validates the schema, cutoff timestamps, and counts, detects duplicate or conflicting snapshot IDs, and updates the executive dashboard with exposed asset ratio, open ticket counts, verified closures, risk-accepted exceptions, SLA breaches, and a severity breakdown (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `INFO`).
 
 <p align="center">
   <img src=".github/assets/dashboard.png" width="900" alt="GaugeIt Executive Security Posture dashboard showing exposed assets (12/48), open tickets, verified resolved count, SLA breaches, and open findings by severity" />
 </p>
 
-### 2. Governance & compliance framework mappings
+### 2. Governance and compliance framework mappings
 
-Leadership maps ingested posture snapshots directly to compliance controls (such as **NIST CSF 2.0 `ID.RA-01`** and **ISO 27001:2022 `A.8.8`**) with explicit scope/limitation statements and human review sign-off (`REVIEWED`). Every mapping stays bound to its immutable snapshot digest for auditability.
+Leadership maps ingested posture snapshots to compliance controls (such as **NIST CSF 2.0 `ID.RA-01`** and **ISO 27001:2022 `A.8.8`**) with explicit scope/limitation statements and human review sign-off (`REVIEWED`). Every mapping stays bound to its immutable snapshot digest for auditability.
 
 <p align="center">
   <img src=".github/assets/controls.png" width="900" alt="GaugeIt Compliance Governance section showing NIST-CSF 2.0 and ISO-27001 2022 control mappings with review badges and snapshot digests" />
@@ -39,7 +39,7 @@ Leadership maps ingested posture snapshots directly to compliance controls (such
 
 ### 3. Board-ready executive brief
 
-With one click, GaugeIt generates a clean, self-contained **Executive Security Posture Brief** HTML deliverable summarizing the reporting period, snapshot provenance, exposed asset rate, open ticket volume, verified closures, SLA breaches, risk acceptances, and reviewed control mappings — ready to share with executives or print to PDF.
+With one click, GaugeIt generates a self-contained **Executive Security Posture Brief** HTML deliverable summarizing the reporting period, snapshot provenance, exposed asset rate, open ticket volume, verified closures, SLA breaches, risk acceptances, and reviewed control mappings, ready to share or print to PDF.
 
 <p align="center">
   <img src=".github/assets/executive-brief.png" width="900" alt="GaugeIt Board-Ready Executive Security Posture Brief HTML report showing KPI tiles and snapshot provenance" />
@@ -47,13 +47,13 @@ With one click, GaugeIt generates a clean, self-contained **Executive Security P
 
 ## Architecture
 
-GaugeIt separates its React + Vite SPA (`frontend/`) from its Spring Boot REST API (`backend/`) backed by PostgreSQL 16 and Flyway migrations, served under a single origin.
+GaugeIt separates its React and Vite SPA (`frontend/`) from its Spring Boot REST API (`backend/`) backed by PostgreSQL 16 and Flyway migrations, served under a single origin.
 
 ```mermaid
 flowchart TD
     Browser["Browser\nReact SPA (Vite + Tailwind)"] -->|"same-origin HTTPS"| Proxy
-    Proxy["Caddy (optional TLS profile) or host proxy\nautomatic HTTPS · SPA + /api routes"] --> Frontend["Frontend container\n(nginx, non-root)"]
-    Proxy --> Backend["Backend (Spring Boot)\nSpring Security (session + CSRF)\nAnalyticsBudgetFilter · JDBC · Flyway"]
+    Proxy["Caddy (optional TLS profile) or host proxy\nautomatic HTTPS, SPA + /api routes"] --> Frontend["Frontend container\n(nginx, non-root)"]
+    Proxy --> Backend["Backend (Spring Boot)\nSpring Security (session + CSRF)\nAnalyticsBudgetFilter, JDBC, Flyway"]
     Backend --> DB[("PostgreSQL 16")]
 ```
 
@@ -61,19 +61,19 @@ flowchart TD
 
 | Area | Technology |
 |---|---|
-| Backend | Spring Boot 4 / Java 21, Maven, Spring JDBC |
+| Backend | Spring Boot 4.1.2, Java 21, Maven, Spring JDBC |
 | Persistence | PostgreSQL 16, Flyway migrations |
-| Security | Spring Security, `HttpOnly`/`Secure`/`SameSite=Lax` session cookies, CSRF header token, BCrypt, `AnalyticsBudgetFilter` rate/budget controls |
-| Ingestion & Reporting | Strict `patchit-posture-export/0` parser, deterministic denominator/MTTR math, standalone HTML Executive Brief generator |
-| Frontend | React 18, Vite 6, TypeScript, Tailwind CSS 3.4 |
-| Containers & TLS | Multi-stage non-root Docker images (digest-pinned), optional Caddy HTTPS profile |
+| Security | Spring Security, `HttpOnly`/`Secure`/`SameSite=Lax` session cookies, CSRF header token, BCrypt, `AnalyticsBudgetFilter` rate and budget controls |
+| Ingestion and reporting | Strict `patchit-posture-export/0` parser, deterministic denominator/MTTR math, standalone HTML Executive Brief generator |
+| Frontend | React 19.3, Vite 8.3, TypeScript 5.9, Tailwind CSS 3.4 |
+| Containers and TLS | Multi-stage non-root Docker images (digest-pinned), optional Caddy HTTPS profile |
 | CI/CD | GitHub Actions with PostgreSQL tests, Vitest, Semgrep SAST, Trivy (FS + container image scans), SSH CD |
 
 ## Security
 
 - **Multi-tenant CISO isolation**: Every snapshot import, dashboard query, control mapping, and executive brief export is enforced against the authenticated user's `tenant_id` and role via `TenantGuard`.
-- **Rate/budget protection**: `AnalyticsBudgetFilter` throttles excessive analytics/API traffic (`429 Too Many Requests`) and caps request sizes to prevent resource exhaustion.
-- **CSRF & browser defenses**: Synchronizer CSRF tokens (`X-CSRF-Token`) required on all state-changing requests; nginx serves strict CSP, `X-Frame-Options: DENY`, and `server_tokens off`.
+- **Rate and budget protection**: `AnalyticsBudgetFilter` throttles excessive analytics/API traffic (`429 Too Many Requests`) and caps request sizes to prevent resource exhaustion.
+- **CSRF and browser defenses**: Synchronizer CSRF tokens (`X-CSRF-Token`) are required on all state-changing requests. Nginx serves strict CSP, `X-Frame-Options: DENY`, and `server_tokens off`.
 - **Immutable import journal**: Every ingested PatchIt snapshot records its SHA-256 digest and rejects conflicting payloads for the same `snapshotId` with `409 Conflict`.
 
 ## Running it locally
@@ -85,15 +85,13 @@ Docker and Docker Compose are the only prerequisites:
 cp .env.example .env
 # Edit .env and set POSTGRES_PASSWORD
 
-# 2. Start PostgreSQL, backend, and frontend
-docker compose --profile app up --build
+# 2. Start PostgreSQL and the backend API
+docker compose up --build
 ```
 
-- Frontend: `http://localhost:5173`
-- Backend API: `http://localhost:8080`
+- Backend API: `http://127.0.0.1:8080`
 - PostgreSQL: `127.0.0.1:15432`
-
-For direct local development, start Postgres with `docker compose up -d db`, then run `mvn spring-boot:run` in `backend/` and `npm install && npm run dev` in `frontend/`.
+- Frontend dev server: run `npm install && npm run dev` in `frontend/` (`http://localhost:5173`)
 
 ## Production HTTPS
 
@@ -120,7 +118,7 @@ Every push runs Semgrep SAST, checksum-verified Trivy frontend dependency scans,
 | Path | Description |
 |---|---|
 | `backend/` | Spring Boot API, PatchIt posture importer, executive dashboard/control/brief controllers, Flyway migrations, tests |
-| `frontend/` | React 18 + Vite 6 + TypeScript + Tailwind CSS SPA |
+| `frontend/` | React 19 + Vite 8 + TypeScript + Tailwind CSS SPA |
 | `docker-compose.yml` / `docker-compose.prod.yml` | Development and production Compose stacks |
 | `Caddyfile` | Optional production HTTPS proxy and security headers |
 | `.env.example` | Documented environment template |
