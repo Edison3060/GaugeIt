@@ -11,10 +11,13 @@ import java.util.Optional;
 public record MetricValue(String populationMethodId, long eligibleAssets, long affectedAssets, long excludedAssets) {
     public static final String PROVISIONAL_METHOD = "distinct-eligible-assets-v0";
     public static final String PATCHIT_METHOD = "patchit-posture-metrics/0";
+    public static final String PATCHIT_AGGREGATION_METHOD = "patchit-posture-aggregation/0";
 
     public MetricValue {
         Objects.requireNonNull(populationMethodId, "populationMethodId");
-        if (!PROVISIONAL_METHOD.equals(populationMethodId) && !PATCHIT_METHOD.equals(populationMethodId)) {
+        if (!PROVISIONAL_METHOD.equals(populationMethodId)
+                && !PATCHIT_METHOD.equals(populationMethodId)
+                && !PATCHIT_AGGREGATION_METHOD.equals(populationMethodId)) {
             throw new IllegalArgumentException("Unsupported population method");
         }
         if (eligibleAssets < 0 || affectedAssets < 0 || excludedAssets < 0 || affectedAssets > eligibleAssets) {
