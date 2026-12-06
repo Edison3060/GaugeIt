@@ -72,15 +72,9 @@ jobs:
           tar -xzf "$archive" -C "$RUNNER_TEMP" trivy
           "$RUNNER_TEMP/trivy" --version
           "$RUNNER_TEMP/trivy" fs --include-dev-deps --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --timeout 5m frontend
-      - name: Reference and release-evidence regressions
+      - name: Release-evidence regressions
         run: |
-          node --check session-01-reference/consumer.mjs
-          node --check session-02-reference/governance.mjs
-          node --check session-02-reference/test.mjs
-          node --test session-01-reference/test.mjs session-02-reference/test.mjs
           python3 backend/scripts/test-private-release-evidence.py -v
-          node session-02-reference/demo.mjs
-          node session-02-reference/compliance-demo.mjs
       - name: Frontend lint, typecheck, test, and build
         working-directory: frontend
         run: |

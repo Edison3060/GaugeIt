@@ -1,29 +1,127 @@
 # GaugeIt
 
-**Current development status (2026-12-01):** Phase 12 has a provisional Java/PostgreSQL backend and React frontend for synthetic snapshot import, trends, risk, reviewed mappings and executive reports. The [current handoff](docs/junior-execution/SESSION-HANDOFF.md) and [continuity record](docs/junior-execution/PHASE-12-CONTINUITY.md) carry the latest tests and open gates. Signed PatchIt interoperability, independent reviews, required hosted checks and private release verification are pending.
+An executive security posture and compliance governance web application for CISOs and security leadership. It ingests closed-period monthly posture snapshots from **PatchIt**, tracks exposed assets, open findings by severity, verified remediation throughput, and SLA breaches, maps evidence to **NIST CSF 2.0** and **ISO 27001** controls, and exports board-ready HTML executive briefs.
 
-This repository is the independent **GaugeIt application** in the RES suite. It is intentionally separate from the master planning repository and the other application codebases. Each app owns its own database, and the approved baseline exchanges JSON **offline and one-way**.
+GaugeIt is Stage 4 of a four-application security operations suite:
 
-## Start here
+```mermaid
+flowchart LR
+    A["1. PLogIt (Pentest Logging)\ncapture activity\n+ evidence pack"] -->|"JSON export"| B["2. JudgeIt (Audit & Triage)\nCVSS v4.0, findings,\nPDF reports"]
+    B -->|"judgeit-remediation/1"| C["3. PatchIt (Remediation)\nassets, tickets, SLAs,\nretest verification"]
+    C -->|"patchit-posture-export/0"| D["4. GaugeIt (Executive Posture)\nKPIs, compliance controls,\nboard briefs"]
+```
 
-1. Read [local planning guide](planning/README.md) and the [full 240-task Junior roadmap](planning/RES-application-plan/GaugeIt%20Workspace/Project%20Info/08-junior-execution-roadmap/README.md).
-2. Review the [current suite research](planning/RES-application-plan/Suite%20-%20Research%20Refresh%202026-11-02.md), the [master specification](planning/RES-application-plan/Suite%20-%20Master%20Spec.md), and [unresolved scoping choices](planning/RES-application-plan/Suite%20-%20To%20Be%20Scoped.md).
-3. Read the application's Product Spec, Build Plan, HANDOFF, rules and complete Junior roadmap before writing code.
-4. Develop locally on a Git branch and record evidence for JR-001–JR-240. **Do not push or deploy unless the owner explicitly authorizes it.**
+- **Live Suite**: [PLogIt](https://plogit.weilong.dev) · [JudgeIt](https://judgeit.weilong.dev) · [PatchIt](https://patchit.weilong.dev) · [GaugeIt](https://gaugeit.weilong.dev)
 
-The root `Caddyfile` is a historical unapproved production template; `docker-compose.yml` now defines a local-only backend/database profile. Production deployment is not authorized. The archived July-era README remains available under `planning/RES-application-plan/GaugeIt Workspace/GaugeIt/README.md`; its references to existing CI and environment templates are historical and should not be treated as files proven to exist here.
+GaugeIt never alters raw remediation data: every KPI, percentage, and control mapping is derived deterministically from immutable, SHA-256-verified snapshots with explicit eligible denominators and documented scope limitations.
 
-## Session 03 provisional backend (not production)
+<p align="center">
+  <img src=".github/assets/login.png" width="900" alt="GaugeIt sign-in page with email authentication and light/dark theme toggle" />
+</p>
 
-The `backend/` Maven project starts only when `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` reference a GaugeIt-owned PostgreSQL 16 database. It binds 127.0.0.1 by default and exposes only `/actuator/health` and DB-backed `/actuator/health/readiness`. The health endpoint is not an authenticated tenant/business data API. `mvn -B -f backend/pom.xml verify` requires a real ephemeral PostgreSQL database; CI runs this against Postgres16 (https://github.com/Edison3060/GaugeIt/actions/runs/42339224150), 14 tests PASS. CI Node24 regression (https://github.com/Edison3060/GaugeIt/actions/runs/42339224260), 42 synthetic tests PASS. Do not use real producer JSON, imported customer data or expose the service publicly until later auth/privacy/release gates are accepted.
+## What it does
 
-Flyway V1 creates `tenant_scopes`, `imported_snapshots` and `control_mappings` as a deliberately synthetic-only schema; unknown real producer versions fail closed. The revised `docker-compose.yml` restricts both database and backend host bindings to 127.0.0.1. Runtime Compose verification belongs to Phase02 Session04 CI; this is NOT production approval. `docker-compose.prod.yml` is intentionally disabled and the old Caddyfile is not a launch recipe. Consult `docs/junior-execution/SESSION-HANDOFF.md` and the authoritative controller on `control/session-state`.
+### 1. Executive security posture dashboard
 
-## Session 04 local-only backend (synthetic fixtures, NOT deployment)
+CISOs upload `patchit-posture-export/0` JSON snapshots exported from **PatchIt**. GaugeIt validates the schema, cutoff timestamps, and counts, detects duplicate or conflicting snapshot IDs, and immediately updates the executive dashboard with exposed asset ratio, open ticket counts, verified closures, risk-accepted exceptions, SLA breaches, and a severity breakdown (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `INFO`).
 
-1. Copy `.env.example` to ignored `.env` and set a **unique nonempty** local `POSTGRES_PASSWORD`; do not commit or reuse production credentials.
-2. From a trusted local host with Docker Compose, run `docker compose --profile app config --quiet` to validate; `docker compose --profile app up --build -d db backend` starts PostgreSQL16 and the Java backend. Both published host ports use 127.0.0.1 by default (DB 15432, backend 8080), not public interfaces.
-3. Local `GET http://127.0.0.1:8080/actuator/health/readiness` reports DB-backed UP only when healthy. `GET /api/v1/contract?limit=10&offset=0` returns **static** contract metadata without customer data, `GET /api/v1/snapshots` always returns 403 until real tenant/auth/privacy is accepted. Incorrect pagination returns a fixed 400 envelope. Never treat this as a working authenticated importer or reporting API.
-4. Stop local ephemeral services via `docker compose --profile app down`. Preserve any real database volume; `down -v` is CI-only for disposable fixtures and must not be used on customer data. Do not run `docker-compose.prod.yml` or expose Caddy publicly.
+<p align="center">
+  <img src=".github/assets/dashboard.png" width="900" alt="GaugeIt Executive Security Posture dashboard showing exposed assets (12/48), open tickets, verified resolved count, SLA breaches, and open findings by severity" />
+</p>
 
-GitHub Actions `.github/workflows/backend-postgres.yml` runs Java21/PostgreSQL16 Maven and isolated Compose HTTP tests (when successful; see session logs for actual run IDs). Signed PatchIt producer fields, real auth/tenant scoping, privacy thresholds, compliance mappings and phase acceptance remain pending. Never deploy to production.
+### 2. Governance & compliance framework mappings
+
+Leadership maps ingested posture snapshots directly to compliance controls (such as **NIST CSF 2.0 `ID.RA-01`** and **ISO 27001:2022 `A.8.8`**) with explicit scope/limitation statements and human review sign-off (`REVIEWED`). Every mapping stays bound to its immutable snapshot digest for auditability.
+
+<p align="center">
+  <img src=".github/assets/controls.png" width="900" alt="GaugeIt Compliance Governance section showing NIST-CSF 2.0 and ISO-27001 2022 control mappings with review badges and snapshot digests" />
+</p>
+
+### 3. Board-ready executive brief
+
+With one click, GaugeIt generates a clean, self-contained **Executive Security Posture Brief** HTML deliverable summarizing the reporting period, snapshot provenance, exposed asset rate, open ticket volume, verified closures, SLA breaches, risk acceptances, and reviewed control mappings — ready to share with executives or print to PDF.
+
+<p align="center">
+  <img src=".github/assets/executive-brief.png" width="900" alt="GaugeIt Board-Ready Executive Security Posture Brief HTML report showing KPI tiles and snapshot provenance" />
+</p>
+
+## Architecture
+
+GaugeIt separates its React + Vite SPA (`frontend/`) from its Spring Boot REST API (`backend/`) backed by PostgreSQL 16 and Flyway migrations, served under a single origin.
+
+```mermaid
+flowchart TD
+    Browser["Browser\nReact SPA (Vite + Tailwind)"] -->|"same-origin HTTPS"| Proxy
+    Proxy["Caddy (optional TLS profile) or host proxy\nautomatic HTTPS · SPA + /api routes"] --> Frontend["Frontend container\n(nginx, non-root)"]
+    Proxy --> Backend["Backend (Spring Boot)\nSpring Security (session + CSRF)\nAnalyticsBudgetFilter · JDBC · Flyway"]
+    Backend --> DB[("PostgreSQL 16")]
+```
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Backend | Spring Boot 4 / Java 21, Maven, Spring JDBC |
+| Persistence | PostgreSQL 16, Flyway migrations |
+| Security | Spring Security, `HttpOnly`/`Secure`/`SameSite=Lax` session cookies, CSRF header token, BCrypt, `AnalyticsBudgetFilter` rate/budget controls |
+| Ingestion & Reporting | Strict `patchit-posture-export/0` parser, deterministic denominator/MTTR math, standalone HTML Executive Brief generator |
+| Frontend | React 18, Vite 6, TypeScript, Tailwind CSS 3.4 |
+| Containers & TLS | Multi-stage non-root Docker images (digest-pinned), optional Caddy HTTPS profile |
+| CI/CD | GitHub Actions with PostgreSQL tests, Vitest, Semgrep SAST, Trivy (FS + container image scans), SSH CD |
+
+## Security
+
+- **Multi-tenant CISO isolation**: Every snapshot import, dashboard query, control mapping, and executive brief export is enforced against the authenticated user's `tenant_id` and role via `TenantGuard`.
+- **Rate/budget protection**: `AnalyticsBudgetFilter` throttles excessive analytics/API traffic (`429 Too Many Requests`) and caps request sizes to prevent resource exhaustion.
+- **CSRF & browser defenses**: Synchronizer CSRF tokens (`X-CSRF-Token`) required on all state-changing requests; nginx serves strict CSP, `X-Frame-Options: DENY`, and `server_tokens off`.
+- **Immutable import journal**: Every ingested PatchIt snapshot records its SHA-256 digest and rejects conflicting payloads for the same `snapshotId` with `409 Conflict`.
+
+## Running it locally
+
+Docker and Docker Compose are the only prerequisites:
+
+```bash
+# 1. Configure environment variables
+cp .env.example .env
+# Edit .env and set POSTGRES_PASSWORD
+
+# 2. Start PostgreSQL, backend, and frontend
+docker compose --profile app up --build
+```
+
+- Frontend: `http://localhost:5173`
+- Backend API: `http://localhost:8080`
+- PostgreSQL: `127.0.0.1:15432`
+
+For direct local development, start Postgres with `docker compose up -d db`, then run `mvn spring-boot:run` in `backend/` and `npm install && npm run dev` in `frontend/`.
+
+## Production HTTPS
+
+Enable the opt-in Caddy `tls` profile in `.env` on your deployment host:
+
+```dotenv
+APP_ENABLE_TLS=true
+APP_DOMAIN=gaugeit.example.com
+ACME_EMAIL=admin@example.com
+```
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app --profile tls up -d --build
+```
+
+If an external host proxy handles TLS, keep `APP_ENABLE_TLS=false` and forward `/api/*` unchanged to the loopback backend port and all other routes to the frontend nginx container.
+
+## Continuous integration
+
+Every push runs Semgrep SAST, checksum-verified Trivy frontend dependency scans, ESLint/TypeScript/Vitest/Vite build, backend Maven verification with fail-closed and Compose validation, Trivy container image scans (on `main`), and SSH host-key pinned deployment on `main`.
+
+## Project layout
+
+| Path | Description |
+|---|---|
+| `backend/` | Spring Boot API, PatchIt posture importer, executive dashboard/control/brief controllers, Flyway migrations, tests |
+| `frontend/` | React 18 + Vite 6 + TypeScript + Tailwind CSS SPA |
+| `docker-compose.yml` / `docker-compose.prod.yml` | Development and production Compose stacks |
+| `Caddyfile` | Optional production HTTPS proxy and security headers |
+| `.env.example` | Documented environment template |
+| `.github/workflows/ci-cd.yml` | CI/CD pipeline (tests, Semgrep, Trivy, container scans, SSH CD) |
