@@ -33,10 +33,24 @@ public class SnapshotRepository {
     }
 
     public void insert(PostureSnapshot snapshot) {
+        insertWithSeverity(snapshot, null, null, null, null, null, null, null);
+    }
+
+    public void insertPatchItExport(PostureSnapshot snapshot,
+                                    long openCritical, long openHigh, long openMedium,
+                                    long openLow, long openInfo, long riskAccepted, long reopenedInPeriod) {
+        insertWithSeverity(snapshot, openCritical, openHigh, openMedium, openLow, openInfo,
+            riskAccepted, reopenedInPeriod);
+    }
+
+    private void insertWithSeverity(PostureSnapshot snapshot,
+                                    Long openCritical, Long openHigh, Long openMedium,
+                                    Long openLow, Long openInfo, Long riskAccepted, Long reopenedInPeriod) {
         Objects.requireNonNull(snapshot);
         if (snapshot.ingestedAt() != null) {
             throw new IllegalArgumentException("Ingestion timestamp must be database-owned");
         }
+        boolean synthetic = !PostureSnapshot.PATCHIT_EXPORT_VERSION.equals(snapshot.sourceSchemaVersion());
         TicketTrendMetrics tickets = snapshot.tickets();
         MttrMetrics mttr = tickets == null ? null : tickets.mttr();
         jdbc.update("""
@@ -46,15 +60,16 @@ public class SnapshotRepository {
                 source_cutoff_utc, reporting_timezone, population_method_id,
                 eligible_assets, affected_assets, excluded_assets, synthetic,
                 ticket_population, tickets_open, tickets_verified_resolved, tickets_sla_evaluated, tickets_sla_breached,
-                mttr_method, mttr_cohort, mttr_policy, mttr_total_seconds, mttr_resolved
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                mttr_method, mttr_cohort, mttr_policy, mttr_total_seconds, mttr_resolved,
+                open_critical, open_high, open_medium, open_low, open_info, risk_accepted, reopened_in_period
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
             """,
             snapshot.tenantId(), snapshot.snapshotId(), snapshot.sourceNamespace(),
             snapshot.sourceSchemaVersion(), snapshot.producerRevision(), snapshot.payloadSha256(),
             Timestamp.from(snapshot.reportingStartUtc()), Timestamp.from(snapshot.reportingEndUtc()),
             Timestamp.from(snapshot.sourceCutoffUtc()), snapshot.reportingTimezone(),
             snapshot.metrics().populationMethodId(), snapshot.metrics().eligibleAssets(),
-            snapshot.metrics().affectedAssets(), snapshot.metrics().excludedAssets(), true,
+            snapshot.metrics().affectedAssets(), snapshot.metrics().excludedAssets(), synthetic,
             tickets == null ? null : tickets.populationAtCutoff(),
             tickets == null ? null : tickets.openAtCutoff(),
             tickets == null ? null : tickets.verifiedResolvedInWindow(),
@@ -62,7 +77,8 @@ public class SnapshotRepository {
             tickets == null ? null : tickets.slaBreachedAtCutoff(),
             mttr == null ? null : mttr.methodId(), mttr == null ? null : mttr.cohortId(),
             mttr == null ? null : mttr.policyRevision(), mttr == null ? null : mttr.totalResolutionSeconds(),
-            mttr == null ? null : mttr.resolvedTickets());
+            mttr == null ? null : mttr.resolvedTickets(),
+            openCritical, openHigh, openMedium, openLow, openInfo, riskAccepted, reopenedInPeriod);
     }
 
     public Optional<PostureSnapshot> findById(UUID tenantId, String snapshotId) {

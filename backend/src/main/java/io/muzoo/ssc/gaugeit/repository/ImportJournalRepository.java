@@ -29,12 +29,13 @@ public class ImportJournalRepository {
 
     public void record(UUID tenantId, String sourceNamespace, String snapshotId,
                        String digest, String outcome) {
+        boolean synthetic = !"PatchIt".equals(sourceNamespace);
         jdbc.update("""
             INSERT INTO snapshot_import_attempts (
                 attempt_id, tenant_id, source_namespace, snapshot_id,
                 payload_sha256, outcome, synthetic
-            ) VALUES (?, ?, ?, ?, ?, ?, TRUE)
-            """, UUID.randomUUID(), tenantId, sourceNamespace, snapshotId, digest, outcome);
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, UUID.randomUUID(), tenantId, sourceNamespace, snapshotId, digest, outcome, synthetic);
     }
 
     public List<Attempt> findAttempts(UUID tenantId, String snapshotId) {

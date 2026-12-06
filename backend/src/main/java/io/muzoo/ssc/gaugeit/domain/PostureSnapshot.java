@@ -27,6 +27,7 @@ public record PostureSnapshot(
     public static final String PROVISIONAL_VERSION = "gaugeit.patchit.provisional.0";
     public static final String PROVISIONAL_TREND_VERSION = "gaugeit.patchit.provisional.1";
     public static final String PROVISIONAL_MTTR_VERSION = "gaugeit.patchit.provisional.2";
+    public static final String PATCHIT_EXPORT_VERSION = "patchit-posture-export/0";
     private static final Pattern SHA256 = Pattern.compile("[0-9a-f]{64}");
 
     public PostureSnapshot(UUID tenantId, String snapshotId, String sourceNamespace,
@@ -46,10 +47,16 @@ public record PostureSnapshot(
         checkText(snapshotId, 128, "snapshotId");
         checkText(sourceNamespace, 128, "sourceNamespace");
         checkText(producerRevision, 128, "producerRevision");
-        String expectedVersion = tickets == null ? PROVISIONAL_VERSION
-            : tickets.mttr() == null ? PROVISIONAL_TREND_VERSION : PROVISIONAL_MTTR_VERSION;
-        if (!expectedVersion.equals(sourceSchemaVersion)) {
-            throw new IllegalArgumentException("Unsupported source schema");
+        if (PATCHIT_EXPORT_VERSION.equals(sourceSchemaVersion)) {
+            if (tickets == null) {
+                throw new IllegalArgumentException("Unsupported source schema");
+            }
+        } else {
+            String expectedVersion = tickets == null ? PROVISIONAL_VERSION
+                : tickets.mttr() == null ? PROVISIONAL_TREND_VERSION : PROVISIONAL_MTTR_VERSION;
+            if (!expectedVersion.equals(sourceSchemaVersion)) {
+                throw new IllegalArgumentException("Unsupported source schema");
+            }
         }
         if (payloadSha256 == null || !SHA256.matcher(payloadSha256).matches()) {
             throw new IllegalArgumentException("Invalid payload digest");

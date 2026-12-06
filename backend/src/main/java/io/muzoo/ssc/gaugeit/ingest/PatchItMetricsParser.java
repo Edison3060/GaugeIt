@@ -28,9 +28,12 @@ import tools.jackson.databind.json.JsonMapper;
 @Component
 public final class PatchItMetricsParser {
     public static final int MAX_BYTES = 8192;
+    public static final int MAX_EXPORT_BYTES = 262_144;
     private static final int MAX_NESTING_DEPTH = 4;
     private static final Pattern ID = Pattern.compile("[A-Za-z0-9_-]{1,64}");
+    private static final Pattern EXPORT_SNAPSHOT_ID = Pattern.compile("[A-Za-z0-9_.:-]{1,128}");
     private static final Pattern UTC = Pattern.compile("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z");
+    private static final Pattern FLEX_UTC = Pattern.compile("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?Z");
     private static final long MAX_SAFE_INTEGER = 9_007_199_254_740_991L;
     private static final Set<String> ROOT = Set.of("schemaVersion", "sourceApp", "synthetic",
         "snapshotId", "tenantId", "periodStartUtc", "periodEndUtc", "sourceCutoffUtc",
@@ -49,8 +52,147 @@ public final class PatchItMetricsParser {
         .build())
         .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
         .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS).build();
+    private static final JsonMapper EXPORT_JSON = JsonMapper.builder(JsonFactory.builder()
+        .streamReadConstraints(StreamReadConstraints.builder().maxNestingDepth(8).build())
+        .build())
+        .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
+        .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS).build();
 
     public record Parsed(PostureSnapshot snapshot, String sourceTenantId, int sourceBytes) { }
+
+    public record SeverityBreakdown(long critical, long high, long medium, long low, long info) { }
+
+    public record ParsedPatchItExport(PostureSnapshot snapshot, SeverityBreakdown severity,
+                                      long riskAccepted, long reopenedInPeriod, int sourceBytes) { }
+
+    public boolean isPatchItExport(byte[] originalBytes) {
+        if (originalBytes == null || originalBytes.length == 0 || originalBytes.length > MAX_EXPORT_BYTES) {
+            return false;
+        }
+        try {
+            JsonNode root = EXPORT_JSON.readTree(originalBytes);
+            return root != null && root.isObject()
+                && PostureSnapshot.PATCHIT_EXPORT_VERSION.equals(root.path("schemaVersion").asString(""));
+        } catch (JacksonException ignored) {
+            return false;
+        }
+    }
+
+    public ParsedPatchItExport parsePatchItExport(byte[] originalBytes, UUID localTenant) {
+        Objects.requireNonNull(localTenant, "localTenant");
+        if (originalBytes == null || originalBytes.length == 0 || originalBytes.length > MAX_EXPORT_BYTES) {
+            throw invalid("INVALID_SIZE");
+        }
+        JsonNode root;
+        try {
+            root = EXPORT_JSON.readTree(originalBytes);
+        } catch (JacksonException ex) {
+            throw invalid("INVALID_JSON");
+        }
+        if (root == null || !root.isObject()) throw invalid("INVALID_FIELDS");
+        if (!PostureSnapshot.PATCHIT_EXPORT_VERSION.equals(root.path("schemaVersion").asString(""))) {
+            throw invalid("UNKNOWN_VERSION");
+        }
+        JsonNode provenance = root.get("provenance");
+        if (provenance == null || !provenance.isObject()
+            || !"PatchIt".equals(provenance.path("sourceApp").asString(""))) {
+            throw invalid("INVALID_SOURCE");
+        }
+        String snapshotId = root.path("snapshotId").asString("");
+        if (!EXPORT_SNAPSHOT_ID.matcher(snapshotId).matches()) {
+            throw invalid("INVALID_ID");
+        }
+        JsonNode period = root.get("period");
+        if (period == null || !period.isObject()) throw invalid("INVALID_WINDOW");
+        Instant start = flexUtc(period.get("startUtc"));
+        Instant end = flexUtc(period.get("endExclusiveUtc"));
+        Instant cutoff = flexUtc(root.get("sourceCutoffUtc"));
+        if (!start.isBefore(end)) throw invalid("INVALID_WINDOW");
+        if (cutoff.isBefore(start)) throw invalid("INVALID_CUTOFF");
+
+        JsonNode denominator = root.get("denominator");
+        JsonNode exclusions = root.get("exclusions");
+        JsonNode summary = root.get("summary");
+        if (denominator == null || !denominator.isObject()
+            || exclusions == null || !exclusions.isObject()
+            || summary == null || !summary.isObject()) {
+            throw invalid("INVALID_FIELDS");
+        }
+        long eligibleAssets = nonNegCount(denominator, "eligibleAssets");
+        long eligibleTickets = nonNegCount(denominator, "eligibleTickets");
+        long excludedAssets = nonNegCount(exclusions, "unenrolledAssets")
+            + nonNegCount(exclusions, "retiredAssets");
+        long affectedAssets = nonNegCount(summary, "exposedAssetsAtCutoff");
+        if (affectedAssets > eligibleAssets) throw invalid("INVALID_COUNTS");
+
+        long openTickets = nonNegCount(summary, "openTicketsAtCutoff");
+        long verifiedClosed = nonNegCount(summary, "verifiedClosedInPeriod");
+        long reopened = nonNegCount(summary, "reopenedInPeriod");
+        long slaBreaches = nonNegCount(summary, "observedSlaBreachesInPeriod");
+        long unknownDue = nonNegCount(summary, "unknownDueAtCutoff");
+        long riskAccepted = nonNegCount(summary, "riskAcceptedAtCutoff");
+        long slaEvaluated = Math.max(slaBreaches, Math.max(0L, eligibleTickets - unknownDue));
+
+        JsonNode bySev = summary.get("openBySeverity");
+        long critical = bySev != null && bySev.isObject() ? nonNegCount(bySev, "CRITICAL") : 0L;
+        long high = bySev != null && bySev.isObject() ? nonNegCount(bySev, "HIGH") : 0L;
+        long medium = bySev != null && bySev.isObject() ? nonNegCount(bySev, "MEDIUM") : 0L;
+        long low = bySev != null && bySev.isObject() ? nonNegCount(bySev, "LOW") : 0L;
+        long info = bySev != null && bySev.isObject() ? nonNegCount(bySev, "INFO") : 0L;
+
+        String methodology = root.path("methodology").asString("patchit-posture-metrics/0");
+        if (methodology.isBlank() || methodology.length() > 128) methodology = "patchit-posture-metrics/0";
+        String assurance = provenance.path("assurance").asString("UNSIGNED_PREVIEW");
+        if (assurance.isBlank() || assurance.length() > 128) assurance = "UNSIGNED_PREVIEW";
+
+        MttrMetrics mttr = null;
+        JsonNode meanNode = summary.get("meanVerifiedRemediationSeconds");
+        if (meanNode != null && !meanNode.isNull() && meanNode.isIntegralNumber() && verifiedClosed > 0) {
+            long meanSecs = meanNode.longValue();
+            if (meanSecs >= 0 && verifiedClosed <= MAX_SAFE_INTEGER / Math.max(1L, meanSecs)) {
+                mttr = new MttrMetrics("synthetic-import-to-verified-v1", "synthetic-all-verified-v1",
+                    "synthetic-policy-v1", meanSecs * verifiedClosed, verifiedClosed);
+            }
+        }
+        long ticketPop = Math.max(eligibleTickets, Math.max(openTickets, Math.max(verifiedClosed, slaEvaluated)));
+        TicketTrendMetrics tickets = new TicketTrendMetrics(
+            ticketPop, openTickets, verifiedClosed, slaEvaluated, slaBreaches, mttr);
+
+        String digest;
+        try {
+            digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(originalBytes));
+        } catch (NoSuchAlgorithmException ex) {
+            throw new IllegalStateException("SHA-256 unavailable", ex);
+        }
+
+        PostureSnapshot snapshot = new PostureSnapshot(
+            localTenant, snapshotId, "PatchIt", PostureSnapshot.PATCHIT_EXPORT_VERSION,
+            assurance, digest, start, end, cutoff, "UTC",
+            new MetricValue(methodology, eligibleAssets, affectedAssets, excludedAssets),
+            null, tickets);
+        return new ParsedPatchItExport(snapshot, new SeverityBreakdown(critical, high, medium, low, info),
+            riskAccepted, reopened, originalBytes.length);
+    }
+
+    private static Instant flexUtc(JsonNode node) {
+        if (node == null || !node.isString()) throw invalid("INVALID_UTC");
+        String value = node.asString();
+        if (!FLEX_UTC.matcher(value).matches()) throw invalid("INVALID_UTC");
+        try {
+            return Instant.parse(value);
+        } catch (DateTimeParseException ex) {
+            throw invalid("INVALID_UTC");
+        }
+    }
+
+    private static long nonNegCount(JsonNode node, String field) {
+        JsonNode child = node.get(field);
+        if (child == null || child.isNull()) return 0L;
+        if (!child.isIntegralNumber() || !child.canConvertToLong()) throw invalid("INVALID_COUNTS");
+        long val = child.longValue();
+        if (val < 0 || val > MAX_SAFE_INTEGER) throw invalid("INVALID_COUNTS");
+        return val;
+    }
 
     public Parsed parse(byte[] originalBytes, UUID localTenant, String provisionedSourceTenant) {
         Objects.requireNonNull(localTenant, "localTenant");
