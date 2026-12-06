@@ -63,20 +63,53 @@ async function csrfToken(): Promise<{ headerName: string; token: string }> {
 
 export async function signIn(username: string, password: string): Promise<SessionView> {
   const csrf = await csrfToken();
-  const body = new URLSearchParams({ username, password });
   let response: Response;
   try {
-    response = await fetch('/login', {
+    response = await fetch('/api/v1/auth/login', {
       method: 'POST', credentials: 'same-origin', cache: 'no-store',
-      headers: { [csrf.headerName]: csrf.token, 'Content-Type': 'application/x-www-form-urlencoded' },
-      body
+      headers: { [csrf.headerName]: csrf.token, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ username, password })
     });
   } catch {
     throw new ApiProblem('offline');
   }
   if (response.status === 403) throw new ApiProblem('forbidden');
+  if (response.status === 401) throw new Error('Invalid username or password.');
+  if (!response.ok) throw new ApiProblem('offline');
   const identity = await readSession();
   if (!identity) throw new Error('Invalid username or password.');
+  return identity;
+}
+
+export async function signUp(payload: {
+  email: string;
+  password: string;
+  displayName?: string;
+  organizationName?: string;
+}): Promise<SessionView> {
+  const csrf = await csrfToken();
+  let response: Response;
+  try {
+    response = await fetch('/api/v1/auth/register', {
+      method: 'POST', credentials: 'same-origin', cache: 'no-store',
+      headers: { [csrf.headerName]: csrf.token, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch {
+    throw new ApiProblem('offline');
+  }
+  if (!response.ok) {
+    let msg = 'Registration failed.';
+    try {
+      const err = (await response.json()) as { error?: string };
+      if (err.error) msg = err.error;
+    } catch {
+      // ignore non-json
+    }
+    throw new Error(msg);
+  }
+  const identity = await readSession();
+  if (!identity) throw new Error('Account created, but session could not be established.');
   return identity;
 }
 
@@ -84,7 +117,7 @@ export async function signOut(): Promise<void> {
   const csrf = await csrfToken();
   let response: Response;
   try {
-    response = await fetch('/logout', {
+    response = await fetch('/api/v1/auth/logout', {
       method: 'POST', credentials: 'same-origin', cache: 'no-store',
       headers: { [csrf.headerName]: csrf.token }
     });
@@ -113,6 +146,93 @@ type SnapshotFacts = {
   affectedPercent: number | null;
 };
 
+export type ExecutiveSnapshotSummary = {
+  snapshotId: string;
+  sourceNamespace: string;
+  sourceSchemaVersion: string;
+  synthetic: boolean;
+  reportingStartUtc: string;
+  reportingEndUtc: string;
+  sourceCutoffUtc: string;
+  ingestedAt: string;
+  eligibleAssets: number;
+  affectedAssets: number;
+  excludedAssets: number;
+  affectedPercent: number | null;
+  ticketPopulation: number | null;
+  ticketsOpen: number | null;
+  ticketsVerifiedResolved: number | null;
+  ticketsSlaEvaluated: number | null;
+  ticketsSlaBreached: number | null;
+  openCritical: number | null;
+  openHigh: number | null;
+  openMedium: number | null;
+  openLow: number | null;
+  openInfo: number | null;
+  riskAccepted: number | null;
+  reopenedInPeriod: number | null;
+  meanResolutionSeconds: number | null;
+};
+
+export type ExecutiveDashboardData = {
+  tenantId: string;
+  organizationName: string;
+  snapshots: ExecutiveSnapshotSummary[];
+};
+
+export type ControlMappingItem = {
+  mappingId: string;
+  snapshotId: string;
+  frameworkId: string;
+  frameworkVersion: string;
+  controlId: string;
+  reviewState: 'CANDIDATE' | 'REVIEWED';
+  reviewerRef: string | null;
+  reviewedAt: string | null;
+  limitations: string;
+};
+
+export async function loadExecutiveDashboard(tenantId: string): Promise<ExecutiveDashboardData> {
+  const response = await fetch(`/api/v1/tenants/${encodeURIComponent(tenantId)}/dashboard`, options);
+  if (response.status === 401 || response.status === 403) throw new ApiProblem('forbidden');
+  if (!response.ok) throw new ApiProblem('offline');
+  return (await response.json()) as ExecutiveDashboardData;
+}
+
+export async function listControlMappings(tenantId: string): Promise<ControlMappingItem[]> {
+  const response = await fetch(`/api/v1/tenants/${encodeURIComponent(tenantId)}/controls`, options);
+  if (response.status === 401 || response.status === 403) throw new ApiProblem('forbidden');
+  if (!response.ok) throw new ApiProblem('offline');
+  return (await response.json()) as ControlMappingItem[];
+}
+
+export async function createControlMapping(
+  tenantId: string,
+  payload: {
+    snapshotId: string;
+    frameworkId: string;
+    frameworkVersion: string;
+    controlId: string;
+    limitations: string;
+    reviewed: boolean;
+  },
+): Promise<ControlMappingItem> {
+  const csrf = await csrfToken();
+  const response = await fetch(`/api/v1/tenants/${encodeURIComponent(tenantId)}/controls`, {
+    ...options,
+    method: 'POST',
+    headers: { [csrf.headerName]: csrf.token, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (response.status === 401 || response.status === 403) throw new ApiProblem('forbidden');
+  if (!response.ok) throw new Error('Unable to save control mapping.');
+  return (await response.json()) as ControlMappingItem;
+}
+
+export function executiveBriefUrl(tenantId: string): string {
+  return `/api/v1/tenants/${encodeURIComponent(tenantId)}/executive-brief`;
+}
+
 const warningMessages = {
   SYNTHETIC_ONLY: 'Synthetic fixture. These figures are for import review only.',
   REPORT_TIME_UNAVAILABLE: 'The source did not provide a report generation time.',
@@ -120,7 +240,7 @@ const warningMessages = {
   ZERO_DENOMINATOR: 'The affected percentage is unavailable because no assets were eligible.',
   DUPLICATE: 'This file was already imported.',
   CONFLICT: 'A different file already uses this snapshot ID.',
-  INVALID_SIZE: 'Choose a non-empty JSON file of up to 8 KiB.',
+  INVALID_SIZE: 'Choose a non-empty JSON file of up to 256 KiB.',
   INVALID_JSON: 'The file is not valid single-document JSON.',
   INVALID_FIELDS: 'Required source values are missing or the file contains unsupported fields.',
   INVALID_COUNTS: 'The source asset counts are invalid.',
@@ -151,7 +271,8 @@ function isSnapshotFacts(value: unknown): value is SnapshotFacts {
     'sourceDigest', 'reportingStartUtc', 'reportingEndUtc', 'sourceCutoffUtc', 'ingestedAt',
     'populationMethodId'];
   return fields.every(field => typeof value[field] === 'string' && value[field].length > 0)
-    && value.sourceNamespace === 'PatchIt-mock' && value.reportingTimezone === 'UTC'
+    && (value.sourceNamespace === 'PatchIt-mock' || value.sourceNamespace === 'PatchIt')
+    && value.reportingTimezone === 'UTC'
     && value.freshness === 'UNASSESSED' && value.producerReportAtUtc === null
     && isAssetCount(value.affectedAssets) && isAssetCount(value.eligibleAssets)
     && isAssetCount(value.excludedAssets) && value.affectedAssets <= value.eligibleAssets
@@ -170,8 +291,9 @@ export async function submitImport(tenantId: string, file: File): Promise<Import
   if (response.status === 401 || response.status === 403) throw new ApiProblem('forbidden');
   if (![200, 400, 409, 413].includes(response.status)) throw new ApiProblem('offline');
   const result: unknown = await response.json();
-  if (!isObject(result) || !Array.isArray(result.warnings) || result.warnings.length === 0
-      || result.warnings.length > 4) throw new ApiProblem('offline');
+  if (!isObject(result) || !Array.isArray(result.warnings) || result.warnings.length > 4) {
+    throw new ApiProblem('offline');
+  }
   const accepted = response.status === 200 && result.outcome === 'IMPORTED';
   const skipped = response.status === 200 && result.outcome === 'DUPLICATE';
   const invalid = (response.status === 400 || response.status === 413) && result.outcome === 'INVALID'
