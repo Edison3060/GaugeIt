@@ -26,7 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
-@Profile("synthetic-compliance")
+@Profile({"synthetic-compliance", "prod", "dev"})
 @ConditionalOnProperty(name = "gaugeit.synthetic.compliance.enabled", havingValue = "true")
 public class MappingService {
     private static final UUID FIXTURE_TENANT = UUID.fromString("00000000-0000-4000-8000-000000000001");

@@ -27,7 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
-@Profile("synthetic-import")
+@Profile({"synthetic-import", "prod", "dev"})
 @ConditionalOnProperty(name = "gaugeit.synthetic.import.enabled", havingValue = "true")
 public class SnapshotImportController {
     private static final Set<String> VALIDATION_CODES = Set.of(

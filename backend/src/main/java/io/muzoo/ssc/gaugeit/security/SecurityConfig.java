@@ -25,8 +25,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(authorize -> authorize
                 // This legacy route itself returns fixed 403; never returns data.
                 .requestMatchers("/api/v1/contract", "/api/v1/snapshots",
-                    "/api/v1/auth/csrf", "/actuator/health",
-                    "/actuator/health/**", "/error").permitAll()
+                    "/api/v1/auth/csrf", "/api/v1/auth/register", "/api/v1/auth/login",
+                    "/actuator/health", "/actuator/health/**", "/error").permitAll()
                 .anyRequest().authenticated())
             .formLogin(Customizer.withDefaults())
             .logout(logout -> logout.invalidateHttpSession(true)
