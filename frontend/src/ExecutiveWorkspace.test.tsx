@@ -82,4 +82,51 @@ describe('ExecutiveWorkspace live Resolve posture view', () => {
     const briefLink = screen.getByRole('link', { name: 'Download Executive Brief' });
     expect(briefLink.getAttribute('href')).toBe(`/api/v1/tenants/${TENANT_ID}/executive-brief`);
   });
+
+  it.each([
+    ['/trends', 'Posture Trends'],
+    ['/asset-risk', 'Asset Risk Exposure'],
+    ['/controls', 'Framework Control Mappings'],
+    ['/reports', 'Executive Reports'],
+    ['/imports', 'Posture Snapshot Imports'],
+  ])('renders distinct section heading on %s', async (route, heading) => {
+    const fetchMock = vi.fn().mockImplementation(async (url: string) => {
+      if (url === '/api/v1/auth/session') {
+        return {
+          status: 200,
+          ok: true,
+          json: async () => ({
+            username: 'ciso@acme.com',
+            tenantId: TENANT_ID,
+            role: 'CISO',
+            source: 'SERVER_SESSION',
+          }),
+        };
+      }
+      if (url === `/api/v1/tenants/${TENANT_ID}/executive-dashboard`) {
+        return {
+          status: 200,
+          ok: true,
+          json: async () => ({
+            tenantId: TENANT_ID,
+            organizationName: 'Acme Security Leadership',
+            snapshots: [],
+          }),
+        };
+      }
+      if (url === `/api/v1/tenants/${TENANT_ID}/controls`) {
+        return { status: 200, ok: true, json: async () => [] };
+      }
+      return { status: 404, ok: false };
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    render(
+      <MemoryRouter initialEntries={[route]}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeTruthy();
+  });
 });

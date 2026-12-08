@@ -9,7 +9,21 @@ import {
   type ExecutiveDashboardData,
 } from '../api';
 
-export function ExecutiveWorkspace({ tenantId }: { tenantId: string }) {
+export type ExecutiveSection = 'dashboard' | 'trends' | 'asset-risk' | 'controls' | 'reports' | 'imports';
+
+function formatHours(seconds: number | null): string {
+  if (seconds === null || Number.isNaN(seconds)) return '-';
+  const hours = seconds / 3600;
+  return hours >= 24 ? `${(hours / 24).toFixed(1)}d` : `${hours.toFixed(1)}h`;
+}
+
+export function ExecutiveWorkspace({
+  tenantId,
+  section = 'dashboard',
+}: {
+  tenantId: string;
+  section?: ExecutiveSection;
+}) {
   const [dashboard, setDashboard] = useState<ExecutiveDashboardData | null>(null);
   const [controls, setControls] = useState<ControlMappingItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -93,42 +107,99 @@ export function ExecutiveWorkspace({ tenantId }: { tenantId: string }) {
     }
   }
 
-  const latest = dashboard?.snapshots[0] ?? null;
+  const snapshots = dashboard?.snapshots ?? [];
+  const latest = snapshots[0] ?? null;
+
+  const sectionMeta: Record<ExecutiveSection, { eyebrow: string; title: string; subtitle: string }> = {
+    dashboard: {
+      eyebrow: 'RESOLVE → RESULT EXECUTIVE POSTURE',
+      title: dashboard?.organizationName ?? 'Executive Posture Dashboard',
+      subtitle: 'Live executive posture metrics, severity breakdown, and board-ready briefs from Resolve snapshots.',
+    },
+    trends: {
+      eyebrow: 'HISTORICAL POSTURE',
+      title: 'Posture Trends',
+      subtitle: 'Compare exposed assets, open backlog, verified closures, and SLA breaches across imported monthly snapshots.',
+    },
+    'asset-risk': {
+      eyebrow: 'EXPOSURE & DENOMINATORS',
+      title: 'Asset Risk Exposure',
+      subtitle: 'Eligible asset denominators, explicit exclusions, exposure rate, and open findings by severity.',
+    },
+    controls: {
+      eyebrow: 'COMPLIANCE GOVERNANCE',
+      title: 'Framework Control Mappings',
+      subtitle: 'Map Resolve posture snapshots to NIST CSF 2.0 and ISO 27001 controls with explicit scope limitations.',
+    },
+    reports: {
+      eyebrow: 'BOARD REPORTING',
+      title: 'Executive Reports',
+      subtitle: 'Download self-contained HTML executive briefs backed by the latest verified Resolve posture snapshot.',
+    },
+    imports: {
+      eyebrow: 'RESOLVE → RESULT HANDOFF',
+      title: 'Posture Snapshot Imports',
+      subtitle: 'Upload resolve-posture-export/0 JSON snapshots from Resolve and review immutable import provenance.',
+    },
+  };
+
+  const meta = sectionMeta[section];
+
+  const importButton = (
+    <label className="px-4 py-2 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-primary-hover cursor-pointer transition-colors">
+      {busy ? 'Importing...' : '+ Import Resolve JSON'}
+      <input
+        type="file"
+        accept=".json,application/json"
+        disabled={busy}
+        onChange={(e) => void handleImport(e)}
+        className="sr-only"
+      />
+    </label>
+  );
+
+  const briefLink = latest && (
+    <a
+      href={executiveBriefUrl(tenantId)}
+      download="result-executive-brief.html"
+      className="px-4 py-2 rounded-lg text-xs font-semibold border border-border-default bg-bg-canvas text-text-strong hover:bg-bg-inset transition-colors"
+    >
+      Download Executive Brief
+    </a>
+  );
+
+  const severityBlock = latest && (
+    <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
+      <h2 className="text-sm font-semibold text-text-strong mt-0 mb-3">Open Findings by Severity</h2>
+      <div className="grid grid-cols-5 gap-2 text-center">
+        {[
+          { label: 'CRITICAL', count: latest.openCritical ?? 0, tone: 'bg-danger-soft text-danger' },
+          { label: 'HIGH', count: latest.openHigh ?? 0, tone: 'bg-warning-soft text-warning' },
+          { label: 'MEDIUM', count: latest.openMedium ?? 0, tone: 'bg-primary-soft text-primary' },
+          { label: 'LOW', count: latest.openLow ?? 0, tone: 'bg-bg-inset text-text-strong' },
+          { label: 'INFO', count: latest.openInfo ?? 0, tone: 'bg-bg-inset text-text-muted' },
+        ].map(sev => (
+          <div key={sev.label} className={`rounded-lg p-3 ${sev.tone}`}>
+            <div className="text-[10px] font-bold tracking-wider">{sev.label}</div>
+            <div className="text-lg font-bold mt-1">{sev.count}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <div className="flex flex-col gap-6">
       <section className="panel">
         <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
           <div>
-            <p className="eyebrow">RESOLVE → RESULT EXECUTIVE POSTURE</p>
-            <h1 className="text-xl font-bold text-text-strong m-0">
-              {dashboard?.organizationName ?? 'Executive Posture Dashboard'}
-            </h1>
-            <p className="text-sm text-text-muted mt-1 mb-0">
-              Upload a <code className="font-mono text-xs bg-bg-inset px-1.5 py-0.5 rounded">resolve-posture-export/0</code>{' '}
-              JSON snapshot from Resolve to populate live executive metrics, compliance controls, and board briefs.
-            </p>
+            <p className="eyebrow">{meta.eyebrow}</p>
+            <h1 className="text-xl font-bold text-text-strong m-0">{meta.title}</h1>
+            <p className="text-sm text-text-muted mt-1 mb-0">{meta.subtitle}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <label className="px-4 py-2 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-primary-hover cursor-pointer transition-colors">
-              {busy ? 'Importing…' : '+ Import Resolve JSON'}
-              <input
-                type="file"
-                accept=".json,application/json"
-                disabled={busy}
-                onChange={(e) => void handleImport(e)}
-                className="sr-only"
-              />
-            </label>
-            {latest && (
-              <a
-                href={executiveBriefUrl(tenantId)}
-                download="result-executive-brief.html"
-                className="px-4 py-2 rounded-lg text-xs font-semibold border border-border-default bg-bg-canvas text-text-strong hover:bg-bg-inset transition-colors"
-              >
-                Download Executive Brief
-              </a>
-            )}
+            {(section === 'dashboard' || section === 'imports') && importButton}
+            {(section === 'dashboard' || section === 'reports') && briefLink}
           </div>
         </div>
 
@@ -144,159 +215,263 @@ export function ExecutiveWorkspace({ tenantId }: { tenantId: string }) {
         )}
 
         {loading ? (
-          <p role="status" className="text-sm text-text-muted">Loading posture metrics…</p>
+          <p role="status" className="text-sm text-text-muted">Loading posture metrics...</p>
         ) : !latest ? (
           <div className="rounded-xl border border-dashed border-border-default p-8 text-center">
             <p className="text-sm font-semibold text-text-strong mb-1">No posture snapshots imported yet</p>
-            <p className="text-xs text-text-muted m-0">
-              Export a monthly posture JSON from Resolve and click &ldquo;+ Import Resolve JSON&rdquo; above.
+            <p className="text-xs text-text-muted mb-4">
+              Export a monthly <code className="font-mono">resolve-posture-export/0</code> JSON from Resolve and import it here.
             </p>
+            {section !== 'dashboard' && section !== 'imports' && importButton}
           </div>
         ) : (
-          <div className="flex flex-col gap-5">
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
-                <div className="text-xs text-text-muted">Exposed Assets</div>
-                <div className="text-2xl font-bold text-text-strong mt-1">
-                  {latest.affectedAssets} / {latest.eligibleAssets}
-                </div>
-                <div className="text-xs text-text-muted mt-0.5">
-                  {latest.affectedPercent !== null ? `${latest.affectedPercent}% of eligible assets` : 'No eligible assets'}
-                </div>
-              </div>
-              <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
-                <div className="text-xs text-text-muted">Open Tickets</div>
-                <div className="text-2xl font-bold text-text-strong mt-1">{latest.ticketsOpen ?? 0}</div>
-                <div className="text-xs text-text-muted mt-0.5">
-                  Population: {latest.ticketPopulation ?? 0}
-                </div>
-              </div>
-              <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
-                <div className="text-xs text-text-muted">Verified Resolved</div>
-                <div className="text-2xl font-bold text-success mt-1">{latest.ticketsVerifiedResolved ?? 0}</div>
-                <div className="text-xs text-text-muted mt-0.5">
-                  Risk Accepted: {latest.riskAccepted ?? 0}
-                </div>
-              </div>
-              <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
-                <div className="text-xs text-text-muted">SLA Breaches</div>
-                <div className="text-2xl font-bold text-danger mt-1">{latest.ticketsSlaBreached ?? 0}</div>
-                <div className="text-xs text-text-muted mt-0.5">
-                  Evaluated: {latest.ticketsSlaEvaluated ?? 0}
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
-              <h2 className="text-sm font-semibold text-text-strong mt-0 mb-3">Open Findings by Severity</h2>
-              <div className="grid grid-cols-5 gap-2 text-center">
-                {[
-                  { label: 'CRITICAL', count: latest.openCritical ?? 0, tone: 'bg-danger-soft text-danger' },
-                  { label: 'HIGH', count: latest.openHigh ?? 0, tone: 'bg-warning-soft text-warning' },
-                  { label: 'MEDIUM', count: latest.openMedium ?? 0, tone: 'bg-primary-soft text-primary' },
-                  { label: 'LOW', count: latest.openLow ?? 0, tone: 'bg-bg-inset text-text-strong' },
-                  { label: 'INFO', count: latest.openInfo ?? 0, tone: 'bg-bg-inset text-text-muted' },
-                ].map(sev => (
-                  <div key={sev.label} className={`rounded-lg p-3 ${sev.tone}`}>
-                    <div className="text-[10px] font-bold tracking-wider">{sev.label}</div>
-                    <div className="text-lg font-bold mt-1">{sev.count}</div>
+          <>
+            {section === 'dashboard' && (
+              <div className="flex flex-col gap-5">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
+                    <div className="text-xs text-text-muted">Exposed Assets</div>
+                    <div className="text-2xl font-bold text-text-strong mt-1">
+                      {latest.affectedAssets} / {latest.eligibleAssets}
+                    </div>
+                    <div className="text-xs text-text-muted mt-0.5">
+                      {latest.affectedPercent !== null ? `${latest.affectedPercent}% of eligible assets` : 'No eligible assets'}
+                    </div>
                   </div>
-                ))}
+                  <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
+                    <div className="text-xs text-text-muted">Open Tickets</div>
+                    <div className="text-2xl font-bold text-text-strong mt-1">{latest.ticketsOpen ?? 0}</div>
+                    <div className="text-xs text-text-muted mt-0.5">
+                      Population: {latest.ticketPopulation ?? 0}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
+                    <div className="text-xs text-text-muted">Verified Resolved</div>
+                    <div className="text-2xl font-bold text-success mt-1">{latest.ticketsVerifiedResolved ?? 0}</div>
+                    <div className="text-xs text-text-muted mt-0.5">
+                      Risk Accepted: {latest.riskAccepted ?? 0}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
+                    <div className="text-xs text-text-muted">SLA Breaches</div>
+                    <div className="text-2xl font-bold text-danger mt-1">{latest.ticketsSlaBreached ?? 0}</div>
+                    <div className="text-xs text-text-muted mt-0.5">
+                      Evaluated: {latest.ticketsSlaEvaluated ?? 0}
+                    </div>
+                  </div>
+                </div>
+                {severityBlock}
               </div>
-            </div>
-          </div>
+            )}
+
+            {section === 'trends' && (
+              <div className="overflow-x-auto rounded-xl border border-border-subtle">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead className="bg-bg-inset text-xs uppercase tracking-wider text-text-muted">
+                    <tr>
+                      <th className="px-4 py-3">Period (UTC)</th>
+                      <th className="px-4 py-3">Exposed Assets</th>
+                      <th className="px-4 py-3">Open Tickets</th>
+                      <th className="px-4 py-3">Verified Resolved</th>
+                      <th className="px-4 py-3">SLA Breaches</th>
+                      <th className="px-4 py-3">Mean Resolution</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border-subtle bg-bg-canvas">
+                    {snapshots.map(s => (
+                      <tr key={s.snapshotId}>
+                        <td className="px-4 py-3 font-mono text-xs text-text-strong">
+                          {s.reportingStartUtc.slice(0, 10)} to {s.reportingEndUtc.slice(0, 10)}
+                        </td>
+                        <td className="px-4 py-3 text-text-strong">
+                          {s.affectedAssets} / {s.eligibleAssets} ({s.affectedPercent ?? 0}%)
+                        </td>
+                        <td className="px-4 py-3 text-text-strong">{s.ticketsOpen ?? 0}</td>
+                        <td className="px-4 py-3 text-success font-medium">{s.ticketsVerifiedResolved ?? 0}</td>
+                        <td className="px-4 py-3 text-danger font-medium">{s.ticketsSlaBreached ?? 0}</td>
+                        <td className="px-4 py-3 font-mono text-xs text-text-muted">
+                          {formatHours(s.meanResolutionSeconds)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {section === 'asset-risk' && (
+              <div className="flex flex-col gap-5">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
+                    <div className="text-xs text-text-muted">Eligible Assets</div>
+                    <div className="text-2xl font-bold text-text-strong mt-1">{latest.eligibleAssets}</div>
+                  </div>
+                  <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
+                    <div className="text-xs text-text-muted">Affected Assets</div>
+                    <div className="text-2xl font-bold text-danger mt-1">{latest.affectedAssets}</div>
+                  </div>
+                  <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
+                    <div className="text-xs text-text-muted">Exposure Rate</div>
+                    <div className="text-2xl font-bold text-text-strong mt-1">
+                      {latest.affectedPercent !== null ? `${latest.affectedPercent}%` : '-'}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-border-subtle bg-bg-app p-4">
+                    <div className="text-xs text-text-muted">Excluded Assets</div>
+                    <div className="text-2xl font-bold text-text-muted mt-1">{latest.excludedAssets}</div>
+                  </div>
+                </div>
+                {severityBlock}
+              </div>
+            )}
+
+            {section === 'controls' && (
+              <div>
+                <form onSubmit={(e) => void handleAddControl(e)} className="rounded-xl border border-border-subtle bg-bg-app p-4 grid gap-3 md:grid-cols-4 mb-5">
+                  <label className="flex flex-col gap-1 text-xs font-medium text-text-strong">
+                    Framework
+                    <input
+                      required
+                      value={frameworkId}
+                      onChange={(e) => setFrameworkId(e.target.value)}
+                      className="bg-bg-canvas border border-border-default rounded-lg px-3 py-1.5 text-sm text-text-strong"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1 text-xs font-medium text-text-strong">
+                    Version
+                    <input
+                      required
+                      value={frameworkVersion}
+                      onChange={(e) => setFrameworkVersion(e.target.value)}
+                      className="bg-bg-canvas border border-border-default rounded-lg px-3 py-1.5 text-sm text-text-strong"
+                    />
+                  </label>
+                  <label className="flex flex-col gap-1 text-xs font-medium text-text-strong">
+                    Control ID
+                    <input
+                      required
+                      value={controlId}
+                      onChange={(e) => setControlId(e.target.value)}
+                      className="bg-bg-canvas border border-border-default rounded-lg px-3 py-1.5 text-sm text-text-strong font-mono"
+                    />
+                  </label>
+                  <label className="flex items-center gap-2 text-xs font-medium text-text-strong pt-5">
+                    <input type="checkbox" checked={reviewed} onChange={(e) => setReviewed(e.target.checked)} />
+                    Mark as REVIEWED
+                  </label>
+                  <label className="flex flex-col gap-1 text-xs font-medium text-text-strong md:col-span-3">
+                    Scope &amp; limitations
+                    <input
+                      required
+                      value={limitations}
+                      onChange={(e) => setLimitations(e.target.value)}
+                      className="bg-bg-canvas border border-border-default rounded-lg px-3 py-1.5 text-sm text-text-strong"
+                    />
+                  </label>
+                  <div className="flex items-end justify-end">
+                    <button
+                      type="submit"
+                      disabled={busy}
+                      className="px-4 py-2 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-primary-hover disabled:opacity-50"
+                    >
+                      Map Control
+                    </button>
+                  </div>
+                </form>
+
+                {controls.length === 0 ? (
+                  <p className="text-xs text-text-muted m-0">No control mappings recorded yet.</p>
+                ) : (
+                  <div className="flex flex-col gap-2">
+                    {controls.map(c => (
+                      <div
+                        key={c.mappingId}
+                        className="rounded-lg border border-border-subtle bg-bg-canvas p-3 flex flex-wrap items-center justify-between gap-3"
+                      >
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="font-semibold text-sm text-text-strong">
+                              {c.frameworkId} {c.frameworkVersion}: <code className="font-mono">{c.controlId}</code>
+                            </span>
+                            <span
+                              className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
+                                c.reviewState === 'REVIEWED'
+                                  ? 'bg-success-soft text-success'
+                                  : 'bg-warning-soft text-warning'
+                              }`}
+                            >
+                              {c.reviewState}
+                            </span>
+                          </div>
+                          <p className="text-xs text-text-muted mt-1 m-0">{c.limitations}</p>
+                        </div>
+                        <span className="text-xs font-mono text-text-muted">{c.snapshotId.slice(0, 14)}...</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {section === 'reports' && (
+              <div className="rounded-xl border border-border-subtle bg-bg-app p-5 flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-base font-semibold text-text-strong m-0">Latest Executive Brief</h2>
+                    <p className="text-xs text-text-muted mt-1 mb-0">
+                      Reporting period: {latest.reportingStartUtc.slice(0, 10)} to {latest.reportingEndUtc.slice(0, 10)} (UTC)
+                    </p>
+                  </div>
+                  {briefLink}
+                </div>
+                <dl className="grid gap-3 sm:grid-cols-3 text-xs m-0 pt-2 border-t border-border-subtle">
+                  <div>
+                    <dt className="text-text-muted">Snapshot ID</dt>
+                    <dd className="font-mono text-text-strong m-0 mt-0.5">{latest.snapshotId.slice(0, 22)}...</dd>
+                  </div>
+                  <div>
+                    <dt className="text-text-muted">Source Cutoff (UTC)</dt>
+                    <dd className="font-mono text-text-strong m-0 mt-0.5">{latest.sourceCutoffUtc}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-text-muted">Mapped Controls</dt>
+                    <dd className="font-semibold text-text-strong m-0 mt-0.5">{controls.length}</dd>
+                  </div>
+                </dl>
+              </div>
+            )}
+
+            {section === 'imports' && (
+              <div className="overflow-x-auto rounded-xl border border-border-subtle">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead className="bg-bg-inset text-xs uppercase tracking-wider text-text-muted">
+                    <tr>
+                      <th className="px-4 py-3">Snapshot ID</th>
+                      <th className="px-4 py-3">Source</th>
+                      <th className="px-4 py-3">Schema</th>
+                      <th className="px-4 py-3">Period (UTC)</th>
+                      <th className="px-4 py-3">Ingested At</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border-subtle bg-bg-canvas">
+                    {snapshots.map(s => (
+                      <tr key={s.snapshotId}>
+                        <td className="px-4 py-3 font-mono text-xs text-text-strong">{s.snapshotId.slice(0, 22)}...</td>
+                        <td className="px-4 py-3 text-text-strong">{s.sourceNamespace}</td>
+                        <td className="px-4 py-3 font-mono text-xs text-text-muted">{s.sourceSchemaVersion}</td>
+                        <td className="px-4 py-3 font-mono text-xs text-text-strong">
+                          {s.reportingStartUtc.slice(0, 10)} to {s.reportingEndUtc.slice(0, 10)}
+                        </td>
+                        <td className="px-4 py-3 font-mono text-xs text-text-muted">{s.ingestedAt}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </>
         )}
       </section>
-
-      {latest && (
-        <section className="panel">
-          <p className="eyebrow">COMPLIANCE GOVERNANCE</p>
-          <h2 className="text-base font-semibold text-text-strong mt-0 mb-3">Framework Control Mappings</h2>
-          <form onSubmit={(e) => void handleAddControl(e)} className="rounded-xl border border-border-subtle bg-bg-app p-4 grid gap-3 md:grid-cols-4 mb-5">
-            <label className="flex flex-col gap-1 text-xs font-medium text-text-strong">
-              Framework
-              <input
-                required
-                value={frameworkId}
-                onChange={(e) => setFrameworkId(e.target.value)}
-                className="bg-bg-canvas border border-border-default rounded-lg px-3 py-1.5 text-sm text-text-strong"
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-xs font-medium text-text-strong">
-              Version
-              <input
-                required
-                value={frameworkVersion}
-                onChange={(e) => setFrameworkVersion(e.target.value)}
-                className="bg-bg-canvas border border-border-default rounded-lg px-3 py-1.5 text-sm text-text-strong"
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-xs font-medium text-text-strong">
-              Control ID
-              <input
-                required
-                value={controlId}
-                onChange={(e) => setControlId(e.target.value)}
-                className="bg-bg-canvas border border-border-default rounded-lg px-3 py-1.5 text-sm text-text-strong font-mono"
-              />
-            </label>
-            <label className="flex items-center gap-2 text-xs font-medium text-text-strong pt-5">
-              <input type="checkbox" checked={reviewed} onChange={(e) => setReviewed(e.target.checked)} />
-              Mark as REVIEWED
-            </label>
-            <label className="flex flex-col gap-1 text-xs font-medium text-text-strong md:col-span-3">
-              Scope &amp; limitations
-              <input
-                required
-                value={limitations}
-                onChange={(e) => setLimitations(e.target.value)}
-                className="bg-bg-canvas border border-border-default rounded-lg px-3 py-1.5 text-sm text-text-strong"
-              />
-            </label>
-            <div className="flex items-end justify-end">
-              <button
-                type="submit"
-                disabled={busy}
-                className="px-4 py-2 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-primary-hover disabled:opacity-50"
-              >
-                Map Control
-              </button>
-            </div>
-          </form>
-
-          {controls.length === 0 ? (
-            <p className="text-xs text-text-muted m-0">No control mappings recorded yet.</p>
-          ) : (
-            <div className="flex flex-col gap-2">
-              {controls.map(c => (
-                <div
-                  key={c.mappingId}
-                  className="rounded-lg border border-border-subtle bg-bg-canvas p-3 flex flex-wrap items-center justify-between gap-3"
-                >
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-semibold text-sm text-text-strong">
-                        {c.frameworkId} {c.frameworkVersion}: <code className="font-mono">{c.controlId}</code>
-                      </span>
-                      <span
-                        className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
-                          c.reviewState === 'REVIEWED'
-                            ? 'bg-success-soft text-success'
-                            : 'bg-warning-soft text-warning'
-                        }`}
-                      >
-                        {c.reviewState}
-                      </span>
-                    </div>
-                    <p className="text-xs text-text-muted mt-1 m-0">{c.limitations}</p>
-                  </div>
-                  <span className="text-xs font-mono text-text-muted">{c.snapshotId.slice(0, 14)}…</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-      )}
     </div>
   );
 }

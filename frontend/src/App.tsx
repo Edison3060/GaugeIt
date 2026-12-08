@@ -128,32 +128,32 @@ export function App() {
       : <Register onRegister={register} />} />
     <Route path="/dashboard" element={protectedView(auth.kind === 'authenticated'
       ? (auth.session.username.includes('@')
-        ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+        ? <ExecutiveWorkspace key={`${auth.session.tenantId}-dashboard`} tenantId={auth.session.tenantId} section="dashboard" />
         : <Dashboard key={auth.session.tenantId} tenantId={auth.session.tenantId} />)
       : null)} />
     <Route path="/trends" element={protectedView(auth.kind === 'authenticated'
       ? (auth.session.username.includes('@')
-        ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+        ? <ExecutiveWorkspace key={`${auth.session.tenantId}-trends`} tenantId={auth.session.tenantId} section="trends" />
         : <Trends key={auth.session.tenantId} tenantId={auth.session.tenantId} />)
       : null)} />
     <Route path="/asset-risk" element={protectedView(auth.kind === 'authenticated' && auth.session.role === 'CISO'
       ? (auth.session.username.includes('@')
-        ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+        ? <ExecutiveWorkspace key={`${auth.session.tenantId}-asset-risk`} tenantId={auth.session.tenantId} section="asset-risk" />
         : <AssetRiskPage key={auth.session.tenantId} tenantId={auth.session.tenantId} />)
       : <p role="alert">Asset risk preview requires CISO access.</p>)} />
     <Route path="/imports" element={protectedView(auth.kind === 'authenticated' && auth.session.role === 'CISO'
       ? (auth.session.username.includes('@')
-        ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+        ? <ExecutiveWorkspace key={`${auth.session.tenantId}-imports`} tenantId={auth.session.tenantId} section="imports" />
         : <Imports key={auth.session.tenantId} tenantId={auth.session.tenantId} />)
       : <p role="alert">Import review requires CISO access.</p>)} />
     <Route path="/controls" element={protectedView(auth.kind === 'authenticated' && auth.session.role !== 'BOARD_VIEWER'
       ? (auth.session.username.includes('@')
-        ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+        ? <ExecutiveWorkspace key={`${auth.session.tenantId}-controls`} tenantId={auth.session.tenantId} section="controls" />
         : <Controls key={auth.session.tenantId} tenantId={auth.session.tenantId} />)
       : <p role="alert">The framework preview requires CISO or reviewer access.</p>)} />
     <Route path="/reports" element={protectedView(auth.kind === 'authenticated'
       ? (auth.session.username.includes('@')
-        ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
+        ? <ExecutiveWorkspace key={`${auth.session.tenantId}-reports`} tenantId={auth.session.tenantId} section="reports" />
         : <Reports key={auth.session.tenantId} session={auth.session} />)
       : null)} />
     <Route path="*" element={
