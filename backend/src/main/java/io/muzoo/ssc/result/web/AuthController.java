@@ -8,8 +8,10 @@ import jakarta.servlet.http.HttpSession;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.CacheControl;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -77,7 +79,17 @@ public class AuthController {
             session.invalidate();
         }
         SecurityContextHolder.clearContext();
-        return ResponseEntity.noContent().cacheControl(CacheControl.noStore()).build();
+        ResponseCookie expired = ResponseCookie.from("JSESSIONID", "")
+                .httpOnly(true)
+                .path("/")
+                .maxAge(0)
+                .sameSite("Strict")
+                .secure(request.isSecure())
+                .build();
+        return ResponseEntity.noContent()
+                .cacheControl(CacheControl.noStore())
+                .header(HttpHeaders.SET_COOKIE, expired.toString())
+                .build();
     }
 
     private void establishSession(TenantPrincipal principal, HttpServletRequest request,

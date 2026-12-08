@@ -9,6 +9,7 @@ import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
 import java.util.HexFormat;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
@@ -134,11 +135,11 @@ public final class ResolveMetricsParser {
         long slaEvaluated = Math.max(slaBreaches, Math.max(0L, eligibleTickets - unknownDue));
 
         JsonNode bySev = summary.get("openBySeverity");
-        long critical = bySev != null && bySev.isObject() ? nonNegCount(bySev, "CRITICAL") : 0L;
-        long high = bySev != null && bySev.isObject() ? nonNegCount(bySev, "HIGH") : 0L;
-        long medium = bySev != null && bySev.isObject() ? nonNegCount(bySev, "MEDIUM") : 0L;
-        long low = bySev != null && bySev.isObject() ? nonNegCount(bySev, "LOW") : 0L;
-        long info = bySev != null && bySev.isObject() ? nonNegCount(bySev, "INFO") : 0L;
+        long critical = nonNegCountIgnoreCase(bySev, "critical");
+        long high = nonNegCountIgnoreCase(bySev, "high");
+        long medium = nonNegCountIgnoreCase(bySev, "medium");
+        long low = nonNegCountIgnoreCase(bySev, "low");
+        long info = nonNegCountIgnoreCase(bySev, "info");
 
         String methodology = root.path("methodology").asString("resolve-posture-metrics/0");
         if (methodology.isBlank() || methodology.length() > 128) methodology = "resolve-posture-metrics/0";
@@ -185,8 +186,31 @@ public final class ResolveMetricsParser {
         }
     }
 
-    private static long nonNegCount(JsonNode node, String field) {
+    private static long nonNegCountIgnoreCase(JsonNode node, String field) {
+        if (node == null || !node.isObject()) return 0L;
         JsonNode child = node.get(field);
+        if (child == null) {
+            child = node.get(field.toLowerCase(Locale.ROOT));
+        }
+        if (child == null) {
+            child = node.get(field.toUpperCase(Locale.ROOT));
+        }
+        if (child == null) {
+            for (var entry : node.properties()) {
+                if (entry.getKey().equalsIgnoreCase(field)) {
+                    child = entry.getValue();
+                    break;
+                }
+            }
+        }
+        return validateNonNegCount(child);
+    }
+
+    private static long nonNegCount(JsonNode node, String field) {
+        return validateNonNegCount(node.get(field));
+    }
+
+    private static long validateNonNegCount(JsonNode child) {
         if (child == null || child.isNull()) return 0L;
         if (!child.isIntegralNumber() || !child.canConvertToLong()) throw invalid("INVALID_COUNTS");
         long val = child.longValue();

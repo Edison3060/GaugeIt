@@ -49,4 +49,42 @@ class ResolveExportParserTest {
         assertEquals(1L, parsed.severity().high());
         assertEquals(1L, parsed.snapshot().tickets().verifiedResolvedInWindow());
     }
+
+    @Test
+    void parsesLowercaseOpenBySeverityFromResolveExport() {
+        String payload = """
+                {
+                  "denominator": { "eligibleAssets": 10, "eligibleTickets": 15 },
+                  "exclusions": { "outOfCohortTickets": 0, "retiredAssets": 0, "unboundTickets": 0, "unenrolledAssets": 0 },
+                  "methodology": "resolve-posture-metrics/0",
+                  "period": { "endExclusiveUtc": "2027-01-01T00:00:00Z", "startUtc": "2026-12-01T00:00:00Z" },
+                  "provenance": { "assurance": "UNSIGNED_PREVIEW", "freshness": "CUTOFF_SNAPSHOT", "sourceApp": "Resolve" },
+                  "schemaVersion": "resolve-posture-export/0",
+                  "snapshotId": "sha256-abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+                  "sourceCutoffUtc": "2026-12-06T09:15:00Z",
+                  "summary": {
+                    "exposedAssetsAtCutoff": 6,
+                    "meanVerifiedRemediationSeconds": 1800,
+                    "observedSlaBreachesInPeriod": 2,
+                    "openBySeverity": { "critical": 3, "high": 4, "medium": 5, "low": 2, "info": 1 },
+                    "openTicketsAtCutoff": 15,
+                    "reopenedInPeriod": 1,
+                    "riskAcceptedAtCutoff": 1,
+                    "unknownDueAtCutoff": 0,
+                    "unverifiedResolvedAtCutoff": 0,
+                    "verifiedClosedInPeriod": 2
+                  },
+                  "tenantId": "11111111-1111-4111-8111-111111111111"
+                }
+                """;
+        byte[] bytes = payload.getBytes(StandardCharsets.UTF_8);
+        ResolveMetricsParser parser = new ResolveMetricsParser();
+        assertTrue(parser.isResolveExport(bytes));
+        var parsed = parser.parseResolveExport(bytes, UUID.randomUUID());
+        assertEquals(3L, parsed.severity().critical());
+        assertEquals(4L, parsed.severity().high());
+        assertEquals(5L, parsed.severity().medium());
+        assertEquals(2L, parsed.severity().low());
+        assertEquals(1L, parsed.severity().info());
+    }
 }
