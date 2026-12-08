@@ -62,13 +62,52 @@ export function App() {
   }
 
   const protectedView = (content: React.ReactNode) => {
-    if (auth.kind === 'checking') return <main id="main" role="status">Checking your session…</main>;
-    if (auth.kind === 'offline') return <main id="main"><h1>Service unavailable</h1>
-      <p role="alert">Cannot verify the server session. No posture data is displayed.</p>
-      <button onClick={() => void refresh()}>Retry connection</button></main>;
-    if (auth.kind === 'forbidden') return <main id="main"><h1>Access forbidden</h1>
-      <p role="alert">Your account is not authorized. No posture data is displayed.</p>
-      <Link to="/sign-in">Sign in</Link></main>;
+    if (auth.kind === 'checking') {
+      return (
+        <main id="main" role="status" className="min-h-screen flex items-center justify-center bg-bg-app text-text-default p-4">
+          <div className="w-full max-w-md bg-bg-card rounded-xl shadow-sm border border-border-default p-6 md:p-8 text-center text-sm text-text-muted">
+            Checking your session…
+          </div>
+        </main>
+      );
+    }
+    if (auth.kind === 'offline') {
+      return (
+        <main id="main" className="min-h-screen flex items-center justify-center bg-bg-app text-text-default p-4">
+          <div className="w-full max-w-md bg-bg-card rounded-xl shadow-sm border border-border-default p-6 md:p-8 text-center flex flex-col items-center gap-4">
+            <h1 className="text-xl font-bold text-text-strong tracking-tight">Service unavailable</h1>
+            <p role="alert" className="bg-danger-soft border border-danger/30 text-danger rounded-lg p-3 text-sm font-medium w-full m-0">
+              Cannot verify the server session. No posture data is displayed.
+            </p>
+            <button
+              type="button"
+              onClick={() => void refresh()}
+              className="w-full bg-primary text-white rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-primary-hover transition-colors"
+            >
+              Retry connection
+            </button>
+          </div>
+        </main>
+      );
+    }
+    if (auth.kind === 'forbidden') {
+      return (
+        <main id="main" className="min-h-screen flex items-center justify-center bg-bg-app text-text-default p-4">
+          <div className="w-full max-w-md bg-bg-card rounded-xl shadow-sm border border-border-default p-6 md:p-8 text-center flex flex-col items-center gap-4">
+            <h1 className="text-xl font-bold text-text-strong tracking-tight">Access forbidden</h1>
+            <p role="alert" className="bg-danger-soft border border-danger/30 text-danger rounded-lg p-3 text-sm font-medium w-full m-0">
+              Your account is not authorized. No posture data is displayed.
+            </p>
+            <Link
+              to="/sign-in"
+              className="w-full bg-primary text-white rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-primary-hover transition-colors text-center no-underline"
+            >
+              Sign in
+            </Link>
+          </div>
+        </main>
+      );
+    }
     if (auth.kind !== 'authenticated') return <Navigate to="/sign-in" replace />;
     return <AppShell session={auth.session} onLogout={logout}>
       {logoutError && <p role="alert">{logoutError}</p>}
@@ -117,7 +156,19 @@ export function App() {
         ? <ExecutiveWorkspace key={auth.session.tenantId} tenantId={auth.session.tenantId} />
         : <Reports key={auth.session.tenantId} session={auth.session} />)
       : null)} />
-    <Route path="*" element={<main id="main"><h1>Page not found</h1>
-      <p>This route is not available.</p><Link to="/sign-in">Go to sign in</Link></main>} />
+    <Route path="*" element={
+      <main id="main" className="min-h-screen flex items-center justify-center bg-bg-app text-text-default p-4">
+        <div className="w-full max-w-md bg-bg-card rounded-xl shadow-sm border border-border-default p-6 md:p-8 text-center flex flex-col items-center gap-4">
+          <h1 className="text-xl font-bold text-text-strong tracking-tight">Page not found</h1>
+          <p className="text-sm text-text-muted m-0">This route is not available.</p>
+          <Link
+            to="/sign-in"
+            className="w-full bg-primary text-white rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-primary-hover transition-colors text-center no-underline"
+          >
+            Go to sign in
+          </Link>
+        </div>
+      </main>
+    } />
   </Routes>;
 }
