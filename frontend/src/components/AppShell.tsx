@@ -21,7 +21,7 @@ export function AppShell({ session, onLogout, children }: {
       isActive ? 'bg-primary text-white shadow-sm' : 'text-white/75 hover:bg-white/10 hover:text-white'
     }`;
 
-  const initial = session.username.trim().charAt(0).toUpperCase() || 'G';
+  const initial = session.username.trim().charAt(0).toUpperCase() || 'R';
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-bg-app text-text-default">
@@ -30,7 +30,7 @@ export function AppShell({ session, onLogout, children }: {
         <div className="px-4 py-4 flex items-center justify-between gap-3 border-b border-white/10">
           <Link to="/dashboard" className="flex items-center gap-2.5 min-w-0 text-white no-underline">
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center font-bold text-sm text-white shrink-0">
-              GI
+              RT
             </div>
             <div className="min-w-0">
               <div className="font-semibold text-sm tracking-tight text-white truncate">Result</div>

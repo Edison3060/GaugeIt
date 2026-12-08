@@ -36,7 +36,7 @@ export function TrendChart({ series }: { series: TrendSeries }) {
             </div>
             {rows.map(row => <div className="trend-columns" key={row.bucket.startUtc}
                 data-period={row.label} data-state={row.counts === null ? 'gap' : 'observed'}>
-              {row.counts === null ? <span className="trend-gap">—</span> :
+              {row.counts === null ? <span className="trend-gap">-</span> :
                 row.counts.map((value, index) => <span className="trend-bar" key={index}
                   data-series={index} data-count={value} style={{ height: `${value / ceiling * 100}%` }} />)}
               <span className="trend-period-label">{row.label}</span>

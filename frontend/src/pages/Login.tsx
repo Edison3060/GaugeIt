@@ -37,7 +37,7 @@ export function Login({ onLogin }: { onLogin: (username: string, password: strin
         type="button"
         onClick={handleToggleTheme}
         aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-        className="fixed top-4 right-4 w-9 h-9 rounded-full border border-border-default bg-bg-surface text-text-muted hover:text-text-strong flex items-center justify-center shadow-sm transition-colors"
+        className="fixed top-4 right-4 w-9 h-9 rounded-full border border-border-default bg-bg-card text-text-muted hover:text-text-strong flex items-center justify-center shadow-sm transition-colors"
       >
         {theme === 'dark' ? (
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -60,7 +60,7 @@ export function Login({ onLogin }: { onLogin: (username: string, password: strin
             </svg>
           </div>
           <h1 id="signin-title" className="text-2xl font-bold text-text-strong tracking-tight">Sign in to Result</h1>
-          <p className="text-sm text-text-muted mt-1">Sign in to your executive posture workspace</p>
+          <p className="text-sm text-text-muted mt-1">Sign in to your executive posture workspace.</p>
         </header>
 
         <section className="panel" aria-labelledby="signin-title">
@@ -111,7 +111,7 @@ export function Login({ onLogin }: { onLogin: (username: string, password: strin
         <p className="mt-5 text-center text-xs text-text-muted">
           No account?{' '}
           <Link to="/register" className="text-primary font-medium hover:underline">
-            Register
+            Create one
           </Link>
         </p>
       </div>
