@@ -161,30 +161,6 @@ jobs:
           envs: DEPLOY_SHA
           script: |
             set -eu
-            if [ ! -d ~/result/Repo ] && [ -d ~/gaugeit/Repo ]; then
-              mkdir -p ~/backups
-              (
-                cd ~/gaugeit/Repo
-                set -a
-                [ -f .env ] && . ./.env
-                set +a
-                docker compose -f docker-compose.yml -f docker-compose.prod.yml exec -T db \
-                  pg_dump -U "${POSTGRES_USER:-gaugeit}" "${POSTGRES_DB:-gaugeit}" \
-                  > ~/backups/gaugeit-pre-cutover.sql 2>/dev/null || true
-                docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile app down -v || true
-              )
-              mv ~/gaugeit ~/result
-              git -C ~/result/Repo remote set-url origin https://github.com/Edison3060/RES-Result.git
-              if [ -f ~/result/Repo/.env ]; then
-                sed -i -E \
-                  -e 's/^POSTGRES_DB=.*/POSTGRES_DB=result/' \
-                  -e 's/^POSTGRES_USER=.*/POSTGRES_USER=result/' \
-                  -e 's|gaugeit\.weilong\.dev|result.weilong.dev|g' \
-                  -e 's|@gaugeit\.local|@result.local|g' \
-                  -e 's/^GAUGEIT_/RESULT_/' \
-                  ~/result/Repo/.env
-              fi
-            fi
             cd ~/result/Repo
             git fetch --no-tags origin main
             git checkout --detach "$DEPLOY_SHA"
