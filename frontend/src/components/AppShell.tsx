@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, NavLink } from 'react-router';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router';
 import type { SessionView } from '../api';
 import { applyTheme, getInitialTheme, type ThemeMode } from '../theme';
 import { ThemeIcon } from './ThemeIcon';
@@ -10,6 +10,23 @@ export function AppShell({ session, onLogout, children }: {
   children: React.ReactNode;
 }) {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const location = useLocation();
+  const navRef = useRef<HTMLElement>(null);
+  const [indicator, setIndicator] = useState<{ top: number; height: number } | null>(null);
+
+  useLayoutEffect(() => {
+    function measure() {
+      const active = navRef.current?.querySelector<HTMLElement>('a[aria-current="page"]');
+      if (active && active.offsetHeight > 0) {
+        setIndicator({ top: active.offsetTop, height: active.offsetHeight });
+      } else {
+        setIndicator(null);
+      }
+    }
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [location.pathname, session.role]);
 
   function toggleTheme() {
     const next: ThemeMode = theme === 'dark' ? 'light' : 'dark';
@@ -18,8 +35,12 @@ export function AppShell({ session, onLogout, children }: {
   }
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
-      isActive ? 'bg-primary text-white shadow-sm' : 'text-white/75 hover:bg-white/10 hover:text-white'
+    `relative z-10 flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+      isActive
+        ? indicator
+          ? 'bg-primary md:bg-transparent text-white shadow-sm md:shadow-none'
+          : 'bg-primary text-white shadow-sm'
+        : 'text-white/75 hover:bg-white/10 hover:text-white'
     }`;
 
   const initial = session.username.trim().charAt(0).toUpperCase() || 'R';
@@ -49,7 +70,18 @@ export function AppShell({ session, onLogout, children }: {
           </button>
         </div>
 
-        <nav aria-label="Main navigation" className="px-3 py-3 flex md:flex-col gap-1 overflow-x-auto flex-1">
+        <nav ref={navRef} aria-label="Main navigation" className="relative px-3 py-3 flex md:flex-col gap-1 overflow-x-auto flex-1">
+          {indicator && (
+            <span
+              aria-hidden="true"
+              className="hidden md:block pointer-events-none absolute left-3 right-3 top-0 rounded-lg bg-primary shadow-sm"
+              style={{
+                transform: `translateY(${indicator.top}px)`,
+                height: `${indicator.height}px`,
+                transition: 'transform 200ms cubic-bezier(0.2, 0, 0, 1), height 200ms cubic-bezier(0.2, 0, 0, 1)',
+              }}
+            />
+          )}
           <NavLink to="/dashboard" className={navClass}>Dashboard</NavLink>
           <NavLink to="/trends" className={navClass}>Trends</NavLink>
           {session.role === 'CISO' && <NavLink to="/asset-risk" className={navClass}>Asset Risk</NavLink>}
